@@ -1,0 +1,13 @@
+# סודות – לעולם לא עולים ל-GitHub
+.env
+
+# נוצרים אוטומטית
+cache/
+site/deals.js
+site/deals.json
+__pycache__/
+
+# הגדרות מקומיות
+.claude/
+.DS_Store
+set_token.sh

@@ -1,0 +1,27 @@
+{
+  "origin": "TLV",
+  "currency": "usd",
+  "months_ahead": 6,
+  "tiers": [99, 149, 199],
+  "direct_only": true,
+  "min_nights": 2,
+  "max_nights": 14,
+  "marker": "312658",
+
+  "partner_links": {
+    "hotels": {
+      "label": "מלונות ביעד",
+      "url": "https://www.booking.com/searchresults.html?ss={city_en}&checkin={checkin}&checkout={checkout}&group_adults=2&lang=he",
+      "trs": "",
+      "p": "",
+      "campaign_id": ""
+    },
+    "activities": {
+      "label": "אטרקציות וסיורים",
+      "url": "https://www.getyourguide.com/s/?q={city_en}&lc=he",
+      "trs": "",
+      "p": "",
+      "campaign_id": ""
+    }
+  }
+}
