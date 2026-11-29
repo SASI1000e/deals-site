@@ -8,20 +8,42 @@
   "max_nights": 14,
   "marker": "312658",
 
-  "partner_links": {
-    "hotels": {
-      "label": "מלונות ביעד",
-      "url": "https://www.booking.com/searchresults.html?ss={city_en}&checkin={checkin}&checkout={checkout}&group_adults=2&lang=he",
-      "trs": "",
-      "p": "",
-      "campaign_id": ""
+  "partner_links": [
+    {
+      "key": "hotels",
+      "label": "🏨 מלונות",
+      "post_label": "מלונות ב{city_he}",
+      "url": "https://www.expedia.com/Hotel-Search?destination={city_en}&startDate={checkin}&endDate={checkout}&adults=2",
+      "trs": "489655",
+      "p": "8645",
+      "campaign_id": "594"
     },
-    "activities": {
-      "label": "אטרקציות וסיורים",
-      "url": "https://www.getyourguide.com/s/?q={city_en}&lc=he",
-      "trs": "",
-      "p": "",
-      "campaign_id": ""
+    {
+      "key": "activities",
+      "label": "🎟️ אטרקציות",
+      "post_label": "אטרקציות וסיורים",
+      "url": "https://www.tiqets.com/en/search?q={city_en}",
+      "trs": "608671",
+      "p": "2074",
+      "campaign_id": "89"
+    },
+    {
+      "key": "esim",
+      "label": "📱 eSIM לחו\"ל",
+      "post_label": "גלישה בחו\"ל (eSIM)",
+      "url": "https://www.airalo.com/{esim_slug}-esim",
+      "trs": "608671",
+      "p": "8310",
+      "campaign_id": "541"
+    },
+    {
+      "key": "transfer",
+      "label": "🚕 הסעה מהשדה",
+      "post_label": "הסעה מהשדה למלון",
+      "url": "https://kiwitaxi.com/en",
+      "trs": "608671",
+      "p": "647",
+      "campaign_id": "1"
     }
-  }
+  ]
 }

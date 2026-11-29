@@ -245,8 +245,10 @@ window.startDeals = function () {
       "",
       `👉 להזמנת הטיסה: ${d.flight_url}`,
     ];
-    if (d.hotels_url) lines.push(`🏨 מלונות ב${g.city_he}: ${d.hotels_url}`);
-    if (d.activities_url) lines.push(`🎟️ אטרקציות: ${d.activities_url}`);
+    (d.links || []).forEach(l => {
+      const icon = (l.label.match(/^\S+/) || [""])[0];
+      lines.push(`${icon} ${l.post_label}: ${l.url}`);
+    });
     lines.push("", "* המחיר נכון לזמן הבדיקה ועשוי להשתנות. לרוב ללא מזוודה.", "* הפוסט מכיל קישורי שותפים.");
     return lines.join("\n");
   }
@@ -299,8 +301,7 @@ window.startDeals = function () {
         <ul class="dates">${opts}</ul>
         <div class="actions">
           <a class="btn primary" href="${esc(best.flight_url)}" target="_blank" rel="noopener sponsored">לטיסה הזולה ביותר</a>
-          ${best.hotels_url ? `<a class="btn" href="${esc(best.hotels_url)}" target="_blank" rel="noopener sponsored">🏨 מלונות</a>` : ""}
-          ${best.activities_url ? `<a class="btn" href="${esc(best.activities_url)}" target="_blank" rel="noopener sponsored">🎟️ אטרקציות</a>` : ""}
+          ${(best.links || []).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener sponsored">${esc(l.label)}</a>`).join("")}
           <button class="btn copy" data-i="${i}">📋 העתקת טקסט לפוסט</button>
         </div>
       </article>`;

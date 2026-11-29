@@ -128,23 +128,44 @@ def parse_dt(s):
             return None
 
 
-def partner_url(cfg, key, city_en, checkin, checkout):
-    """בונה קישור למלונות/אטרקציות. אם מולאו trs/p/campaign_id – עוטף בקישור שותפים של Travelpayouts."""
-    p = cfg.get("partner_links", {}).get(key)
-    if not p or not p.get("url"):
-        return None
-    target = (p["url"]
-              .replace("{city_en}", urllib.parse.quote(city_en))
-              .replace("{checkin}", checkin or "")
-              .replace("{checkout}", checkout or ""))
-    marker = cfg.get("marker", "")
+# כתובות דפי ה-eSIM של Airalo לפי מדינה (נבדקו שהן קיימות). מדינה שלא ברשימה → חבילת אירופה.
+ESIM_SLUG = {
+    "GR": "greece", "CY": "cyprus", "IT": "italy", "HU": "hungary", "RO": "romania",
+    "GE": "georgia", "AZ": "azerbaijan", "PL": "poland", "LT": "lithuania", "SK": "slovakia",
+    "BG": "bulgaria", "MD": "moldova", "FR": "france", "AM": "armenia", "CZ": "czech-republic",
+    "GB": "united-kingdom",
+}
+
+
+def partner_link(cfg, p, ctx):
+    """בונה קישור שותפים (tp.media) לכפתור אחד – מלונות / אטרקציות / eSIM / הסעה."""
+    target = p["url"]
+    for k, v in ctx.items():
+        target = target.replace("{%s}" % k, urllib.parse.quote(str(v)) if k == "city_en" else str(v))
+    marker = str(cfg.get("marker", ""))
     if p.get("trs") and p.get("p") and p.get("campaign_id") and marker and "PUT_" not in marker:
         q = urllib.parse.urlencode({
-            "marker": marker, "trs": p["trs"], "p": p["p"],
-            "u": target, "campaign_id": p["campaign_id"],
+            "campaign_id": p["campaign_id"], "marker": marker, "p": p["p"],
+            "trs": p["trs"], "u": target,
         })
         return "https://tp.media/r?" + q
     return target
+
+
+def partner_links(cfg, ctx):
+    out = []
+    for p in cfg.get("partner_links", []):
+        if not p.get("url"):
+            continue
+        if p.get("key") == "esim" and ctx.get("country") == "RU":
+            continue  # Airalo לא מוכר חבילה לרוסיה
+        out.append({
+            "key": p.get("key"),
+            "label": p.get("label", ""),
+            "post_label": p.get("post_label", p.get("label", "")).replace("{city_he}", ctx["city_he"]),
+            "url": partner_link(cfg, p, ctx),
+        })
+    return out
 
 
 def flight_url(cfg, link):
@@ -295,6 +316,8 @@ def build_deals(cfg, rows, cities):
         cc = cc or city.get("country_code", "")
         city_en = city.get("name") or dest
         checkin, checkout = r["_dep"].strftime("%Y-%m-%d"), r["_ret"].strftime("%Y-%m-%d")
+        ctx = {"city_en": city_en, "city_he": name_he or city_en, "checkin": checkin,
+               "checkout": checkout, "country": cc, "esim_slug": ESIM_SLUG.get(cc, "europe")}
         price = int(round(r["price"]))
         deals.append({
             "dest": dest,
@@ -310,8 +333,7 @@ def build_deals(cfg, rows, cities):
             "airline": r.get("airline", ""),
             "airline_name": AIRLINES.get(r.get("airline", ""), r.get("airline", "")),
             "flight_url": flight_url(cfg, r.get("link") or ""),
-            "hotels_url": partner_url(cfg, "hotels", city_en, checkin, checkout),
-            "activities_url": partner_url(cfg, "activities", city_en, checkin, checkout),
+            "links": partner_links(cfg, ctx),
         })
     deals.sort(key=lambda d: (d["price"], d["depart"]))
     return deals
@@ -366,10 +388,9 @@ def main():
     if not demo:
         if "PUT_" in str(cfg.get("marker", "")):
             print("  ! שימו לב: לא הוגדר marker בקובץ config.json – הקישורים לא יזכו אתכם בעמלה.")
-        for k in ("hotels", "activities"):
-            p = cfg.get("partner_links", {}).get(k, {})
+        for p in cfg.get("partner_links", []):
             if not (p.get("trs") and p.get("p") and p.get("campaign_id")):
-                print("  ! קישורי '%s' עדיין בלי פרטי שותף (trs/p/campaign_id) – אין עליהם עמלה." % p.get("label", k))
+                print("  ! קישורי '%s' עדיין בלי פרטי שותף (trs/p/campaign_id) – אין עליהם עמלה." % p.get("label", p.get("key")))
 
 
 if __name__ == "__main__":
