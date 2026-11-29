@@ -11,3 +11,4 @@ __pycache__/
 .claude/
 .DS_Store
 set_token.sh
+add_token_to_github.command
