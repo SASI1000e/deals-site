@@ -86,7 +86,7 @@ def deals_block(prices):
     <div class="fl-filters">
       <div class="fl-chips" role="group" aria-label="Trip type" id="fl-type"><button type="button" aria-pressed="true" data-v="0">Return</button><button type="button" aria-pressed="false" data-v="1">One way</button></div>
       <div class="fl-chips" role="group" aria-label="Budget" id="fl-budget"><button type="button" aria-pressed="true" data-v="9999">Any price</button><button type="button" aria-pressed="false" data-v="100">Under €100</button><button type="button" aria-pressed="false" data-v="150">Under €150</button><button type="button" aria-pressed="false" data-v="200">Under €200</button></div>
-      <label class="fl-check"><input type="checkbox" id="fl-direct"> Direct flights only</label>
+      <label class="fl-check"><input type="checkbox" id="fl-direct" checked> Direct flights only</label>
     </div>
     <div class="fl-list" id="fl-list">%s</div>
     <p class="fl-none" id="fl-none" hidden>Nothing matches these filters right now. Try another budget, or search your own airport and dates below.</p>
