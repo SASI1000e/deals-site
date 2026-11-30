@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Klein und entspannt, mit Strandtavernen, zehn Minuten von Lindos entfernt."
   },
+  "waterpark": {"n": "Wasserpark Faliraki", "d": "Ein großer Wasserpark bei Faliraki mit Rutschen und Becken für jedes Alter. Meist etwa von Mai bis Oktober geöffnet."},
+  "embonas": {"n": "Embonas", "d": "Das Weindorf der Insel am Hang des Attavyros. Ideal für eine Weinprobe und ein Mittagessen in der Taverne."},
   "monolithos": {
    "n": "Monolithos",
    "d": "Eine Burg auf einem riesigen Felsen und einer der schönsten Sonnenuntergänge der Insel."
@@ -517,6 +519,9 @@
  "food_w_emb": "Dorf Embonas",
  "food_car": "Siana, Embonas und Kamiros Skala liegen auf der Westseite der Insel, etwa eine Stunde von Rhodos-Stadt entfernt, und sind am einfachsten mit dem Auto zu erreichen.",
  "hg_a": "Hotels nur für Erwachsene",
+ "pc_guide": "Zu unserem Ratgeber",
+ "pl_waterpark": "Wasserpark Faliraki",
+ "pl_embonas": "Embonas",
  "hg_b": "All-inclusive-Hotels",
  "hg_c": "Hotels mit Wasserpark",
  "hg_more": "Zum Ratgeber",

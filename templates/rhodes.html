@@ -268,6 +268,9 @@
   .place-card .dist { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
   .place-card .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .place-card .acts a { font-size: 14.5px; padding: 10px 16px; }
+  .place-card .more-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .place-card .more-links a { color: var(--sea); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+  .place-card .more-links a:hover { text-decoration: underline; }
   .btn-soft { background: var(--sea-tint); color: var(--ink); }
   .btn-soft:hover { background: var(--line); }
   .regions { display: grid; gap: 34px; }
@@ -657,7 +660,7 @@
         <article class="region">
           <h3 data-i18n="s053">The east coast</h3>
           <p data-i18n="s054">Sheltered from the summer wind, so the sea is usually calm. Faliraki is the lively resort; Anthony Quinn Bay and Ladiko are small coves with clear water for snorkelling; Kolymbia and Tsambika are quieter, with long sandy beaches.</p>
-          <div class="tags"><button data-pin="faliraki" data-i18n="s055">Faliraki</button><button data-pin="aq" data-i18n="s056">Anthony Quinn Bay</button><button data-pin="kolymbia" data-i18n="s057">Kolymbia</button><button data-pin="tsambika" data-i18n="s058">Tsambika</button></div>
+          <div class="tags"><button data-pin="faliraki" data-i18n="s055">Faliraki</button><button data-pin="aq" data-i18n="s056">Anthony Quinn Bay</button><button data-pin="kolymbia" data-i18n="s057">Kolymbia</button><button data-pin="tsambika" data-i18n="s058">Tsambika</button><button data-pin="waterpark" data-k="pl_waterpark">Faliraki Water Park</button></div>
         </article>
         <article class="region">
           <h3 data-i18n="s059">Lindos and the south-east</h3>
@@ -672,7 +675,7 @@
         <article class="region">
           <h3 data-i18n="s066">The west coast and the green interior</h3>
           <p data-i18n="s067">The meltemi wind blows here in July and August, which makes Ixia a windsurfing base. Inland are pine forests, the Valley of the Butterflies, the ancient city of Kamiros and the castle of Monolithos on its rock, one of the island's best sunset spots.</p>
-          <div class="tags"><button data-pin="petaloudes" data-i18n="s068">Valley of the Butterflies</button><button data-pin="kamiros" data-i18n="s069">Ancient Kamiros</button><button data-pin="monolithos" data-i18n="s070">Monolithos</button></div>
+          <div class="tags"><button data-pin="petaloudes" data-i18n="s068">Valley of the Butterflies</button><button data-pin="kamiros" data-i18n="s069">Ancient Kamiros</button><button data-pin="monolithos" data-i18n="s070">Monolithos</button><button data-pin="embonas" data-k="pl_embonas">Embonas</button></div>
         </article>
       </div>
     </div>
@@ -1050,6 +1053,8 @@
       kolymbia:    { ll: [28.1580, 36.2480], cats: ["stay"], hotels: "Kolymbia, Rhodes, Greece" },
       tsambika:    { ll: [28.1440, 36.2310], cats: ["beach"], img: "tsambika.jpg", tours: "Tsambika" },
       lindos:      { ll: [28.0880, 36.0918], cats: ["stay", "sight", "trip"], major: true, img: "acropolis.jpg", tours: "Lindos", hotels: "Lindos, Rhodes, Greece" },
+      waterpark:   { ll: [28.1985, 36.3600], cats: ["sight"], side: "l", tours: "Faliraki Water Park" },
+      embonas:     { ll: [27.8560, 36.2275], cats: ["sight"], side: "l", tours: "Embonas wine tasting Rhodes" },
       pefkos:      { ll: [28.0640, 36.0690], cats: ["stay", "beach"], hotels: "Pefkos, Rhodes, Greece" },
       monolithos:  { ll: [27.7230, 36.1330], cats: ["sight"], tours: "Monolithos Rhodes" },
       prasonisi:   { ll: [27.7700, 35.8840], cats: ["beach"], major: true, img: "prasonisi.jpg", tours: "Prasonisi Rhodes" },
@@ -1141,6 +1146,9 @@
       svg.classList.toggle("show-routes", layer === "trip");
       if (layer === "trip") flyTo({ x: 0, y: 0, w: FULL.w });
     });
+    var PLACE_GUIDE = { town: "rhodes-old-town-guide", lindos: "lindos-guide", symi: "symi-day-trip-from-rhodes", aq: "best-beaches-in-rhodes",
+      tsambika: "best-beaches-in-rhodes", prasonisi: "best-beaches-in-rhodes", kallithea: "best-beaches-in-rhodes", faliraki: "where-to-stay-in-rhodes",
+      kolymbia: "rhodes-all-inclusive-hotels", pefkos: "where-to-stay-in-rhodes", ixia: "where-to-stay-in-rhodes", waterpark: "rhodes-hotels-with-water-parks", airport: "../flights" };
     function select(k, fly) {
       var p = PLACES[k], box = document.getElementById("place");
       Object.keys(pinEls).forEach(function (n) { pinEls[n].classList.toggle("on", n === k); });
@@ -1157,7 +1165,14 @@
       if (p.transfer) { btn(get("btn_pickup"), tp(WELCOME, welcomeUrl), "btn-bloom"); btn(get("btn_compare_transfers"), tp(KIWI, kiwitaxiUrl), "btn-soft"); }
       if (p.tours) btn(p.txt.cta || get("btn_tours_here"), gyg(p.tours), "btn-bloom");
       if (p.hotels) { var h = btn(get("btn_hotels_here"), hotelUrl(p.hotels), "btn-soft"); h.dataset.dest = p.hotels; }
-      pc.appendChild(acts); box.appendChild(pc);
+      var more = el("div", "more-links");
+      function lnk(text, href, external) { var a = el("a", null, text); a.href = href; if (external) { a.target = "_blank"; a.rel = "noopener"; } more.appendChild(a); }
+      if (k !== "symi" && k !== "marmaris") {
+        lnk("\u{1F4CD} " + get("food_dir"), "https://www.google.com/maps/dir/?api=1&destination=" + p.ll[1] + "," + p.ll[0], true);
+        lnk("\u{1F697} " + get("dock_car"), ROOT + "car-rental/");
+      }
+      if (PLACE_GUIDE[k]) lnk("\u{1F4D6} " + get("pc_guide"), ROOT + (PLACE_GUIDE[k].indexOf("../") === 0 ? PLACE_GUIDE[k].slice(3) : "guides/" + PLACE_GUIDE[k]) + "/");
+      pc.appendChild(acts); if (more.children.length) pc.appendChild(more); box.appendChild(pc);
       if (fly) zoomAround(p.xy[0], p.xy[1], Math.min(cam.w, 150));
     }
     document.querySelectorAll("[data-pin]").forEach(function (b) {

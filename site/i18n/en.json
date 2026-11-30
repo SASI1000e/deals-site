@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Small and laid-back, with beach tavernas, ten minutes from Lindos."
   },
+  "waterpark": {"n": "Faliraki Water Park", "d": "A big water park just outside Faliraki with slides and pools for all ages. Usually open from about May to October."},
+  "embonas": {"n": "Embonas", "d": "The island's wine village on the slopes of Mount Attavyros. Stop for a tasting and a taverna lunch."},
   "monolithos": {
    "n": "Monolithos",
    "d": "A castle on top of a huge rock, and one of the best sunsets on the island."
@@ -517,6 +519,9 @@
  "food_w_emb": "Embonas village",
  "food_car": "Siana, Embonas and Kamiros Skala are on the west side of the island, about an hour from Rhodes Town and easiest to reach by car.",
  "hg_a": "Adults-only hotels",
+ "pc_guide": "Read our guide",
+ "pl_waterpark": "Faliraki Water Park",
+ "pl_embonas": "Embonas",
  "hg_b": "All-inclusive hotels",
  "hg_c": "Hotels with water parks",
  "hg_more": "See the guide",

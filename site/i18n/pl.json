@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Małe i niespieszne, z tawernami na plaży, dziesięć minut od Lindos."
   },
+  "waterpark": {"n": "Park wodny Faliraki", "d": "Duży park wodny tuż obok Faliraki ze zjeżdżalniami i basenami dla każdego wieku. Zwykle czynny mniej więcej od maja do października."},
+  "embonas": {"n": "Embonas", "d": "Winiarska wioska wyspy na zboczach góry Attavyros. Zatrzymaj się na degustację i obiad w tawernie."},
   "monolithos": {
    "n": "Monolithos",
    "d": "Zamek na szczycie ogromnej skały i jeden z najpiękniejszych zachodów słońca na wyspie."
@@ -517,6 +519,9 @@
  "food_w_emb": "Wioska Embonas",
  "food_car": "Siana, Embonas i Kamiros Skala leżą po zachodniej stronie wyspy, około godziny od miasta Rodos, a najłatwiej dotrzeć tam samochodem.",
  "hg_a": "Hotele tylko dla dorosłych",
+ "pc_guide": "Przeczytaj nasz przewodnik",
+ "pl_waterpark": "Park wodny Faliraki",
+ "pl_embonas": "Embonas",
  "hg_b": "Hotele all inclusive",
  "hg_c": "Hotele z parkiem wodnym",
  "hg_more": "Zobacz przewodnik",

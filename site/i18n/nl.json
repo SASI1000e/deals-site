@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Klein en relaxed, met strandtaverna's, tien minuten van Lindos."
   },
+  "waterpark": {"n": "Waterpark Faliraki", "d": "Een groot waterpark bij Faliraki met glijbanen en zwembaden voor alle leeftijden. Meestal open van ongeveer mei tot oktober."},
+  "embonas": {"n": "Embonas", "d": "Het wijndorp van het eiland, op de hellingen van de Attavyros. Stop voor een proeverij en een lunch in een taverne."},
   "monolithos": {
    "n": "Monolithos",
    "d": "Een kasteel boven op een enorme rots, en een van de mooiste zonsondergangen van het eiland."
@@ -517,6 +519,9 @@
  "food_w_emb": "Dorp Embonas",
  "food_car": "Siana, Embonas en Kamiros Skala liggen aan de westkant van het eiland, ongeveer een uur van Rhodos-stad, en zijn het makkelijkst met de auto te bereiken.",
  "hg_a": "Hotels alleen voor volwassenen",
+ "pc_guide": "Lees onze gids",
+ "pl_waterpark": "Waterpark Faliraki",
+ "pl_embonas": "Embonas",
  "hg_b": "All-inclusive hotels",
  "hg_c": "Hotels met waterpark",
  "hg_more": "Bekijk de gids",

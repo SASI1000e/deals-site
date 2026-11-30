@@ -309,6 +309,8 @@
    "n": "Pefkosz",
    "d": "Kicsi és laza hangulatú, strandi tavernákkal, tíz percre Lindosztól."
   },
+  "waterpark": {"n": "Faliraki élményfürdő", "d": "Nagy vízipark Faliraki mellett csúszdákkal és medencékkel minden korosztálynak. Általában nagyjából májustól októberig tart nyitva."},
+  "embonas": {"n": "Embonas", "d": "A sziget borfaluja az Attavyros-hegy lejtőin. Álljon meg egy borkóstolóra és egy ebédre egy tavernában."},
   "monolithos": {
    "n": "Monolithosz",
    "d": "Vár egy hatalmas szikla tetején, és a sziget egyik legszebb naplementéje."
@@ -517,6 +519,9 @@
  "food_w_emb": "Embonas falu",
  "food_car": "Siana, Embonas és Kamiros Skala a sziget nyugati oldalán fekszik, körülbelül egy órára Rodosz városától, és autóval a legkönnyebb elérni.",
  "hg_a": "Csak felnőtteknek szóló szállodák",
+ "pc_guide": "Olvassa el útmutatónkat",
+ "pl_waterpark": "Faliraki élményfürdő",
+ "pl_embonas": "Embonas",
  "hg_b": "All inclusive szállodák",
  "hg_c": "Szállodák élményfürdővel",
  "hg_more": "Az útmutatóhoz",

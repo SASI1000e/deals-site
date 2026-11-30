@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Pieni ja leppoisa, rantatavernoja, kymmenen minuutin päässä Lindoksesta."
   },
+  "waterpark": {"n": "Falirakin vesipuisto", "d": "Suuri vesipuisto Falirakin lähellä, liukumäkiä ja altaita kaikenikäisille. Yleensä auki noin toukokuusta lokakuuhun."},
+  "embonas": {"n": "Embonas", "d": "Saaren viinikylä Attavyros-vuoren rinteillä. Pysähdy viininmaistajaisiin ja lounaalle tavernaan."},
   "monolithos": {
    "n": "Monolithos",
    "d": "Linna valtavan kallion huipulla ja yksi saaren upeimmista auringonlaskuista."
@@ -517,6 +519,9 @@
  "food_w_emb": "Embonasin kylä",
  "food_car": "Siana, Embonas ja Kamiros Skala ovat saaren länsipuolella, noin tunnin päässä Rodoksen kaupungista, ja sinne pääsee helpoimmin autolla.",
  "hg_a": "Vain aikuisille -hotellit",
+ "pc_guide": "Lue oppaamme",
+ "pl_waterpark": "Falirakin vesipuisto",
+ "pl_embonas": "Embonas",
  "hg_b": "All inclusive -hotellit",
  "hg_c": "Hotellit vesipuistolla",
  "hg_more": "Katso opas",

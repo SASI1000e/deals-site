@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Litet och avslappnat, med strandtavernor, tio minuter från Lindos."
   },
+  "waterpark": {"n": "Faliraki vattenpark", "d": "En stor vattenpark strax utanför Faliraki med rutschbanor och pooler för alla åldrar. Brukar vara öppen ungefär maj till oktober."},
+  "embonas": {"n": "Embonas", "d": "Öns vinby på sluttningarna av berget Attavyros. Stanna för en vinprovning och lunch på en taverna."},
   "monolithos": {
    "n": "Monolithos",
    "d": "En borg högst upp på en enorm klippa, och en av öns vackraste solnedgångar."
@@ -517,6 +519,9 @@
  "food_w_emb": "Byn Embonas",
  "food_car": "Siana, Embonas och Kamiros Skala ligger på öns västra sida, ungefär en timme från Rhodos stad, och nås enklast med bil.",
  "hg_a": "Hotell endast för vuxna",
+ "pc_guide": "Läs vår guide",
+ "pl_waterpark": "Faliraki vattenpark",
+ "pl_embonas": "Embonas",
  "hg_b": "All inclusive-hotell",
  "hg_c": "Hotell med vattenpark",
  "hg_more": "Se guiden",

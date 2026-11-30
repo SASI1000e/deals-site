@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Petit et décontracté, avec des tavernes sur la plage, à dix minutes de Lindos."
   },
+  "waterpark": {"n": "Parc aquatique de Faliraki", "d": "Un grand parc aquatique près de Faliraki, avec toboggans et piscines pour tous les âges. Ouvert en général de mai à octobre environ."},
+  "embonas": {"n": "Embonas", "d": "Le village du vin de l'île, sur les pentes du mont Attavyros. Arrêtez-vous pour une dégustation et un déjeuner en taverne."},
   "monolithos": {
    "n": "Monolithos",
    "d": "Un château au sommet d'un énorme rocher, et l'un des plus beaux couchers de soleil de l'île."
@@ -517,6 +519,9 @@
  "food_w_emb": "Village d'Embonas",
  "food_car": "Siana, Embonas et Kamiros Skala se trouvent à l'ouest de l'île, à environ une heure de la ville de Rhodes, et sont plus faciles d'accès en voiture.",
  "hg_a": "Hôtels réservés aux adultes",
+ "pc_guide": "Lire notre guide",
+ "pl_waterpark": "Parc aquatique de Faliraki",
+ "pl_embonas": "Embonas",
  "hg_b": "Hôtels tout compris",
  "hg_c": "Hôtels avec parc aquatique",
  "hg_more": "Voir le guide",

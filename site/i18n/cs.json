@@ -309,6 +309,8 @@
    "n": "Pefkos",
    "d": "Malé a pohodové místo s tavernami na pláži, deset minut od Lindosu."
   },
+  "waterpark": {"n": "Aquapark Faliraki", "d": "Velký aquapark kousek od Faliraki se skluzavkami a bazény pro všechny věkové kategorie. Obvykle otevřen zhruba od května do října."},
+  "embonas": {"n": "Embonas", "d": "Vinařská vesnice ostrova na úbočí hory Attavyros. Zastavte se na ochutnávku vína a oběd v taverně."},
   "monolithos": {
    "n": "Monolithos",
    "d": "Hrad na vrcholu obrovské skály a jeden z nejkrásnějších západů slunce na ostrově."
@@ -517,6 +519,9 @@
  "food_w_emb": "Vesnice Embonas",
  "food_car": "Siana, Embonas a Kamiros Skala leží na západní straně ostrova, asi hodinu od města Rhodos, a nejsnáze se tam dostanete autem.",
  "hg_a": "Hotely jen pro dospělé",
+ "pc_guide": "Přečtěte si našeho průvodce",
+ "pl_waterpark": "Aquapark Faliraki",
+ "pl_embonas": "Embonas",
  "hg_b": "Hotely all inclusive",
  "hg_c": "Hotely s aquaparkem",
  "hg_more": "Zobrazit průvodce",
