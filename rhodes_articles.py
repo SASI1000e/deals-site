@@ -20,6 +20,7 @@ PHOTO_CREDITS = {
     "kallithea.jpg": ("Georg Karl Ell", "CC BY-SA 4.0", "Rhodos,_Kallithea_Springs_02.jpg"),
     "petaloudes.jpg": ("INDALOMANIA", "CC BY-SA 3.0", "Petaloudes_-_butterflies_-_panoramio.jpg"),
     "walls.jpg": ("dronepicr", "CC BY 2.0", "City_walls_in_Rhodes_Old_Town,_Greece_(51699456245).jpg"),
+    "hero-lindos-1600.jpg": ("Giles Laurent", "CC BY-SA 4.0", "1003_Acropolis_of_Lindos_in_Rhodes_Photo_by_Giles_Laurent.jpg"),
 }
 MARKER = "312658"
 PROG = {"hotels": ("489655", "8645", "594"), "transfer": ("608671", "8919", "627"), "esim": ("608671", "8310", "541")}
@@ -92,7 +93,7 @@ def md_to_html(body, slug):
             return ('<aside class="cta"><span class="ci">%s</span><div><small>%s</small><p>Search every airline from your nearest airport, for the month you want.</p></div>'
                     '<a class="btn btn-bloom" href="../../#flights">%s</a></aside>' % (BOX_ICON[kind], BOX_LABEL[kind], esc(label or "Find flights to Rhodes")))
         desc = {"tours": "Compare tours and reviews. Most have free cancellation up to 24 hours before.",
-                "hotels": "Compare hotels in %s with live prices for your dates." % arg.split(",")[0],
+                "hotels": ("Live prices for %s on your dates." % arg.split(",")[0]) if not arg.lower().startswith(("rhodes town", "rhodes old")) and any(w in arg.lower() for w in ("hotel", "resort", "village", "suites", "casa", "blu")) else "Compare hotels in %s with live prices for your dates." % arg.split(",")[0],
                 "transfer": "A fixed price and a driver waiting at arrivals with your name.",
                 "esim": "Data for Greece, installed before you fly. No roaming charges."}[kind]
         return ('<aside class="cta"><span class="ci">%s</span><div><small>%s</small><p>%s</p></div>'

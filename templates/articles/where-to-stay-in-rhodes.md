@@ -10,6 +10,8 @@ Rhodes is a big island, and where you base yourself shapes your whole holiday: h
 
 > Stay in Rhodes Town if you want history, restaurants and easy buses without a car; Faliraki for a lively sandy beach resort; Lindos or Pefkos for a romantic, scenic break; Kolymbia for a quiet family holiday; Ixia or Ialyssos for windsurfing and a short airport hop; and the far south only if you'll hire a car.
 
+Already know the kind of hotel you want? See our picks for [adults-only hotels](/rhodes/guides/rhodes-adults-only-hotels/), [all-inclusive hotels](/rhodes/guides/rhodes-all-inclusive-hotels/) and [hotels with water parks](/rhodes/guides/rhodes-hotels-with-water-parks/).
+
 ## How to choose your base
 
 Before you look at hotels, answer three questions:
