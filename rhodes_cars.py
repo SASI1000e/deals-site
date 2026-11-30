@@ -86,6 +86,10 @@ def build_cars(css, site, site_dir, templates_dir):
     # any other relative page link left -> the same page on the MY WAY site
     h = re.sub(r'href="([a-z][a-z0-9-]*/)index\.html"', r'href="https://www.rhodesrentalcar.com/\1"', h)
 
+    # WhatsApp messages say where the customer came from, so MY WAY can count enquiries from this site
+    h = h.replace("Hi%20MY%20WAY%21", "Hi%20MY%20WAY%21%20%28via%20Rhodes%20Travellers%29")
+    h = h.replace("Hi MY WAY! I would like", "Hi MY WAY! (via Rhodes Travellers) I would like")
+
     # Rhodes Travellers site header on top (same as every other page), MY WAY header sticks under it
     h = h.replace("</head>", RT_HEAD + "</head>", 1)
     h = h.replace('<header class="top">', RT_BAR + '<header class="top">', 1)

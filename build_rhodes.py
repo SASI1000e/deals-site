@@ -17,6 +17,7 @@ import html, json, os, re
 import rhodes_articles as RA
 import rhodes_legal as RL
 import rhodes_cars as RC
+import rhodes_partner as RP
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -85,6 +86,8 @@ def build():
     tpl = open(os.path.join(ROOT_DIR, "templates", "rhodes.html"), encoding="utf-8").read()
     en = json.load(open(os.path.join(I18N, "en.json"), encoding="utf-8"))
     articles = RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles"))
+    FIRST = ["rhodes-all-inclusive-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "rhodes-boat-trips", "where-to-stay-in-rhodes"]
+    articles.sort(key=lambda x: FIRST.index(x["slug"]) if x["slug"] in FIRST else len(FIRST))
     css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
 
     alternates = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
@@ -189,6 +192,7 @@ def build():
     guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
+    guide_urls += RP.build_partner(css, site, SITE_DIR)
 
     # old /rhodes/... addresses -> new ones (keeps ?g=... group links working)
     def redirect(path, target_rel):

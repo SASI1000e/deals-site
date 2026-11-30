@@ -199,7 +199,7 @@
   .season { position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.94); color: #13202F; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
   .season.off { background: #13202F; color: #fff; }
   .tour[hidden] { display: none; }
-  .all-link { margin-top: 28px; }
+  .all-link { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
 
   /* flights */
   .fly { background: var(--aegean); color: #fff; border-radius: 22px; padding: 28px; display: grid; gap: 18px; position: relative; overflow: hidden; }
@@ -326,6 +326,15 @@
   .dates label { display: grid; gap: 4px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
   .dates input { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
   .dates small { color: var(--muted); font-size: 14px; align-self: center; }
+  .hguides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .hguide { position: relative; display: block; height: 128px; border-radius: 16px; overflow: hidden; color: #fff; text-decoration: none; background: var(--aegean); }
+  .hguide img { width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: transform .5s ease; }
+  .hguide:hover img { transform: scale(1.05); }
+  .hguide > span { position: absolute; inset: auto 0 0 0; padding: 26px 16px 12px; background: linear-gradient(transparent, rgba(8,28,50,.85)); }
+  .hguide b { display: block; font-size: 18px; font-weight: 700; }
+  .hguide small { font-size: 13.5px; color: #DCE9F4; }
+  .hguide:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
+  @media (max-width: 700px) { .hguides { grid-template-columns: 1fr; } .hguide { height: 96px; } }
   .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
   .area { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; align-items: start; }
   .area h3 { margin: 0; font-size: 19px; }
@@ -425,6 +434,7 @@
     .faq summary { padding-top: 13px; padding-bottom: 13px; }
   }
   @media (min-width: 1000px) and (min-height: 640px) and (max-height: 820px) {
+    .hguides { margin-bottom: 12px; gap: 10px; } .hguide { height: 74px; } .hguide > span { padding: 14px 14px 8px; } .hguide small { display: none; } #stay .dates { margin-bottom: 8px; } #stay .area { padding: 11px 0; } #stay .area p { font-size: 14.5px; line-height: 1.45; }
     .easy h2 { margin-bottom: 8px; } .easy-lede { font-size: 16px; margin-bottom: 12px; } .why { margin-bottom: 14px; } .why li { padding: 7px 0; } .why b { font-size: 15.5px; } .why span { font-size: 14.5px; line-height: 1.45; display: block; }
     .people { gap: 10px; }
     .section-head p { display: none; }
@@ -572,7 +582,7 @@
       </div>
     </div>
     <div class="tours" id="tours"></div>
-    <p class="all-link"><a class="btn btn-line" data-gyg="Rhodes" href="#" data-i18n="s037">Browse all tours in Rhodes</a></p>
+    <p class="all-link"><a class="btn btn-line" data-gyg="Rhodes" href="#" data-i18n="s037">Browse all tours in Rhodes</a> <a class="btn btn-line" href="{ROOT}guides/rhodes-boat-trips/" data-k="boat_guide">Boat trips guide</a></p>
   </section>
 
   <!-- FLIGHTS -->
@@ -752,6 +762,11 @@
         <p data-i18n="s114">Choose the area first, then the hotel. Add your dates to see live prices.</p>
       </div>
     </div>
+    <div class="hguides">
+      <a class="hguide" href="{ROOT}guides/rhodes-adults-only-hotels/"><img src="{ROOT}img/hero-lindos-1600.jpg" alt="" loading="lazy" width="1600" height="727"><span><b data-k="hg_a">Adults-only hotels</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-all-inclusive-hotels/"><img src="{ROOT}img/tsambika.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_b">All-inclusive hotels</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-hotels-with-water-parks/"><img src="{ROOT}img/aqbay.jpg" alt="" loading="lazy" width="1400" height="1050"><span><b data-k="hg_c">Hotels with water parks</b><small data-k="hg_more">See the guide</small></span></a>
+    </div>
     <div class="dates">
       <label><span data-i18n="s115">Check-in</span> <input type="date" id="checkin"></label>
       <label><span data-i18n="s116">Check-out</span> <input type="date" id="checkout"></label>
@@ -794,7 +809,7 @@
         <h2 data-k="work_title">Advertise or partner with us</h2>
         <p data-k="work_text">Promote your hotel, tour, restaurant or service to more than 135,000 people who love Rhodes, in our Facebook groups and on this website. We offer sponsored posts, featured listings and long-term partnerships.</p>
       </div>
-      <a class="btn btn-bloom" style="flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center" href="mailto:info@rhodestravelers.com?subject=Advertising%20%2F%20partnership%20-%20Rhodes%20Travellers"><span data-k="work_btn">Email us</span>&nbsp;<bdi dir="ltr">info@rhodestravelers.com</bdi></a>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch"><a class="btn btn-line" style="justify-content:center" href="{ROOT}partner/" data-k="work_more">See advertising options</a><a class="btn btn-bloom" style="flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center" href="mailto:info@rhodestravelers.com?subject=Advertising%20%2F%20partnership%20-%20Rhodes%20Travellers"><span data-k="work_btn">Email us</span>&nbsp;<bdi dir="ltr">info@rhodestravelers.com</bdi></a></div>
     </div>
   </section>
 </main>
@@ -803,11 +818,11 @@
   <div class="wrap">
     <img src="img/logo-160.webp" width="88" height="88" alt="Rhodes Travellers logo" data-i18n-alt="a05" style="border-radius:50%;margin-bottom:14px">
     <h2>Rhodes Travellers</h2>
-    <p><span data-i18n="s121">A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</span> </p>
+    <p><span data-i18n="s121">The Rhodes Travellers group has more than 127,000 members who love Rhodes. Join the conversation, ask questions and share your photos.</span> </p>
     <p><a class="fb-btn" href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><span data-i18n="s122">Join the group on Facebook</span></a></p>
     <p data-i18n="s123">Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
     <p><span data-k="work_title">Advertise or partner with us</span> &middot; <a href="mailto:info@rhodestravelers.com" style="color:#fff"><bdi dir="ltr">info@rhodestravelers.com</bdi></a></p>
-    <p class="legal-links"><a href="{ROOT}about/">About</a> · <a href="{ROOT}privacy/">Privacy</a> · <a href="{ROOT}terms/">Terms</a> · <a href="{ROOT}accessibility/">Accessibility</a></p>
+    <p class="legal-links"><a href="{ROOT}about/">About</a> · <a href="{ROOT}privacy/">Privacy</a> · <a href="{ROOT}terms/">Terms</a> · <a href="{ROOT}accessibility/">Accessibility</a> · <a href="{ROOT}partner/">Advertise with us</a></p>
     <p class="credits" id="credits"></p>
   </div>
 </footer>

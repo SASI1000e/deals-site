@@ -242,17 +242,17 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
   <div class="wrap">
     <img src="%simg/logo-160.webp" width="88" height="88" alt="Rhodes Travellers logo" style="border-radius:50%%;margin-bottom:14px">
     <h2>Rhodes Travellers</h2>
-    <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</p>
+    <p>The Rhodes Travellers group has more than 127,000 members who love Rhodes. Join the conversation, ask questions and share your photos. Together with our second group, WE LOVE – Rhodes, more than 135,000 people.</p>
     <p><a class="fb-btn" href="%s" target="_blank" rel="noopener">%sJoin the group on Facebook</a></p>
     <p>Advertise or partner with us (hotels, tours, restaurants, services): <a href="mailto:info@rhodestravelers.com?subject=Advertising%%20%%2F%%20partnership%%20-%%20Rhodes%%20Travellers" style="color:#fff">info@rhodestravelers.com</a></p>
-    <p class="legal-links"><a href="%sabout/">About</a> · <a href="%sprivacy/">Privacy</a> · <a href="%sterms/">Terms</a> · <a href="%saccessibility/">Accessibility</a></p>
+    <p class="legal-links"><a href="%sabout/">About</a> · <a href="%sprivacy/">Privacy</a> · <a href="%sterms/">Terms</a> · <a href="%saccessibility/">Accessibility</a> · <a href="%spartner/">Advertise with us</a></p>
     <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel.</p>
   </div>
 </footer>
 </body>
 </html>
 """ % (esc(title), esc(desc), canonical, esc(title), esc(desc), canonical, root, root, root, head_extra, css, ARTICLE_CSS, root,
-       root, root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG, root, root, root, root)
+       root, root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG, root, root, root, root, root)
 
 
 CAR_BOX = """<aside class="car-box wrap" aria-label="Car rental in Rhodes">
