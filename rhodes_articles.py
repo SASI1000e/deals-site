@@ -260,7 +260,7 @@ CAR_BOX = """<aside class="car-box wrap" aria-label="Car rental in Rhodes">
     <small>Car rental with our partner</small>
     <h2>See Rhodes at your own pace</h2>
     <p>Lindos, Tsambika, Prasonisi and the mountain villages are far easier by car. MY WAY Rent a Car delivers free to Rhodes Airport or your hotel, many cars need no deposit, and you book on WhatsApp with a real person.</p>
-    <a class="btn-car-box" href="../../car-rental/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M3 13l2-5.2A2 2 0 0 1 6.9 6.5h10.2A2 2 0 0 1 19 7.8L21 13v4a1 1 0 0 1-1 1h-1.5M3 13v4a1 1 0 0 0 1 1h1.5M3 13h18"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>See the cars</a>
+    <a class="btn-car-box" href="../../car-rental/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>See the cars</a>
   </div>
   <img src="../../media/rental/cut/yaris-cross.webp" width="720" height="450" loading="lazy" alt="">
 </aside>
