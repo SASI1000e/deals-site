@@ -117,6 +117,8 @@ def build():
         h = re.sub(r'aria-label="[^"]*" data-i18n-aria="(\w+)"', lambda m: 'aria-label="%s" data-i18n-aria="%s"' % (esc(st(m.group(1))), m.group(1)), h)
         h = h.replace('<span class="sr" id="lang-label">Language</span>', '<span class="sr" id="lang-label">%s</span>' % esc(get("lang_label")))
 
+        if lang == "he":
+            h = h.replace('href="{ROOT}accessibility/">Accessibility</a>', 'href="accessibility/">הצהרת נגישות</a>', 1)
         h = h.replace("{ROOT}", root)
         # asset paths for language sub-folders
         if root:

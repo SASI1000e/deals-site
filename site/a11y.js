@@ -62,7 +62,7 @@
     panel = document.createElement("div");
     panel.id = "rt-a11y-panel"; panel.className = "rt-a11y-panel"; panel.hidden = true;
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", L[1]);
-    var stmt = (document.documentElement.dataset.root || (location.pathname.split("/").filter(Boolean).length ? "../".repeat(location.pathname.split("/").filter(Boolean).length) : "")) + "accessibility/";
+    var stmt = (document.documentElement.dataset.root || (location.pathname.split("/").filter(Boolean).length ? "../".repeat(location.pathname.split("/").filter(Boolean).length) : "")) + (lang === "he" ? "he/accessibility/" : "accessibility/");
     panel.innerHTML = '<h2></h2><div class="rt-a11y-grid"></div><div class="rt-a11y-foot"><a></a><button type="button"></button></div>';
     panel.querySelector("h2").textContent = L[1];
     var grid = panel.querySelector(".rt-a11y-grid");

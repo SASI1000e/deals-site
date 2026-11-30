@@ -224,7 +224,7 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
 <link rel="apple-touch-icon" href="%simg/apple-touch-icon.png">
 %s
 <style>%s%s</style>
-<script src="%sa11y.js?v=2" defer></script>
+<script src="%sa11y.js?v=3" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 </head>
 <body>
@@ -244,7 +244,7 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
     <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</p>
     <p><a class="fb-btn" href="%s" target="_blank" rel="noopener">%sJoin the group on Facebook</a></p>
     <p>Advertise or partner with us (hotels, tours, restaurants, services): <a href="mailto:info@rhodestravelers.com?subject=Advertising%%20%%2F%%20partnership%%20-%%20Rhodes%%20Travellers" style="color:#fff">info@rhodestravelers.com</a></p>
-    <p class="legal-links"><a href="%sabout/">About</a> · <a href="%sprivacy/">Privacy</a> · <a href="%sterms/">Terms</a> · <a href="%saccessibility/">Accessibility · נגישות</a></p>
+    <p class="legal-links"><a href="%sabout/">About</a> · <a href="%sprivacy/">Privacy</a> · <a href="%sterms/">Terms</a> · <a href="%saccessibility/">Accessibility</a></p>
     <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel.</p>
   </div>
 </footer>

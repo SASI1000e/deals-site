@@ -98,8 +98,31 @@ PAGES["terms"] = ("Terms of use", "Terms for using rhodestravelers.com: general 
 <p>We may update these terms. The date at the top shows the latest version.</p>
 """)
 
-PAGES["accessibility"] = ("Accessibility statement – הצהרת נגישות", "Accessibility statement for rhodestravelers.com: standards we follow, adjustments made, known limitations and how to contact us.", """
-<div class="he" lang="he" dir="rtl">
+PAGES["accessibility"] = ("Accessibility statement", "Accessibility statement for rhodestravelers.com: standards we follow, adjustments made, known limitations and how to contact us.", """
+<h1>Accessibility statement</h1>
+<p class="upd">Last updated: %(upd)s</p>
+<p>We want rhodestravelers.com to be usable by everyone, including people with disabilities. The website is designed to meet the Israeli Standard IS 5568, based on WCAG at level AA, and we work towards WCAG 2.1 level AA.</p>
+<h2>What we have done</h2>
+<ul>
+<li>Full keyboard navigation with a visible focus indicator, and a "Skip to main content" link.</li>
+<li>Logical headings and landmarks for screen readers; text alternatives for images; labelled buttons and fields.</li>
+<li>Colour contrast in line with WCAG AA, and support for your system's dark mode.</li>
+<li>Animations are switched off when your system asks for reduced motion.</li>
+<li>Text can be enlarged to 200%% in the browser, and the layout adapts to phones.</li>
+<li>Each page declares its language and direction, including right-to-left Hebrew.</li>
+<li>An accessibility menu (the round button in the corner of the screen) for bigger text, high contrast, underlined links, a readable font and stopping animations. Settings are saved only in your browser.</li>
+</ul>
+<h2>Known limitations</h2>
+<ul>
+<li>The interactive island map is graphical. Its points can be used with a keyboard, and the same information is available as text through the area buttons next to the map.</li>
+<li>Our in-depth guides are currently available in English only.</li>
+<li>Booking links lead to third-party websites, whose accessibility we don't control.</li>
+</ul>
+<h2>Contact</h2>
+<p>Accessibility coordinator: Rhodes Travellers. Contact is by email only: %(mail)s. Please tell us what the problem is, which page it was on and which browser or assistive technology you used, and we'll do our best to fix it.</p>
+""")
+
+HE_ACCESSIBILITY = ("הצהרת נגישות", "הצהרת הנגישות של rhodestravelers.com: התקן, ההתאמות שבוצעו, מגבלות ידועות ודרכי פנייה.", """
 <h1>הצהרת נגישות</h1>
 <p class="upd">עודכן לאחרונה: %(upd_he)s</p>
 <p>אנו רואים חשיבות רבה בהנגשת האתר rhodestravelers.com לכלל הגולשים, ובכללם אנשים עם מוגבלות, ופועלים לאפשר שימוש נוח, שוויוני ומכבד בתכניו.</p>
@@ -127,31 +150,6 @@ PAGES["accessibility"] = ("Accessibility statement – הצהרת נגישות",
 <h2>פרטי קשר לפניות בנושא נגישות</h2>
 <p>רכז/ת נגישות: Rhodes Travellers<br>יצירת קשר: בדוא"ל בלבד, בכתובת %(mail)s</p>
 <p>נשתדל להשיב לכל פנייה בתוך זמן סביר. כדי שנוכל לטפל בפנייה, נשמח לקבל תיאור של הבעיה, העמוד שבו נתקלתם בה, והדפדפן או הטכנולוגיה המסייעת שבהם השתמשתם.</p>
-</div>
-<hr>
-<div lang="en">
-<h2>Accessibility statement (English)</h2>
-<p class="upd">Last updated: %(upd)s</p>
-<p>We want rhodestravelers.com to be usable by everyone, including people with disabilities. The website is designed to meet the Israeli Standard IS 5568, based on WCAG at level AA, and we work towards WCAG 2.1 level AA.</p>
-<h3>What we have done</h3>
-<ul>
-<li>Full keyboard navigation with a visible focus indicator, and a "Skip to main content" link.</li>
-<li>Logical headings and landmarks for screen readers; text alternatives for images; labelled buttons and fields.</li>
-<li>Colour contrast in line with WCAG AA, and support for your system's dark mode.</li>
-<li>Animations are switched off when your system asks for reduced motion.</li>
-<li>Text can be enlarged to 200%% in the browser, and the layout adapts to phones.</li>
-<li>Each page declares its language and direction, including right-to-left Hebrew.</li>
-<li>An accessibility menu (the round button in the corner of the screen) for bigger text, high contrast, underlined links, a readable font and stopping animations. Settings are saved only in your browser.</li>
-</ul>
-<h3>Known limitations</h3>
-<ul>
-<li>The interactive island map is graphical. Its points can be used with a keyboard, and the same information is available as text through the area buttons next to the map.</li>
-<li>Our in-depth guides are currently available in English only.</li>
-<li>Booking links lead to third-party websites, whose accessibility we don't control.</li>
-</ul>
-<h3>Contact</h3>
-<p>Accessibility coordinator: Rhodes Travellers. Contact is by email only: %(mail)s. Please tell us what the problem is, which page it was on and which browser or assistive technology you used, and we'll do our best to fix it.</p>
-</div>
 """)
 
 
@@ -165,4 +163,14 @@ def build_legal(css, site, site_dir):
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         urls.append(url)
+    title, desc, body = HE_ACCESSIBILITY
+    html_body = '<main id="main"><div class="legal-page">%s</div></main>' % (body % {"upd": UPDATED, "upd_he": UPDATED_HE, "mail": MAIL})
+    url = site + "/he/accessibility/"
+    page = RA.page_shell(css + LEGAL_CSS, title + " | Rhodes Travellers", desc, url, "", html_body, "../../")
+    page = page.replace('<html lang="en" dir="ltr">', '<html lang="he" dir="rtl">', 1).replace('Skip to main content', 'דילוג לתוכן הראשי', 1)
+    page = page.replace('href="../../accessibility/">Accessibility</a>', 'href="./">הצהרת נגישות</a>', 1)
+    d = os.path.join(site_dir, "he", "accessibility")
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
+    urls.append(url)
     return urls
