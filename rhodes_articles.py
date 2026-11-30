@@ -254,6 +254,28 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
        root, root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG, root, root, root, root)
 
 
+CAR_BOX = """<aside class="car-box wrap" aria-label="Car rental in Rhodes">
+  <div>
+    <small>Car rental with our partner</small>
+    <h2>See Rhodes at your own pace</h2>
+    <p>Lindos, Tsambika, Prasonisi and the mountain villages are far easier by car. MY WAY Rent a Car delivers free to Rhodes Airport or your hotel, many cars need no deposit, and you book on WhatsApp with a real person.</p>
+    <a class="btn-car-box" href="../../car-rental/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M3 13l2-5.2A2 2 0 0 1 6.9 6.5h10.2A2 2 0 0 1 19 7.8L21 13v4a1 1 0 0 1-1 1h-1.5M3 13v4a1 1 0 0 0 1 1h1.5M3 13h18"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>See the cars</a>
+  </div>
+  <img src="../../media/rental/cut/yaris-cross.webp" width="720" height="450" loading="lazy" alt="">
+</aside>
+<style>
+  .car-box { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; max-width: 820px; margin: 40px auto; padding: 26px 28px !important; border-radius: 22px; color: #fff; background: radial-gradient(120% 140% at 85% 60%, #1B6C9E 0%, #0B2A4A 62%); box-shadow: 0 18px 40px rgba(8,28,50,.18); }
+  .car-box small { color: #BFDBEC; font-weight: 600; font-size: 14px; }
+  .car-box h2 { margin: 4px 0 8px; color: #fff; font-family: "Marcellus", "Times New Roman", serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; }
+  .car-box p { margin: 0 0 16px; color: #DCE9F4; font-size: 16px; }
+  .car-box img { width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)); }
+  .btn-car-box { display: inline-flex; align-items: center; gap: 8px; background: #B8326A; color: #fff; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 999px; }
+  .btn-car-box:hover { filter: brightness(1.08); }
+  .btn-car-box:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (max-width: 700px) { .car-box { grid-template-columns: 1fr; margin: 28px 16px; } .car-box img { order: -1; max-height: 150px; object-fit: contain; } }
+</style>"""
+
+
 def build_articles(articles, css, site, rh_dir):
     """Writes site/guides/<slug>/index.html and site/guides/index.html."""
     base = site + "/guides/"
@@ -296,8 +318,9 @@ def build_articles(articles, css, site, rh_dir):
 <article class="prose">
 %s
 </article>
+%s
 <section class="related"><h2>More Rhodes guides</h2>%s</section>
-</main>""" % (esc(a["title"]), esc(a["description"]), esc(a.get("updated", "")), esc(img), esc(a.get("image_alt", "")), credit, body_html,
+</main>""" % (esc(a["title"]), esc(a["description"]), esc(a.get("updated", "")), esc(img), esc(a.get("image_alt", "")), credit, body_html, CAR_BOX,
               guide_cards(articles, "../", "../../", exclude=a["slug"], limit=3))
         out = os.path.join(rh_dir, "guides", a["slug"])
         os.makedirs(out, exist_ok=True)

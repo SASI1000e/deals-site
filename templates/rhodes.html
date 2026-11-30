@@ -321,6 +321,14 @@
   .area:hover h3 { color: var(--sea); }
 
   /* arrive */
+  .car-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 20px; margin-bottom: 18px; padding: 26px 28px; border-radius: 22px; text-decoration: none; color: #fff; background: radial-gradient(120% 140% at 85% 60%, #1B6C9E 0%, #0B2A4A 62%); box-shadow: 0 18px 40px rgba(8,28,50,.18); }
+  .car-feature small { color: #BFDBEC; font-weight: 600; font-size: 14px; }
+  .car-feature h3 { margin: 4px 0 8px; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; color: #fff; }
+  .car-feature p { margin: 0 0 16px; color: #DCE9F4; font-size: 16px; max-width: 46ch; }
+  .car-feature img { width: 100%; height: auto; max-height: 230px; object-fit: contain; filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)); }
+  .car-feature:hover .btn { filter: brightness(1.08); }
+  .car-feature:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
+  @media (max-width: 760px) { .car-feature { grid-template-columns: 1fr; padding: 20px; } .car-feature img { order: -1; max-height: 160px; } }
   .arrive { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
   .service { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: var(--radius); padding: 22px; text-decoration: none; color: inherit; box-shadow: inset 0 0 0 1px var(--line); }
   .service:hover { box-shadow: inset 0 0 0 2px var(--sea); }
@@ -426,8 +434,10 @@
 
   /* mobile bottom CTA */
   .dock { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: none; }
-  .dock .btn { width: 100%; justify-content: center; box-shadow: 0 10px 30px rgba(8,28,50,.35); }
-  .dock.show { display: block; animation: rise .3s ease both; }
+  .dock .btn { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; box-shadow: 0 10px 30px rgba(8,28,50,.35); padding: 13px 12px; font-size: 15.5px; }
+  .dock .btn-bloom { flex-grow: 1.25; }
+  .btn-dock2 { background: var(--aegean); color: #fff; }
+  .dock.show { display: flex; gap: 8px; animation: rise .3s ease both; }
 
   @media (max-width: 900px) {
     .tour, .tour.feature { grid-column: span 6; grid-row: auto; }
@@ -735,9 +745,18 @@
     <div class="section-head">
       <div>
         <h2 data-i18n="s118">Land and get going</h2>
-        <p data-i18n="s119">Two things worth sorting before you fly.</p>
+        <p data-i18n="s119">What's worth sorting before you fly.</p>
       </div>
     </div>
+    <a class="car-feature" href="{ROOT}car-rental/">
+      <div class="cf-text">
+        <small data-k="car_k">Car rental with our partner</small>
+        <h3>MY WAY Rent a Car</h3>
+        <p data-k="car_d">Local cars delivered free to Rhodes Airport or your hotel. Many with no deposit and unlimited kilometres, and you book on WhatsApp with a real person.</p>
+        <span class="btn btn-bloom"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M3 13l2-5.2A2 2 0 0 1 6.9 6.5h10.2A2 2 0 0 1 19 7.8L21 13v4a1 1 0 0 1-1 1h-1.5M3 13v4a1 1 0 0 0 1 1h1.5M3 13h18"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span data-k="car_go">See the cars</span></span>
+      </div>
+      <img src="{ROOT}media/rental/cut/yaris-cross.webp" width="720" height="450" loading="lazy" alt="">
+    </a>
     <div class="arrive" id="services"></div>
   </section>
 
@@ -773,7 +792,7 @@
   </div>
 </footer>
 
-<div class="dock" id="dock"><a class="btn btn-bloom" href="#do" data-i18n="s124">Find things to do</a></div>
+<div class="dock" id="dock"><a class="btn btn-bloom" href="{ROOT}car-rental/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M3 13l2-5.2A2 2 0 0 1 6.9 6.5h10.2A2 2 0 0 1 19 7.8L21 13v4a1 1 0 0 1-1 1h-1.5M3 13v4a1 1 0 0 0 1 1h1.5M3 13h18"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span data-k="dock_car">Rent a car</span></a><a class="btn btn-dock2" href="#do" data-i18n="s124">Find things to do</a></div>
 
 <script>
 (function () {
