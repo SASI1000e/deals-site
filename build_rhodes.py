@@ -180,7 +180,7 @@ def build():
         fh.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % site)
 
     # llms.txt: a plain summary for AI assistants
-    L = ["# Rhodes Travellers: Rhodes trip planner", "",
+    L = ["# Rhodes Travellers: trip planner for Rhodes, Greece", "",
          "> " + en["meta_desc"] + " Made by the Rhodes Travellers community on Facebook (127,000+ members). Free to use; some booking links are affiliate links.", "",
          "## Pages", ""]
     L += ["- [%s (%s)](%s)" % (json.load(open(os.path.join(I18N, c + ".json"), encoding="utf-8"))["meta_title"], n, page_url(site, c)) for c, n in LANGS]
