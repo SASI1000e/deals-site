@@ -118,8 +118,10 @@ PAGES["accessibility"] = ("Accessibility statement", "Accessibility statement fo
 <li>Our in-depth guides are currently available in English only.</li>
 <li>Booking links lead to third-party websites, whose accessibility we don't control.</li>
 </ul>
+<h2>Physical premises</h2>
+<p>We don't have physical premises open to the public. All our services are provided through the website and by email.</p>
 <h2>Contact</h2>
-<p>Accessibility coordinator: Rhodes Travellers. Contact is by email only: %(mail)s. Please tell us what the problem is, which page it was on and which browser or assistive technology you used, and we'll do our best to fix it.</p>
+<p>If you come across an accessibility problem, or need information from the website in another format, email us at %(mail)s. Please tell us what the problem is, which page it was on and which browser or assistive technology you used, and we'll do our best to reply within a reasonable time.</p>
 """)
 
 HE_ACCESSIBILITY = ("הצהרת נגישות", "הצהרת הנגישות של rhodestravelers.com: התקן, ההתאמות שבוצעו, מגבלות ידועות ודרכי פנייה.", """
@@ -147,9 +149,11 @@ HE_ACCESSIBILITY = ("הצהרת נגישות", "הצהרת הנגישות של r
 <li>קישורי ההזמנה מובילים לאתרים של ספקים חיצוניים, שאינם בשליטתנו, ורמת הנגישות שלהם באחריותם.</li>
 </ul>
 <p>אם נתקלתם ברכיב שאינו נגיש, נשמח לדעת ולתקן.</p>
-<h2>פרטי קשר לפניות בנושא נגישות</h2>
-<p>רכז/ת נגישות: Rhodes Travellers<br>יצירת קשר: בדוא"ל בלבד, בכתובת %(mail)s</p>
-<p>נשתדל להשיב לכל פנייה בתוך זמן סביר. כדי שנוכל לטפל בפנייה, נשמח לקבל תיאור של הבעיה, העמוד שבו נתקלתם בה, והדפדפן או הטכנולוגיה המסייעת שבהם השתמשתם.</p>
+<h2>הסדרי נגישות במקום קבלת קהל</h2>
+<p>לעסק אין מקום פיזי לקבלת קהל. כל השירות ניתן באתר ובדוא"ל.</p>
+<h2>פניות בנושא נגישות</h2>
+<p>אם נתקלתם בבעיית נגישות, או שאתם זקוקים למידע מהאתר בדרך אחרת, אפשר לפנות אלינו בדוא"ל: %(mail)s</p>
+<p>כדי שנוכל לטפל בפנייה, נשמח לקבל תיאור של הבעיה, העמוד שבו נתקלתם בה, והדפדפן או הטכנולוגיה המסייעת שבהם השתמשתם. נשתדל להשיב לכל פנייה בתוך זמן סביר.</p>
 """)
 
 

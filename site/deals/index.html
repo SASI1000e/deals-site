@@ -126,11 +126,14 @@
     .filters .search { grid-column: 1 / -1; }
     .tier { font-size: 17px; padding: 8px 14px; }
   }
+  .skip { position: absolute; right: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+  .skip:focus { top: 10px; }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 <script src="../a11y.js?v=4" defer></script>
 </head>
 <body>
+<a class="skip" href="#results">דילוג לתוכן הראשי</a>
   <div class="wrap">
     <header>
       <div class="kicker">✈ טיסות ישירות מתל אביב</div>
