@@ -11,9 +11,7 @@
 <meta property="og:description" content="When to go, what to do, where to stay and itineraries for 3, 5 and 7 days on Rhodes.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sasi1000e.github.io/deals-site/rhodes/img/lindos.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preload" as="image" href="img/lindos.jpg" fetchpriority="high">
 <link rel="icon" type="image/png" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -21,7 +19,7 @@
   :root {
     --bg: #F5F7F8; --surface: #FFFFFF; --ink: #13202F; --muted: #556372; --line: #DCE3E8;
     --aegean: #0B2A4A; --sea: #1B6C9E; --sea-tint: #E3EFF6;
-    --stone: #9A6F33; --stone-tint: #F1E7D8;
+    --stone: #7E5A26; --stone-tint: #F1E7D8;
     --bloom: #B8326A; --bloom-ink: #FFFFFF;
     --land: #EFE3CC; --land-hi: #E2CFAB; --land-line: #BFA275; --land-far: #DCD6CA; --water: #BFDBEC; --water-hi: #D8EBF5; --shallow: #E6F4F8; --label-halo: #F6EEDD; --pin: #0B2A4A;
     --radius: 14px;
@@ -32,7 +30,7 @@
     :root {
       --bg: #0A1624; --surface: #102236; --ink: #E9EEF3; --muted: #9DB0C2; --line: #1F3550;
       --sea: #6FB6E0; --sea-tint: #12304A; --stone: #D4A866; --stone-tint: #2A2418;
-      --bloom: #E0558E; --land: #33445A; --land-hi: #3D506A; --land-line: #5A7594; --land-far: #1C2D42; --water: #0A2038; --water-hi: #12304F; --shallow: #1A4466; --label-halo: #33445A; --pin: #E9EEF3;
+      --bloom: #E0558E; --bloom-ink: #0A1624; --land: #33445A; --land-hi: #3D506A; --land-line: #5A7594; --land-far: #1C2D42; --water: #0A2038; --water-hi: #12304F; --shallow: #1A4466; --label-halo: #33445A; --pin: #E9EEF3;
     }
   }
   * { box-sizing: border-box; }
@@ -57,12 +55,12 @@
   .bar nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
   .bar nav a[aria-current="true"] { color: var(--aegean); background: #fff; }
 
-  .fb { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: #1877F2; flex-shrink: 0; }
+  .fb { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: #1565D8; flex-shrink: 0; }
   .fb:hover { filter: brightness(1.1); }
   .fb svg { width: 20px; height: 20px; }
-  .fb-btn { display: inline-flex; align-items: center; gap: 10px; background: #1877F2; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; margin-top: 4px; }
+  .fb-btn { display: inline-flex; align-items: center; gap: 10px; background: #1565D8; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; margin-top: 4px; }
   .fb-btn:hover { filter: brightness(1.1); }
-  .fb-hero { font-size: 14.5px; padding: 9px 16px; background: rgba(24,119,242,.92); }
+  .fb-hero { font-size: 14.5px; padding: 9px 16px; background: #1565D8; }
   .lang { display: inline-flex; align-items: center; gap: 6px; color: #fff; flex-shrink: 0; position: relative; }
   .lang select { font: 600 14px var(--text); color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
   .lang select option { color: #13202F; }
@@ -160,7 +158,7 @@
   .fly::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.18); pointer-events: none; }
   .fly-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
   .fly label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.75); }
-  .fly select { font: 500 17px var(--text); color: var(--ink); background: #fff; border: 0; border-radius: 12px; padding: 12px 14px; width: 100%; }
+  .fly select { font: 500 17px var(--text); color: #13202F; background: #fff; border: 0; border-radius: 12px; padding: 12px 14px; width: 100%; }
   .fly .nights { display: flex; gap: 6px; flex-wrap: wrap; }
   .fly .nights button { font: 600 14px/1 var(--text); color: #fff; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3); padding: 10px 13px; border-radius: 999px; cursor: pointer; }
   .fly .nights button[aria-pressed="true"] { background: #fff; color: var(--aegean); border-color: #fff; }
@@ -298,6 +296,9 @@
   .work p { margin: 0; color: var(--muted); max-width: 62ch; }
   .work .btn { white-space: nowrap; }
   @media (max-width: 760px) { .work { grid-template-columns: 1fr; padding: 22px 18px; } .work .btn { white-space: normal; justify-content: center; } }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--bloom); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 10px; }
+  .legal-links a { color: rgba(255,255,255,.85); }
   footer { margin-top: 100px; background: var(--aegean); color: rgba(255,255,255,.8); padding: 48px 0 110px; font-size: 14px; }
   footer h2 { font-family: var(--display); font-weight: 400; color: #fff; font-size: 26px; margin: 0 0 10px; }
   footer p { max-width: 70ch; }
@@ -347,8 +348,10 @@
   }
   @media (min-width: 641px) { .dock { display: none !important; } footer { padding-bottom: 56px; } }
 </style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to main content</a>
 
 <header class="bar">
   <div class="wrap">
@@ -557,7 +560,7 @@
         <button role="tab" aria-selected="false" data-days="7" data-i18n="s112">7 days</button>
       </div>
     </div>
-    <ol class="days" id="days" role="tabpanel"></ol>
+    <div role="tabpanel" aria-label="Itinerary"><ol class="days" id="days"></ol></div>
   </section>
 
   <!-- STAY -->
@@ -614,6 +617,7 @@
     <p><a class="fb-btn" href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><span data-i18n="s122">Join the group on Facebook</span></a></p>
     <p data-i18n="s123">Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
     <p><span data-k="work_title">Advertise or partner with us</span> &middot; <a href="mailto:info@rhodestravelers.com" style="color:#fff"><bdi dir="ltr">info@rhodestravelers.com</bdi></a></p>
+    <p class="legal-links"><a href="{ROOT}about/">About</a> · <a href="{ROOT}privacy/">Privacy</a> · <a href="{ROOT}terms/">Terms</a> · <a href="{ROOT}accessibility/">Accessibility · נגישות</a></p>
     <p class="credits" id="credits"></p>
   </div>
 </footer>
@@ -647,11 +651,11 @@
     if (want && want !== "en" && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) { location.replace(langUrl(want)); return; }
   }
   var INTL = LANG === "no" ? "nb" : LANG;
-  var FONTS = { he: ["Frank+Ruhl+Libre:wght@400;500", "Heebo:wght@400;500;600;700", "\"Frank Ruhl Libre\", serif", "\"Heebo\", system-ui, sans-serif"],
-                el: ["Noto+Serif+Display:wght@400", "Noto+Sans:wght@400;500;600;700", "\"Noto Serif Display\", serif", "\"Noto Sans\", system-ui, sans-serif"] };
+  var FONTS = { he: ["fonts-he.css", "", "\"Frank Ruhl Libre\", serif", "\"Heebo\", system-ui, sans-serif"],
+                el: ["fonts-el.css", "", "\"Noto Serif Display\", serif", "\"Noto Sans\", system-ui, sans-serif"] };
   if (FONTS[LANG]) {
     var fl = document.createElement("link"); fl.rel = "stylesheet";
-    fl.href = "https://fonts.googleapis.com/css2?family=" + FONTS[LANG][0] + "&family=" + FONTS[LANG][1] + "&display=swap";
+    fl.href = (document.documentElement.dataset.root || "") + "fonts/" + FONTS[LANG][0];
     document.head.appendChild(fl);
     document.documentElement.style.setProperty("--display", FONTS[LANG][2]);
     document.documentElement.style.setProperty("--text", FONTS[LANG][3]);

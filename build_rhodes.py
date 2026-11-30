@@ -15,6 +15,7 @@ means changing one line there.
 """
 import html, json, os, re
 import rhodes_articles as RA
+import rhodes_legal as RL
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -116,9 +117,10 @@ def build():
         h = re.sub(r'aria-label="[^"]*" data-i18n-aria="(\w+)"', lambda m: 'aria-label="%s" data-i18n-aria="%s"' % (esc(st(m.group(1))), m.group(1)), h)
         h = h.replace('<span class="sr" id="lang-label">Language</span>', '<span class="sr" id="lang-label">%s</span>' % esc(get("lang_label")))
 
+        h = h.replace("{ROOT}", root)
         # asset paths for language sub-folders
         if root:
-            h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/')
+            h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/').replace('href="fonts/', 'href="../fonts/')
 
         # pre-rendered sections (the script re-draws them with live data)
         tours_html = []
@@ -134,7 +136,7 @@ def build():
         h = h.replace('<div class="areas" id="areas"></div>', '<div class="areas" id="areas">%s</div>' % areas_html)
         days_html = "".join('<li class="day"><span class="n">%s</span><div><h3>%s</h3><p>%s</p><a href="%s" target="_blank" rel="sponsored noopener">%s</a></div></li>'
                             % (esc(get("day_n").replace("{n}", str(i + 1))), esc(d["t"]), esc(d["d"]), esc(gyg(DAYQ[i])), esc(d["cta"])) for i, d in enumerate(get("days")[:3]))
-        h = h.replace('<ol class="days" id="days" role="tabpanel"></ol>', '<ol class="days" id="days" role="tabpanel">%s</ol>' % days_html)
+        h = h.replace('<ol class="days" id="days"></ol>', '<ol class="days" id="days">%s</ol>' % days_html)
         serv_html = "".join('<a class="service" href="%s" target="_blank" rel="sponsored noopener"><small>%s</small><h3>%s</h3><p>%s</p><span class="go">%s</span></a>'
                             % (esc(u), esc(s["kind"]), esc(s["name"]), esc(s["d"]), esc(s["go"])) for u, s in zip(services, get("services")))
         h = h.replace('<div class="arrive" id="services"></div>', '<div class="arrive" id="services">%s</div>' % serv_html)
@@ -181,6 +183,7 @@ def build():
             fh.write(h)
 
     guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
+    guide_urls += RL.build_legal(css, site, SITE_DIR)
 
     # old /rhodes/... addresses -> new ones (keeps ?g=... group links working)
     def redirect(path, target_rel):

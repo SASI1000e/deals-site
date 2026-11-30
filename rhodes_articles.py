@@ -154,6 +154,9 @@ def md_to_html(body, slug):
 
 
 ARTICLE_CSS = """
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--bloom); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 10px; }
+  .legal-links a { color: rgba(255,255,255,.85); }
   .art-top { background: var(--aegean); color: #fff; padding: 44px 0 0; }
   .crumbs { font-size: 14px; color: rgba(255,255,255,.75); margin-bottom: 14px; }
   .crumbs a { color: #fff; }
@@ -216,15 +219,15 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
 <meta property="og:type" content="article">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="%sfonts/fonts.css">
 <link rel="icon" type="image/png" href="%simg/favicon-64.png">
 <link rel="apple-touch-icon" href="%simg/apple-touch-icon.png">
 %s
 <style>%s%s</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="%s"><img src="%simg/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
@@ -240,13 +243,14 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
     <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</p>
     <p><a class="fb-btn" href="%s" target="_blank" rel="noopener">%sJoin the group on Facebook</a></p>
     <p>Advertise or partner with us (hotels, tours, restaurants, services): <a href="mailto:info@rhodestravelers.com?subject=Advertising%%20%%2F%%20partnership%%20-%%20Rhodes%%20Travellers" style="color:#fff">info@rhodestravelers.com</a></p>
+    <p class="legal-links"><a href="%sabout/">About</a> · <a href="%sprivacy/">Privacy</a> · <a href="%sterms/">Terms</a> · <a href="%saccessibility/">Accessibility · נגישות</a></p>
     <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel.</p>
   </div>
 </footer>
 </body>
 </html>
-""" % (esc(title), esc(desc), canonical, esc(title), esc(desc), canonical, root, root, head_extra, css, ARTICLE_CSS,
-       root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG)
+""" % (esc(title), esc(desc), canonical, esc(title), esc(desc), canonical, root, root, root, head_extra, css, ARTICLE_CSS,
+       root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG, root, root, root, root)
 
 
 def build_articles(articles, css, site, rh_dir):
@@ -279,7 +283,7 @@ def build_articles(articles, css, site, rh_dir):
             graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]})
         head = ('<meta property="og:image" content="%s/img/%s">\n<script type="application/ld+json">%s</script>'
                 % (site, esc(img), json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")))
-        body = """<main>
+        body = """<main id="main">
 <div class="art-top"><div class="wrap">
   <div class="crumbs"><a href="../../">Rhodes trip planner</a> › <a href="../">Guides</a></div>
   <h1>%s</h1>
@@ -303,7 +307,7 @@ def build_articles(articles, css, site, rh_dir):
     desc = "Practical guides to Rhodes, Greece: where to stay, the best beaches, Lindos, Symi, the Old Town, travelling with kids and when to go."
     lst = {"@context": "https://schema.org", "@type": "ItemList", "name": title,
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": base + a["slug"] + "/", "name": a["title"]} for i, a in enumerate(articles)]}
-    body = """<main>
+    body = """<main id="main">
 <div class="art-top" style="padding-bottom:36px"><div class="wrap">
   <div class="crumbs"><a href="../">Rhodes trip planner</a></div>
   <h1>Rhodes travel guides</h1>

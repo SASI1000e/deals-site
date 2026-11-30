@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דילים לטיסות ישירות</title>
 <meta name="description" content="טיסות ישירות הלוך-חזור מתל אביב עד 99$, 149$ ו-199$">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts-he.css">
 <style>
   :root {
     --bg: #f6f4ef;
@@ -15,17 +13,17 @@
     --ink: #14213d;
     --muted: #5d6778;
     --line: #e3dfd6;
-    --accent: #ff5a36;
+    --accent: #C8360E;
     --accent-ink: #ffffff;
     --sky: #1f6feb;
     --chip: #ece8df;
-    --good: #0f8a5f;
+    --good: #0A6B49;
     --shadow: 0 1px 2px rgba(20,33,61,.06), 0 6px 20px rgba(20,33,61,.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0e1422; --surface: #161e30; --ink: #eef1f7; --muted: #9aa5b8;
-      --line: #263049; --chip: #1f2940; --sky: #6ea8ff; --good: #3ccf95;
+      --line: #263049; --chip: #1f2940; --sky: #6ea8ff; --good: #3ccf95; --accent: #FF7F5E; --accent-ink: #0e1422; --primary-ink: #0e1422;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
     }
   }
@@ -56,7 +54,7 @@
   }
   .tier small { font-weight: 500; font-size: 13px; color: var(--muted); }
   .tier[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .tier[aria-pressed="true"] small { color: rgba(255,255,255,.85); }
+  .tier[aria-pressed="true"] small { color: var(--accent-ink); }
 
   .filters {
     display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: end;
@@ -106,7 +104,7 @@
     padding: 10px; border-radius: 10px; border: 1px solid var(--line);
     background: transparent; color: var(--ink); cursor: pointer;
   }
-  .btn.primary { grid-column: 1 / -1; background: var(--sky); border-color: var(--sky); color: #fff; }
+  .btn.primary { grid-column: 1 / -1; background: var(--sky); border-color: var(--sky); color: var(--primary-ink, #fff); }
   .btn.copy { grid-column: 1 / -1; border-style: dashed; color: var(--muted); }
 
   .empty {
@@ -129,6 +127,7 @@
     .tier { font-size: 17px; padding: 8px 14px; }
   }
 </style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 </head>
 <body>
   <div class="wrap">
@@ -161,6 +160,7 @@
     <footer>
       המחירים נאספים אוטומטית ומתעדכנים כמה פעמים ביום, ולכן הם "החל מ-" ועשויים להשתנות בזמן ההזמנה.
       המחירים לרוב לא כוללים מזוודה. האתר מכיל קישורי שותפים: אם תזמינו דרכם ייתכן שנקבל עמלה, בלי שום תוספת מחיר עבורכם.
+      <br><br><a href="../about/">About</a> · <a href="../privacy/">פרטיות</a> · <a href="../terms/">תנאי שימוש</a> · <a href="../accessibility/">הצהרת נגישות</a>
       <br><br>פרסום בקבוצות הפייסבוק ובאתר ושיתופי פעולה עסקיים: <a href="mailto:info@rhodestravelers.com?subject=%D7%A4%D7%A8%D7%A1%D7%95%D7%9D%20%2F%20%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94">info@rhodestravelers.com</a>
     </footer>
   </div>

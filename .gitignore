@@ -36,3 +36,7 @@ site/robots.txt
 site/llms.txt
 site/deals/deals.js
 site/deals/deals.json
+site/about/
+site/privacy/
+site/terms/
+site/accessibility/
