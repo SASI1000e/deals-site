@@ -51,7 +51,7 @@ RT_HEAD = """<link rel="stylesheet" href="../fonts/fonts.css">
 RT_BAR = """<header class="rt-bar">
   <div class="rt-wrap">
     <a class="rt-brand" href="../" aria-label="Rhodes Travellers home"><img src="../img/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
-    <nav aria-label="Rhodes Travellers sections"><a href="../">Trip planner</a><a href="../guides/">Guides</a><a href="../#flights">Flights</a><a href="./" aria-current="page">Car rental</a><a href="../#do">Things to do</a></nav>
+    <nav aria-label="Rhodes Travellers sections"><a href="../">Trip planner</a><a href="../guides/">Guides</a><a href="../flights/">Flights</a><a href="./" aria-current="page">Car rental</a><a href="../#do">Things to do</a></nav>
     <a class="rt-fb" href="%s" target="_blank" rel="noopener" aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook">%s</a>
   </div>
 </header>

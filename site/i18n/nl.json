@@ -472,6 +472,8 @@
  "fly_guess": "We hebben {city} gekozen op basis van je instellingen. Pas het hierboven aan als je ergens anders vandaan vliegt.",
  "fly_note": "Op de volgende pagina zie je de prijzen in je eigen valuta. Rechtstreekse vluchten zijn er vooral van april tot oktober.",
  "fly_also": "Ook vanaf:",
+ "fly_direct": "Alleen directe vluchten",
+ "fly_guide": "Gids vluchten naar Rhodos: directe routes, luchthaven en naar je hotel",
  "credit_titles": {
   "lindos": "De baai van Lindos van bovenaf",
   "acropolis": "Akropolis van Lindos",

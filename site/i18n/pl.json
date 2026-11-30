@@ -472,6 +472,8 @@
  "fly_guess": "Na podstawie twoich ustawień wybraliśmy: {city}. Zmień to powyżej, jeśli lecisz skądinąd.",
  "fly_note": "Ceny na następnej stronie są podane w twojej walucie. Loty bezpośrednie kursują głównie od kwietnia do października.",
  "fly_also": "Także z:",
+ "fly_direct": "Tylko loty bezpośrednie",
+ "fly_guide": "Przewodnik po lotach na Rodos: połączenia bezpośrednie, lotnisko i dojazd do hotelu",
  "credit_titles": {
   "lindos": "Zatoka Lindos z lotu ptaka",
   "acropolis": "Akropol w Lindos",

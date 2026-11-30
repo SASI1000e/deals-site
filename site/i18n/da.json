@@ -472,6 +472,8 @@
  "fly_guess": "Vi har valgt {city} ud fra dine indstillinger. Skift det ovenfor, hvis du flyver fra et andet sted.",
  "fly_note": "Priserne vises i din valuta på næste side. Direkte fly kører hovedsageligt fra april til oktober.",
  "fly_also": "Også fra:",
+ "fly_direct": "Kun direkte fly",
+ "fly_guide": "Guide til fly til Rhodos: direkte ruter, lufthavnen og vejen til hotellet",
  "credit_titles": {
   "lindos": "Lindos-bugten set fra oven",
   "acropolis": "Akropolis i Lindos",

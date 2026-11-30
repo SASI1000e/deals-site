@@ -472,6 +472,8 @@
  "fly_guess": "Nous avons choisi {city} d'après vos paramètres. Modifiez-le ci-dessus si vous partez d'ailleurs.",
  "fly_note": "Les prix s'affichent dans votre devise sur la page suivante. Les vols directs circulent surtout d'avril à octobre.",
  "fly_also": "Également au départ de :",
+ "fly_direct": "Vols directs uniquement",
+ "fly_guide": "Guide des vols pour Rhodes : lignes directes, aéroport et trajet jusqu'à l'hôtel",
  "credit_titles": {
   "lindos": "La baie de Lindos vue du ciel",
   "acropolis": "Acropole de Lindos",

@@ -472,6 +472,8 @@
  "fly_guess": "Wir haben {city} anhand deiner Einstellungen gewählt. Ändere es oben, wenn du von woanders fliegst.",
  "fly_note": "Die Preise werden auf der nächsten Seite in deiner Währung angezeigt. Direktflüge gibt es hauptsächlich von April bis Oktober.",
  "fly_also": "Auch ab:",
+ "fly_direct": "Nur Direktflüge",
+ "fly_guide": "Ratgeber Flüge nach Rhodos: Direktverbindungen, Flughafen und Weg zum Hotel",
  "credit_titles": {
   "lindos": "Die Bucht von Lindos von oben",
   "acropolis": "Akropolis von Lindos",

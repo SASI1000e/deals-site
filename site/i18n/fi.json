@@ -472,6 +472,8 @@
  "fly_guess": "Valitsimme lähtöpaikaksi asetustesi perusteella: {city}. Vaihda se yllä, jos lennät muualta.",
  "fly_note": "Hinnat näytetään omassa valuutassasi seuraavalla sivulla. Suoria lentoja on pääasiassa huhtikuusta lokakuuhun.",
  "fly_also": "Myös täältä:",
+ "fly_direct": "Vain suorat lennot",
+ "fly_guide": "Lennot Rodokselle -opas: suorat reitit, lentoasema ja matka hotellille",
  "credit_titles": {
   "lindos": "Lindoksen lahti ylhäältä",
   "acropolis": "Lindoksen akropolis",

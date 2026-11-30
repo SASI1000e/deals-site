@@ -18,6 +18,7 @@ import rhodes_articles as RA
 import rhodes_legal as RL
 import rhodes_cars as RC
 import rhodes_partner as RP
+import rhodes_flights as RF
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -193,6 +194,7 @@ def build():
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
     guide_urls += RP.build_partner(css, site, SITE_DIR)
+    guide_urls += RF.build_flights(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
 
     # old /rhodes/... addresses -> new ones (keeps ?g=... group links working)
     def redirect(path, target_rel):

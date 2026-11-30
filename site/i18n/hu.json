@@ -472,6 +472,8 @@
  "fly_guess": "A beállításaid alapján ezt választottuk: {city}. Ha máshonnan repülsz, fent módosíthatod.",
  "fly_note": "Az árakat a következő oldalon a saját pénznemedben látod. Közvetlen járatok főleg áprilistól októberig közlekednek.",
  "fly_also": "Innen is:",
+ "fly_direct": "Csak közvetlen járatok",
+ "fly_guide": "Repülés Rodoszra útmutató: közvetlen járatok, repülőtér és út a szállodáig",
  "credit_titles": {
   "lindos": "A lindoszi öböl felülről",
   "acropolis": "Lindosz akropolisza",

@@ -472,6 +472,8 @@
  "fly_guess": "We picked {city} from your settings. Change it above if you fly from somewhere else.",
  "fly_note": "Prices are shown in your currency on the next page. Direct flights run mainly from April to October.",
  "fly_also": "Also from:",
+ "fly_direct": "Direct flights only",
+ "fly_guide": "Flights to Rhodes guide: direct routes, airport and getting to your hotel",
  "credit_titles": {
   "lindos": "Lindos Bay from above",
   "acropolis": "Acropolis of Lindos",

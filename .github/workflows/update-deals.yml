@@ -30,6 +30,10 @@ jobs:
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
         run: python fetch_deals.py
+      - name: Fetch recent flight prices to Rhodes
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: python fetch_flights.py
       - name: Build Rhodes guide pages (all languages)
         run: python build_rhodes.py
       - uses: actions/upload-pages-artifact@v3

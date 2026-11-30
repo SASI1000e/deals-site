@@ -472,6 +472,8 @@
  "fly_guess": "Abbiamo scelto {city} in base alle tue impostazioni. Se parti da un'altra città, cambiala qui sopra.",
  "fly_note": "Nella pagina successiva i prezzi sono indicati nella tua valuta. I voli diretti operano soprattutto da aprile a ottobre.",
  "fly_also": "Anche da:",
+ "fly_direct": "Solo voli diretti",
+ "fly_guide": "Guida ai voli per Rodi: rotte dirette, aeroporto e come arrivare in hotel",
  "credit_titles": {
   "lindos": "La baia di Lindos dall'alto",
   "acropolis": "Acropoli di Lindos",

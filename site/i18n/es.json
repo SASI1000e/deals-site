@@ -472,6 +472,8 @@
  "fly_guess": "Hemos elegido {city} según tu configuración. Cámbialo arriba si vuelas desde otro sitio.",
  "fly_note": "Los precios se muestran en tu moneda en la página siguiente. Los vuelos directos operan sobre todo de abril a octubre.",
  "fly_also": "También desde:",
+ "fly_direct": "Solo vuelos directos",
+ "fly_guide": "Guía de vuelos a Rodas: rutas directas, aeropuerto y cómo llegar al hotel",
  "credit_titles": {
   "lindos": "La bahía de Lindos desde el aire",
   "acropolis": "Acrópolis de Lindos",

@@ -472,6 +472,8 @@
  "fly_guess": "Podle vašeho nastavení jsme vybrali: {city}. Pokud letíte odjinud, změňte to výše.",
  "fly_note": "Ceny se na další stránce zobrazí ve vaší měně. Přímé lety létají hlavně od dubna do října.",
  "fly_also": "Také z:",
+ "fly_direct": "Jen přímé lety",
+ "fly_guide": "Průvodce lety na Rhodos: přímé linky, letiště a cesta do hotelu",
  "credit_titles": {
   "lindos": "Zátoka Lindos z výšky",
   "acropolis": "Akropole v Lindosu",
