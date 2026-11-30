@@ -1,10 +1,10 @@
 # מעדכן את המחירים ומעלה את האתר ל-GitHub Pages
-# רץ אוטומטית כל 4 שעות, בכל שינוי בקוד, וגם ידנית (Actions > Update deals > Run workflow)
+# רץ אוטומטית כל שעה, בכל שינוי בקוד, וגם ידנית (Actions > Update deals > Run workflow)
 name: Update deals
 
 on:
   schedule:
-    - cron: "15 */4 * * *"
+    - cron: "17 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -43,3 +43,28 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+
+  # GitHub עוצר הרצות מתוזמנות אחרי 60 יום בלי שינויים בריפו.
+  # הצעד הזה עושה commit קטן כשעברו 45 יום מהשינוי האחרון, כדי שהעדכונים לא ייעצרו.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep scheduled runs alive
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 45 ]; then
+            date -u +%Y-%m-%dT%H:%M:%SZ > .github/keepalive
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/keepalive
+            git commit -m "keepalive"
+            git push
+          else
+            echo "last change $(( (now - last) / 86400 )) days ago - nothing to do"
+          fi
