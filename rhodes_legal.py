@@ -115,6 +115,7 @@ PAGES["accessibility"] = ("Accessibility statement – הצהרת נגישות",
 <li>כיבוד הגדרת "הפחתת תנועה" במערכת ההפעלה: האנימציות מבוטלות.</li>
 <li>הגדלת טקסט עד 200%% באמצעות הדפדפן בלי פגיעה בתוכן, ותצוגה מותאמת לטלפונים.</li>
 <li>הגדרת שפה וכיווניות לכל עמוד, כולל תמיכה מלאה בעברית מימין לשמאל.</li>
+<li>תפריט נגישות (הכפתור העגול בפינת המסך): הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות. ההגדרות נשמרות בדפדפן בלבד.</li>
 </ul>
 <h2>מגבלות ידועות</h2>
 <ul>
@@ -140,6 +141,7 @@ PAGES["accessibility"] = ("Accessibility statement – הצהרת נגישות",
 <li>Animations are switched off when your system asks for reduced motion.</li>
 <li>Text can be enlarged to 200%% in the browser, and the layout adapts to phones.</li>
 <li>Each page declares its language and direction, including right-to-left Hebrew.</li>
+<li>An accessibility menu (the round button in the corner of the screen) for bigger text, high contrast, underlined links, a readable font and stopping animations. Settings are saved only in your browser.</li>
 </ul>
 <h3>Known limitations</h3>
 <ul>
