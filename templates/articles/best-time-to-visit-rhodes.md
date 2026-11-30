@@ -27,7 +27,7 @@ These are typical average daytime highs and sea temperatures. Individual days an
 - **November:** 20°C air, 20°C sea
 - **December:** 17°C air, 18°C sea
 
-Notice that the sea lags behind the air: it is still cool in May but stays warm well into October. If swimming matters most, autumn is often a better bet than spring. You'll find the same figures in our planner's [when to go section](/rhodes/#when).
+Notice that the sea lags behind the air: it is still cool in May but stays warm well into October. If swimming matters most, autumn is often a better bet than spring.
 
 ## Winter: December to February
 

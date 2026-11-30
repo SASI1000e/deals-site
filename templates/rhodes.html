@@ -518,7 +518,6 @@
       <a href="#flights" data-i18n="s002">Flights</a>
       <a href="{ROOT}car-rental/" data-k="carrental_nav">Car rental</a>
       <a href="#guide" data-i18n="s004">Island guide</a>
-      <a href="#when" data-i18n="s001">When to go</a>
       <a href="guides/" data-guides-nav="1">Guides</a>
       <a href="#plans" data-i18n="s005">Itineraries</a>
       <a href="#stay" data-i18n="s006">Where to stay</a>
@@ -723,29 +722,6 @@
     </div>
   </section>
 
-  <!-- WHEN TO GO -->
-  <div class="section wrap planner" id="when">
-    <div class="planner-card">
-      <h2 data-i18n="s013">When are you going?</h2>
-      <div class="months" id="months" role="group" aria-label="Choose your travel month" data-i18n-aria="r02"></div>
-      <div class="legend" aria-hidden="true">
-        <span><i style="background:var(--sea)"></i><span data-i18n="s014">Beach season</span></span>
-        <span><i style="background:color-mix(in srgb, var(--sea) 45%, var(--line))"></i><span data-i18n="s015">Shoulder</span></span>
-        <span><i style="background:var(--line)"></i><span data-i18n="s016">Quiet season</span></span>
-      </div>
-      <p class="empty" id="month-empty" data-i18n="s017">Pick a month to see the weather, the sea temperature and which trips are running.</p>
-      <div class="readout" id="readout" hidden aria-live="polite">
-        <div class="stats">
-          <div class="stat"><b id="r-air"></b><span data-i18n="s018">Daytime high</span></div>
-          <div class="stat"><b id="r-sea"></b><span data-i18n="s019">Sea</span></div>
-          <div class="stat"><b id="r-rain"></b><span data-i18n="s020">Rainy days</span></div>
-        </div>
-        <div class="verdict"><h3 id="r-title"></h3><p id="r-text"></p></div>
-      </div>
-    </div>
-  </div>
-
-
   <!-- ITINERARIES -->
   <section class="section wrap" id="plans">
     <div class="section-head">
@@ -939,32 +915,7 @@
     }
     function cap(s) { return s.charAt(0).toLocaleUpperCase(INTL) + s.slice(1); }
 
-    /* ---------- month planner ---------- */
-    var CLIMATE = [[15,17,12,0],[16,16,10,0],[18,17,7,0],[21,18,4,1],[25,20,2,1],[29,23,0,2],[31,25,0,2],[32,26,0,2],[29,25,1,2],[25,23,4,1],[20,20,8,0],[17,18,12,0]];
-    var mBox = document.getElementById("months"), current = null;
-    CLIMATE.forEach(function (c, i) {
-      var b = el("button"); b.type = "button"; b.dataset.m = i; b.dataset.s = c[3];
-      b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", cap(ML[i]));
-      b.appendChild(document.createTextNode(cap(MS[i]))); b.appendChild(el("i"));
-      b.addEventListener("click", function () { setMonth(i, true); });
-      mBox.appendChild(b);
-    });
-    function setMonth(i, save) {
-      current = i;
-      var c = CLIMATE[i], txt = get("climate")[i];
-      [].forEach.call(mBox.children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.m === i)); });
-      var sb = mBox.children[i]; mBox.scrollLeft = sb.offsetLeft - mBox.clientWidth / 2 + sb.offsetWidth / 2;
-      document.getElementById("month-empty").hidden = true;
-      document.getElementById("readout").hidden = false;
-      document.getElementById("r-air").textContent = c[0] + "°";
-      document.getElementById("r-sea").textContent = c[1] + "°";
-      document.getElementById("r-rain").textContent = c[2];
-      document.getElementById("r-title").textContent = f(get("month_title"), { month: cap(ML[i]), title: txt.title });
-      document.getElementById("r-text").textContent = txt.text;
-      if (save) store("rhodes-month", String(i));
-      renderTours();
-      if (fMonth) syncFlightMonth(i);
-    }
+    var current = null; // no month chosen: every tour shows as available
 
     /* ---------- things to do ---------- */
     var TOURS = [
@@ -1392,7 +1343,7 @@
           var mw = document.querySelector(".more"); if (mw) mw.classList.toggle("has-current", !!mw.querySelector('.more-menu a[aria-current="true"]'));
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
-      ["when", "flights", "do", "guide", "plans", "stay", "faq"].forEach(function (id) { io.observe(document.getElementById(id)); });
+      ["flights", "do", "guide", "plans", "stay", "faq"].forEach(function (id) { io.observe(document.getElementById(id)); });
       var dock = document.getElementById("dock");
       var dio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -1406,8 +1357,7 @@
 
     /* ---------- start ---------- */
     apply();
-    var saved = store("rhodes-month");
-    if (saved !== null && saved !== "" && !isNaN(+saved) && +saved >= 0 && +saved < 12) setMonth(+saved, false); else renderTours();
+    renderTours();
     select("lindos", false);
   }
 })();

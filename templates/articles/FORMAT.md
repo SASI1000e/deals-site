@@ -30,6 +30,6 @@ Body Markdown supported:
   [[transfer | <button text>]]
   [[esim | <button text>]]
 - Internal links:
-  - main planner sections: /rhodes/#when, /rhodes/#flights, /rhodes/#do, /rhodes/#guide, /rhodes/#plans, /rhodes/#stay, /rhodes/#faq
+  - main planner sections: /rhodes/#flights, /rhodes/#do, /rhodes/#guide, /rhodes/#plans, /rhodes/#stay, /rhodes/#faq
   - other articles: /rhodes/guides/<slug>/
 - FAQ: end the article with `## FAQ` followed by `### Question?` and a one-paragraph answer under each.
