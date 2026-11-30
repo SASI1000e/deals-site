@@ -56,8 +56,19 @@ TZ = {"Asia/Jerusalem": "TLV", "Asia/Tel_Aviv": "TLV", "Europe/London": "LON", "
       "America/Chicago": "CHI", "America/Los_Angeles": "LAX", "America/Phoenix": "LAX", "America/Vancouver": "LAX",
       "America/Mexico_City": "MEX", "America/Sao_Paulo": "SAO", "Asia/Bangkok": "BKK", "Asia/Tokyo": "TYO", "Australia/Sydney": "SYD",
       "Australia/Melbourne": "SYD", "Asia/Singapore": "SIN", "Asia/Kuala_Lumpur": "SIN", "Asia/Kolkata": "DEL", "Asia/Calcutta": "DEL",
-      "America/Denver": "CHI", "Europe/Vilnius": "WAW", "Europe/Riga": "WAW", "Europe/Tallinn": "HEL", "Europe/Ljubljana": "VIE",
+      "America/Denver": "CHI", "America/Miami": "MIA", "America/Kentucky/Louisville": "NYC", "America/Indiana/Indianapolis": "CHI", "America/Edmonton": "YTO", "America/Winnipeg": "YTO", "Australia/Brisbane": "SYD", "Australia/Perth": "SYD", "Europe/Vilnius": "WAW", "Europe/Riga": "WAW", "Europe/Tallinn": "HEL", "Europe/Ljubljana": "VIE",
       "Europe/Zagreb": "VIE", "Europe/Belgrade": "BUD", "Asia/Nicosia": "ATH", "Asia/Famagusta": "ATH"}
+COUNTRY_ORIGIN = {"IL": "TLV", "GB": "LON", "IE": "DUB", "FR": "PAR", "DE": "BER", "NL": "AMS", "BE": "BRU", "LU": "BRU", "ES": "MAD",
+                  "PT": "LIS", "IT": "ROM", "MT": "ROM", "AT": "VIE", "CH": "ZRH", "CZ": "PRG", "SK": "VIE", "SI": "VIE", "HR": "VIE",
+                  "HU": "BUD", "RS": "BUD", "PL": "WAW", "LT": "WAW", "LV": "WAW", "EE": "HEL", "DK": "CPH", "SE": "STO", "NO": "OSL",
+                  "IS": "LON", "FI": "HEL", "GR": "ATH", "CY": "ATH", "TR": "IST", "RO": "BUH", "BG": "SOF", "AE": "DXB", "QA": "DXB",
+                  "BH": "DXB", "OM": "DXB", "KW": "DXB", "SA": "DXB", "US": "NYC", "CA": "YTO", "MX": "MEX", "BR": "SAO", "TH": "BKK",
+                  "JP": "TYO", "AU": "SYD", "NZ": "SYD", "SG": "SIN", "MY": "SIN", "ID": "SIN", "IN": "DEL"}
+ORIGIN_COUNTRY = {"TLV": "IL", "LON": "GB", "MAN": "GB", "DUB": "IE", "PAR": "FR", "BER": "DE", "FRA": "DE", "MUC": "DE", "HAM": "DE",
+                  "AMS": "NL", "BRU": "BE", "MAD": "ES", "BCN": "ES", "LIS": "PT", "ROM": "IT", "MIL": "IT", "VIE": "AT", "ZRH": "CH",
+                  "PRG": "CZ", "BUD": "HU", "WAW": "PL", "KRK": "PL", "CPH": "DK", "STO": "SE", "OSL": "NO", "HEL": "FI", "ATH": "GR",
+                  "IST": "TR", "BUH": "RO", "SOF": "BG", "DXB": "AE", "NYC": "US", "LAX": "US", "CHI": "US", "MIA": "US", "YTO": "CA",
+                  "MEX": "MX", "SAO": "BR", "BKK": "TH", "TYO": "JP", "SYD": "AU", "SIN": "SG", "DEL": "IN"}
 LANG_ORIGIN = {"en": "LON", "de": "BER", "fr": "PAR", "it": "ROM", "es": "MAD", "nl": "AMS", "sv": "STO", "no": "OSL", "da": "CPH",
                "fi": "HEL", "pl": "WAW", "cs": "PRG", "hu": "BUD", "el": "ATH", "he": "TLV"}
 
@@ -126,7 +137,7 @@ CSS = """
 def page(lang, origins, root):
     t = T[lang]
     opts = "".join('<option value="%s">%s</option>' % (esc(c), esc(n)) for c, n in sorted(origins.items(), key=lambda x: x[1]))
-    js_cfg = json.dumps({"t": t, "types": TYPES, "tz": TZ, "def": LANG_ORIGIN[lang], "data": root + "fly/deals.json",
+    js_cfg = json.dumps({"t": t, "types": TYPES, "tz": TZ, "cc": COUNTRY_ORIGIN, "oc": ORIGIN_COUNTRY, "def": LANG_ORIGIN[lang], "data": root + "fly/deals.json",
                          "lang": "nb" if lang == "no" else lang}, ensure_ascii=False).replace("</", "<\\/")
     body = """<main id="main" class="fly-page">
 <section class="fly-hero">
@@ -161,11 +172,23 @@ def page(lang, origins, root):
 (function () {
   var C = %(cfg)s, t = C.t, data = null, type = "any";
   var sel = document.getElementById("fly-from"), list = document.getElementById("fly-list");
-  var saved = null; try { saved = localStorage.getItem("fly-from"); } catch (e) {}
+  var KEY = "fly-from-picked", saved = null; try { saved = localStorage.getItem(KEY); localStorage.removeItem("fly-from"); } catch (e) {}
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  var guess = saved || C.tz[tz] || C.def;
-  if ([].some.call(sel.options, function (o) { return o.value === guess; })) sel.value = guess;
-  sel.addEventListener("change", function () { try { localStorage.setItem("fly-from", sel.value); } catch (e) {} if (data) show(); });
+  function has(code) { return [].some.call(sel.options, function (o) { return o.value === code; }); }
+  function pick(code) { if (code && has(code)) sel.value = code; }
+  pick(C.tz[tz] || C.def);
+  if (saved) pick(saved);
+  else {
+    // the visitor's country (Cloudflare, no cookies); the time zone refines it in big countries
+    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 2500);
+    fetch("https://www.cloudflare.com/cdn-cgi/trace", ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.text(); }).then(function (txt) {
+      var m = /loc=([A-Z]{2})/.exec(txt); if (!m) return;
+      var cc = m[1], tzc = C.tz[tz], tzCountry = tzc && C.oc[tzc];
+      pick(tzCountry === cc ? tzc : C.cc[cc]);
+      if (data) show();
+    }).catch(function () {});
+  }
+  sel.addEventListener("change", function () { try { localStorage.setItem(KEY, sel.value); } catch (e) {} if (data) show(); });
   document.getElementById("fly-types").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; type = b.dataset.t;
     [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
