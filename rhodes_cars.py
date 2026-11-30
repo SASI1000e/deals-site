@@ -54,6 +54,29 @@ CAR_CSS = """
   .step p { margin: 0; color: var(--muted); }
   .wa-fab { position: fixed; z-index: 59; right: 16px; bottom: 24px; width: 58px; height: 58px; border-radius: 50%; background: #157A3D; color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
   .wa-fab svg { width: 30px; height: 30px; }
+
+  /* desktop: each part fits one screen */
+  @media (min-width: 900px) {
+    .cr-top { min-height: calc(100vh - 56px); display: flex; align-items: center; padding: 32px 0; }
+    .cr-top .wrap { width: 100%; }
+    .cr-sec.fit { min-height: calc(100vh - 56px); display: flex; flex-direction: column; justify-content: center; padding-top: 18px; padding-bottom: 18px; scroll-margin-top: 56px; }
+    #cars.fit h2 { font-size: clamp(26px, 3vw, 36px); }
+    #cars .lead { margin-bottom: 10px; }
+    #cars .cr-filters { margin-bottom: 10px; }
+    #cars .show { padding: 10px 18px 12px; }
+    #cars .stage .car-img { height: clamp(140px, calc(100vh - 575px), 420px); width: auto; max-width: 100%; aspect-ratio: auto; }
+    #cars .info { padding-top: 8px; margin-top: 2px; }
+    #cars .info .name h3 { font-size: 24px; }
+    #cars .thumbs { grid-auto-columns: 104px; padding-top: 8px; }
+    #cars .thumb { padding: 4px 4px 6px; }
+    #cars .thumb span { font-size: 12px; }
+    #cars .thumb small { font-size: 11px; }
+    #cars .note { margin-top: 6px; }
+  }
+  @media (min-width: 900px) and (max-height: 720px) {
+    #cars .lead { display: none; }
+    #cars .stage .car-img { height: clamp(130px, calc(100vh - 515px), 420px); }
+  }
   @media (max-width: 760px) { .cr-perks { grid-template-columns: 1fr 1fr; } .steps { grid-template-columns: 1fr; } .stage { grid-template-columns: 1fr; } .nav-btn { display: none; } .stage .car-img { max-height: 210px; } .info { flex-direction: column; align-items: stretch; } .specs li { font-size: 13px; padding: 6px 10px; } .info .name h3 { font-size: 24px; } .info .btn { flex: 1 1 100%; justify-content: center; } .wa-fab { bottom: 84px; } }
 """
 
@@ -92,7 +115,7 @@ def build_cars(css, site, site_dir, templates_dir):
   </ul>
 </div></div>
 
-<section class="wrap cr-sec" id="cars" aria-labelledby="cars-h">
+<section class="wrap cr-sec fit" id="cars" aria-labelledby="cars-h">
   <h2 id="cars-h">Find your car</h2>
   <p class="lead">City cars, convertibles, hybrid SUVs and 7 to 9 seat vans. More cars are available, so just ask.</p>
   <div class="cr-filters">
@@ -128,7 +151,7 @@ def build_cars(css, site, site_dir, templates_dir):
   <p class="note">Price on request. Models are examples of each category and are subject to availability. Luggage space is approximate with all seats in use.</p>
 </section>
 
-<section class="wrap cr-sec" aria-labelledby="how-h">
+<section class="wrap cr-sec fit" aria-labelledby="how-h">
   <h2 id="how-h">How it works</h2>
   <div class="steps">
     <div class="step"><b>1. Message on WhatsApp</b><p>Tell them the car, your dates and where you're staying.</p></div>
