@@ -60,6 +60,8 @@ PAGES["privacy"] = ("Privacy policy", "How rhodestravelers.com handles your data
 <p>The website is hosted on GitHub Pages and its domain name is managed by Cloudflare. Like any web server, these services may process your IP address and technical request data (such as browser type and time of request) to deliver the pages and protect against abuse. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>. Our fonts and images are stored on our own website, so loading a page doesn't send your data to font or image services.</p>
 <h2>4. Affiliate and partner links</h2>
 <p>Some links take you to partners such as GetYourGuide, Expedia, Kiwi.com, Welcome Pickups, Kiwitaxi and Airalo. Many of these links pass through the Travelpayouts affiliate network (tp.media). When you click one, you leave our website, and the partner or the network may set cookies on their own sites to record that you came from us, so that we can receive a commission if you book. We don't receive your name, contact or payment details from these companies, only anonymous reports of bookings and commissions. Each partner's own privacy policy applies to what you do on their site.</p>
+<h2>4a. Car rental and WhatsApp</h2>
+<p>Our car rental page connects you with MY WAY Rent a Car in Rhodes. If you tap a WhatsApp button, WhatsApp opens with a prepared message to MY WAY. Anything you send there goes to MY WAY through WhatsApp (Meta), not to this website, and their privacy policies apply.</p>
 <h2>5. Email</h2>
 <p>If you email us at %(mail)s, we use your email address and message only to reply and to handle your request. Our email is hosted by Google (Gmail). We don't sell or share your details, and we delete correspondence on request unless we need to keep it for legal reasons.</p>
 <h2>6. Facebook</h2>
@@ -82,6 +84,7 @@ PAGES["terms"] = ("Terms of use", "Terms for using rhodestravelers.com: general 
 <p>The website offers general travel information and suggestions about Rhodes. We try to keep it accurate and up to date, but details such as prices, timetables, opening hours, availability, entry rules, weather and sea conditions change and may differ from what is shown. Weather figures are long-term averages, not forecasts. Always check the latest details with the provider or official source before you travel or book.</p>
 <h2>2. Bookings are with third parties</h2>
 <p>We don't sell tours, flights, hotels, transfers or other travel services. When you follow a link and book, your contract is with that provider (for example GetYourGuide, Expedia, Kiwi.com, Welcome Pickups, Kiwitaxi or Airalo), and their terms, prices, cancellation rules and customer service apply. Any questions or complaints about a booking should go to the provider.</p>
+<p>Car rentals shown on our car rental page are provided by MY WAY Rent a Car (Kremasti, Rhodes). Your rental agreement, price, deposit and insurance terms are with MY WAY.</p>
 <h2>3. Affiliate links and sponsored content</h2>
 <p>Some links are affiliate links, and we may earn a commission if you book through them, at no extra cost to you. Sponsored posts or featured listings are labelled as such.</p>
 <h2>4. Your safety</h2>

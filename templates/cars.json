@@ -1,0 +1,596 @@
+[
+ {
+  "img": "yaris-cross.webp",
+  "name": "Toyota Yaris Cross",
+  "brand": "Toyota",
+  "model": "Yaris Cross",
+  "gear": "Automatic",
+  "tags": [
+   "suv",
+   "automatic"
+  ],
+  "cat": "Hybrid SUV",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Hybrid",
+   "1× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "toyota-chr.webp",
+  "name": "Toyota C-HR",
+  "brand": "Toyota",
+  "model": "C-HR",
+  "gear": "Automatic",
+  "tags": [
+   "suv",
+   "automatic"
+  ],
+  "cat": "Hybrid crossover",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Hybrid",
+   "1× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "fiat-500-cabrio.webp",
+  "name": "Fiat 500 Cabrio Automatic",
+  "brand": "Fiat",
+  "model": "500 Cabrio  Automatic",
+  "gear": "Automatic",
+  "tags": [
+   "cabrio",
+   "automatic"
+  ],
+  "cat": "Convertible",
+  "specs": [
+   "4 seats",
+   "Automatic",
+   "Petrol",
+   "1× medium"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "fiat-500-cabrio.webp",
+  "name": "Fiat 500 Cabrio Manual",
+  "brand": "Fiat",
+  "model": "500 Cabrio  Manual",
+  "gear": "Manual",
+  "tags": [
+   "cabrio",
+   "manual"
+  ],
+  "cat": "Convertible",
+  "specs": [
+   "4 seats",
+   "Manual",
+   "Petrol",
+   "1× medium"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "peugeot-108-open.webp",
+  "name": "Peugeot 108 Open Top",
+  "brand": "Peugeot",
+  "model": "108 Open Top",
+  "gear": "Automatic",
+  "tags": [
+   "cabrio",
+   "automatic"
+  ],
+  "cat": "Open top",
+  "specs": [
+   "4 seats",
+   "Automatic",
+   "Petrol",
+   "2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "suzuki-alto.webp",
+  "name": "Suzuki Alto",
+  "brand": "Suzuki",
+  "model": "Alto",
+  "gear": "Manual",
+  "tags": [
+   "small",
+   "manual"
+  ],
+  "cat": "City car",
+  "specs": [
+   "4 seats",
+   "Manual",
+   "Petrol",
+   "1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "toyota-aygo.webp",
+  "name": "Toyota Aygo",
+  "brand": "Toyota",
+  "model": "Aygo",
+  "gear": "Manual",
+  "tags": [
+   "small",
+   "manual"
+  ],
+  "cat": "City car",
+  "specs": [
+   "4 seats",
+   "Manual",
+   "Petrol",
+   "2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "seat-mii.webp",
+  "name": "Seat Mii",
+  "brand": "Seat",
+  "model": "Mii",
+  "gear": "Manual",
+  "tags": [
+   "small",
+   "manual"
+  ],
+  "cat": "City car",
+  "specs": [
+   "4 seats",
+   "Manual",
+   "Petrol",
+   "2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "fiat-panda.webp",
+  "name": "Fiat Panda",
+  "brand": "Fiat",
+  "model": "Panda",
+  "gear": "Manual",
+  "tags": [
+   "small",
+   "manual"
+  ],
+  "cat": "City car",
+  "specs": [
+   "4 seats",
+   "Manual",
+   "Petrol",
+   "1× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "hyundai-i10.webp",
+  "name": "Hyundai i10",
+  "brand": "Hyundai",
+  "model": "i10",
+  "gear": "Automatic",
+  "tags": [
+   "small",
+   "automatic"
+  ],
+  "cat": "City car",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Petrol",
+   "1× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "scoda-citigo.webp",
+  "name": "Škoda Citigo",
+  "brand": "Škoda",
+  "model": "Citigo",
+  "gear": "Automatic",
+  "tags": [
+   "small",
+   "automatic"
+  ],
+  "cat": "City car",
+  "specs": [
+   "4 seats",
+   "Automatic",
+   "Petrol",
+   "2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "peugeot-108.webp",
+  "name": "Peugeot 108",
+  "brand": "Peugeot",
+  "model": "108",
+  "gear": "Automatic",
+  "tags": [
+   "small",
+   "automatic"
+  ],
+  "cat": "City car",
+  "specs": [
+   "4 seats",
+   "Automatic",
+   "Petrol",
+   "2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "citroen-c3.webp",
+  "name": "Citroën C3",
+  "brand": "Citroën",
+  "model": "C3",
+  "gear": "Automatic",
+  "tags": [
+   "small",
+   "automatic"
+  ],
+  "cat": "Compact",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Petrol",
+   "2× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "opel-corsa.webp",
+  "name": "Opel Corsa",
+  "brand": "Opel",
+  "model": "Corsa",
+  "gear": "Automatic",
+  "tags": [
+   "small",
+   "automatic"
+  ],
+  "cat": "Compact",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Diesel",
+   "2× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "peugeot-208.webp",
+  "name": "Peugeot 208",
+  "brand": "Peugeot",
+  "model": "208",
+  "gear": "Automatic",
+  "tags": [
+   "small",
+   "automatic"
+  ],
+  "cat": "Compact",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Petrol",
+   "1× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "vw-polo.webp",
+  "name": "Volkswagen Polo",
+  "brand": "Volkswagen",
+  "model": "Polo",
+  "gear": "Manual",
+  "tags": [
+   "small",
+   "manual"
+  ],
+  "cat": "Compact",
+  "specs": [
+   "5 seats",
+   "Manual",
+   "Diesel",
+   "2× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "peugeot-2008.webp",
+  "name": "Peugeot 2008",
+  "brand": "Peugeot",
+  "model": "2008",
+  "gear": "Manual",
+  "tags": [
+   "suv",
+   "manual"
+  ],
+  "cat": "Compact SUV",
+  "specs": [
+   "5 seats",
+   "Manual",
+   "Petrol",
+   "2× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "ford-ecosport.webp",
+  "name": "Ford EcoSport",
+  "brand": "Ford",
+  "model": "EcoSport",
+  "gear": "Automatic",
+  "tags": [
+   "suv",
+   "automatic"
+  ],
+  "cat": "Compact SUV",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Petrol",
+   "2× medium"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "citroen-c4.webp",
+  "name": "Citroën C4",
+  "brand": "Citroën",
+  "model": "C4",
+  "gear": "Automatic",
+  "tags": [
+   "family",
+   "automatic"
+  ],
+  "cat": "Family car",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Diesel",
+   "2× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "peugeot-308.webp",
+  "name": "Peugeot 308",
+  "brand": "Peugeot",
+  "model": "308",
+  "gear": "Automatic",
+  "tags": [
+   "family",
+   "automatic"
+  ],
+  "cat": "Family car",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Diesel",
+   "2× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "ford-focus.webp",
+  "name": "Ford Focus Station",
+  "brand": "Ford",
+  "model": "Focus Station",
+  "gear": "Automatic",
+  "tags": [
+   "family",
+   "automatic"
+  ],
+  "cat": "Estate",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Diesel",
+   "3× large + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "dacia-sandero.webp",
+  "name": "Dacia Sandero Petrol",
+  "brand": "Dacia",
+  "model": "Sandero  Petrol",
+  "gear": "Automatic",
+  "tags": [
+   "family",
+   "automatic"
+  ],
+  "cat": "Family car",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Petrol",
+   "2× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "dacia-sandero.webp",
+  "name": "Dacia Sandero Diesel",
+  "brand": "Dacia",
+  "model": "Sandero  Diesel",
+  "gear": "Automatic",
+  "tags": [
+   "family",
+   "automatic"
+  ],
+  "cat": "Family car",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Diesel",
+   "2× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "fiat-tipo.webp",
+  "name": "Fiat Tipo",
+  "brand": "Fiat",
+  "model": "Tipo",
+  "gear": "Automatic",
+  "tags": [
+   "family",
+   "automatic"
+  ],
+  "cat": "Family car",
+  "specs": [
+   "5 seats",
+   "Automatic",
+   "Petrol",
+   "2× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "nissan-pulsar.webp",
+  "name": "Nissan Pulsar",
+  "brand": "Nissan",
+  "model": "Pulsar",
+  "gear": "Manual",
+  "tags": [
+   "family",
+   "manual"
+  ],
+  "cat": "Family car",
+  "specs": [
+   "5 seats",
+   "Manual",
+   "Petrol",
+   "2× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "suzuki-baleno.webp",
+  "name": "Suzuki Baleno",
+  "brand": "Suzuki",
+  "model": "Baleno",
+  "gear": "Manual",
+  "tags": [
+   "family",
+   "manual"
+  ],
+  "cat": "Family car",
+  "specs": [
+   "5 seats",
+   "Manual",
+   "Diesel",
+   "2× medium + 1× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "vw-caddy.webp",
+  "name": "Volkswagen Caddy",
+  "brand": "Volkswagen",
+  "model": "Caddy",
+  "gear": "Manual",
+  "tags": [
+   "van",
+   "manual",
+   "seven"
+  ],
+  "cat": "People carrier",
+  "specs": [
+   "7 seats",
+   "Manual",
+   "Diesel",
+   "2× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "mercedes-vito.webp",
+  "name": "Mercedes Vito",
+  "brand": "Mercedes",
+  "model": "Vito",
+  "gear": "Automatic",
+  "tags": [
+   "van",
+   "automatic",
+   "seven"
+  ],
+  "cat": "Passenger van",
+  "specs": [
+   "7 seats",
+   "Automatic",
+   "Diesel",
+   "4× large"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "toyota-proace.webp",
+  "name": "Toyota Proace",
+  "brand": "Toyota",
+  "model": "Proace",
+  "gear": "Manual",
+  "tags": [
+   "van",
+   "manual",
+   "seven"
+  ],
+  "cat": "Passenger van",
+  "specs": [
+   "9 seats",
+   "Manual",
+   "Diesel",
+   "4× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "opel-vivaro.webp",
+  "name": "Opel Vivaro",
+  "brand": "Opel",
+  "model": "Vivaro",
+  "gear": "Manual",
+  "tags": [
+   "van",
+   "manual",
+   "seven"
+  ],
+  "cat": "Passenger van",
+  "specs": [
+   "9 seats",
+   "Manual",
+   "Diesel",
+   "4× large + 2× cabin bag"
+  ],
+  "price": "Price on request"
+ },
+ {
+  "img": "nissan-primastar-card.webp",
+  "name": "Nissan Primastar",
+  "brand": "Nissan",
+  "model": "Primastar",
+  "gear": "Automatic",
+  "tags": [
+   "van",
+   "automatic",
+   "seven"
+  ],
+  "cat": "Passenger van",
+  "specs": [
+   "9 seats",
+   "Automatic",
+   "Diesel",
+   "6× large"
+  ],
+  "price": "Price on request"
+ }
+]

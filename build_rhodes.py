@@ -16,6 +16,7 @@ means changing one line there.
 import html, json, os, re
 import rhodes_articles as RA
 import rhodes_legal as RL
+import rhodes_cars as RC
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -186,6 +187,7 @@ def build():
 
     guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
     guide_urls += RL.build_legal(css, site, SITE_DIR)
+    guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
 
     # old /rhodes/... addresses -> new ones (keeps ?g=... group links working)
     def redirect(path, target_rel):

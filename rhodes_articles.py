@@ -232,7 +232,7 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="%s"><img src="%simg/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
-    <nav aria-label="Sections"><a href="%s">Trip planner</a><a href="%sguides/">Guides</a><a href="%s#flights">Flights</a><a href="%s#do">Things to do</a></nav>
+    <nav aria-label="Sections"><a href="%s">Trip planner</a><a href="%sguides/">Guides</a><a href="%s#flights">Flights</a><a href="%scar-rental/">Car rental</a><a href="%s#do">Things to do</a></nav>
     <a class="fb" href="%s" target="_blank" rel="noopener" aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook">%s</a>
   </div>
 </header>
@@ -251,7 +251,7 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
 </body>
 </html>
 """ % (esc(title), esc(desc), canonical, esc(title), esc(desc), canonical, root, root, root, head_extra, css, ARTICLE_CSS, root,
-       root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG, root, root, root, root)
+       root, root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG, root, root, root, root)
 
 
 def build_articles(articles, css, site, rh_dir):
