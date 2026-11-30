@@ -34,7 +34,7 @@
   var css = document.createElement("style");
   css.textContent =
     "html.a11y-text1{zoom:1.15}html.a11y-text2{zoom:1.3}" +
-    "html.a11y-contrast body{filter:contrast(1.35)}html.a11y-contrast .rt-a11y-panel{filter:none}" +
+    "html.a11y-contrast body>*:not(.rt-a11y-btn):not(.rt-a11y-panel):not(script):not(style){filter:contrast(1.35)}" +
     "html.a11y-links a{text-decoration:underline !important;text-underline-offset:3px}html.a11y-links a:not(.btn):not(.card):not(.tour):not(.area):not(.service):not(.guide-card){outline:1px dashed currentColor;outline-offset:2px}" +
     "html.a11y-font body, html.a11y-font body *{font-family:Arial,Helvetica,sans-serif !important;letter-spacing:.01em;word-spacing:.06em}" +
     "html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}" +
