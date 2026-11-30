@@ -1,0 +1,44 @@
+/* MY WAY accessibility menu – self-hosted, no cookies */
+.a11y{font-family:Manrope,Arial,sans-serif;font-size:15px;line-height:1.4;letter-spacing:0;word-spacing:0}
+.a11y-btn{position:fixed;left:18px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#0866d6;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(8,102,214,.4);padding:0}
+.a11y-btn svg{width:30px;height:30px;fill:currentColor}
+.a11y-btn:focus-visible,.a11y-panel button:focus-visible,.a11y-panel a:focus-visible{outline:3px solid #ffbf00;outline-offset:3px}
+.a11y-panel{position:fixed;left:18px;bottom:86px;z-index:71;width:330px;max-width:calc(100vw - 36px);max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:#061b39;border-radius:18px;box-shadow:0 24px 60px rgba(6,27,57,.28);border:1px solid #d6e0ee;padding:16px}
+.a11y-panel[hidden]{display:none!important}
+.a11y-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.a11y-head h2{font-size:18px;margin:0;color:#061b39;letter-spacing:0;line-height:1.2}
+.a11y-x{width:36px;height:36px;border-radius:50%;border:1px solid #d6e0ee;background:#fff;color:#061b39;font-size:22px;line-height:1;cursor:pointer}
+.a11y-size{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#eef4fc;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-weight:700}
+.a11y-sb{display:flex;align-items:center;gap:8px}
+.a11y-sb button{min-width:44px;height:40px;border-radius:10px;border:1px solid #b9c9de;background:#fff;color:#061b39;font-weight:800;font-size:16px;cursor:pointer}
+.a11y-sb output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-t{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;min-height:84px;border-radius:12px;border:2px solid #d6e0ee;background:#fff;color:#061b39;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
+.a11y-t svg{width:24px;height:24px;fill:currentColor}
+.a11y-t[aria-pressed="true"]{background:#061b39;color:#fff;border-color:#061b39}
+.a11y-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.a11y-foot button{border:0;background:none;color:#0866d6;font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;padding:8px 0}
+.a11y-foot a{color:#0866d6;font-weight:700;font-size:14px;padding:8px 0}
+
+/* ---- effects ---- */
+html.a11y-fs1{font-size:112.5%}html.a11y-fs2{font-size:125%}html.a11y-fs3{font-size:137.5%}html.a11y-fs4{font-size:150%}
+html.a11y-gray body>*:not(.a11y){filter:grayscale(1)}
+html.a11y-contrast body,html.a11y-contrast body *:not(.a11y):not(.a11y *):not(svg):not(svg *):not(img):not(video){background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}
+html.a11y-contrast body a:not(.a11y *),html.a11y-contrast body a:not(.a11y *) *{color:#ffef3a!important}
+html.a11y-contrast body svg:not(.a11y *){color:#fff}
+html.a11y-contrast .logo img{background:#fff!important;border-radius:8px;padding:3px 6px}
+html.a11y-contrast .btn:not(.a11y *),html.a11y-contrast button:not(.a11y *){border:2px solid #fff!important}
+html.a11y-links a:not(.a11y *){text-decoration:underline!important;text-underline-offset:3px;outline:2px solid #b45309!important;outline-offset:2px;background-color:#fff3b0!important;color:#000!important}
+html.a11y-links a:not(.a11y *) *{color:#000!important}
+html.a11y-font body *:not(.a11y):not(.a11y *){font-family:Arial,Verdana,"Segoe UI",sans-serif!important}
+html.a11y-spacing body *:not(.a11y):not(.a11y *){line-height:1.8!important;letter-spacing:.08em!important;word-spacing:.16em!important}
+html.a11y-spacing p:not(.a11y *){margin-bottom:1.2em}
+html.a11y-motion *,html.a11y-motion *::before,html.a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (max-width:600px){.a11y-btn{width:50px;height:50px;left:12px;bottom:14px}.a11y-panel{left:12px;bottom:74px;max-width:calc(100vw - 24px)}}
+@media print{.a11y{display:none}}
+html.a11y-contrast .fab{border:2px solid #fff!important}
+/* RTL: WhatsApp button sits on the left, so the accessibility menu goes to the right */
+[dir="rtl"] .a11y-btn{left:auto;right:18px}
+[dir="rtl"] .a11y-panel{left:auto;right:18px}
+@media (max-width:600px){[dir="rtl"] .a11y-btn,[dir="rtl"] .a11y-panel{right:12px;left:auto}}
+html.a11y-contrast .stage img,html.a11y-contrast .thumb img{mix-blend-mode:normal}
