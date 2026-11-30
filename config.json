@@ -8,6 +8,12 @@
   "max_nights": 14,
   "marker": "312658",
 
+  "flights_program": {
+    "trs": "608671",
+    "p": "4114",
+    "campaign_id": "100"
+  },
+
   "partner_links": [
     {
       "key": "hotels",

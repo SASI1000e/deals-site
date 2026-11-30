@@ -169,10 +169,17 @@ def partner_links(cfg, ctx):
 
 
 def flight_url(cfg, link):
-    marker = cfg.get("marker", "")
+    """קישור לטיסה ב-Aviasales, עטוף בקישור השותפים הרשמי של Travelpayouts (tp.media)."""
+    marker = str(cfg.get("marker", ""))
     url = "https://www.aviasales.com" + (link if link.startswith("/") else "/" + link)
+    prog = cfg.get("flights_program") or {}
+    if marker and "PUT_" not in marker and prog.get("trs") and prog.get("p") and prog.get("campaign_id"):
+        return "https://tp.media/r?" + urllib.parse.urlencode({
+            "campaign_id": prog["campaign_id"], "marker": marker, "p": prog["p"],
+            "trs": prog["trs"], "u": url,
+        })
     if marker and "PUT_" not in marker:
-        url += ("&" if "?" in url else "?") + "marker=" + urllib.parse.quote(str(marker))
+        url += ("&" if "?" in url else "?") + "marker=" + urllib.parse.quote(marker)
     return url
 
 
@@ -318,7 +325,12 @@ def build_deals(cfg, rows, cities):
         checkin, checkout = r["_dep"].strftime("%Y-%m-%d"), r["_ret"].strftime("%Y-%m-%d")
         ctx = {"city_en": city_en, "city_he": name_he or city_en, "checkin": checkin,
                "checkout": checkout, "country": cc, "esim_slug": ESIM_SLUG.get(cc, "europe")}
-        price = int(round(r["price"]))
+        # המחיר שמוצג = המחיר שהקישור עצמו מבטיח ל-Aviasales (expected_price), כדי שלא יהיה פער
+        exp = urllib.parse.parse_qs(urllib.parse.urlparse(r.get("link") or "").query).get("expected_price")
+        try:
+            price = int(float(exp[0])) if exp else int(round(r["price"]))
+        except ValueError:
+            price = int(round(r["price"]))
         deals.append({
             "dest": dest,
             "city_he": name_he or city_en,
