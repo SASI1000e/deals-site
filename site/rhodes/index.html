@@ -67,8 +67,6 @@
   .hero h1, .hero p, .hero .ctas { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
   .hero p { animation-delay: .12s; } .hero .ctas { animation-delay: .22s; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .emblem { position: absolute; z-index: 3; right: max(20px, calc((100vw - 1160px) / 2 + 20px)); top: clamp(40px, 7vh, 80px); width: clamp(120px, 14vw, 176px); height: auto; border-radius: 50%; box-shadow: 0 12px 40px rgba(5,20,40,.35); animation: rise .9s .3s cubic-bezier(.2,.7,.2,1) both; }
-  @media (max-width: 900px) { .emblem { display: none; } }
   .credit-hero { position: absolute; z-index: 2; right: 12px; bottom: 96px; font-size: 11px; color: rgba(255,255,255,.7); }
 
   .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer; font-family: inherit; }
@@ -300,9 +298,7 @@
     body { font-size: 16.5px; }
     .wrap { padding: 0 16px; }
     .hero img { height: 300px; object-position: 18% 80%; margin-top: -10px; }
-    .emblem { position: absolute; z-index: 3; right: max(20px, calc((100vw - 1160px) / 2 + 20px)); top: clamp(40px, 7vh, 80px); width: clamp(120px, 14vw, 176px); height: auto; border-radius: 50%; box-shadow: 0 12px 40px rgba(5,20,40,.35); animation: rise .9s .3s cubic-bezier(.2,.7,.2,1) both; }
-  @media (max-width: 900px) { .emblem { display: none; } }
-  .credit-hero { bottom: 72px; }
+    .credit-hero { bottom: 72px; }
     .planner { margin-top: -64px; }
     .planner-card { padding: 18px 16px 20px; border-radius: 18px; }
     .months { grid-template-columns: repeat(12, 52px); margin: 0 -16px; padding: 0 16px 2px; }
@@ -355,7 +351,6 @@
       </div>
     </div>
     <img src="img/lindos.jpg" width="1280" height="721" alt="The Acropolis of Lindos on its cliff above the white village, seen from a boat on deep blue water" fetchpriority="high">
-    <img class="emblem" src="img/logo-512.webp" width="176" height="176" alt="Rhodes Travellers emblem">
     <span class="credit-hero">Lindos from the sea. Photo: Ввласенко, CC BY-SA 3.0</span>
   </section>
 
