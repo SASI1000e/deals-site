@@ -503,7 +503,7 @@
  "work_btn": "Mejla oss",
  "carrental_nav": "Hyrbil",
  "easy_title": "Din semester på Rhodos, utan stress",
- "easy_text": "Par, familjer, vänner, alla åldrar. Ö-guiden, tips från våra medlemmar och pålitliga bokningslänkar på ett ställe, så att planeringen tar en kväll och inte en vecka.",
+ "easy_text": "Par, familjer, vänner. Ö-guiden, tips från våra medlemmar och pålitliga bokningslänkar på ett ställe, så att planeringen tar en kväll och inte en vecka.",
  "easy_why": "Därför bokar du det viktigaste före resan",
  "easy_r1t": "På sommaren blir det fullt",
  "easy_r1": "Båtturer, utflykter till Lindos och populära aktiviteter blir ofta fullbokade i juli och augusti, ibland flera dagar i förväg.",
@@ -515,6 +515,5 @@
  "easy_cta2": "Boka bil",
  "easy_p1": "Par",
  "easy_p2": "Familjer",
- "easy_p3": "Vänner",
- "easy_p4": "Alla åldrar"
+ "easy_p3": "Vänner"
 }

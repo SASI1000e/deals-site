@@ -503,7 +503,7 @@
  "work_btn": "Send oss e-post",
  "carrental_nav": "Leiebil",
  "easy_title": "Ferien på Rhodos, uten stress",
- "easy_text": "Par, familier, venner, alle aldre. Øyguiden, tips fra medlemmene våre og pålitelige bestillingslenker på ett sted, slik at planleggingen tar én kveld og ikke en uke.",
+ "easy_text": "Par, familier, venner. Øyguiden, tips fra medlemmene våre og pålitelige bestillingslenker på ett sted, slik at planleggingen tar én kveld og ikke en uke.",
  "easy_why": "Derfor bør du bestille det viktigste før du reiser",
  "easy_r1t": "Sommeren blir fullbooket",
  "easy_r1": "Båtturer, turer til Lindos og populære aktiviteter blir ofte utsolgt i juli og august, noen ganger flere dager i forveien.",
@@ -515,6 +515,5 @@
  "easy_cta2": "Bestill bil",
  "easy_p1": "Par",
  "easy_p2": "Familier",
- "easy_p3": "Venner",
- "easy_p4": "Alle aldre"
+ "easy_p3": "Venner"
 }

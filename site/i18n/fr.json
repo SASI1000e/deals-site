@@ -503,7 +503,7 @@
  "work_btn": "Écrivez-nous",
  "carrental_nav": "Location de voiture",
  "easy_title": "Vos vacances à Rhodes, sans stress",
- "easy_text": "Couples, familles, amis, tous les âges. Le guide de l'île, les conseils de nos membres et des liens de réservation fiables au même endroit : la préparation prend une soirée, pas une semaine.",
+ "easy_text": "Couples, familles, amis. Le guide de l'île, les conseils de nos membres et des liens de réservation fiables au même endroit : la préparation prend une soirée, pas une semaine.",
  "easy_why": "Pourquoi réserver l'essentiel avant de partir",
  "easy_r1t": "L'été, tout se remplit",
  "easy_r1": "Excursions en bateau, visites de Lindos et activités populaires affichent souvent complet en juillet et août, parfois plusieurs jours à l'avance.",
@@ -515,6 +515,5 @@
  "easy_cta2": "Réserver une voiture",
  "easy_p1": "Couples",
  "easy_p2": "Familles",
- "easy_p3": "Amis",
- "easy_p4": "Tous les âges"
+ "easy_p3": "Amis"
 }

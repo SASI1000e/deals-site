@@ -503,7 +503,7 @@
  "work_btn": "Írj nekünk",
  "carrental_nav": "Autóbérlés",
  "easy_title": "Rodoszi nyaralás stressz nélkül",
- "easy_text": "Párok, családok, barátok, minden korosztály. A szigetkalauz, tagjaink tippjei és megbízható foglalási linkek egy helyen, így a tervezés egy estét vesz igénybe, nem egy hetet.",
+ "easy_text": "Párok, családok, barátok. A szigetkalauz, tagjaink tippjei és megbízható foglalási linkek egy helyen, így a tervezés egy estét vesz igénybe, nem egy hetet.",
  "easy_why": "Miért érdemes a fontos dolgokat indulás előtt lefoglalni",
  "easy_r1t": "Nyáron minden betelik",
  "easy_r1": "A hajókirándulások, a lindoszi túrák és a népszerű programok júliusban és augusztusban gyakran elfogynak, néha napokkal előre.",
@@ -515,6 +515,5 @@
  "easy_cta2": "Autó foglalása",
  "easy_p1": "Párok",
  "easy_p2": "Családok",
- "easy_p3": "Barátok",
- "easy_p4": "Minden korosztály"
+ "easy_p3": "Barátok"
 }

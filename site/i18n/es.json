@@ -503,7 +503,7 @@
  "work_btn": "Escríbenos",
  "carrental_nav": "Alquiler de coches",
  "easy_title": "Tus vacaciones en Rodas, sin estrés",
- "easy_text": "Parejas, familias, amigos, todas las edades. La guía de la isla, consejos de nuestros miembros y enlaces de reserva fiables en un solo lugar, para que planificar lleve una tarde y no una semana.",
+ "easy_text": "Parejas, familias, amigos. La guía de la isla, consejos de nuestros miembros y enlaces de reserva fiables en un solo lugar, para que planificar lleve una tarde y no una semana.",
  "easy_why": "Por qué reservar lo importante antes del vuelo",
  "easy_r1t": "En verano se llena todo",
  "easy_r1": "Las excursiones en barco, los tours a Lindos y las actividades populares suelen agotarse en julio y agosto, a veces con días de antelación.",
@@ -515,6 +515,5 @@
  "easy_cta2": "Reservar un coche",
  "easy_p1": "Parejas",
  "easy_p2": "Familias",
- "easy_p3": "Amigos",
- "easy_p4": "Todas las edades"
+ "easy_p3": "Amigos"
 }
