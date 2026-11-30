@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Cuándo ir",
+  "s002": "Vuelos",
+  "s003": "Qué hacer",
+  "s004": "Guía de la isla",
+  "s005": "Itinerarios",
+  "s006": "Dónde alojarse",
+  "s007": "Preguntas frecuentes",
+  "s008": "Rodas, planificada por quienes la adoran",
+  "s009": "Cuándo ir, qué vale la pena reservar, dónde alojarse y cómo recorrer toda la isla. Creado a partir de las preguntas que se hacen cada día en el grupo Rhodes Travellers.",
+  "s010": "Buscar actividades",
+  "s011": "Leer la guía de la isla",
+  "s012": "Lindos desde el mar.",
+  "s013": "¿Cuándo viajas?",
+  "s014": "Temporada de playa",
+  "s015": "Media temporada",
+  "s016": "Temporada tranquila",
+  "s017": "Elige un mes para ver el tiempo, la temperatura del mar y qué excursiones funcionan.",
+  "s018": "Máxima diurna",
+  "s019": "Mar",
+  "s020": "Días de lluvia",
+  "s021": "Vuelos a Rodas",
+  "s022": "Elige tu aeropuerto y tus fechas, y buscaremos en cientos de aerolíneas a la vez, incluidas las de bajo coste y conexiones inteligentes.",
+  "s023": "Desde",
+  "s024": "Cuándo",
+  "s025": "Duración",
+  "s026": "De 3 a 5 noches",
+  "s027": "De 7 a 10 noches",
+  "s028": "De 11 a 14 noches",
+  "s029": "Buscar vuelos",
+  "s030": "Qué hacer",
+  "s031": "Las excursiones que nuestros miembros reservan una y otra vez. La mayoría tienen cancelación gratuita hasta 24 horas antes.",
+  "s032": "Todo",
+  "s033": "En el agua",
+  "s034": "Historia",
+  "s035": "Naturaleza y aventura",
+  "s036": "Excursiones de un día",
+  "s037": "Ver todas las excursiones en Rodas",
+  "s038": "La guía de la isla",
+  "s039": "Rodas mide unos 80 km de largo y cada costa tiene su propio carácter. Toca un lugar en el mapa para ver qué hay.",
+  "s040": "Todo",
+  "s041": "Playas",
+  "s042": "Lugares de interés",
+  "s043": "Dónde alojarse",
+  "s044": "Paseos en barco",
+  "s046": "Toda la isla",
+  "s047": "Toca un punto. Arrastra para moverte.",
+  "s048": "Rodas ciudad y el norte",
+  "s049": "El casco antiguo amurallado es Patrimonio de la Humanidad de la UNESCO y una de las ciudades medievales mejor conservadas de Europa: la calle de los Caballeros, el Palacio del Gran Maestre y callejuelas preciosas al anochecer. Los barcos a Symi y a la costa este salen del puerto de Mandraki, justo fuera de las murallas.",
+  "s050": "Rodas ciudad",
+  "s051": "Ixia e Ialysos",
+  "s052": "Termas de Kallithea",
+  "s053": "La costa este",
+  "s054": "Protegida del viento de verano, así que el mar suele estar en calma. Faliraki es el centro turístico con más ambiente; Anthony Quinn Bay y Ladiko son calas pequeñas de agua cristalina para hacer snorkel; Kolymbia y Tsambika son más tranquilas, con largas playas de arena.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinn Bay",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos y el sureste",
+  "s060": "Un pueblo blanco bajo una acrópolis en lo alto de un acantilado, con la bahía de San Pablo a sus pies. En verano se llena muchísimo a mediodía: ve a primera hora de la mañana o quédate a dormir y disfrútalo casi en exclusiva por la noche. Pefkos, justo al lado, es más pequeño y tranquilo.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "El sur salvaje",
+  "s064": "Mucha menos gente, playas vacías y pequeños pueblos. En Prasonisi, un banco de arena une la isla a un islote, con el Egeo a un lado y el Mediterráneo al otro. Es uno de los mejores spots de kitesurf de Europa.",
+  "s065": "Prasonisi",
+  "s066": "La costa oeste y el interior verde",
+  "s067": "En julio y agosto sopla aquí el meltemi, lo que convierte a Ixia en un centro de windsurf. Hacia el interior hay pinares, el Valle de las Mariposas, la antigua ciudad de Kamiros y el castillo de Monolithos sobre su roca, uno de los mejores miradores de la isla para ver el atardecer.",
+  "s068": "Valle de las Mariposas",
+  "s069": "Antigua Kamiros",
+  "s070": "Monolithos",
+  "s071": "Consejos prácticos",
+  "s072": "Cómo llegar desde el aeropuerto",
+  "s073": "El aeropuerto Diagoras (RHO) está a unos 20 o 25 minutos de Rodas ciudad y a aproximadamente una hora de Lindos. Hay cola de taxis a la salida, pero en temporada alta un traslado reservado con antelación te ahorra la espera.",
+  "s074": "Cómo moverse",
+  "s075": "Los autobuses KTEL recorren la costa este hasta Lindos; los de RODA cubren Rodas ciudad y la costa oeste. Para conocer el sur y el interior, lo mejor es tener coche propio.",
+  "s076": "Dinero",
+  "s077": "Grecia usa el euro. Las tarjetas se aceptan casi en todas partes, pero lleva algo de efectivo para tabernas pequeñas, hamacas de playa y quioscos de pueblo.",
+  "s078": "Enchufes y corriente",
+  "s079": "Enchufes de tipo C y F (los europeos de dos clavijas), 230 V. Quienes vienen del Reino Unido o de EE. UU. necesitan un adaptador.",
+  "s080": "El sol y el viento",
+  "s081": "En julio y agosto se superan con frecuencia los 32 °C. Planifica las caminatas por la mañana y elige la costa este los días de viento, porque el oeste recibe el meltemi.",
+  "s082": "Propinas",
+  "s083": "No son obligatorias, pero se agradecen. Lo normal es redondear o dejar entre un 5 y un 10 % si la cena ha tenido buen servicio.",
+  "s084": "Playas según tu plan",
+  "s085": "Para hacer snorkel",
+  "s086": "Anthony Quinn Bay",
+  "s087": "Una pequeña cala rocosa de aguas muy claras, justo al sur de Faliraki. Llega temprano, porque las hamacas vuelan.",
+  "s088": "Para familias",
+  "s089": "Tsambika",
+  "s090": "Una playa larga de arena fina con entrada poco profunda. Sube al monasterio de la colina para disfrutar de las vistas.",
+  "s091": "Para viento y paisajes salvajes",
+  "s092": "Prasonisi",
+  "s093": "El extremo sur de la isla: agua plana a un lado para principiantes y olas al otro. El trayecto es largo, pero merece la pena.",
+  "s094": "Qué comer",
+  "s095": "Más allá del gyros y la ensalada griega, busca estos platos en las cartas.",
+  "s096": "Pitaroudia",
+  "s097": "Buñuelos crujientes de garbanzo y tomate, una especialidad de Rodas.",
+  "s098": "Melekouni",
+  "s099": "Una barrita de sésamo y miel que tradicionalmente se prepara para las bodas.",
+  "s100": "Pescado fresco al peso",
+  "s101": "Se cobra por kilo en las tabernas del puerto. Pide verlo antes de que lo cocinen.",
+  "s102": "Souma",
+  "s103": "El aguardiente de uva local. Fuerte, y suele ofrecerse después de cenar.",
+  "s104": "Vino de Embonas",
+  "s105": "Los pueblos vinícolas de la isla se asientan en las laderas del monte Attavyros.",
+  "s106": "Loukoumades",
+  "s107": "Pequeños buñuelos bañados en miel, el postre clásico.",
+  "s108": "Itinerarios",
+  "s109": "Un plan día a día para seguirlo tal cual o combinarlo a tu gusto. Los viajes más largos amplían los más cortos.",
+  "s110": "3 días",
+  "s111": "5 días",
+  "s112": "7 días",
+  "s113": "Dónde alojarse",
+  "s114": "Elige primero la zona y después el hotel. Añade tus fechas para ver precios en tiempo real.",
+  "s115": "Entrada",
+  "s116": "Salida",
+  "s117": "Opcional",
+  "s118": "Aterriza y en marcha",
+  "s119": "Dos cosas que conviene dejar listas antes de volar.",
+  "s120": "Las preguntas que nos hacen cada día",
+  "s121": "Una comunidad de más de 127.000 personas enamoradas de Rodas. Únete a la conversación, haz tus preguntas y comparte tus fotos en el grupo.",
+  "s122": "Únete al grupo en Facebook",
+  "s123": "Algunos enlaces de esta página son de afiliados. Si reservas a través de ellos, podemos recibir una pequeña comisión sin ningún coste adicional para ti. Así ayudas a mantener el grupo. Los precios, la disponibilidad y las condiciones de cancelación los fija cada proveedor. Los datos meteorológicos son promedios habituales, no previsiones.",
+  "s124": "Buscar actividades",
+  "a01": "La Acrópolis de Lindos sobre su acantilado, encima del pueblo blanco, vista desde un barco en aguas de un azul intenso",
+  "a02": "Agua turquesa en la cala rocosa de Anthony Quinn Bay",
+  "a03": "Vista aérea de la larga playa de arena de Tsambika bajo una colina con un monasterio",
+  "a04": "El banco de arena de Prasonisi que une Rodas con un pequeño islote, con kitesurfistas",
+  "a05": "Logotipo de Rhodes Travellers",
+  "r01": "Secciones",
+  "r02": "Elige el mes de tu viaje",
+  "r03": "Duración del viaje",
+  "r04": "Filtrar actividades",
+  "r05": "Mostrar en el mapa",
+  "r06": "Mapa de Rodas, Symi y la costa turca. Selecciona un lugar para ver qué hay.",
+  "r07": "Acercar",
+  "r08": "Alejar",
+  "r09": "Duración del viaje"
+ },
+ "meta_title": "Planificador de viaje a Rodas",
+ "meta_desc": "Una guía práctica de Rodas: cuándo ir, qué hacer, dónde alojarse, cómo moverse, itinerarios día a día y los paseos en barco que vale la pena reservar.",
+ "lang_label": "Idioma",
+ "climate": [
+  {
+   "title": "Tranquilo y verde",
+   "text": "Muchos hoteles de playa y barcos de excursión están cerrados. Buen momento para el casco antiguo, los museos y caminar sin calor, pero no para bañarse."
+  },
+  {
+   "title": "Tranquilo y verde",
+   "text": "La isla está en su momento más tranquilo. Cuenta con algo de lluvia, cafés abiertos en Rodas ciudad y muy pocas excursiones."
+  },
+  {
+   "title": "Llega la primavera",
+   "text": "Flores silvestres y un tiempo suave para caminar. La mayoría de los centros turísticos reabren a finales de mes, y aquí la Semana Santa es una gran y preciosa celebración."
+  },
+  {
+   "title": "Días cálidos, mar fresco",
+   "text": "Ideal para hacer turismo y senderismo. Los paseos en barco empiezan a lo largo del mes; el mar todavía está fresquito para bañarse."
+  },
+  {
+   "title": "Uno de los mejores meses",
+   "text": "Cálido, soleado y aún sin multitudes. Funcionan todas las excursiones, el mar se va templando y los precios están por debajo de los de verano."
+  },
+  {
+   "title": "Empieza el verano",
+   "text": "Tiempo de playa todos los días, tardes largas y comienza la temporada del Valle de las Mariposas. Reserva los paseos en barco más populares con unos días de antelación."
+  },
+  {
+   "title": "Calor y ambiente",
+   "text": "Máximo calor y máxima afluencia. El meltemi refresca la costa oeste; la costa este sigue en calma para bañarse. Reserva con tiempo."
+  },
+  {
+   "title": "Temporada alta",
+   "text": "El mes más caluroso y concurrido, con el mar más cálido. Visita Lindos y el casco antiguo a primera hora y reserva todo con antelación."
+  },
+  {
+   "title": "El favorito de los que saben",
+   "text": "El mar está en su punto más cálido, la gente empieza a irse y la luz es dorada. Muchos miembros dicen que es el mejor mes para venir."
+  },
+  {
+   "title": "El bis del verano",
+   "text": "Todavía hace calor para bañarse, con playas más tranquilas. Las excursiones funcionan hasta final de mes y después muchos centros turísticos empiezan a cerrar."
+  },
+  {
+   "title": "Fin de temporada",
+   "text": "La mayoría de los hoteles de playa y paseos en barco han parado. Rodas ciudad sigue abierta todo el año y es agradable para una escapada urbana."
+  },
+  {
+   "title": "Invierno en el casco antiguo",
+   "text": "Tranquilo, festivo y muy local. Bueno para una escapada urbana corta; ten en cuenta la lluvia y los horarios reducidos de ferry."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Barco a Lindos y las bahías de la costa este",
+   "d": "Un día entero bajando por la costa desde el puerto de Mandraki, con paradas para nadar en calas cristalinas y tiempo libre en el pueblo de Lindos.",
+   "time": "Día completo"
+  },
+  {
+   "t": "Excursión de un día a Symi",
+   "d": "La isla del puerto de colores pastel, a una hora en barco. Muchas excursiones paran también en el monasterio de Panormitis.",
+   "time": "Día completo"
+  },
+  {
+   "t": "Visita a pie por el casco antiguo",
+   "d": "La calle de los Caballeros, el Palacio del Gran Maestre y las historias que esconden las murallas.",
+   "time": "De 2 a 3 horas"
+  },
+  {
+   "t": "Crucero al atardecer",
+   "d": "Una navegación vespertina por la costa con parada para nadar, bebidas y el sol poniéndose sobre el agua.",
+   "time": "3 horas"
+  },
+  {
+   "t": "Lindos y su Acrópolis",
+   "d": "Visitas guiadas al templo de Atenea sobre el acantilado, a menudo con parada en Tsambika o Anthony Quinn Bay.",
+   "time": "Medio día o día completo"
+  },
+  {
+   "t": "Safari en jeep por el sur",
+   "d": "Todoterreno por pueblos de montaña y pistas forestales hasta las playas salvajes del sur.",
+   "time": "Día completo"
+  },
+  {
+   "t": "Valle de las Mariposas",
+   "d": "Un sendero sombreado por el bosque junto a un arroyo. En verano, miles de mariposas tigre descansan en los árboles.",
+   "time": "Medio día"
+  },
+  {
+   "t": "Snorkel y buceo",
+   "d": "Bautismos de buceo para principiantes y snorkel guiado en las aguas cristalinas de Kallithea.",
+   "time": "Medio día"
+  },
+  {
+   "t": "Excursión de un día a Marmaris, Turquía",
+   "d": "Un ferry rápido para cruzar al bazar y al paseo marítimo. Lleva tu pasaporte y consulta los requisitos de entrada según tu nacionalidad.",
+   "time": "Día completo"
+  }
+ ],
+ "season_runs": "Temporada: de {from} a {to}",
+ "season_all": "Todo el año",
+ "season_off": "No suele funcionar en {month}",
+ "see_tours_prices": "Ver excursiones y precios",
+ "map_aegean": "Mar Egeo",
+ "map_med": "Mediterráneo",
+ "map_turkey": "Turquía",
+ "map_peak": "Monte Attavyros 1.216 m",
+ "cat_stay": "Alojamiento",
+ "cat_beach": "Playa",
+ "cat_sight": "Lugar de interés",
+ "cat_trip": "Paseo en barco",
+ "cat_arrive": "Aeropuerto",
+ "places": {
+  "town": {
+   "n": "Rodas ciudad",
+   "d": "El casco antiguo medieval amurallado, el puerto de Mandraki, restaurantes y vida nocturna. De aquí salen los barcos a Lindos y Symi."
+  },
+  "airport": {
+   "n": "Aeropuerto de Rodas (RHO)",
+   "d": "El aeropuerto Diagoras, en la costa noroeste. Reserva un traslado y tu conductor te esperará en llegadas con tu nombre."
+  },
+  "ixia": {
+   "n": "Ixia e Ialysos",
+   "d": "Grandes complejos turísticos entre el aeropuerto y la ciudad. El viento de verano la convierte en un centro de windsurf."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Un monasterio en lo alto de una colina con pavos reales, un largo camino flanqueado por cruces y amplias vistas de la costa oeste."
+  },
+  "kallithea": {
+   "n": "Termas de Kallithea",
+   "d": "Un balneario de los años 20 restaurado junto al mar, con calas rocosas para nadar y hacer snorkel."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Una larga playa de arena, un parque acuático y bares animados. Bullicioso y divertido."
+  },
+  "aq": {
+   "n": "Anthony Quinn Bay",
+   "d": "Una pequeña cala de aguas famosas por su transparencia, que debe su nombre al actor que rodó Los cañones de Navarone muy cerca."
+  },
+  "petaloudes": {
+   "n": "Valle de las Mariposas",
+   "d": "Un sendero sombreado por el bosque, con arroyos. En verano, miles de mariposas tigre descansan en los árboles."
+  },
+  "kamiros": {
+   "n": "Antigua Kamiros",
+   "d": "Las ruinas de una ciudad helenística en una ladera frente al mar."
+  },
+  "sevensprings": {
+   "n": "Siete Fuentes",
+   "d": "Un valle verde y sombreado donde puedes cruzar a pie un estrecho túnel con agua hasta llegar a un lago."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "Un tramo tranquilo de hoteles familiares y aguas en calma."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Una larga playa de arena bajo un monasterio en lo alto de una colina. Poco profunda y estupenda para niños."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "El pueblo blanco bajo la Acrópolis del acantilado, con la bahía de San Pablo a sus pies. Mágico a primera y última hora del día."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Pequeño y relajado, con tabernas en la playa, a diez minutos de Lindos."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "Un castillo en lo alto de una enorme roca y uno de los mejores atardeceres de la isla."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Donde se juntan dos mares. Kitesurf, windsurf y paisajes salvajes en el extremo sur."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "La isla del puerto de colores pastel, a una hora en barco desde Mandraki. La excursión de un día más popular desde Rodas.",
+   "cta": "Reservar excursión a Symi"
+  },
+  "marmaris": {
+   "n": "Marmaris, Turquía",
+   "d": "Un ferry rápido hasta Turquía para visitar el bazar y el paseo marítimo. Lleva tu pasaporte y consulta los requisitos de entrada según tu nacionalidad.",
+   "cta": "Ver excursiones a Marmaris"
+  }
+ },
+ "drive": "A unos {min} min en coche del aeropuerto",
+ "btn_pickup": "Reservar traslado",
+ "btn_compare_transfers": "Comparar traslados",
+ "btn_tours_here": "Excursiones aquí",
+ "btn_hotels_here": "Hoteles aquí",
+ "day_n": "Día {n}",
+ "days": [
+  {
+   "t": "Casco antiguo y Mandraki",
+   "d": "Por la mañana, recorre la calle de los Caballeros y el Palacio del Gran Maestre; después, las murallas y el jardín del foso. Cena dentro de las murallas.",
+   "cta": "Buscar una visita al casco antiguo"
+  },
+  {
+   "t": "Lindos por mar",
+   "d": "Toma el barco que baja por la costa este con paradas para nadar, luego sube a la Acrópolis y contempla la bahía de San Pablo desde arriba.",
+   "cta": "Ver barcos a Lindos"
+  },
+  {
+   "t": "Symi",
+   "d": "Un día entero en la isla más bonita de los alrededores: el puerto, las escaleras hasta Chorio y una larga comida de marisco.",
+   "cta": "Ver excursiones a Symi"
+  },
+  {
+   "t": "Playas de la costa este",
+   "d": "Las termas de Kallithea por la mañana, Anthony Quinn Bay para hacer snorkel y Tsambika para la tarde.",
+   "cta": "Ver salidas de snorkel"
+  },
+  {
+   "t": "El interior verde",
+   "d": "El Valle de las Mariposas, luego el monasterio de Filerimos por las vistas y vuelta a la ciudad para el atardecer.",
+   "cta": "Ver tours al Valle de las Mariposas"
+  },
+  {
+   "t": "El sur salvaje",
+   "d": "Conduce o únete a un safari en jeep hasta Prasonisi y sube luego por la costa oeste hasta el castillo de Monolithos para ver el atardecer.",
+   "cta": "Ver safaris en jeep"
+  },
+  {
+   "t": "Un último día sin prisas",
+   "d": "Playa por la mañana, un último baño y un crucero al atardecer desde Mandraki para cerrar el viaje.",
+   "cta": "Ver cruceros al atardecer"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rodas ciudad",
+   "d": "Ambiente del casco antiguo, restaurantes, vida nocturna y ferris a las islas.",
+   "fit": "Ideal para: primera visita, parejas, sin coche"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Un centro turístico animado junto a una larga playa de arena, con parque acuático y bares.",
+   "fit": "Ideal para: grupos de amigos, familias con adolescentes"
+  },
+  {
+   "n": "Lindos",
+   "d": "Pueblo encalado bajo la Acrópolis. Concurrido de día, mágico de noche.",
+   "fit": "Ideal para: parejas, escapadas románticas"
+  },
+  {
+   "n": "Ixia e Ialysos",
+   "d": "Costa oeste, cerca del aeropuerto y de la ciudad. Grandes complejos y windsurf.",
+   "fit": "Ideal para: estancias cortas, windsurfistas"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "Un tramo más tranquilo de la costa este, con hoteles familiares y aguas en calma.",
+   "fit": "Ideal para: familias, todo incluido"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Pequeño y relajado, cerca de Lindos, con tabernas en la playa.",
+   "fit": "Ideal para: vacaciones de playa tranquilas"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Calas rocosas y buen snorkel, a un paso de la ciudad.",
+   "fit": "Ideal para: nadadores, estancias tranquilas cerca de la ciudad"
+  }
+ ],
+ "see_hotels": "Ver hoteles",
+ "dates_ok_one": "1 noche. Los enlaces de hoteles ya muestran precios para tus fechas.",
+ "dates_ok_many": "{n} noches. Los enlaces de hoteles ya muestran precios para tus fechas.",
+ "dates_bad": "La fecha de salida debe ser posterior a la de entrada.",
+ "dates_optional": "Opcional",
+ "services": [
+  {
+   "kind": "Traslado al aeropuerto",
+   "name": "Welcome Pickups",
+   "d": "Precio cerrado y un conductor que habla inglés esperándote en llegadas con tu nombre. Muy popular en toda Grecia.",
+   "go": "Reservar traslado"
+  },
+  {
+   "kind": "Traslado al aeropuerto",
+   "name": "Kiwitaxi",
+   "d": "Traslados privados del aeropuerto a cualquier hotel de la isla, desde coches pequeños hasta minibuses para grupos.",
+   "go": "Comparar traslados"
+  },
+  {
+   "kind": "Datos móviles",
+   "name": "eSIM de Airalo para Grecia",
+   "d": "Instálala antes de volar y estarás conectado nada más aterrizar, sin cargos de roaming. Funciona en la mayoría de los móviles recientes.",
+   "go": "Ver planes para Grecia"
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuál es la mejor época para visitar Rodas?",
+   "a": "Mayo, junio, septiembre y principios de octubre ofrecen buen tiempo y un mar apto para el baño sin las multitudes de temporada alta. Septiembre es el favorito de muchos miembros: el mar está en su punto más cálido y las playas, más tranquilas. Julio y agosto son los meses más calurosos y concurridos."
+  },
+  {
+   "q": "¿Cuántos días necesito en Rodas?",
+   "a": "Con tres días ves el casco antiguo, Lindos y haces una excursión a Symi. Con cinco sumas las playas de la costa este y el interior verde. Con una semana puedes conocer el sur salvaje y aún te queda tiempo para descansar."
+  },
+  {
+   "q": "¿Merece la pena alojarse en Lindos?",
+   "a": "Sí, si buscas ambiente: cuando se van los excursionistas, el pueblo está precioso por la noche. Tiene cuestas y muchas escaleras, y a la playa se llega por la bahía de San Pablo o la playa principal. Para familias que quieren una piscina grande y un camino llano hasta la arena, Kolymbia o Faliraki son más cómodas."
+  },
+  {
+   "q": "¿Cómo llego del aeropuerto de Rodas a mi hotel?",
+   "a": "Hay taxis esperando a la salida de llegadas y un autobús público va a Rodas ciudad. En temporada alta, un traslado reservado con antelación significa cero colas y precio cerrado, algo que se agradece sobre todo si llegas tarde o viajas con familia."
+  },
+  {
+   "q": "¿Se puede hacer una excursión de un día a Symi desde Rodas?",
+   "a": "Sí. En temporada salen barcos casi todas las mañanas desde el puerto de Mandraki, en Rodas ciudad, y tardan alrededor de una hora por trayecto. Muchas excursiones paran también en el monasterio de Panormitis, al otro lado de la isla."
+  },
+  {
+   "q": "¿Qué lado de Rodas tiene más viento?",
+   "a": "La costa oeste (Ixia, Ialysos y Prasonisi, en el sur) recibe el meltemi en verano, ideal para el windsurf. La costa este (de Faliraki a Lindos) suele estar resguardada, con aguas más tranquilas."
+  },
+  {
+   "q": "¿Es Rodas un buen destino para familias?",
+   "a": "Muchísimo. Tsambika, Kolymbia y Faliraki tienen playas de arena con entrada poco profunda, en Faliraki hay un parque acuático, y las murallas y el foso del casco antiguo son toda una aventura de castillos para los niños."
+  }
+ ],
+ "credits_intro": "Fotos de Wikimedia Commons:",
+ "credits_end": "Fotos redimensionadas para la web.",
+ "credit_by": "{title}, de {author} ({license})",
+ "fly_any": "Cualquier fecha (las más baratas)",
+ "fly_go": "Buscar vuelos desde {city}",
+ "fly_go_month": "Buscar vuelos desde {city} en {month}",
+ "fly_guess": "Hemos elegido {city} según tu configuración. Cámbialo arriba si vuelas desde otro sitio.",
+ "fly_note": "Los precios se muestran en tu moneda en la página siguiente. Los vuelos directos operan sobre todo de abril a octubre.",
+ "fly_also": "También desde:",
+ "credit_titles": {
+  "lindos": "Lindos desde el mar",
+  "acropolis": "Acrópolis de Lindos",
+  "symi": "Symi",
+  "knights": "Calle de los Caballeros",
+  "aqbay": "Anthony Quinn Bay",
+  "prasonisi": "Prasonisi",
+  "mandraki": "El puerto de Mandraki de noche",
+  "tsambika": "Tsambika",
+  "kallithea": "Termas de Kallithea",
+  "petaloudes": "Valle de las Mariposas"
+ },
+ "tour_alts": [
+  "Agua turquesa cristalina en una cala rocosa",
+  "Casas neoclásicas de colores pastel en la ladera sobre el puerto de Symi",
+  "La calle de los Caballeros, empedrada, en el casco antiguo de Rodas",
+  "El fuerte de San Nicolás iluminado de noche a la entrada del puerto de Mandraki",
+  "Columnas antiguas de la Acrópolis de Lindos sobre el mar",
+  "El banco de arena de Prasonisi entre dos mares",
+  "Mariposas posadas en un tronco en el Valle de las Mariposas",
+  "La rotonda restaurada de las termas de Kallithea junto al mar",
+  ""
+ ]
+}

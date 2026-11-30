@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Quando andare",
+  "s002": "Voli",
+  "s003": "Cosa fare",
+  "s004": "Guida all'isola",
+  "s005": "Itinerari",
+  "s006": "Dove dormire",
+  "s007": "FAQ",
+  "s008": "Rodi, raccontata da chi la ama",
+  "s009": "Quando andare, cosa vale la pena prenotare, dove dormire e come scoprire tutta l'isola. Nato dalle domande che ogni giorno arrivano nel gruppo Rhodes Travellers.",
+  "s010": "Trova cosa fare",
+  "s011": "Leggi la guida all'isola",
+  "s012": "Lindos dal mare.",
+  "s013": "Quando parti?",
+  "s014": "Stagione balneare",
+  "s015": "Media stagione",
+  "s016": "Bassa stagione",
+  "s017": "Scegli un mese per vedere il meteo, la temperatura del mare e quali escursioni sono attive.",
+  "s018": "Massima diurna",
+  "s019": "Mare",
+  "s020": "Giorni di pioggia",
+  "s021": "Voli per Rodi",
+  "s022": "Scegli aeroporto e date: cerchiamo tra centinaia di compagnie aeree in un colpo solo, low cost e combinazioni intelligenti comprese.",
+  "s023": "Partenza da",
+  "s024": "Quando",
+  "s025": "Durata",
+  "s026": "Da 3 a 5 notti",
+  "s027": "Da 7 a 10 notti",
+  "s028": "Da 11 a 14 notti",
+  "s029": "Cerca voli",
+  "s030": "Cosa fare",
+  "s031": "Le escursioni che i nostri membri prenotano più e più volte. La maggior parte si può cancellare gratis fino a 24 ore prima.",
+  "s032": "Tutte",
+  "s033": "In mare",
+  "s034": "Storia",
+  "s035": "Natura e avventura",
+  "s036": "Gite di un giorno",
+  "s037": "Tutte le escursioni a Rodi",
+  "s038": "La guida all'isola",
+  "s039": "Rodi è lunga circa 80 km e ogni costa ha un carattere diverso. Tocca un luogo sulla mappa per scoprire cosa c'è.",
+  "s040": "Tutto",
+  "s041": "Spiagge",
+  "s042": "Da vedere",
+  "s043": "Dove dormire",
+  "s044": "Gite in barca",
+  "s046": "Tutta l'isola",
+  "s047": "Tocca un segnaposto. Trascina per spostarti.",
+  "s048": "Rodi città e il nord",
+  "s049": "La Città Vecchia cinta da mura è Patrimonio dell'Umanità UNESCO e una delle città medievali meglio conservate d'Europa: la Via dei Cavalieri, il Palazzo del Gran Maestro e vicoli che dopo il tramonto sono incantevoli. Le barche giornaliere per Simi e la costa orientale partono dal porto di Mandraki, appena fuori le mura.",
+  "s050": "Rodi città",
+  "s051": "Ixia e Ialyssos",
+  "s052": "Terme di Kallithea",
+  "s053": "La costa orientale",
+  "s054": "Riparata dal vento estivo, quindi il mare di solito è calmo. Faliraki è la località più vivace; Anthony Quinn Bay e Ladiko sono piccole calette con acqua limpida per lo snorkeling; Kolymbia e Tsambika sono più tranquille, con lunghe spiagge di sabbia.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinn Bay",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos e il sud-est",
+  "s060": "Un villaggio bianco sotto un'acropoli in cima alla scogliera, con la Baia di San Paolo ai suoi piedi. In estate a mezzogiorno è affollatissimo: vai di primo mattino, oppure fermati a dormire e la sera sarà tutta tua. La vicina Pefkos è più piccola e rilassata.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "Il sud selvaggio",
+  "s064": "Molta meno gente, spiagge deserte e piccoli villaggi. A Prasonisi una lingua di sabbia unisce l'isola a un isolotto, con l'Egeo da un lato e il Mediterraneo dall'altro. È uno dei migliori spot di kitesurf d'Europa.",
+  "s065": "Prasonisi",
+  "s066": "La costa occidentale e l'entroterra verde",
+  "s067": "A luglio e agosto qui soffia il meltemi, ed è per questo che Ixia è una base per il windsurf. Nell'entroterra ci sono pinete, la Valle delle Farfalle, l'antica città di Kamiros e il castello di Monolithos sulla sua rupe, uno dei punti migliori dell'isola per il tramonto.",
+  "s068": "Valle delle Farfalle",
+  "s069": "Antica Kamiros",
+  "s070": "Monolithos",
+  "s071": "Consigli pratici",
+  "s072": "Dall'aeroporto",
+  "s073": "L'aeroporto Diagoras (RHO) è a circa 20-25 minuti da Rodi città e a circa un'ora da Lindos. I taxi aspettano in fila all'uscita, ma in alta stagione un transfer prenotato ti evita l'attesa.",
+  "s074": "Come spostarsi",
+  "s075": "Gli autobus KTEL percorrono la costa orientale fino a Lindos; quelli RODA servono Rodi città e la costa occidentale. Per vedere il sud e l'entroterra conviene avere un mezzo proprio.",
+  "s076": "Soldi",
+  "s077": "In Grecia si usa l'euro. Le carte sono accettate quasi ovunque, ma tieni un po' di contanti per le piccole taverne, i lettini in spiaggia e i chioschi dei villaggi.",
+  "s078": "Prese e corrente",
+  "s079": "Prese di tipo C e F (quelle europee a due poli), 230 V. Chi arriva da Regno Unito e Stati Uniti ha bisogno di un adattatore.",
+  "s080": "Sole e vento",
+  "s081": "A luglio e agosto si superano spesso i 32°C. Programma le passeggiate al mattino e, nei giorni di vento, scegli la costa orientale, perché quella occidentale prende il meltemi.",
+  "s082": "Mance",
+  "s083": "Non obbligatorie, ma gradite. È normale arrotondare o lasciare circa il 5-10% a cena se il servizio è stato buono.",
+  "s084": "Spiagge per ogni umore",
+  "s085": "Per lo snorkeling",
+  "s086": "Anthony Quinn Bay",
+  "s087": "Una piccola caletta rocciosa con acqua limpidissima, poco a sud di Faliraki. Arriva presto, perché i lettini finiscono in fretta.",
+  "s088": "Per le famiglie",
+  "s089": "Tsambika",
+  "s090": "Una lunga spiaggia con ingresso in acqua graduale e sabbia soffice. Sali al monastero sulla collina per goderti il panorama.",
+  "s091": "Per vento e paesaggi selvaggi",
+  "s092": "Prasonisi",
+  "s093": "La punta meridionale dell'isola: acqua piatta da un lato per i principianti, onde dall'altro. Il viaggio in auto è lungo, ma ne vale la pena.",
+  "s094": "Cosa mangiare",
+  "s095": "Oltre a gyros e insalata greca, cerca questi piatti nei menù.",
+  "s096": "Pitaroudia",
+  "s097": "Frittelle croccanti di ceci e pomodoro, una specialità di Rodi.",
+  "s098": "Melekouni",
+  "s099": "Una barretta di sesamo e miele, preparata tradizionalmente per i matrimoni.",
+  "s100": "Pesce fresco al chilo",
+  "s101": "Nelle taverne del porto si paga a peso. Chiedi di vederlo prima che venga cucinato.",
+  "s102": "Souma",
+  "s103": "La grappa locale. Forte, e di solito offerta a fine cena.",
+  "s104": "Vino di Embonas",
+  "s105": "I villaggi del vino dell'isola si trovano sulle pendici del monte Attaviros.",
+  "s106": "Loukoumades",
+  "s107": "Piccole frittelle imbevute di miele, il dolce classico.",
+  "s108": "Itinerari",
+  "s109": "Un programma giorno per giorno da seguire o da combinare a piacere. I viaggi più lunghi partono da quelli più brevi.",
+  "s110": "3 giorni",
+  "s111": "5 giorni",
+  "s112": "7 giorni",
+  "s113": "Dove dormire",
+  "s114": "Scegli prima la zona, poi l'hotel. Inserisci le date per vedere i prezzi aggiornati.",
+  "s115": "Check-in",
+  "s116": "Check-out",
+  "s117": "Facoltativo",
+  "s118": "Atterra e parti subito",
+  "s119": "Due cose da sistemare prima di partire.",
+  "s120": "Le domande che riceviamo ogni giorno",
+  "s121": "Una community di oltre 127.000 persone che amano Rodi. Partecipa alla conversazione, fai domande e condividi le tue foto nel gruppo.",
+  "s122": "Unisciti al gruppo su Facebook",
+  "s123": "Alcuni link di questa pagina sono link di affiliazione. Se prenoti tramite questi link potremmo ricevere una piccola commissione, senza alcun costo aggiuntivo per te. Ci aiuta a mandare avanti il gruppo. Prezzi, disponibilità e condizioni di cancellazione sono stabiliti da ciascun fornitore. I dati meteo sono medie tipiche, non previsioni.",
+  "s124": "Trova cosa fare",
+  "a01": "L'Acropoli di Lindos sulla scogliera sopra il villaggio bianco, vista da una barca sull'acqua blu intenso",
+  "a02": "Acqua turchese nella caletta rocciosa di Anthony Quinn Bay",
+  "a03": "Veduta aerea della lunga spiaggia di sabbia di Tsambika sotto una collina con un monastero",
+  "a04": "La lingua di sabbia di Prasonisi che unisce Rodi a un isolotto, con kitesurfisti",
+  "a05": "Logo di Rhodes Travellers",
+  "r01": "Sezioni",
+  "r02": "Scegli il mese del viaggio",
+  "r03": "Durata del viaggio",
+  "r04": "Filtra le attività",
+  "r05": "Mostra sulla mappa",
+  "r06": "Mappa di Rodi, Simi e della costa turca. Seleziona un luogo per scoprire cosa c'è.",
+  "r07": "Ingrandisci",
+  "r08": "Riduci",
+  "r09": "Durata del viaggio"
+ },
+ "meta_title": "Pianifica il tuo viaggio a Rodi",
+ "meta_desc": "Una guida pratica di Rodi: quando andare, cosa fare, dove dormire, come spostarsi, itinerari giorno per giorno e le gite in barca da non perdere.",
+ "lang_label": "Lingua",
+ "climate": [
+  {
+   "title": "Quiete e verde",
+   "text": "Molti hotel sul mare e barche per le escursioni sono chiusi. Un buon periodo per la Città Vecchia, i musei e passeggiate senza caldo, ma non per fare il bagno."
+  },
+  {
+   "title": "Quiete e verde",
+   "text": "L'isola è nel suo momento più tranquillo. Aspettati un po' di pioggia, caffè aperti a Rodi città e pochissime escursioni attive."
+  },
+  {
+   "title": "Arriva la primavera",
+   "text": "Fiori di campo e clima mite, perfetto per camminare. La maggior parte delle località riapre a fine mese, e la Pasqua qui è una festa grande e bellissima."
+  },
+  {
+   "title": "Giornate calde, mare fresco",
+   "text": "Ottimo per visite ed escursioni a piedi. Le gite in barca ripartono nel corso del mese; il mare è ancora frizzante per fare il bagno."
+  },
+  {
+   "title": "Uno dei mesi migliori",
+   "text": "Caldo, sole e ancora poca folla. Tutte le escursioni sono attive, il mare si sta scaldando e i prezzi sono più bassi che in estate."
+  },
+  {
+   "title": "Inizia l'estate",
+   "text": "Tempo da spiaggia ogni giorno, serate lunghe, e inizia la stagione della Valle delle Farfalle. Prenota le gite in barca più richieste qualche giorno prima."
+  },
+  {
+   "title": "Caldo e animato",
+   "text": "Massimo caldo e massima folla. Il meltemi rinfresca la costa occidentale; quella orientale resta calma per nuotare. Prenota in anticipo."
+  },
+  {
+   "title": "Alta stagione",
+   "text": "Il mese più caldo e affollato, con il mare più caldo. Visita Lindos e la Città Vecchia di primo mattino e prenota tutto in anticipo."
+  },
+  {
+   "title": "Il preferito di chi conosce l'isola",
+   "text": "Il mare è al massimo del calore, la folla si dirada e la luce è dorata. Molti membri dicono che è il mese migliore per venire."
+  },
+  {
+   "title": "Il bis dell'estate",
+   "text": "Ancora abbastanza caldo per fare il bagno, con spiagge più tranquille. Le escursioni proseguono fino a fine mese, poi molte località iniziano a chiudere."
+  },
+  {
+   "title": "Fine stagione",
+   "text": "La maggior parte degli hotel sul mare e delle gite in barca si è fermata. Rodi città resta aperta tutto l'anno ed è piacevole per un city break."
+  },
+  {
+   "title": "Inverno nella Città Vecchia",
+   "text": "Tranquillo, festoso e autentico. Ideale per un breve city break; tieni conto della pioggia e degli orari ridotti dei traghetti."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Gita in barca a Lindos e alle baie della costa orientale",
+   "d": "Una giornata intera lungo la costa dal porto di Mandraki, con soste per il bagno in calette limpide e tempo libero nel villaggio di Lindos.",
+   "time": "Giornata intera"
+  },
+  {
+   "t": "Gita di un giorno a Simi",
+   "d": "L'isola dal porto color pastello, a un'ora di barca. Molte gite fanno tappa anche al monastero di Panormitis.",
+   "time": "Giornata intera"
+  },
+  {
+   "t": "Tour a piedi della Città Vecchia",
+   "d": "La Via dei Cavalieri, il Palazzo del Gran Maestro e le storie dietro le mura.",
+   "time": "2-3 ore"
+  },
+  {
+   "t": "Crociera al tramonto",
+   "d": "Una navigazione serale lungo la costa con sosta per il bagno, drink e il sole che scende sul mare.",
+   "time": "3 ore"
+  },
+  {
+   "t": "Lindos e la sua Acropoli",
+   "d": "Visite guidate al tempio di Atena in cima alla rupe, spesso con una sosta a Tsambika o ad Anthony Quinn Bay.",
+   "time": "Mezza giornata o intera"
+  },
+  {
+   "t": "Jeep safari nel sud",
+   "d": "Fuoristrada tra villaggi di montagna e piste nel bosco, fino alle spiagge selvagge del sud.",
+   "time": "Giornata intera"
+  },
+  {
+   "t": "Valle delle Farfalle",
+   "d": "Un sentiero ombreggiato nel bosco lungo un ruscello. In estate migliaia di falene tigre (Euplagia quadripunctaria) riposano sugli alberi.",
+   "time": "Mezza giornata"
+  },
+  {
+   "t": "Snorkeling e immersioni",
+   "d": "Battesimi del mare per principianti e snorkeling guidato nelle acque limpide intorno a Kallithea.",
+   "time": "Mezza giornata"
+  },
+  {
+   "t": "Gita di un giorno a Marmaris, Turchia",
+   "d": "Un traghetto veloce per il bazar e il lungomare. Porta il passaporto e verifica le regole d'ingresso per la tua nazionalità.",
+   "time": "Giornata intera"
+  }
+ ],
+ "season_runs": "Periodo: {from} – {to}",
+ "season_all": "Tutto l'anno",
+ "season_off": "Di solito non attiva nel mese di {month}",
+ "see_tours_prices": "Vedi escursioni e prezzi",
+ "map_aegean": "Mar Egeo",
+ "map_med": "Mediterraneo",
+ "map_turkey": "Turchia",
+ "map_peak": "Monte Attaviros 1.216 m",
+ "cat_stay": "Dove dormire",
+ "cat_beach": "Spiaggia",
+ "cat_sight": "Da vedere",
+ "cat_trip": "Gita in barca",
+ "cat_arrive": "Aeroporto",
+ "places": {
+  "town": {
+   "n": "Rodi città",
+   "d": "La Città Vecchia medievale cinta da mura, il porto di Mandraki, ristoranti e vita notturna. Da qui partono le barche giornaliere per Lindos e Simi."
+  },
+  "airport": {
+   "n": "Aeroporto di Rodi (RHO)",
+   "d": "L'aeroporto Diagoras, sulla costa nord-occidentale. Prenota il transfer in anticipo e l'autista ti aspetterà agli arrivi con il tuo nome."
+  },
+  "ixia": {
+   "n": "Ixia e Ialyssos",
+   "d": "Grandi resort tra l'aeroporto e la città. Il vento estivo la rende una base per il windsurf."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Un monastero in cima a una collina con i pavoni, un lungo viale costeggiato da croci e ampi panorami sulla costa occidentale."
+  },
+  "kallithea": {
+   "n": "Terme di Kallithea",
+   "d": "Uno stabilimento termale degli anni '20 restaurato, sul mare, con calette rocciose per nuotare e fare snorkeling."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Una lunga spiaggia di sabbia, un parco acquatico e locali vivaci. Animata e divertente."
+  },
+  "aq": {
+   "n": "Anthony Quinn Bay",
+   "d": "Una piccola caletta dall'acqua famosa per la sua limpidezza, che prende il nome dall'attore che girò I cannoni di Navarone nei dintorni."
+  },
+  "petaloudes": {
+   "n": "Valle delle Farfalle",
+   "d": "Un sentiero ombreggiato nel bosco tra ruscelli. In estate migliaia di falene tigre (Euplagia quadripunctaria) riposano sugli alberi."
+  },
+  "kamiros": {
+   "n": "Antica Kamiros",
+   "d": "Le rovine di una città ellenistica su un pendio affacciato sul mare."
+  },
+  "sevensprings": {
+   "n": "Sette Sorgenti",
+   "d": "Una valle verde e ombreggiata dove puoi attraversare a piedi uno stretto tunnel d'acqua fino a un laghetto."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "Un tratto tranquillo di resort per famiglie e acque calme."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Una lunga spiaggia di sabbia sotto un monastero in cima alla collina. Acqua bassa, perfetta per i bambini."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "Il villaggio bianco sotto l'Acropoli in cima alla rupe, con la Baia di San Paolo ai suoi piedi. Magico al mattino presto e verso sera."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Piccola e rilassata, con taverne sulla spiaggia, a dieci minuti da Lindos."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "Un castello in cima a un'enorme rupe e uno dei tramonti più belli dell'isola."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Dove si incontrano due mari. Kitesurf, windsurf e panorami selvaggi sulla punta meridionale."
+  },
+  "symi": {
+   "n": "Simi",
+   "d": "L'isola dal porto color pastello, a circa un'ora di barca da Mandraki. La gita di un giorno più amata da Rodi.",
+   "cta": "Prenota una gita a Simi"
+  },
+  "marmaris": {
+   "n": "Marmaris, Turchia",
+   "d": "Un traghetto veloce verso la Turchia per il bazar e il lungomare. Porta il passaporto e verifica le regole d'ingresso per la tua nazionalità.",
+   "cta": "Vedi le gite a Marmaris"
+  }
+ },
+ "drive": "Circa {min} min di auto dall'aeroporto",
+ "btn_pickup": "Prenota il transfer dall'aeroporto",
+ "btn_compare_transfers": "Confronta i transfer",
+ "btn_tours_here": "Escursioni qui",
+ "btn_hotels_here": "Hotel qui",
+ "day_n": "Giorno {n}",
+ "days": [
+  {
+   "t": "Città Vecchia e Mandraki",
+   "d": "Al mattino percorri la Via dei Cavalieri e visita il Palazzo del Gran Maestro, poi le mura e il giardino nel fossato. Cena dentro le mura.",
+   "cta": "Trova un tour della Città Vecchia"
+  },
+  {
+   "t": "Lindos dal mare",
+   "d": "Prendi la barca giornaliera lungo la costa orientale con soste per il bagno, poi sali all'Acropoli e ammira dall'alto la Baia di San Paolo.",
+   "cta": "Vedi le gite in barca a Lindos"
+  },
+  {
+   "t": "Simi",
+   "d": "Una giornata intera sull'isola più bella dei dintorni: il porto, la scalinata fino a Chorio e un lungo pranzo a base di pesce.",
+   "cta": "Vedi le gite a Simi"
+  },
+  {
+   "t": "Spiagge della costa orientale",
+   "d": "Le Terme di Kallithea al mattino, Anthony Quinn Bay per lo snorkeling e Tsambika per il pomeriggio.",
+   "cta": "Vedi le uscite di snorkeling"
+  },
+  {
+   "t": "L'entroterra verde",
+   "d": "La Valle delle Farfalle, poi il monastero di Filerimos per il panorama e ritorno in città per il tramonto.",
+   "cta": "Vedi i tour della Valle delle Farfalle"
+  },
+  {
+   "t": "Il sud selvaggio",
+   "d": "In auto o con un jeep safari fino a Prasonisi, poi su per la costa occidentale fino al castello di Monolithos per il tramonto.",
+   "cta": "Vedi i jeep safari"
+  },
+  {
+   "t": "Un ultimo giorno con calma",
+   "d": "Spiaggia al mattino, un ultimo bagno e una crociera al tramonto da Mandraki per chiudere il viaggio.",
+   "cta": "Vedi le crociere al tramonto"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rodi città",
+   "d": "L'atmosfera della Città Vecchia, ristoranti, vita notturna e traghetti per le isole.",
+   "fit": "Ideale per: prima visita, coppie, chi non ha l'auto"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Una località vivace su una lunga spiaggia di sabbia, con parco acquatico e bar.",
+   "fit": "Ideale per: gruppi di amici, famiglie con ragazzi"
+  },
+  {
+   "n": "Lindos",
+   "d": "Villaggio imbiancato a calce sotto l'Acropoli. Affollato di giorno, magico di sera.",
+   "fit": "Ideale per: coppie, viaggi romantici"
+  },
+  {
+   "n": "Ixia e Ialyssos",
+   "d": "Costa occidentale, vicino all'aeroporto e alla città. Grandi resort e windsurf.",
+   "fit": "Ideale per: soggiorni brevi, windsurfisti"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "Un tratto più tranquillo della costa orientale, con resort per famiglie e acque calme.",
+   "fit": "Ideale per: famiglie, all inclusive"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Piccola e rilassata, vicino a Lindos, con taverne sulla spiaggia.",
+   "fit": "Ideale per: vacanze al mare in relax"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Calette rocciose e ottimo snorkeling, a poca distanza dalla città.",
+   "fit": "Ideale per: chi ama nuotare, soggiorni tranquilli vicino alla città"
+  }
+ ],
+ "see_hotels": "Vedi gli hotel",
+ "dates_ok_one": "1 notte. I link agli hotel ora mostrano i prezzi per le tue date.",
+ "dates_ok_many": "{n} notti. I link agli hotel ora mostrano i prezzi per le tue date.",
+ "dates_bad": "Il check-out deve essere successivo al check-in.",
+ "dates_optional": "Facoltativo",
+ "services": [
+  {
+   "kind": "Transfer aeroportuale",
+   "name": "Welcome Pickups",
+   "d": "Prezzo fisso e un autista che parla inglese ad aspettarti agli arrivi con il tuo nome. Molto apprezzato in tutta la Grecia.",
+   "go": "Prenota il transfer"
+  },
+  {
+   "kind": "Transfer aeroportuale",
+   "name": "Kiwitaxi",
+   "d": "Transfer privati dall'aeroporto a qualsiasi hotel dell'isola, dalle auto piccole ai minibus per i gruppi.",
+   "go": "Confronta i transfer"
+  },
+  {
+   "kind": "Dati mobili",
+   "name": "Airalo eSIM per la Grecia",
+   "d": "Installala prima di partire e sarai online appena atterri, senza costi di roaming. Funziona sulla maggior parte degli smartphone recenti.",
+   "go": "Vedi i piani per la Grecia"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Qual è il periodo migliore per visitare Rodi?",
+   "a": "Maggio, giugno, settembre e inizio ottobre offrono clima caldo e mare balneabile senza la folla dell'alta stagione. Settembre è il preferito di molti membri: il mare è al massimo del calore e le spiagge sono più tranquille. Luglio e agosto sono i mesi più caldi e affollati."
+  },
+  {
+   "q": "Quanti giorni servono a Rodi?",
+   "a": "In tre giorni vedi la Città Vecchia, Lindos e fai una gita a Simi. Con cinque giorni aggiungi le spiagge della costa orientale e l'entroterra verde. Con una settimana puoi scoprire il sud selvaggio e avere ancora tempo per rilassarti."
+  },
+  {
+   "q": "Conviene dormire a Lindos?",
+   "a": "Sì, se cerchi atmosfera: quando i turisti in giornata se ne vanno, la sera il villaggio è bellissimo. È in salita e pieno di scalini, e al mare si arriva dalla Baia di San Paolo o dalla spiaggia principale. Per le famiglie che vogliono una grande piscina e un percorso in piano fino alla sabbia, Kolymbia o Faliraki sono più comode."
+  },
+  {
+   "q": "Come arrivo dall'aeroporto di Rodi al mio hotel?",
+   "a": "All'uscita degli arrivi ci sono i taxi, e un autobus pubblico porta a Rodi città. In alta stagione un transfer prenotato significa niente coda e prezzo fisso, il che aiuta soprattutto con arrivi a tarda sera e famiglie."
+  },
+  {
+   "q": "Si può fare una gita di un giorno a Simi da Rodi?",
+   "a": "Sì. In stagione le barche partono quasi ogni mattina dal porto di Mandraki, a Rodi città, e impiegano circa un'ora per tratta. Molte gite fanno tappa anche al monastero di Panormitis, dall'altra parte dell'isola."
+  },
+  {
+   "q": "Quale lato di Rodi è ventoso?",
+   "a": "La costa occidentale (Ixia, Ialyssos e, a sud, Prasonisi) prende il meltemi estivo, ottimo per il windsurf. La costa orientale (da Faliraki a Lindos) di solito è riparata, con acque più calme."
+  },
+  {
+   "q": "Rodi è adatta alle famiglie?",
+   "a": "Moltissimo. Tsambika, Kolymbia e Faliraki hanno spiagge di sabbia con fondale basso, a Faliraki c'è un parco acquatico, e le mura e il fossato della Città Vecchia sono per i bambini una vera avventura da castello."
+  }
+ ],
+ "credits_intro": "Foto da Wikimedia Commons:",
+ "credits_end": "Foto ridimensionate per il web.",
+ "credit_by": "{title} di {author} ({license})",
+ "fly_any": "Quando vuoi (date più economiche)",
+ "fly_go": "Cerca voli da {city}",
+ "fly_go_month": "Cerca voli da {city} nel mese di {month}",
+ "fly_guess": "Abbiamo scelto {city} in base alle tue impostazioni. Se parti da un'altra città, cambiala qui sopra.",
+ "fly_note": "Nella pagina successiva i prezzi sono indicati nella tua valuta. I voli diretti operano soprattutto da aprile a ottobre.",
+ "fly_also": "Anche da:",
+ "credit_titles": {
+  "lindos": "Lindos dal mare",
+  "acropolis": "Acropoli di Lindos",
+  "symi": "Simi",
+  "knights": "Via dei Cavalieri",
+  "aqbay": "Anthony Quinn Bay",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Il porto di Mandraki di notte",
+  "tsambika": "Tsambika",
+  "kallithea": "Terme di Kallithea",
+  "petaloudes": "Valle delle Farfalle"
+ },
+ "tour_alts": [
+  "Acqua turchese e limpida in una caletta rocciosa",
+  "Case neoclassiche color pastello sulla collina sopra il porto di Simi",
+  "La Via dei Cavalieri lastricata in pietra nella Città Vecchia di Rodi",
+  "Il forte di San Nicola illuminato di notte all'ingresso del porto di Mandraki",
+  "Colonne antiche dell'Acropoli di Lindos sopra il mare",
+  "La lingua di sabbia di Prasonisi tra due mari",
+  "Farfalle posate su un tronco nella Valle delle Farfalle",
+  "La rotonda restaurata delle Terme di Kallithea sul mare",
+  ""
+ ]
+}

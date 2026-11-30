@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "When to go",
+  "s002": "Flights",
+  "s003": "Things to do",
+  "s004": "Island guide",
+  "s005": "Itineraries",
+  "s006": "Where to stay",
+  "s007": "FAQ",
+  "s008": "Rhodes, planned by people who love it",
+  "s009": "When to go, what's worth booking, where to stay and how to see the whole island. Built from the questions asked every day in the Rhodes Travellers group.",
+  "s010": "Find things to do",
+  "s011": "Read the island guide",
+  "s012": "Lindos from the sea.",
+  "s013": "When are you going?",
+  "s014": "Beach season",
+  "s015": "Shoulder",
+  "s016": "Quiet season",
+  "s017": "Pick a month to see the weather, the sea temperature and which trips are running.",
+  "s018": "Daytime high",
+  "s019": "Sea",
+  "s020": "Rainy days",
+  "s021": "Flights to Rhodes",
+  "s022": "Pick your airport and dates, and we'll search hundreds of airlines at once, including low-cost carriers and smart connections.",
+  "s023": "Flying from",
+  "s024": "When",
+  "s025": "How long",
+  "s026": "3 to 5 nights",
+  "s027": "7 to 10 nights",
+  "s028": "11 to 14 nights",
+  "s029": "Search flights",
+  "s030": "Things to do",
+  "s031": "The tours our members book again and again. Most have free cancellation up to 24 hours before.",
+  "s032": "All",
+  "s033": "On the water",
+  "s034": "History",
+  "s035": "Nature and adventure",
+  "s036": "Day trips",
+  "s037": "Browse all tours in Rhodes",
+  "s038": "The island guide",
+  "s039": "Rhodes is about 80 km long, and each coast has a different character. Tap a place on the map to see what's there.",
+  "s040": "Everything",
+  "s041": "Beaches",
+  "s042": "Sights",
+  "s043": "Places to stay",
+  "s044": "Boat trips",
+  "s046": "Whole island",
+  "s047": "Tap a pin. Drag to move.",
+  "s048": "Rhodes Town and the north",
+  "s049": "The walled Old Town is a UNESCO World Heritage site and one of the best-preserved medieval towns in Europe: the Street of the Knights, the Palace of the Grand Master, and lanes that are lovely after dark. Day boats to Symi and the east coast leave from Mandraki harbour, just outside the walls.",
+  "s050": "Rhodes Town",
+  "s051": "Ixia and Ialyssos",
+  "s052": "Kallithea Springs",
+  "s053": "The east coast",
+  "s054": "Sheltered from the summer wind, so the sea is usually calm. Faliraki is the lively resort; Anthony Quinn Bay and Ladiko are small coves with clear water for snorkelling; Kolymbia and Tsambika are quieter, with long sandy beaches.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinn Bay",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos and the south-east",
+  "s060": "A white village under a clifftop acropolis, with St Paul's Bay below. It gets very busy at midday in summer: go early in the morning, or stay overnight and have it to yourself in the evening. Pefkos next door is smaller and slower.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "The wild south",
+  "s064": "Far fewer people, empty beaches and small villages. At Prasonisi a sandbar joins the island to an islet, with the Aegean on one side and the Mediterranean on the other. It's one of the best kitesurfing spots in Europe.",
+  "s065": "Prasonisi",
+  "s066": "The west coast and the green interior",
+  "s067": "The meltemi wind blows here in July and August, which makes Ixia a windsurfing base. Inland are pine forests, the Valley of the Butterflies, the ancient city of Kamiros and the castle of Monolithos on its rock, one of the island's best sunset spots.",
+  "s068": "Valley of the Butterflies",
+  "s069": "Ancient Kamiros",
+  "s070": "Monolithos",
+  "s071": "Practical tips",
+  "s072": "Getting from the airport",
+  "s073": "Diagoras airport (RHO) is about 20 to 25 minutes from Rhodes Town and about an hour from Lindos. Taxis queue outside, but in high season a pre-booked transfer saves the wait.",
+  "s074": "Getting around",
+  "s075": "KTEL buses run down the east coast to Lindos; RODA buses cover Rhodes Town and the west coast. To see the south and the interior, you'll want your own wheels.",
+  "s076": "Money",
+  "s077": "Greece uses the euro. Cards are widely accepted, but carry some cash for small tavernas, beach sunbeds and village kiosks.",
+  "s078": "Plugs and power",
+  "s079": "Type C and F sockets (the two-pin European kind), 230 V. UK and US visitors need an adapter.",
+  "s080": "The sun and the wind",
+  "s081": "July and August regularly pass 32°C. Plan walks for the morning, and choose the east coast on windy days, since the west takes the meltemi.",
+  "s082": "Tipping",
+  "s083": "Not expected, but appreciated. Rounding up, or about 5 to 10% for good service at dinner, is normal.",
+  "s084": "Beaches by mood",
+  "s085": "For snorkelling",
+  "s086": "Anthony Quinn Bay",
+  "s087": "A small, rocky cove with very clear water, just south of Faliraki. Arrive early, because sunbeds go fast.",
+  "s088": "For families",
+  "s089": "Tsambika",
+  "s090": "A long, sandy beach with a shallow entry and soft sand. Climb to the monastery on the hill for the view.",
+  "s091": "For wind and wild views",
+  "s092": "Prasonisi",
+  "s093": "The island's southern tip: flat water on one side for beginners, waves on the other. A long drive, and worth it.",
+  "s094": "What to eat",
+  "s095": "Beyond gyros and Greek salad, look out for these on menus.",
+  "s096": "Pitaroudia",
+  "s097": "Crisp chickpea and tomato fritters, a Rhodes speciality.",
+  "s098": "Melekouni",
+  "s099": "A sesame and honey bar, traditionally made for weddings.",
+  "s100": "Fresh fish by the kilo",
+  "s101": "Priced by weight in harbour tavernas. Ask to see it before it's cooked.",
+  "s102": "Souma",
+  "s103": "The local grape spirit. Strong, and usually offered after dinner.",
+  "s104": "Wine from Embonas",
+  "s105": "The island's wine villages sit on the slopes of Mount Attavyros.",
+  "s106": "Loukoumades",
+  "s107": "Small honey-soaked doughnuts, the classic dessert.",
+  "s108": "Itineraries",
+  "s109": "A day-by-day plan you can follow or mix and match. Longer trips build on the shorter ones.",
+  "s110": "3 days",
+  "s111": "5 days",
+  "s112": "7 days",
+  "s113": "Where to stay",
+  "s114": "Choose the area first, then the hotel. Add your dates to see live prices.",
+  "s115": "Check-in",
+  "s116": "Check-out",
+  "s117": "Optional",
+  "s118": "Land and get going",
+  "s119": "Two things worth sorting before you fly.",
+  "s120": "Questions we get every day",
+  "s121": "A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.",
+  "s122": "Join the group on Facebook",
+  "s123": "Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.",
+  "s124": "Find things to do",
+  "a01": "The Acropolis of Lindos on its cliff above the white village, seen from a boat on deep blue water",
+  "a02": "Turquoise water in the rocky cove of Anthony Quinn Bay",
+  "a03": "Aerial view of the long sandy Tsambika beach below a hill with a monastery",
+  "a04": "The sandbar at Prasonisi joining Rhodes to a small islet, with kitesurfers",
+  "a05": "Rhodes Travellers logo",
+  "r01": "Sections",
+  "r02": "Choose your travel month",
+  "r03": "Trip length",
+  "r04": "Filter things to do",
+  "r05": "Show on the map",
+  "r06": "Map of Rhodes, Symi and the Turkish coast. Select a place to see what's there.",
+  "r07": "Zoom in",
+  "r08": "Zoom out",
+  "r09": "Trip length"
+ },
+ "meta_title": "Rhodes Trip Planner",
+ "meta_desc": "A practical Rhodes travel guide: when to go, what to do, where to stay, how to get around, day-by-day itineraries and the boat trips worth booking.",
+ "lang_label": "Language",
+ "climate": [
+  {
+   "title": "Quiet and green",
+   "text": "Many beach hotels and tour boats are closed. A good time for the Old Town, museums and walking without the heat, but not for swimming."
+  },
+  {
+   "title": "Quiet and green",
+   "text": "The island is at its calmest. Expect some rain, open cafés in Rhodes Town, and very few tours running."
+  },
+  {
+   "title": "Spring is coming",
+   "text": "Wildflowers and mild walking weather. Most resorts reopen at the end of the month, and Easter here is a big, beautiful celebration."
+  },
+  {
+   "title": "Warm days, cool sea",
+   "text": "Great for sightseeing and hiking. Boat trips start running during the month; the sea is still bracing for swimming."
+  },
+  {
+   "title": "One of the best months",
+   "text": "Warm, sunny and not yet crowded. All tours are running, the sea is warming up, and prices are below summer levels."
+  },
+  {
+   "title": "Summer starts",
+   "text": "Beach weather every day, long evenings, and the Valley of the Butterflies season begins. Book popular boat trips a few days ahead."
+  },
+  {
+   "title": "Hot and lively",
+   "text": "Peak heat and peak crowds. The meltemi wind cools the west coast; the east coast stays calm for swimming. Book early."
+  },
+  {
+   "title": "Peak season",
+   "text": "The hottest and busiest month, with the warmest sea. Visit Lindos and the Old Town early in the morning and book everything in advance."
+  },
+  {
+   "title": "The insiders' favourite",
+   "text": "The sea is at its warmest, the crowds thin out and the light is golden. Many members say this is the best month to visit."
+  },
+  {
+   "title": "Summer's encore",
+   "text": "Still warm enough to swim, with quieter beaches. Tours run until the end of the month, then many resorts start to close."
+  },
+  {
+   "title": "End of the season",
+   "text": "Most beach hotels and boat trips have stopped. Rhodes Town stays open year-round and is pleasant for a city break."
+  },
+  {
+   "title": "Winter in the Old Town",
+   "text": "Quiet, festive and local. Good for a short city break; plan around rain and limited ferry schedules."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Boat trip to Lindos and the east-coast bays",
+   "d": "A full day down the coast from Mandraki harbour, with swim stops in clear coves and free time in Lindos village.",
+   "time": "Full day"
+  },
+  {
+   "t": "Day trip to Symi",
+   "d": "The pastel harbour island an hour away by boat. Many trips also stop at Panormitis monastery.",
+   "time": "Full day"
+  },
+  {
+   "t": "Old Town walking tour",
+   "d": "The Street of the Knights, the Grand Master's Palace and the stories behind the walls.",
+   "time": "2 to 3 hours"
+  },
+  {
+   "t": "Sunset cruise",
+   "d": "An evening sail along the coast with a swim stop, drinks and the sun going down over the water.",
+   "time": "3 hours"
+  },
+  {
+   "t": "Lindos and its Acropolis",
+   "d": "Guided visits to the clifftop temple of Athena, often with a stop at Tsambika or Anthony Quinn Bay.",
+   "time": "Half or full day"
+  },
+  {
+   "t": "Jeep safari to the south",
+   "d": "Off-road through mountain villages and forest tracks to the wild beaches of the south.",
+   "time": "Full day"
+  },
+  {
+   "t": "Valley of the Butterflies",
+   "d": "A shaded forest trail along a stream. In summer, thousands of Jersey tiger moths rest on the trees.",
+   "time": "Half day"
+  },
+  {
+   "t": "Snorkelling and diving",
+   "d": "Try-dives for beginners and guided snorkelling in the clear water around Kallithea.",
+   "time": "Half day"
+  },
+  {
+   "t": "Day trip to Marmaris, Turkey",
+   "d": "A fast ferry across for the bazaar and the seafront. Bring your passport and check the entry rules for your nationality.",
+   "time": "Full day"
+  }
+ ],
+ "season_runs": "Runs {from} to {to}",
+ "season_all": "All year",
+ "season_off": "Not usually running in {month}",
+ "see_tours_prices": "See tours and prices",
+ "map_aegean": "Aegean Sea",
+ "map_med": "Mediterranean",
+ "map_turkey": "Turkey",
+ "map_peak": "Mt Attavyros 1,216 m",
+ "cat_stay": "Place to stay",
+ "cat_beach": "Beach",
+ "cat_sight": "Sight",
+ "cat_trip": "Boat trip",
+ "cat_arrive": "Airport",
+ "places": {
+  "town": {
+   "n": "Rhodes Town",
+   "d": "The walled medieval Old Town, Mandraki harbour, restaurants and nightlife. Day boats to Lindos and Symi leave from here."
+  },
+  "airport": {
+   "n": "Rhodes airport (RHO)",
+   "d": "Diagoras airport, on the north-west coast. Pre-book a pickup and your driver waits at arrivals with your name."
+  },
+  "ixia": {
+   "n": "Ixia and Ialyssos",
+   "d": "Big resorts between the airport and town. The summer wind makes it a windsurfing base."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "A hilltop monastery with peacocks, a long cross-lined path and wide views over the west coast."
+  },
+  "kallithea": {
+   "n": "Kallithea Springs",
+   "d": "A restored 1920s spa by the sea, with rocky coves for swimming and snorkelling."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "A long sandy beach, a water park and lively bars. Busy and fun."
+  },
+  "aq": {
+   "n": "Anthony Quinn Bay",
+   "d": "A small cove with famously clear water, named after the actor who filmed The Guns of Navarone nearby."
+  },
+  "petaloudes": {
+   "n": "Valley of the Butterflies",
+   "d": "A shaded forest trail with streams. In summer, thousands of Jersey tiger moths rest on the trees."
+  },
+  "kamiros": {
+   "n": "Ancient Kamiros",
+   "d": "The ruins of a Hellenistic city on a hillside facing the sea."
+  },
+  "sevensprings": {
+   "n": "Seven Springs",
+   "d": "A green, shady valley where you can wade through a narrow water tunnel to a lake."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "A quiet stretch of family resorts and calm water."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "A long sandy beach under a hilltop monastery. Shallow and good for kids."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "The white village under the clifftop Acropolis, with St Paul's Bay below. Magical early and late in the day."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Small and laid-back, with beach tavernas, ten minutes from Lindos."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "A castle on top of a huge rock, and one of the best sunsets on the island."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Where two seas meet. Kitesurfing, windsurfing and wild views at the southern tip."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "The pastel harbour island, about an hour by boat from Mandraki. The most popular day trip from Rhodes.",
+   "cta": "Book a Symi day trip"
+  },
+  "marmaris": {
+   "n": "Marmaris, Turkey",
+   "d": "A fast ferry across to Turkey for the bazaar and seafront. Bring your passport and check the entry rules for your nationality.",
+   "cta": "See Marmaris trips"
+  }
+ },
+ "drive": "About {min} min drive from the airport",
+ "btn_pickup": "Book an airport pickup",
+ "btn_compare_transfers": "Compare transfers",
+ "btn_tours_here": "See tours here",
+ "btn_hotels_here": "Hotels here",
+ "day_n": "Day {n}",
+ "days": [
+  {
+   "t": "Old Town and Mandraki",
+   "d": "Walk the Street of the Knights and the Grand Master's Palace in the morning, then the walls and the moat garden. Dinner inside the walls.",
+   "cta": "Find an Old Town tour"
+  },
+  {
+   "t": "Lindos by sea",
+   "d": "Take the day boat down the east coast with swim stops, then climb to the Acropolis and look down on St Paul's Bay.",
+   "cta": "See Lindos boat trips"
+  },
+  {
+   "t": "Symi",
+   "d": "A full day on the prettiest island nearby: the harbour, the steps up to Chorio and a long seafood lunch.",
+   "cta": "See Symi trips"
+  },
+  {
+   "t": "East-coast beaches",
+   "d": "Kallithea Springs in the morning, Anthony Quinn Bay for snorkelling, and Tsambika for the afternoon.",
+   "cta": "See snorkelling trips"
+  },
+  {
+   "t": "The green interior",
+   "d": "The Valley of the Butterflies, then Filerimos monastery for the view, and back to town for sunset.",
+   "cta": "See butterfly valley tours"
+  },
+  {
+   "t": "The wild south",
+   "d": "Drive or join a jeep safari to Prasonisi, then up the west coast to Monolithos castle for sunset.",
+   "cta": "See jeep safaris"
+  },
+  {
+   "t": "A slow last day",
+   "d": "Beach in the morning, a last swim, and a sunset cruise from Mandraki to finish the trip.",
+   "cta": "See sunset cruises"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rhodes Town",
+   "d": "Old Town atmosphere, restaurants, nightlife and ferries to the islands.",
+   "fit": "Best for: first visits, couples, no car"
+  },
+  {
+   "n": "Faliraki",
+   "d": "A lively resort on a long sandy beach, with a water park and bars.",
+   "fit": "Best for: groups of friends, families with teens"
+  },
+  {
+   "n": "Lindos",
+   "d": "Whitewashed village under the Acropolis. Busy by day, magical at night.",
+   "fit": "Best for: couples, romantic trips"
+  },
+  {
+   "n": "Ixia and Ialyssos",
+   "d": "West coast, close to the airport and town. Big resorts and windsurfing.",
+   "fit": "Best for: short stays, windsurfers"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "A quieter stretch of the east coast with family resorts and calm water.",
+   "fit": "Best for: families, all-inclusive"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Small and laid-back near Lindos, with tavernas on the beach.",
+   "fit": "Best for: relaxed beach holidays"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Rocky coves and good snorkelling, a short ride from town.",
+   "fit": "Best for: swimmers, quiet stays near town"
+  }
+ ],
+ "see_hotels": "See hotels",
+ "dates_ok_one": "1 night. Hotel links now show prices for your dates.",
+ "dates_ok_many": "{n} nights. Hotel links now show prices for your dates.",
+ "dates_bad": "Check-out needs to be after check-in.",
+ "dates_optional": "Optional",
+ "services": [
+  {
+   "kind": "Airport transfer",
+   "name": "Welcome Pickups",
+   "d": "A fixed price and an English-speaking driver waiting at arrivals with your name. Popular all over Greece.",
+   "go": "Book a pickup"
+  },
+  {
+   "kind": "Airport transfer",
+   "name": "Kiwitaxi",
+   "d": "Private transfers from the airport to any hotel on the island, from small cars to minibuses for groups.",
+   "go": "Compare transfers"
+  },
+  {
+   "kind": "Mobile data",
+   "name": "Airalo eSIM for Greece",
+   "d": "Install before you fly and you're online the moment you land, without roaming charges. Works on most recent phones.",
+   "go": "See Greece plans"
+  }
+ ],
+ "faq": [
+  {
+   "q": "When is the best time to visit Rhodes?",
+   "a": "May, June, September and early October give you warm weather and a swimmable sea without the peak crowds. September is many members' favourite: the sea is at its warmest and the beaches are quieter. July and August are hottest and busiest."
+  },
+  {
+   "q": "How many days do I need in Rhodes?",
+   "a": "Three days covers the Old Town, Lindos and a day trip to Symi. Five days adds the east-coast beaches and the green interior. With a week you can see the wild south and still have time to relax."
+  },
+  {
+   "q": "Is it worth staying in Lindos?",
+   "a": "Yes, if you want atmosphere: once the day-trippers leave, the village is beautiful in the evening. It's hilly with lots of steps, and beach access is via St Paul's Bay or the main beach. For families who want a big pool and a flat walk to the sand, Kolymbia or Faliraki are easier."
+  },
+  {
+   "q": "How do I get from Rhodes airport to my hotel?",
+   "a": "Taxis wait outside arrivals, and a public bus runs to Rhodes Town. In high season, a pre-booked transfer means no queue and a fixed price, which helps most for late arrivals and families."
+  },
+  {
+   "q": "Can I do a day trip to Symi from Rhodes?",
+   "a": "Yes. Boats leave from Mandraki harbour in Rhodes Town most mornings in season and take about an hour each way. Many day trips also stop at Panormitis monastery on the other side of the island."
+  },
+  {
+   "q": "Which side of Rhodes is windy?",
+   "a": "The west coast (Ixia, Ialyssos, and Prasonisi in the south) takes the summer meltemi wind, which is great for windsurfing. The east coast (Faliraki to Lindos) is usually sheltered with calmer water."
+  },
+  {
+   "q": "Is Rhodes good for families?",
+   "a": "Very. Tsambika, Kolymbia and Faliraki have sandy beaches with shallow entry, there's a water park in Faliraki, and the Old Town's walls and moat feel like a castle adventure for kids."
+  }
+ ],
+ "credits_intro": "Photos via Wikimedia Commons:",
+ "credits_end": "Photos resized for the web.",
+ "credit_by": "{title} by {author} ({license})",
+ "fly_any": "Any time (cheapest dates)",
+ "fly_go": "Search flights from {city}",
+ "fly_go_month": "Search flights from {city} in {month}",
+ "fly_guess": "We picked {city} from your settings. Change it above if you fly from somewhere else.",
+ "fly_note": "Prices are shown in your currency on the next page. Direct flights run mainly from April to October.",
+ "fly_also": "Also from:",
+ "credit_titles": {
+  "lindos": "Lindos from the sea",
+  "acropolis": "Acropolis of Lindos",
+  "symi": "Symi",
+  "knights": "Street of the Knights",
+  "aqbay": "Anthony Quinn Bay",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Mandraki harbour at night",
+  "tsambika": "Tsambika",
+  "kallithea": "Kallithea Springs",
+  "petaloudes": "Valley of the Butterflies"
+ },
+ "tour_alts": [
+  "Clear turquoise water in a rocky cove",
+  "Pastel neoclassical houses on the hillside above Symi harbour",
+  "The stone Street of the Knights in Rhodes Old Town",
+  "Saint Nicholas fort lit up at night at the entrance to Mandraki harbour",
+  "Ancient columns of the Acropolis of Lindos above the sea",
+  "The Prasonisi sandbar between two seas",
+  "Butterflies resting on a tree trunk in the Valley of the Butterflies",
+  "The restored Kallithea Springs rotunda by the sea",
+  ""
+ ]
+}

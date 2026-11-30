@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Reisezeit",
+  "s002": "Flüge",
+  "s003": "Erlebnisse",
+  "s004": "Inselguide",
+  "s005": "Reiserouten",
+  "s006": "Unterkünfte",
+  "s007": "FAQ",
+  "s008": "Rhodos, geplant von Menschen, die die Insel lieben",
+  "s009": "Wann du am besten reist, was sich zu buchen lohnt, wo du wohnst und wie du die ganze Insel entdeckst. Zusammengestellt aus den Fragen, die jeden Tag in der Gruppe Rhodes Travellers gestellt werden.",
+  "s010": "Erlebnisse finden",
+  "s011": "Zum Inselguide",
+  "s012": "Lindos vom Meer aus.",
+  "s013": "Wann reist du?",
+  "s014": "Badesaison",
+  "s015": "Nebensaison",
+  "s016": "Ruhige Zeit",
+  "s017": "Wähle einen Monat und sieh dir Wetter, Wassertemperatur und die angebotenen Ausflüge an.",
+  "s018": "Tageshöchstwert",
+  "s019": "Meer",
+  "s020": "Regentage",
+  "s021": "Flüge nach Rhodos",
+  "s022": "Wähle Flughafen und Reisedaten, und wir durchsuchen Hunderte Airlines auf einmal, inklusive Billigfliegern und cleveren Umsteigeverbindungen.",
+  "s023": "Abflug von",
+  "s024": "Wann",
+  "s025": "Wie lange",
+  "s026": "3 bis 5 Nächte",
+  "s027": "7 bis 10 Nächte",
+  "s028": "11 bis 14 Nächte",
+  "s029": "Flüge suchen",
+  "s030": "Erlebnisse",
+  "s031": "Die Touren, die unsere Mitglieder immer wieder buchen. Die meisten kannst du bis 24 Stunden vorher kostenlos stornieren.",
+  "s032": "Alle",
+  "s033": "Auf dem Wasser",
+  "s034": "Geschichte",
+  "s035": "Natur und Abenteuer",
+  "s036": "Tagesausflüge",
+  "s037": "Alle Touren auf Rhodos ansehen",
+  "s038": "Der Inselguide",
+  "s039": "Rhodos ist rund 80 km lang, und jede Küste hat ihren eigenen Charakter. Tippe auf einen Ort auf der Karte, um zu sehen, was dich dort erwartet.",
+  "s040": "Alles",
+  "s041": "Strände",
+  "s042": "Sehenswertes",
+  "s043": "Unterkünfte",
+  "s044": "Bootsausflüge",
+  "s046": "Ganze Insel",
+  "s047": "Tippe auf eine Markierung. Ziehen zum Verschieben.",
+  "s048": "Rhodos-Stadt und der Norden",
+  "s049": "Die ummauerte Altstadt ist UNESCO-Weltkulturerbe und eine der besterhaltenen mittelalterlichen Städte Europas: die Ritterstraße, der Großmeisterpalast und Gassen, die nach Einbruch der Dunkelheit besonders schön sind. Die Tagesboote nach Symi und zur Ostküste legen im Mandraki-Hafen ab, direkt vor den Mauern.",
+  "s050": "Rhodos-Stadt",
+  "s051": "Ixia und Ialyssos",
+  "s052": "Thermen von Kallithea",
+  "s053": "Die Ostküste",
+  "s054": "Hier ist man vor dem Sommerwind geschützt, das Meer ist meist ruhig. Faliraki ist der lebhafte Badeort; die Anthony Quinn Bay und Ladiko sind kleine Buchten mit klarem Wasser zum Schnorcheln; Kolymbia und Tsambika sind ruhiger und haben lange Sandstrände.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinn Bay",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos und der Südosten",
+  "s060": "Ein weißes Dorf unter einer Akropolis hoch auf dem Felsen, darunter die Paulusbucht. Mittags ist es im Sommer sehr voll: Komm früh am Morgen oder übernachte dort und genieße den Abend fast für dich allein. Das benachbarte Pefkos ist kleiner und gemächlicher.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "Der wilde Süden",
+  "s064": "Viel weniger Menschen, leere Strände und kleine Dörfer. In Prasonisi verbindet eine Sandbank die Insel mit einem Inselchen, auf der einen Seite die Ägäis, auf der anderen das Mittelmeer. Einer der besten Kitesurf-Spots Europas.",
+  "s065": "Prasonisi",
+  "s066": "Die Westküste und das grüne Inselinnere",
+  "s067": "Im Juli und August weht hier der Meltemi, was Ixia zu einem Windsurf-Revier macht. Im Landesinneren liegen Pinienwälder, das Tal der Schmetterlinge, die antike Stadt Kamiros und die Burg Monolithos auf ihrem Felsen, einer der schönsten Orte der Insel für den Sonnenuntergang.",
+  "s068": "Tal der Schmetterlinge",
+  "s069": "Antikes Kamiros",
+  "s070": "Monolithos",
+  "s071": "Praktische Tipps",
+  "s072": "Vom Flughafen weg",
+  "s073": "Der Flughafen Diagoras (RHO) liegt etwa 20 bis 25 Minuten von Rhodos-Stadt und rund eine Stunde von Lindos entfernt. Taxis warten draußen, doch in der Hochsaison spart ein vorab gebuchter Transfer die Wartezeit.",
+  "s074": "Unterwegs auf der Insel",
+  "s075": "KTEL-Busse fahren die Ostküste hinunter bis Lindos, RODA-Busse bedienen Rhodos-Stadt und die Westküste. Für den Süden und das Inselinnere brauchst du ein eigenes Fahrzeug.",
+  "s076": "Geld",
+  "s077": "In Griechenland zahlt man mit Euro. Karten werden fast überall akzeptiert, aber etwas Bargeld für kleine Tavernen, Strandliegen und Dorfkioske ist praktisch.",
+  "s078": "Steckdosen und Strom",
+  "s079": "Steckdosen vom Typ C und F (die zweipoligen europäischen), 230 V. Besucher aus Großbritannien und den USA brauchen einen Adapter.",
+  "s080": "Sonne und Wind",
+  "s081": "Im Juli und August klettert das Thermometer regelmäßig über 32 °C. Plane Spaziergänge am Vormittag und wähle an windigen Tagen die Ostküste, denn der Meltemi trifft die Westseite.",
+  "s082": "Trinkgeld",
+  "s083": "Nicht erwartet, aber gern gesehen. Aufrunden oder etwa 5 bis 10 % für guten Service beim Abendessen ist üblich.",
+  "s084": "Strände nach Stimmung",
+  "s085": "Zum Schnorcheln",
+  "s086": "Anthony Quinn Bay",
+  "s087": "Eine kleine Felsbucht mit glasklarem Wasser, gleich südlich von Faliraki. Komm früh, denn die Liegen sind schnell weg.",
+  "s088": "Für Familien",
+  "s089": "Tsambika",
+  "s090": "Ein langer Strand mit flachem Einstieg und weichem Sand. Steig zum Kloster auf dem Hügel hinauf und genieß die Aussicht.",
+  "s091": "Für Wind und wilde Ausblicke",
+  "s092": "Prasonisi",
+  "s093": "Die Südspitze der Insel: auf der einen Seite glattes Wasser für Einsteiger, auf der anderen Wellen. Eine lange Fahrt, die sich lohnt.",
+  "s094": "Was du probieren solltest",
+  "s095": "Neben Gyros und Bauernsalat lohnt es sich, nach diesen Gerichten auf der Karte Ausschau zu halten.",
+  "s096": "Pitaroudia",
+  "s097": "Knusprige Bällchen aus Kichererbsen und Tomaten, eine Spezialität von Rhodos.",
+  "s098": "Melekouni",
+  "s099": "Ein Riegel aus Sesam und Honig, traditionell für Hochzeiten gemacht.",
+  "s100": "Frischer Fisch nach Kilo",
+  "s101": "In den Hafentavernen wird nach Gewicht abgerechnet. Lass ihn dir vor der Zubereitung zeigen.",
+  "s102": "Souma",
+  "s103": "Der einheimische Tresterbrand. Stark und meist nach dem Essen angeboten.",
+  "s104": "Wein aus Embonas",
+  "s105": "Die Weindörfer der Insel liegen an den Hängen des Attavyros.",
+  "s106": "Loukoumades",
+  "s107": "Kleine, in Honig getränkte Krapfen, das klassische Dessert.",
+  "s108": "Reiserouten",
+  "s109": "Ein Tag-für-Tag-Plan zum Nachreisen oder Kombinieren. Längere Reisen bauen auf den kürzeren auf.",
+  "s110": "3 Tage",
+  "s111": "5 Tage",
+  "s112": "7 Tage",
+  "s113": "Unterkünfte",
+  "s114": "Erst die Gegend wählen, dann das Hotel. Mit deinen Reisedaten siehst du aktuelle Preise.",
+  "s115": "Anreise",
+  "s116": "Abreise",
+  "s117": "Optional",
+  "s118": "Ankommen und loslegen",
+  "s119": "Zwei Dinge, die du vor dem Abflug erledigen solltest.",
+  "s120": "Fragen, die wir jeden Tag hören",
+  "s121": "Eine Community von mehr als 127.000 Menschen, die Rhodos lieben. Diskutiere mit, stell deine Fragen und teile deine Fotos in der Gruppe.",
+  "s122": "Der Gruppe auf Facebook beitreten",
+  "s123": "Einige Links auf dieser Seite sind Affiliate-Links. Wenn du darüber buchst, erhalten wir eventuell eine kleine Provision, ohne Mehrkosten für dich. Das hilft, die Gruppe am Laufen zu halten. Preise, Verfügbarkeit und Stornobedingungen legt der jeweilige Anbieter fest. Wetterangaben sind typische Durchschnittswerte, keine Vorhersagen.",
+  "s124": "Erlebnisse finden",
+  "a01": "Die Akropolis von Lindos auf ihrem Felsen über dem weißen Dorf, von einem Boot auf tiefblauem Wasser aus gesehen",
+  "a02": "Türkisfarbenes Wasser in der Felsbucht der Anthony Quinn Bay",
+  "a03": "Luftaufnahme des langen Sandstrands von Tsambika unter einem Hügel mit Kloster",
+  "a04": "Die Sandbank von Prasonisi, die Rhodos mit einem kleinen Inselchen verbindet, mit Kitesurfern",
+  "a05": "Logo von Rhodes Travellers",
+  "r01": "Bereiche",
+  "r02": "Wähle deinen Reisemonat",
+  "r03": "Reisedauer",
+  "r04": "Erlebnisse filtern",
+  "r05": "Auf der Karte zeigen",
+  "r06": "Karte von Rhodos, Symi und der türkischen Küste. Wähle einen Ort, um zu sehen, was dich dort erwartet.",
+  "r07": "Vergrößern",
+  "r08": "Verkleinern",
+  "r09": "Reisedauer"
+ },
+ "meta_title": "Rhodos-Reiseplaner",
+ "meta_desc": "Ein praktischer Reiseführer für Rhodos: beste Reisezeit, Aktivitäten, Unterkünfte, Fortbewegung, Tag-für-Tag-Routen und die Bootsausflüge, die sich lohnen.",
+ "lang_label": "Sprache",
+ "climate": [
+  {
+   "title": "Ruhig und grün",
+   "text": "Viele Strandhotels und Ausflugsboote haben geschlossen. Eine gute Zeit für die Altstadt, Museen und Wanderungen ohne Hitze, aber nicht zum Baden."
+  },
+  {
+   "title": "Ruhig und grün",
+   "text": "Die Insel ist so ruhig wie nie. Rechne mit etwas Regen, offenen Cafés in Rhodos-Stadt und nur sehr wenigen Touren."
+  },
+  {
+   "title": "Der Frühling kommt",
+   "text": "Wildblumen und mildes Wanderwetter. Die meisten Ferienorte öffnen Ende des Monats wieder, und Ostern ist hier ein großes, wunderschönes Fest."
+  },
+  {
+   "title": "Warme Tage, kühles Meer",
+   "text": "Ideal für Besichtigungen und Wanderungen. Im Laufe des Monats starten die Bootsausflüge; zum Baden ist das Meer noch recht frisch."
+  },
+  {
+   "title": "Einer der schönsten Monate",
+   "text": "Warm, sonnig und noch nicht überlaufen. Alle Touren finden statt, das Meer wird wärmer und die Preise liegen unter dem Sommerniveau."
+  },
+  {
+   "title": "Der Sommer beginnt",
+   "text": "Jeden Tag Strandwetter, lange Abende, und die Saison im Tal der Schmetterlinge beginnt. Beliebte Bootsausflüge ein paar Tage im Voraus buchen."
+  },
+  {
+   "title": "Heiß und lebendig",
+   "text": "Höchste Temperaturen und volle Strände. Der Meltemi kühlt die Westküste, an der Ostküste bleibt das Meer ruhig zum Baden. Früh buchen."
+  },
+  {
+   "title": "Hochsaison",
+   "text": "Der heißeste und vollste Monat, mit dem wärmsten Meer. Besuche Lindos und die Altstadt früh am Morgen und buche alles im Voraus."
+  },
+  {
+   "title": "Der Geheimtipp",
+   "text": "Das Meer ist am wärmsten, die Menschenmassen werden weniger und das Licht ist golden. Viele Mitglieder halten ihn für den besten Reisemonat."
+  },
+  {
+   "title": "Zugabe des Sommers",
+   "text": "Noch warm genug zum Baden, mit ruhigeren Stränden. Touren laufen bis Monatsende, danach schließen viele Ferienorte."
+  },
+  {
+   "title": "Saisonende",
+   "text": "Die meisten Strandhotels und Bootsausflüge haben pausiert. Rhodos-Stadt ist das ganze Jahr geöffnet und ideal für einen Städtetrip."
+  },
+  {
+   "title": "Winter in der Altstadt",
+   "text": "Ruhig, festlich und ursprünglich. Gut für einen kurzen Städtetrip; plane Regen und eingeschränkte Fährverbindungen ein."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Bootsausflug nach Lindos und zu den Buchten der Ostküste",
+   "d": "Ein ganzer Tag die Küste entlang ab dem Mandraki-Hafen, mit Badestopps in klaren Buchten und freier Zeit im Dorf Lindos.",
+   "time": "Ganztägig"
+  },
+  {
+   "t": "Tagesausflug nach Symi",
+   "d": "Die Insel mit dem pastellfarbenen Hafen, eine Stunde mit dem Boot entfernt. Viele Ausflüge halten auch am Kloster Panormitis.",
+   "time": "Ganztägig"
+  },
+  {
+   "t": "Rundgang durch die Altstadt",
+   "d": "Die Ritterstraße, der Großmeisterpalast und die Geschichten hinter den Mauern.",
+   "time": "2 bis 3 Stunden"
+  },
+  {
+   "t": "Sonnenuntergangsfahrt",
+   "d": "Eine abendliche Segeltour entlang der Küste mit Badestopp, Drinks und der Sonne, die im Meer versinkt.",
+   "time": "3 Stunden"
+  },
+  {
+   "t": "Lindos und seine Akropolis",
+   "d": "Geführte Besuche des Athena-Tempels hoch auf dem Felsen, oft mit Stopp in Tsambika oder der Anthony Quinn Bay.",
+   "time": "Halb- oder ganztägig"
+  },
+  {
+   "t": "Jeepsafari in den Süden",
+   "d": "Offroad durch Bergdörfer und über Waldwege zu den wilden Stränden des Südens.",
+   "time": "Ganztägig"
+  },
+  {
+   "t": "Tal der Schmetterlinge",
+   "d": "Ein schattiger Waldpfad an einem Bach. Im Sommer ruhen Tausende Spanische Flaggen an den Bäumen.",
+   "time": "Halbtägig"
+  },
+  {
+   "t": "Schnorcheln und Tauchen",
+   "d": "Schnuppertauchen für Anfänger und geführtes Schnorcheln im klaren Wasser rund um Kallithea.",
+   "time": "Halbtägig"
+  },
+  {
+   "t": "Tagesausflug nach Marmaris, Türkei",
+   "d": "Mit der Schnellfähre hinüber zum Basar und zur Strandpromenade. Nimm deinen Reisepass mit und prüfe die Einreisebestimmungen für deine Staatsangehörigkeit.",
+   "time": "Ganztägig"
+  }
+ ],
+ "season_runs": "Von {from} bis {to}",
+ "season_all": "Ganzjährig",
+ "season_off": "Im {month} meist kein Angebot",
+ "see_tours_prices": "Touren und Preise ansehen",
+ "map_aegean": "Ägäis",
+ "map_med": "Mittelmeer",
+ "map_turkey": "Türkei",
+ "map_peak": "Attavyros 1.216 m",
+ "cat_stay": "Unterkunft",
+ "cat_beach": "Strand",
+ "cat_sight": "Sehenswürdigkeit",
+ "cat_trip": "Bootsausflug",
+ "cat_arrive": "Flughafen",
+ "places": {
+  "town": {
+   "n": "Rhodos-Stadt",
+   "d": "Die mittelalterliche Altstadt mit ihren Mauern, der Mandraki-Hafen, Restaurants und Nachtleben. Hier starten die Tagesboote nach Lindos und Symi."
+  },
+  "airport": {
+   "n": "Flughafen Rhodos (RHO)",
+   "d": "Der Flughafen Diagoras an der Nordwestküste. Buche einen Abholservice vorab, und dein Fahrer wartet mit Namensschild in der Ankunftshalle."
+  },
+  "ixia": {
+   "n": "Ixia und Ialyssos",
+   "d": "Große Ferienanlagen zwischen Flughafen und Stadt. Der Sommerwind macht die Gegend zum Windsurf-Revier."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Ein Kloster auf einem Hügel mit Pfauen, einem langen, von Kreuzen gesäumten Weg und weitem Blick über die Westküste."
+  },
+  "kallithea": {
+   "n": "Thermen von Kallithea",
+   "d": "Ein restauriertes Kurbad aus den 1920ern direkt am Meer, mit Felsbuchten zum Baden und Schnorcheln."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Ein langer Sandstrand, ein Wasserpark und lebhafte Bars. Trubelig und unterhaltsam."
+  },
+  "aq": {
+   "n": "Anthony Quinn Bay",
+   "d": "Eine kleine Bucht mit berühmt klarem Wasser, benannt nach dem Schauspieler, der in der Nähe Die Kanonen von Navarone drehte."
+  },
+  "petaloudes": {
+   "n": "Tal der Schmetterlinge",
+   "d": "Ein schattiger Waldpfad mit Bächen. Im Sommer ruhen Tausende Spanische Flaggen an den Bäumen."
+  },
+  "kamiros": {
+   "n": "Antikes Kamiros",
+   "d": "Die Ruinen einer hellenistischen Stadt an einem Hang mit Blick aufs Meer."
+  },
+  "sevensprings": {
+   "n": "Sieben Quellen",
+   "d": "Ein grünes, schattiges Tal, in dem du durch einen schmalen Wassertunnel zu einem See waten kannst."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "Ein ruhiger Küstenabschnitt mit Familienhotels und sanftem Wasser."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Ein langer Sandstrand unter einem Kloster auf dem Hügel. Flach und ideal für Kinder."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "Das weiße Dorf unter der Akropolis auf dem Felsen, darunter die Paulusbucht. Am frühen Morgen und am Abend magisch."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Klein und entspannt, mit Strandtavernen, zehn Minuten von Lindos entfernt."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "Eine Burg auf einem riesigen Felsen und einer der schönsten Sonnenuntergänge der Insel."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Wo zwei Meere aufeinandertreffen. Kitesurfen, Windsurfen und wilde Ausblicke an der Südspitze."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "Die Insel mit dem pastellfarbenen Hafen, rund eine Stunde mit dem Boot ab Mandraki. Der beliebteste Tagesausflug von Rhodos aus.",
+   "cta": "Tagesausflug nach Symi buchen"
+  },
+  "marmaris": {
+   "n": "Marmaris, Türkei",
+   "d": "Mit der Schnellfähre hinüber in die Türkei, zum Basar und zur Strandpromenade. Nimm deinen Reisepass mit und prüfe die Einreisebestimmungen für deine Staatsangehörigkeit.",
+   "cta": "Ausflüge nach Marmaris ansehen"
+  }
+ },
+ "drive": "Etwa {min} Min. Fahrt vom Flughafen",
+ "btn_pickup": "Flughafentransfer buchen",
+ "btn_compare_transfers": "Transfers vergleichen",
+ "btn_tours_here": "Touren hier ansehen",
+ "btn_hotels_here": "Hotels hier",
+ "day_n": "Tag {n}",
+ "days": [
+  {
+   "t": "Altstadt und Mandraki",
+   "d": "Morgens durch die Ritterstraße und zum Großmeisterpalast, danach entlang der Mauern und durch den Burggraben-Garten. Abendessen innerhalb der Mauern.",
+   "cta": "Altstadttour finden"
+  },
+  {
+   "t": "Lindos vom Wasser aus",
+   "d": "Mit dem Tagesboot die Ostküste hinunter, mit Badestopps, dann hinauf zur Akropolis mit Blick auf die Paulusbucht.",
+   "cta": "Bootsausflüge nach Lindos"
+  },
+  {
+   "t": "Symi",
+   "d": "Ein ganzer Tag auf der hübschesten Insel in der Nähe: der Hafen, die Treppen hinauf nach Chorio und ein ausgiebiges Mittagessen mit Meeresfrüchten.",
+   "cta": "Ausflüge nach Symi"
+  },
+  {
+   "t": "Strände der Ostküste",
+   "d": "Morgens die Thermen von Kallithea, dann Schnorcheln in der Anthony Quinn Bay und der Nachmittag in Tsambika.",
+   "cta": "Schnorcheltouren ansehen"
+  },
+  {
+   "t": "Das grüne Inselinnere",
+   "d": "Das Tal der Schmetterlinge, dann das Kloster Filerimos mit seiner Aussicht und zurück in die Stadt zum Sonnenuntergang.",
+   "cta": "Touren zum Schmetterlingstal"
+  },
+  {
+   "t": "Der wilde Süden",
+   "d": "Mit dem Mietwagen oder auf Jeepsafari nach Prasonisi, dann die Westküste hinauf zur Burg Monolithos zum Sonnenuntergang.",
+   "cta": "Jeepsafaris ansehen"
+  },
+  {
+   "t": "Ein entspannter letzter Tag",
+   "d": "Morgens an den Strand, ein letztes Bad und zum Abschluss eine Sonnenuntergangsfahrt ab Mandraki.",
+   "cta": "Sonnenuntergangsfahrten"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rhodos-Stadt",
+   "d": "Altstadtflair, Restaurants, Nachtleben und Fähren zu den Inseln.",
+   "fit": "Ideal für: Erstbesucher, Paare, ohne Auto"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Ein lebhafter Ferienort an einem langen Sandstrand, mit Wasserpark und Bars.",
+   "fit": "Ideal für: Freundesgruppen, Familien mit Teenagern"
+  },
+  {
+   "n": "Lindos",
+   "d": "Weiß getünchtes Dorf unter der Akropolis. Tagsüber voll, abends magisch.",
+   "fit": "Ideal für: Paare, romantische Reisen"
+  },
+  {
+   "n": "Ixia und Ialyssos",
+   "d": "Westküste, nah am Flughafen und an der Stadt. Große Ferienanlagen und Windsurfen.",
+   "fit": "Ideal für: Kurzurlaube, Windsurfer"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "Ein ruhigerer Abschnitt der Ostküste mit Familienhotels und sanftem Wasser.",
+   "fit": "Ideal für: Familien, All-inclusive"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Klein und entspannt, nahe Lindos, mit Tavernen direkt am Strand.",
+   "fit": "Ideal für: entspannten Strandurlaub"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Felsbuchten und gutes Schnorcheln, nur eine kurze Fahrt von der Stadt.",
+   "fit": "Ideal für: Wasserratten, ruhige Tage nahe der Stadt"
+  }
+ ],
+ "see_hotels": "Hotels ansehen",
+ "dates_ok_one": "1 Nacht. Die Hotellinks zeigen jetzt Preise für deine Reisedaten.",
+ "dates_ok_many": "{n} Nächte. Die Hotellinks zeigen jetzt Preise für deine Reisedaten.",
+ "dates_bad": "Die Abreise muss nach der Anreise liegen.",
+ "dates_optional": "Optional",
+ "services": [
+  {
+   "kind": "Flughafentransfer",
+   "name": "Welcome Pickups",
+   "d": "Festpreis und ein englischsprachiger Fahrer, der mit deinem Namen in der Ankunftshalle wartet. In ganz Griechenland beliebt.",
+   "go": "Abholung buchen"
+  },
+  {
+   "kind": "Flughafentransfer",
+   "name": "Kiwitaxi",
+   "d": "Private Transfers vom Flughafen zu jedem Hotel der Insel, vom Kleinwagen bis zum Minibus für Gruppen.",
+   "go": "Transfers vergleichen"
+  },
+  {
+   "kind": "Mobile Daten",
+   "name": "Airalo eSIM für Griechenland",
+   "d": "Vor dem Abflug installieren und gleich nach der Landung online sein, ohne Roaminggebühren. Funktioniert mit den meisten aktuellen Handys.",
+   "go": "Tarife für Griechenland"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wann ist die beste Reisezeit für Rhodos?",
+   "a": "Mai, Juni, September und Anfang Oktober bieten warmes Wetter und angenehme Wassertemperaturen ohne den großen Andrang. Der September ist der Liebling vieler Mitglieder: Das Meer ist am wärmsten und die Strände sind ruhiger. Juli und August sind am heißesten und am vollsten."
+  },
+  {
+   "q": "Wie viele Tage brauche ich auf Rhodos?",
+   "a": "In drei Tagen schaffst du die Altstadt, Lindos und einen Tagesausflug nach Symi. Mit fünf Tagen kommen die Strände der Ostküste und das grüne Inselinnere dazu. In einer Woche siehst du den wilden Süden und hast trotzdem Zeit zum Entspannen."
+  },
+  {
+   "q": "Lohnt es sich, in Lindos zu übernachten?",
+   "a": "Ja, wenn du Atmosphäre suchst: Sobald die Tagesausflügler weg sind, ist das Dorf abends wunderschön. Es ist hügelig mit vielen Stufen, und zum Strand geht es über die Paulusbucht oder den Hauptstrand. Für Familien, die einen großen Pool und einen ebenen Weg zum Sand wollen, sind Kolymbia oder Faliraki bequemer."
+  },
+  {
+   "q": "Wie komme ich vom Flughafen Rhodos zu meinem Hotel?",
+   "a": "Taxis warten vor der Ankunftshalle, und ein Linienbus fährt nach Rhodos-Stadt. In der Hochsaison bedeutet ein vorab gebuchter Transfer keine Warteschlange und einen Festpreis, was vor allem bei später Ankunft und für Familien hilft."
+  },
+  {
+   "q": "Kann ich von Rhodos einen Tagesausflug nach Symi machen?",
+   "a": "Ja. In der Saison legen fast jeden Morgen Boote im Mandraki-Hafen von Rhodos-Stadt ab, die Fahrt dauert etwa eine Stunde pro Strecke. Viele Tagesausflüge halten auch am Kloster Panormitis auf der anderen Seite der Insel."
+  },
+  {
+   "q": "Welche Seite von Rhodos ist windig?",
+   "a": "Die Westküste (Ixia, Ialyssos und Prasonisi im Süden) bekommt den sommerlichen Meltemi ab, ideal zum Windsurfen. Die Ostküste (von Faliraki bis Lindos) ist meist geschützt und das Wasser ruhiger."
+  },
+  {
+   "q": "Ist Rhodos gut für Familien?",
+   "a": "Sehr. Tsambika, Kolymbia und Faliraki haben Sandstrände mit flachem Einstieg, in Faliraki gibt es einen Wasserpark, und die Mauern und der Burggraben der Altstadt fühlen sich für Kinder wie ein Ritterabenteuer an."
+  }
+ ],
+ "credits_intro": "Fotos über Wikimedia Commons:",
+ "credits_end": "Fotos für das Web verkleinert.",
+ "credit_by": "{title} von {author} ({license})",
+ "fly_any": "Jederzeit (günstigste Daten)",
+ "fly_go": "Flüge ab {city} suchen",
+ "fly_go_month": "Flüge ab {city} im {month} suchen",
+ "fly_guess": "Wir haben {city} anhand deiner Einstellungen gewählt. Ändere es oben, wenn du von woanders fliegst.",
+ "fly_note": "Die Preise werden auf der nächsten Seite in deiner Währung angezeigt. Direktflüge gibt es hauptsächlich von April bis Oktober.",
+ "fly_also": "Auch ab:",
+ "credit_titles": {
+  "lindos": "Lindos vom Meer aus",
+  "acropolis": "Akropolis von Lindos",
+  "symi": "Symi",
+  "knights": "Ritterstraße",
+  "aqbay": "Anthony Quinn Bay",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Mandraki-Hafen bei Nacht",
+  "tsambika": "Tsambika",
+  "kallithea": "Thermen von Kallithea",
+  "petaloudes": "Tal der Schmetterlinge"
+ },
+ "tour_alts": [
+  "Klares, türkisfarbenes Wasser in einer Felsbucht",
+  "Pastellfarbene klassizistische Häuser am Hang über dem Hafen von Symi",
+  "Die gepflasterte Ritterstraße in der Altstadt von Rhodos",
+  "Das nachts beleuchtete Fort Agios Nikolaos an der Einfahrt zum Mandraki-Hafen",
+  "Antike Säulen der Akropolis von Lindos über dem Meer",
+  "Die Sandbank von Prasonisi zwischen zwei Meeren",
+  "Schmetterlinge an einem Baumstamm im Tal der Schmetterlinge",
+  "Die restaurierte Rotunde der Thermen von Kallithea am Meer",
+  ""
+ ]
+}

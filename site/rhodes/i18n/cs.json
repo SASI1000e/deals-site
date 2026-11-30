@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Kdy jet",
+  "s002": "Lety",
+  "s003": "Co podniknout",
+  "s004": "Průvodce ostrovem",
+  "s005": "Itineráře",
+  "s006": "Kde se ubytovat",
+  "s007": "Časté dotazy",
+  "s008": "Rhodos naplánovaný lidmi, kteří ho milují",
+  "s009": "Kdy jet, co stojí za rezervaci, kde se ubytovat a jak poznat celý ostrov. Sestaveno z otázek, které každý den padají ve skupině Rhodes Travellers.",
+  "s010": "Najít zážitky",
+  "s011": "Přečíst průvodce",
+  "s012": "Lindos z moře.",
+  "s013": "Kdy pojedete?",
+  "s014": "Plážová sezóna",
+  "s015": "Mimo hlavní sezónu",
+  "s016": "Klidná sezóna",
+  "s017": "Vyberte měsíc a uvidíte počasí, teplotu moře a které výlety jezdí.",
+  "s018": "Denní maximum",
+  "s019": "Moře",
+  "s020": "Deštivé dny",
+  "s021": "Lety na Rhodos",
+  "s022": "Vyberte letiště a termín a my najednou prohledáme stovky leteckých společností, včetně nízkonákladových a chytrých přestupních spojení.",
+  "s023": "Odlet z",
+  "s024": "Kdy",
+  "s025": "Jak dlouho",
+  "s026": "3 až 5 nocí",
+  "s027": "7 až 10 nocí",
+  "s028": "11 až 14 nocí",
+  "s029": "Hledat lety",
+  "s030": "Co podniknout",
+  "s031": "Výlety, které si naši členové rezervují znovu a znovu. Většinu lze zdarma zrušit až 24 hodin předem.",
+  "s032": "Vše",
+  "s033": "Na vodě",
+  "s034": "Historie",
+  "s035": "Příroda a dobrodružství",
+  "s036": "Celodenní výlety",
+  "s037": "Všechny výlety na Rhodu",
+  "s038": "Průvodce ostrovem",
+  "s039": "Rhodos je dlouhý asi 80 km a každé pobřeží má jiný charakter. Klepněte na místo na mapě a uvidíte, co tam najdete.",
+  "s040": "Vše",
+  "s041": "Pláže",
+  "s042": "Památky",
+  "s043": "Ubytování",
+  "s044": "Výlety lodí",
+  "s046": "Celý ostrov",
+  "s047": "Klepněte na špendlík. Posouvejte tažením.",
+  "s048": "Město Rhodos a sever",
+  "s049": "Staré Město obehnané hradbami je zapsáno na seznamu světového dědictví UNESCO a patří k nejzachovalejším středověkým městům v Evropě: Rytířská ulice, Palác velmistrů a uličky, které jsou po setmění kouzelné. Výletní lodě na Symi a na východní pobřeží vyplouvají z přístavu Mandraki hned za hradbami.",
+  "s050": "Město Rhodos",
+  "s051": "Ixia a Ialyssos",
+  "s052": "Prameny Kallithea",
+  "s053": "Východní pobřeží",
+  "s054": "Chráněné před letním větrem, takže moře bývá klidné. Faliraki je rušné letovisko, Zátoka Anthonyho Quinna a Ladiko jsou malé zátočiny s průzračnou vodou na šnorchlování a Kolymbia a Tsambika jsou klidnější, s dlouhými písečnými plážemi.",
+  "s055": "Faliraki",
+  "s056": "Zátoka Anthonyho Quinna",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos a jihovýchod",
+  "s060": "Bílá vesnice pod akropolí na vrcholu útesu a pod ní Zátoka sv. Pavla. V létě kolem poledne je tu velmi rušno: přijeďte brzy ráno, nebo tu přespěte a večer si ji užijte sami. Sousední Pefkos je menší a poklidnější.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "Divoký jih",
+  "s064": "Mnohem méně lidí, prázdné pláže a malé vesnice. U Prasonisi spojuje ostrov s ostrůvkem písečná kosa, na jedné straně Egejské moře, na druhé Středozemní. Je to jedno z nejlepších míst na kitesurfing v Evropě.",
+  "s065": "Prasonisi",
+  "s066": "Západní pobřeží a zelené vnitrozemí",
+  "s067": "V červenci a srpnu tu fouká vítr meltemi, díky kterému je Ixia základnou windsurfařů. Ve vnitrozemí najdete borovicové lesy, Údolí motýlů, antický Kamiros a hrad Monolithos na skále, jedno z nejlepších míst na ostrově pro západ slunce.",
+  "s068": "Údolí motýlů",
+  "s069": "Antický Kamiros",
+  "s070": "Monolithos",
+  "s071": "Praktické tipy",
+  "s072": "Cesta z letiště",
+  "s073": "Letiště Diagoras (RHO) je asi 20 až 25 minut od města Rhodos a asi hodinu od Lindosu. Taxíky čekají ve frontě před letištěm, ale v hlavní sezóně vám předem rezervovaný transfer ušetří čekání.",
+  "s074": "Jak se pohybovat",
+  "s075": "Autobusy KTEL jezdí po východním pobřeží do Lindosu, autobusy RODA obsluhují město Rhodos a západní pobřeží. Chcete-li vidět jih a vnitrozemí, budete potřebovat vlastní dopravu.",
+  "s076": "Peníze",
+  "s077": "V Řecku se platí eurem. Karty se běžně přijímají, ale mějte u sebe i hotovost na malé taverny, lehátka na pláži a vesnické stánky.",
+  "s078": "Zásuvky a elektřina",
+  "s079": "Zásuvky typu C a F (evropské dvoukolíkové), 230 V. Návštěvníci z Británie a USA potřebují adaptér.",
+  "s080": "Slunce a vítr",
+  "s081": "V červenci a srpnu teploty běžně přesahují 32 °C. Procházky si naplánujte na ráno a ve větrných dnech volte východní pobřeží, protože na západní vane meltemi.",
+  "s082": "Spropitné",
+  "s083": "Není povinné, ale potěší. Běžné je zaokrouhlit nahoru nebo za dobrou obsluhu u večeře nechat zhruba 5 až 10 %.",
+  "s084": "Pláže podle nálady",
+  "s085": "Na šnorchlování",
+  "s086": "Zátoka Anthonyho Quinna",
+  "s087": "Malá skalnatá zátočina s velmi průzračnou vodou, kousek na jih od Faliraki. Přijďte brzy, lehátka rychle mizí.",
+  "s088": "Pro rodiny",
+  "s089": "Tsambika",
+  "s090": "Dlouhá pláž s jemným pískem a pozvolným vstupem do vody. Kvůli výhledu vystoupejte ke klášteru na kopci.",
+  "s091": "Vítr a divoké výhledy",
+  "s092": "Prasonisi",
+  "s093": "Jižní cíp ostrova: na jedné straně klidná voda pro začátečníky, na druhé vlny. Dlouhá cesta autem, ale stojí za to.",
+  "s094": "Co ochutnat",
+  "s095": "Kromě gyrosu a řeckého salátu hledejte v jídelních lístcích tohle.",
+  "s096": "Pitaroudia",
+  "s097": "Křupavé placičky z cizrny a rajčat, rhodská specialita.",
+  "s098": "Melekouni",
+  "s099": "Sezamová tyčinka s medem, tradičně připravovaná na svatby.",
+  "s100": "Čerstvé ryby na kila",
+  "s101": "V přístavních tavernách se platí podle váhy. Než vám rybu připraví, požádejte, ať vám ji ukážou.",
+  "s102": "Souma",
+  "s103": "Místní vinná pálenka. Silná, obvykle se nabízí po večeři.",
+  "s104": "Víno z Embonasu",
+  "s105": "Vinařské vesnice ostrova leží na svazích hory Attavyros.",
+  "s106": "Loukoumades",
+  "s107": "Malé koblížky namočené v medu, klasický dezert.",
+  "s108": "Itineráře",
+  "s109": "Plán den po dni, který můžete dodržet nebo libovolně kombinovat. Delší cesty navazují na kratší.",
+  "s110": "3 dny",
+  "s111": "5 dní",
+  "s112": "7 dní",
+  "s113": "Kde se ubytovat",
+  "s114": "Nejdřív si vyberte oblast, pak hotel. Zadejte termín a uvidíte aktuální ceny.",
+  "s115": "Příjezd",
+  "s116": "Odjezd",
+  "s117": "Nepovinné",
+  "s118": "Přistaňte a vyrazte",
+  "s119": "Dvě věci, které se vyplatí vyřešit před odletem.",
+  "s120": "Otázky, které dostáváme každý den",
+  "s121": "Komunita více než 127 000 lidí, kteří milují Rhodos. Zapojte se do diskuze, ptejte se a sdílejte své fotky ve skupině.",
+  "s122": "Přidejte se ke skupině na Facebooku",
+  "s123": "Některé odkazy na této stránce jsou affiliate odkazy. Pokud přes ně něco zarezervujete, můžeme získat malou provizi, a to bez navýšení ceny pro vás. Pomáhá nám to udržet skupinu v chodu. Ceny, dostupnost a storno podmínky určuje každý poskytovatel. Údaje o počasí jsou typické průměry, nikoli předpovědi.",
+  "s124": "Najít zážitky",
+  "a01": "Akropole v Lindosu na útesu nad bílou vesnicí, z lodi na sytě modrém moři",
+  "a02": "Tyrkysová voda ve skalnaté Zátoce Anthonyho Quinna",
+  "a03": "Letecký pohled na dlouhou písečnou pláž Tsambika pod kopcem s klášterem",
+  "a04": "Písečná kosa u Prasonisi spojující Rhodos s malým ostrůvkem, s kitesurfaři",
+  "a05": "Logo Rhodes Travellers",
+  "r01": "Sekce",
+  "r02": "Vyberte měsíc cesty",
+  "r03": "Délka pobytu",
+  "r04": "Filtrovat zážitky",
+  "r05": "Zobrazit na mapě",
+  "r06": "Mapa Rhodu, Symi a tureckého pobřeží. Vyberte místo a uvidíte, co tam najdete.",
+  "r07": "Přiblížit",
+  "r08": "Oddálit",
+  "r09": "Délka pobytu"
+ },
+ "meta_title": "Plánovač cesty na Rhodos",
+ "meta_desc": "Praktický cestovní průvodce po Rhodu: kdy jet, co dělat, kde se ubytovat, jak se pohybovat, itineráře den po dni a výlety lodí, které stojí za rezervaci.",
+ "lang_label": "Jazyk",
+ "climate": [
+  {
+   "title": "Klidně a zeleně",
+   "text": "Mnoho plážových hotelů a výletních lodí je zavřených. Dobrá doba na Staré Město, muzea a procházky bez horka, ale ne na koupání."
+  },
+  {
+   "title": "Klidně a zeleně",
+   "text": "Ostrov je nejklidnější. Počítejte s občasným deštěm, otevřenými kavárnami ve městě Rhodos a jen velmi málo výlety."
+  },
+  {
+   "title": "Přichází jaro",
+   "text": "Divoké květiny a příjemné počasí na procházky. Většina letovisek se znovu otevírá koncem měsíce a Velikonoce jsou tu velkou, krásnou oslavou."
+  },
+  {
+   "title": "Teplé dny, chladné moře",
+   "text": "Skvělé na poznávání a turistiku. Během měsíce se rozjíždějí výlety lodí, moře je ale na koupání ještě pořádně osvěžující."
+  },
+  {
+   "title": "Jeden z nejlepších měsíců",
+   "text": "Teplo, slunce a ještě bez davů. Jezdí všechny výlety, moře se prohřívá a ceny jsou pod letní úrovní."
+  },
+  {
+   "title": "Začíná léto",
+   "text": "Každý den plážové počasí, dlouhé večery a začíná sezóna v Údolí motýlů. Oblíbené výlety lodí si rezervujte pár dní předem."
+  },
+  {
+   "title": "Horko a ruch",
+   "text": "Vrchol veder i davů. Vítr meltemi ochlazuje západní pobřeží, východní zůstává klidné na koupání. Rezervujte včas."
+  },
+  {
+   "title": "Hlavní sezóna",
+   "text": "Nejteplejší a nejrušnější měsíc s nejteplejším mořem. Lindos a Staré Město navštivte brzy ráno a vše si rezervujte předem."
+  },
+  {
+   "title": "Tip znalců",
+   "text": "Moře je nejteplejší, davy řídnou a světlo je zlaté. Mnoho členů říká, že je to nejlepší měsíc k návštěvě."
+  },
+  {
+   "title": "Léto na bis",
+   "text": "Stále dost teplo na koupání a pláže jsou klidnější. Výlety jezdí do konce měsíce, pak se mnoho letovisek začíná zavírat."
+  },
+  {
+   "title": "Konec sezóny",
+   "text": "Většina plážových hotelů a výletů lodí už skončila. Město Rhodos je otevřené celý rok a je příjemné na krátký městský výlet."
+  },
+  {
+   "title": "Zima ve Starém Městě",
+   "text": "Klidně, slavnostně a místně. Dobré na krátký výlet do města; počítejte s deštěm a omezenými jízdními řády trajektů."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Výlet lodí do Lindosu a zátok východního pobřeží",
+   "d": "Celý den podél pobřeží z přístavu Mandraki, se zastávkami na koupání v průzračných zátokách a volnem v Lindosu.",
+   "time": "Celý den"
+  },
+  {
+   "t": "Výlet na Symi",
+   "d": "Ostrov s pastelovým přístavem hodinu cesty lodí. Mnoho výletů se zastavuje i u kláštera Panormitis.",
+   "time": "Celý den"
+  },
+  {
+   "t": "Procházka Starým Městem",
+   "d": "Rytířská ulice, Palác velmistrů a příběhy ukryté za hradbami.",
+   "time": "2 až 3 hodiny"
+  },
+  {
+   "t": "Plavba při západu slunce",
+   "d": "Večerní plavba podél pobřeží se zastávkou na koupání, drinkem a sluncem zapadajícím nad mořem.",
+   "time": "3 hodiny"
+  },
+  {
+   "t": "Lindos a akropole",
+   "d": "Prohlídky s průvodcem k Athénině chrámu na vrcholu útesu, často se zastávkou v Tsambice nebo Zátoce Anthonyho Quinna.",
+   "time": "Půl dne nebo celý den"
+  },
+  {
+   "t": "Jeep safari na jih",
+   "d": "Terénem přes horské vesnice a lesní cesty až k divokým plážím na jihu.",
+   "time": "Celý den"
+  },
+  {
+   "t": "Údolí motýlů",
+   "d": "Stinná lesní stezka podél potoka. V létě na stromech odpočívají tisíce přástevníků kostivalových.",
+   "time": "Půl dne"
+  },
+  {
+   "t": "Šnorchlování a potápění",
+   "d": "Zkušební ponory pro začátečníky a šnorchlování s průvodcem v průzračné vodě kolem Kallithey.",
+   "time": "Půl dne"
+  },
+  {
+   "t": "Výlet do Marmarisu v Turecku",
+   "d": "Rychlým trajektem na bazar a nábřeží. Vezměte si pas a ověřte si podmínky vstupu pro své občanství.",
+   "time": "Celý den"
+  }
+ ],
+ "season_runs": "Termín: {from}–{to}",
+ "season_all": "Celý rok",
+ "season_off": "{month}: obvykle se nekoná",
+ "see_tours_prices": "Výlety a ceny",
+ "map_aegean": "Egejské moře",
+ "map_med": "Středozemní moře",
+ "map_turkey": "Turecko",
+ "map_peak": "Attavyros 1 216 m",
+ "cat_stay": "Ubytování",
+ "cat_beach": "Pláž",
+ "cat_sight": "Památka",
+ "cat_trip": "Výlet lodí",
+ "cat_arrive": "Letiště",
+ "places": {
+  "town": {
+   "n": "Město Rhodos",
+   "d": "Středověké Staré Město obehnané hradbami, přístav Mandraki, restaurace a noční život. Odtud vyplouvají výletní lodě do Lindosu a na Symi."
+  },
+  "airport": {
+   "n": "Letiště Rhodos (RHO)",
+   "d": "Letiště Diagoras na severozápadním pobřeží. Zarezervujte si vyzvednutí předem a řidič na vás bude čekat v příletové hale se jménem."
+  },
+  "ixia": {
+   "n": "Ixia a Ialyssos",
+   "d": "Velká letoviska mezi letištěm a městem. Díky letnímu větru je to základna windsurfařů."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Klášter na kopci s pávy, dlouhá cesta lemovaná kříži a široké výhledy na západní pobřeží."
+  },
+  "kallithea": {
+   "n": "Prameny Kallithea",
+   "d": "Zrekonstruované lázně z 20. let 20. století u moře se skalnatými zátokami na koupání a šnorchlování."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Dlouhá písečná pláž, aquapark a rušné bary. Živo a zábavně."
+  },
+  "aq": {
+   "n": "Zátoka Anthonyho Quinna",
+   "d": "Malá zátoka proslulá průzračnou vodou, pojmenovaná po herci, který nedaleko natáčel Navaronská děla."
+  },
+  "petaloudes": {
+   "n": "Údolí motýlů",
+   "d": "Stinná lesní stezka s potůčky. V létě na stromech odpočívají tisíce přástevníků kostivalových."
+  },
+  "kamiros": {
+   "n": "Antický Kamiros",
+   "d": "Ruiny helénistického města na svahu obráceném k moři."
+  },
+  "sevensprings": {
+   "n": "Sedm pramenů",
+   "d": "Zelené stinné údolí, kde můžete projít úzkým vodním tunelem až k jezírku."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "Klidný úsek pobřeží s rodinnými hotely a klidnou vodou."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Dlouhá písečná pláž pod klášterem na kopci. Mělká a vhodná pro děti."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "Bílá vesnice pod akropolí na vrcholu útesu, pod ní Zátoka sv. Pavla. Kouzelná brzy ráno a navečer."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Malé a pohodové místo s tavernami na pláži, deset minut od Lindosu."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "Hrad na vrcholu obrovské skály a jeden z nejkrásnějších západů slunce na ostrově."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Místo, kde se setkávají dvě moře. Kitesurfing, windsurfing a divoké výhledy na jižním cípu."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "Ostrov s pastelovým přístavem, asi hodinu lodí z Mandraki. Nejoblíbenější celodenní výlet z Rhodu.",
+   "cta": "Rezervovat výlet na Symi"
+  },
+  "marmaris": {
+   "n": "Marmaris, Turecko",
+   "d": "Rychlým trajektem do Turecka na bazar a nábřeží. Vezměte si pas a ověřte si podmínky vstupu pro své občanství.",
+   "cta": "Výlety do Marmarisu"
+  }
+ },
+ "drive": "Asi {min} min jízdy z letiště",
+ "btn_pickup": "Rezervovat vyzvednutí na letišti",
+ "btn_compare_transfers": "Porovnat transfery",
+ "btn_tours_here": "Výlety v okolí",
+ "btn_hotels_here": "Hotely v okolí",
+ "day_n": "Den {n}",
+ "days": [
+  {
+   "t": "Staré Město a Mandraki",
+   "d": "Dopoledne projděte Rytířskou ulici a Palác velmistrů, pak hradby a zahradu v hradním příkopu. Večeře uvnitř hradeb.",
+   "cta": "Najít prohlídku Starého Města"
+  },
+  {
+   "t": "Lindos z moře",
+   "d": "Vydejte se výletní lodí po východním pobřeží se zastávkami na koupání, pak vystoupejte na akropoli a shlédněte na Zátoku sv. Pavla.",
+   "cta": "Výlety lodí do Lindosu"
+  },
+  {
+   "t": "Symi",
+   "d": "Celý den na nejhezčím ostrově v okolí: přístav, schody nahoru do Choria a dlouhý oběd s mořskými plody.",
+   "cta": "Výlety na Symi"
+  },
+  {
+   "t": "Pláže východního pobřeží",
+   "d": "Ráno Prameny Kallithea, pak Zátoka Anthonyho Quinna na šnorchlování a odpoledne Tsambika.",
+   "cta": "Šnorchlovací výlety"
+  },
+  {
+   "t": "Zelené vnitrozemí",
+   "d": "Údolí motýlů, pak klášter Filerimos kvůli výhledu a zpět do města na západ slunce.",
+   "cta": "Výlety do Údolí motýlů"
+  },
+  {
+   "t": "Divoký jih",
+   "d": "Jeďte autem nebo se přidejte k jeep safari do Prasonisi, pak po západním pobřeží nahoru k hradu Monolithos na západ slunce.",
+   "cta": "Jeep safari"
+  },
+  {
+   "t": "Pohodový poslední den",
+   "d": "Ráno pláž, poslední koupání a na závěr cesty plavba při západu slunce z Mandraki.",
+   "cta": "Plavby při západu slunce"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Město Rhodos",
+   "d": "Atmosféra Starého Města, restaurace, noční život a trajekty na ostrovy.",
+   "fit": "Ideální pro: první návštěvu, páry, cesty bez auta"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Rušné letovisko u dlouhé písečné pláže s aquaparkem a bary.",
+   "fit": "Ideální pro: partu přátel, rodiny s teenagery"
+  },
+  {
+   "n": "Lindos",
+   "d": "Bílá vesnička pod akropolí. Přes den rušná, večer kouzelná.",
+   "fit": "Ideální pro: páry, romantické cesty"
+  },
+  {
+   "n": "Ixia a Ialyssos",
+   "d": "Západní pobřeží, blízko letiště i města. Velká letoviska a windsurfing.",
+   "fit": "Ideální pro: krátké pobyty, windsurfaře"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "Klidnější úsek východního pobřeží s rodinnými hotely a klidnou vodou.",
+   "fit": "Ideální pro: rodiny, all inclusive"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Malé a pohodové místo nedaleko Lindosu, s tavernami na pláži.",
+   "fit": "Ideální pro: odpočinkovou dovolenou u moře"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Skalnaté zátoky a skvělé šnorchlování, kousek od města.",
+   "fit": "Ideální pro: plavce, klidný pobyt blízko města"
+  }
+ ],
+ "see_hotels": "Zobrazit hotely",
+ "dates_ok_one": "1 noc. Odkazy na hotely teď ukazují ceny pro váš termín.",
+ "dates_ok_many": "Počet nocí: {n}. Odkazy na hotely teď ukazují ceny pro váš termín.",
+ "dates_bad": "Datum odjezdu musí být po datu příjezdu.",
+ "dates_optional": "Nepovinné",
+ "services": [
+  {
+   "kind": "Transfer z letiště",
+   "name": "Welcome Pickups",
+   "d": "Pevná cena a anglicky mluvící řidič, který na vás čeká v příletové hale se jménem. Oblíbené po celém Řecku.",
+   "go": "Rezervovat vyzvednutí"
+  },
+  {
+   "kind": "Transfer z letiště",
+   "name": "Kiwitaxi",
+   "d": "Soukromé transfery z letiště do jakéhokoli hotelu na ostrově, od malých aut po minibusy pro skupiny.",
+   "go": "Porovnat transfery"
+  },
+  {
+   "kind": "Mobilní data",
+   "name": "Airalo eSIM pro Řecko",
+   "d": "Nainstalujte si ji před odletem a budete online hned po přistání, bez poplatků za roaming. Funguje na většině novějších telefonů.",
+   "go": "Tarify pro Řecko"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kdy je nejlepší jet na Rhodos?",
+   "a": "Květen, červen, září a začátek října nabízejí teplé počasí a moře vhodné ke koupání bez největších davů. Září je oblíbeným měsícem mnoha členů: moře je nejteplejší a pláže klidnější. Červenec a srpen jsou nejteplejší a nejrušnější."
+  },
+  {
+   "q": "Kolik dní na Rhodu potřebuji?",
+   "a": "Za tři dny stihnete Staré Město, Lindos a výlet na Symi. Pět dní přidá pláže východního pobřeží a zelené vnitrozemí. Za týden uvidíte i divoký jih a ještě vám zbude čas na odpočinek."
+  },
+  {
+   "q": "Vyplatí se bydlet v Lindosu?",
+   "a": "Ano, pokud chcete atmosféru: jakmile jednodenní turisté odjedou, je vesnice večer nádherná. Je tu kopcovitý terén se spoustou schodů a na pláž se dostanete přes Zátoku sv. Pavla nebo k hlavní pláži. Pro rodiny, které chtějí velký bazén a rovnou cestu k písku, je jednodušší Kolymbia nebo Faliraki."
+  },
+  {
+   "q": "Jak se dostanu z letiště na Rhodu do hotelu?",
+   "a": "Před příletovou halou čekají taxíky a do města Rhodos jezdí veřejný autobus. V hlavní sezóně znamená předem rezervovaný transfer žádnou frontu a pevnou cenu, což nejvíc pomůže při pozdních příletech a rodinám."
+  },
+  {
+   "q": "Dá se z Rhodu udělat jednodenní výlet na Symi?",
+   "a": "Ano. V sezóně vyplouvají lodě z přístavu Mandraki ve městě Rhodos většinu rán a cesta trvá asi hodinu každým směrem. Mnoho výletů se zastavuje i u kláštera Panormitis na druhé straně ostrova."
+  },
+  {
+   "q": "Která strana Rhodu je větrná?",
+   "a": "Západní pobřeží (Ixia, Ialyssos a na jihu Prasonisi) je vystavené letnímu větru meltemi, což je skvělé pro windsurfing. Východní pobřeží (od Faliraki po Lindos) bývá chráněné a voda je klidnější."
+  },
+  {
+   "q": "Je Rhodos vhodný pro rodiny?",
+   "a": "Velmi. Tsambika, Kolymbia a Faliraki mají písečné pláže s pozvolným vstupem, ve Faliraki je aquapark a hradby a příkop Starého Města působí na děti jako hradní dobrodružství."
+  }
+ ],
+ "credits_intro": "Fotografie z Wikimedia Commons:",
+ "credits_end": "Fotografie zmenšené pro web.",
+ "credit_by": "{title}, autor: {author} ({license})",
+ "fly_any": "Kdykoli (nejlevnější termíny)",
+ "fly_go": "Hledat lety – odlet: {city}",
+ "fly_go_month": "Hledat lety – odlet: {city}, {month}",
+ "fly_guess": "Podle vašeho nastavení jsme vybrali: {city}. Pokud letíte odjinud, změňte to výše.",
+ "fly_note": "Ceny se na další stránce zobrazí ve vaší měně. Přímé lety létají hlavně od dubna do října.",
+ "fly_also": "Také z:",
+ "credit_titles": {
+  "lindos": "Lindos z moře",
+  "acropolis": "Akropole v Lindosu",
+  "symi": "Symi",
+  "knights": "Rytířská ulice",
+  "aqbay": "Zátoka Anthonyho Quinna",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Přístav Mandraki v noci",
+  "tsambika": "Tsambika",
+  "kallithea": "Prameny Kallithea",
+  "petaloudes": "Údolí motýlů"
+ },
+ "tour_alts": [
+  "Průzračná tyrkysová voda ve skalnaté zátoce",
+  "Pastelové neoklasicistní domy na svahu nad přístavem na Symi",
+  "Kamenná Rytířská ulice ve Starém Městě na Rhodu",
+  "Noční osvětlená pevnost sv. Mikuláše u vjezdu do přístavu Mandraki",
+  "Antické sloupy akropole v Lindosu nad mořem",
+  "Písečná kosa Prasonisi mezi dvěma moři",
+  "Motýli odpočívající na kmeni stromu v Údolí motýlů",
+  "Zrekonstruovaná rotunda Pramenů Kallithea u moře",
+  ""
+ ]
+}

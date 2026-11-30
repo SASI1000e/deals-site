@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Mikor menj",
+  "s002": "Repülőjegyek",
+  "s003": "Programok",
+  "s004": "Szigetkalauz",
+  "s005": "Útitervek",
+  "s006": "Szállás",
+  "s007": "GYIK",
+  "s008": "Rodosz, olyanok tervezésében, akik szerelmesek bele",
+  "s009": "Mikor érdemes menni, mit érdemes előre lefoglalni, hol aludj, és hogyan járd be az egész szigetet. A Rhodes Travellers csoportban nap mint nap felmerülő kérdések alapján.",
+  "s010": "Programok keresése",
+  "s011": "Irány a szigetkalauz",
+  "s012": "Lindosz a tenger felől.",
+  "s013": "Mikor utazol?",
+  "s014": "Strandszezon",
+  "s015": "Elő- és utószezon",
+  "s016": "Csendes időszak",
+  "s017": "Válassz egy hónapot, és megmutatjuk az időjárást, a víz hőmérsékletét és azt, hogy mely kirándulások indulnak.",
+  "s018": "Nappali csúcs",
+  "s019": "Tenger",
+  "s020": "Esős napok",
+  "s021": "Repülőjegyek Rodoszra",
+  "s022": "Add meg a repülőteret és a dátumokat, mi pedig egyszerre több száz légitársaság között keresünk, a fapadosokat és az ügyes átszállásokat is beleértve.",
+  "s023": "Indulás innen",
+  "s024": "Mikor",
+  "s025": "Időtartam",
+  "s026": "3–5 éjszaka",
+  "s027": "7–10 éjszaka",
+  "s028": "11–14 éjszaka",
+  "s029": "Járatok keresése",
+  "s030": "Programok",
+  "s031": "Azok a túrák, amelyeket tagjaink újra és újra lefoglalnak. A legtöbb az indulás előtt 24 óráig ingyen lemondható.",
+  "s032": "Mind",
+  "s033": "Vízen",
+  "s034": "Történelem",
+  "s035": "Természet és kaland",
+  "s036": "Egynapos kirándulások",
+  "s037": "Az összes rodoszi túra",
+  "s038": "Szigetkalauz",
+  "s039": "Rodosz nagyjából 80 km hosszú, és minden partszakasznak megvan a maga hangulata. Koppints egy helyre a térképen, és megnézheted, mi vár ott.",
+  "s040": "Minden",
+  "s041": "Strandok",
+  "s042": "Látnivalók",
+  "s043": "Szálláshelyek",
+  "s044": "Hajókirándulások",
+  "s046": "Az egész sziget",
+  "s047": "Koppints egy jelölőre. Húzással mozgathatod.",
+  "s048": "Rodosz város és az északi rész",
+  "s049": "A fallal körülvett óváros az UNESCO világörökség része, és Európa egyik legépebben megmaradt középkori városa: a Lovagok utcája, a Nagymesteri palota, és sikátorok, amelyek sötétedés után a legszebbek. A Szimire és a keleti partra tartó napi hajók a falakon kívül, a Mandraki kikötőből indulnak.",
+  "s050": "Rodosz város",
+  "s051": "Ixia és Ialyssos",
+  "s052": "Kallithea-forrás",
+  "s053": "A keleti part",
+  "s054": "Ide nem ér el a nyári szél, így a tenger többnyire nyugodt. Faliraki a pezsgő üdülőhely; az Anthony Quinn-öböl és Ladiko kis öblök, kristálytiszta vízzel, ideálisak sznorkelezéshez; Kolimbia és Tsambika csendesebb, hosszú homokos strandokkal.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinn-öböl",
+  "s057": "Kolimbia",
+  "s058": "Tsambika",
+  "s059": "Lindosz és a délkeleti part",
+  "s060": "Fehér falu egy sziklatetőn álló akropolisz alatt, lent a Szent Pál-öböllel. Nyáron délben nagyon zsúfolt: menj korán reggel, vagy maradj ott éjszakára, és este a tiéd az egész. A szomszédos Pefkosz kisebb és nyugodtabb.",
+  "s061": "Lindosz",
+  "s062": "Pefkosz",
+  "s063": "A vad dél",
+  "s064": "Sokkal kevesebb ember, üres strandok és kis falvak. Prasonisinél egy homokpad köti össze a szigetet egy apró szigettel: az egyik oldalon az Égei-, a másikon a Földközi-tenger. Európa egyik legjobb kiteszörfös helye.",
+  "s065": "Prasonisi",
+  "s066": "A nyugati part és a zöld belső vidék",
+  "s067": "Júliusban és augusztusban itt fúj a meltemi szél, ezért Ixia a szörfösök bázisa. A belső részen fenyőerdők, a Pillangók völgye, az ókori Kamirosz és a sziklán álló monolithoszi vár vár rád, amely a sziget egyik legszebb naplementés helye.",
+  "s068": "Pillangók völgye",
+  "s069": "Az ókori Kamirosz",
+  "s070": "Monolithosz",
+  "s071": "Hasznos tippek",
+  "s072": "Eljutás a repülőtérről",
+  "s073": "A Diagorasz repülőtér (RHO) kb. 20–25 percre van Rodosz várostól és nagyjából egy órára Lindosztól. A taxik kint sorakoznak, de főszezonban egy előre lefoglalt transzferrel megúszod a várakozást.",
+  "s074": "Közlekedés",
+  "s075": "A KTEL buszai a keleti parton járnak Lindoszig; a RODA buszai Rodosz várost és a nyugati partot fedik le. A déli részhez és a belső vidékhez érdemes autót bérelni.",
+  "s076": "Pénz",
+  "s077": "Görögországban euróval fizetnek. A kártyát sok helyen elfogadják, de legyen nálad készpénz is a kis tavernákhoz, a strandi napozóágyakhoz és a falusi bódékhoz.",
+  "s078": "Konnektorok és áram",
+  "s079": "C és F típusú (kéttüskés, európai) aljzatok, 230 V. Az Egyesült Királyságból és az USA-ból érkezőknek adapter kell.",
+  "s080": "Nap és szél",
+  "s081": "Júliusban és augusztusban gyakran 32°C fölé megy a hőmérséklet. A sétákat tervezd reggelre, szeles napokon pedig válaszd a keleti partot, mert a nyugatit éri a meltemi.",
+  "s082": "Borravaló",
+  "s083": "Nem kötelező, de jólesik. Felfelé kerekíteni, vagy jó kiszolgálásért vacsoránál kb. 5–10%-ot adni teljesen szokásos.",
+  "s084": "Strandok hangulat szerint",
+  "s085": "Sznorkelezéshez",
+  "s086": "Anthony Quinn-öböl",
+  "s087": "Kicsi, sziklás öböl nagyon tiszta vízzel, Falirakitól kicsit délre. Érj oda korán, mert a napozóágyak hamar elfogynak.",
+  "s088": "Családoknak",
+  "s089": "Tsambika",
+  "s090": "Hosszú, homokos strand, fokozatosan mélyülő vízzel és puha homokkal. A kilátásért mássz fel a domb tetején álló kolostorhoz.",
+  "s091": "Szélhez és vad tájakhoz",
+  "s092": "Prasonisi",
+  "s093": "A sziget déli csücske: az egyik oldalon sima víz a kezdőknek, a másikon hullámok. Hosszú az út, de megéri.",
+  "s094": "Mit egyél",
+  "s095": "A gíroszon és a görög salátán túl ezeket is keresd az étlapon.",
+  "s096": "Pitaroudia",
+  "s097": "Ropogós csicseriborsós-paradicsomos fasírtkák, igazi rodoszi különlegesség.",
+  "s098": "Melekouni",
+  "s099": "Szezámos-mézes szelet, amelyet hagyományosan esküvőkre készítenek.",
+  "s100": "Friss hal kilóra",
+  "s101": "A kikötői tavernákban súly szerint árazzák. Kérd, hogy mutassák meg, mielőtt elkészítik.",
+  "s102": "Souma",
+  "s103": "A helyi szőlőpárlat. Erős, és általában vacsora után kínálják.",
+  "s104": "Bor Embonából",
+  "s105": "A sziget borosfalvai az Attavirosz-hegy lejtőin fekszenek.",
+  "s106": "Loukoumades",
+  "s107": "Apró, mézbe áztatott fánkocskák, a klasszikus desszert.",
+  "s108": "Útitervek",
+  "s109": "Napról napra kidolgozott tervek, amelyeket követhetsz vagy kedved szerint keverhetsz. A hosszabb utak a rövidebbekre épülnek.",
+  "s110": "3 nap",
+  "s111": "5 nap",
+  "s112": "7 nap",
+  "s113": "Szállás",
+  "s114": "Először a környéket válaszd ki, aztán a szállodát. Add meg a dátumokat, és élő árakat látsz.",
+  "s115": "Érkezés",
+  "s116": "Távozás",
+  "s117": "Nem kötelező",
+  "s118": "Landolás után rögtön indulhatsz",
+  "s119": "Két dolog, amit érdemes elintézni indulás előtt.",
+  "s120": "Kérdések, amelyeket minden nap megkapunk",
+  "s121": "Több mint 127 000 Rodosz-rajongó közössége. Csatlakozz a beszélgetéshez, kérdezz, és oszd meg a fotóidat a csoportban.",
+  "s122": "Csatlakozz a csoporthoz a Facebookon",
+  "s123": "Az oldalon található linkek egy része partnerlink. Ha ezeken keresztül foglalsz, kis jutalékot kaphatunk, ez neked semmibe sem kerül. Ezzel segíted a csoport működését. Az árakat, az elérhetőséget és a lemondási feltételeket az egyes szolgáltatók határozzák meg. Az időjárási adatok átlagértékek, nem előrejelzések.",
+  "s124": "Programok keresése",
+  "a01": "Lindosz akropolisza a fehér falu feletti sziklán, mélykék vízen ringó hajóról nézve",
+  "a02": "Türkizkék víz az Anthony Quinn-öböl sziklás öblében",
+  "a03": "Légi felvétel a hosszú, homokos tsambikai strandról és a kolostorral koronázott dombról",
+  "a04": "A Rodoszt egy kis szigettel összekötő prasonisi homokpad kiteszörfösökkel",
+  "a05": "A Rhodes Travellers logója",
+  "r01": "Szakaszok",
+  "r02": "Válaszd ki az utazás hónapját",
+  "r03": "Az út hossza",
+  "r04": "Programok szűrése",
+  "r05": "Megjelenítés a térképen",
+  "r06": "Rodosz, Szimi és a török partvidék térképe. Válassz egy helyet, és megnézheted, mi vár ott.",
+  "r07": "Nagyítás",
+  "r08": "Kicsinyítés",
+  "r09": "Az út hossza"
+ },
+ "meta_title": "Rodoszi útitervező",
+ "meta_desc": "Gyakorlati rodoszi útikalauz: mikor menj, mit csinálj, hol aludj, hogyan közlekedj, napról napra lebontott útitervek és a legjobb hajókirándulások.",
+ "lang_label": "Nyelv",
+ "climate": [
+  {
+   "title": "Csendes és zöld",
+   "text": "Sok strandszálloda és kirándulóhajó zárva tart. Jó időszak az óvároshoz, a múzeumokhoz és a hőség nélküli sétákhoz, fürdéshez viszont nem."
+  },
+  {
+   "title": "Csendes és zöld",
+   "text": "A sziget ilyenkor a legnyugodtabb. Számíts némi esőre; Rodosz városban nyitva vannak a kávézók, de nagyon kevés túra indul."
+  },
+  {
+   "title": "Közeleg a tavasz",
+   "text": "Vadvirágok és kellemes, sétára csábító idő. A legtöbb üdülőhely a hónap végén nyit újra, a húsvét pedig itt nagy és gyönyörű ünnep."
+  },
+  {
+   "title": "Meleg napok, hűvös tenger",
+   "text": "Remek városnézéshez és túrázáshoz. A hónap folyamán elindulnak a hajókirándulások; a víz fürdéshez még elég hűs."
+  },
+  {
+   "title": "Az egyik legjobb hónap",
+   "text": "Meleg, napos, és még nincs tömeg. Minden túra indul, a tenger melegszik, az árak pedig a nyári szint alatt vannak."
+  },
+  {
+   "title": "Kezdődik a nyár",
+   "text": "Minden nap strandidő, hosszú esték, és elkezdődik a Pillangók völgye szezonja. A népszerű hajókirándulásokat foglald le néhány nappal előre."
+  },
+  {
+   "title": "Forró és pezsgő",
+   "text": "Csúcshőség és csúcsforgalom. A meltemi szél lehűti a nyugati partot, a keleti part pedig nyugodt marad a fürdéshez. Foglalj korán."
+  },
+  {
+   "title": "Főszezon",
+   "text": "A legforróbb és legzsúfoltabb hónap, a legmelegebb tengerrel. Lindoszt és az óvárost kora reggel látogasd meg, és mindent foglalj le előre."
+  },
+  {
+   "title": "A beavatottak kedvence",
+   "text": "A tenger ilyenkor a legmelegebb, a tömeg megritkul, a fények aranyszínűek. Sok tagunk szerint ez a legjobb hónap az utazásra."
+  },
+  {
+   "title": "Ráadás a nyárhoz",
+   "text": "Még mindig elég meleg a fürdéshez, és csendesebbek a strandok. A túrák a hónap végéig indulnak, utána sok üdülőhely bezár."
+  },
+  {
+   "title": "A szezon vége",
+   "text": "A legtöbb strandszálloda és hajókirándulás leáll. Rodosz város egész évben nyitva van, és kellemes egy rövid városlátogatáshoz."
+  },
+  {
+   "title": "Tél az óvárosban",
+   "text": "Csendes, ünnepi és igazán helyi hangulat. Jó egy rövid városlátogatáshoz; számolj az esővel és a ritkább kompjáratokkal."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Hajókirándulás Lindoszba és a keleti part öbleibe",
+   "d": "Egész napos út a part mentén a Mandraki kikötőből, fürdőzéssel tiszta vizű öblökben és szabadidővel Lindosz faluban.",
+   "time": "Egész nap"
+  },
+  {
+   "t": "Egynapos kirándulás Szimire",
+   "d": "A pasztellszínű kikötőjéről híres sziget egyórányi hajóútra. Sok út a Panormitisz-kolostornál is megáll.",
+   "time": "Egész nap"
+  },
+  {
+   "t": "Gyalogos túra az óvárosban",
+   "d": "A Lovagok utcája, a Nagymesteri palota és a falak mögötti történetek.",
+   "time": "2–3 óra"
+  },
+  {
+   "t": "Naplementés hajóút",
+   "d": "Esti vitorlázás a part mentén fürdőzéssel, italokkal és a víz fölött lebukó nappal.",
+   "time": "3 óra"
+  },
+  {
+   "t": "Lindosz és az akropolisz",
+   "d": "Vezetett látogatás a sziklatetőn álló Athéné-templomhoz, gyakran tsambikai vagy Anthony Quinn-öbölbeli megállóval.",
+   "time": "Fél vagy egész nap"
+  },
+  {
+   "t": "Dzsipszafari délre",
+   "d": "Terepjáróval hegyi falvakon és erdei utakon át a déli part vad strandjaihoz.",
+   "time": "Egész nap"
+  },
+  {
+   "t": "Pillangók völgye",
+   "d": "Árnyas erdei ösvény egy patak mentén. Nyáron csíkos medvelepkék ezrei pihennek a fákon.",
+   "time": "Fél nap"
+  },
+  {
+   "t": "Sznorkelezés és búvárkodás",
+   "d": "Próbamerülés kezdőknek és vezetett sznorkelezés Kallithea tiszta vizében.",
+   "time": "Fél nap"
+  },
+  {
+   "t": "Egynapos kirándulás Marmarisba (Törökország)",
+   "d": "Gyorskomppal át a bazárhoz és a tengerpartra. Vidd magaddal az útleveled, és nézd meg a beutazási szabályokat az állampolgárságod szerint.",
+   "time": "Egész nap"
+  }
+ ],
+ "season_runs": "Időszak: {from}–{to}",
+ "season_all": "Egész évben",
+ "season_off": "Általában nem indul ebben a hónapban: {month}",
+ "see_tours_prices": "Túrák és árak",
+ "map_aegean": "Égei-tenger",
+ "map_med": "Földközi-tenger",
+ "map_turkey": "Törökország",
+ "map_peak": "Attavirosz-hegy, 1216 m",
+ "cat_stay": "Szálláshely",
+ "cat_beach": "Strand",
+ "cat_sight": "Látnivaló",
+ "cat_trip": "Hajókirándulás",
+ "cat_arrive": "Repülőtér",
+ "places": {
+  "town": {
+   "n": "Rodosz város",
+   "d": "A fallal körülvett középkori óváros, a Mandraki kikötő, éttermek és éjszakai élet. Innen indulnak a napi hajók Lindoszba és Szimire."
+  },
+  "airport": {
+   "n": "Rodoszi repülőtér (RHO)",
+   "d": "A Diagorasz repülőtér az északnyugati parton. Foglalj előre transzfert, és a sofőr a neveddel vár az érkezési csarnokban."
+  },
+  "ixia": {
+   "n": "Ixia és Ialyssos",
+   "d": "Nagy üdülőhelyek a repülőtér és a város között. A nyári szél miatt a szörfösök kedvelt bázisa."
+  },
+  "filerimos": {
+   "n": "Filerimosz",
+   "d": "Dombtetői kolostor pávákkal, hosszú, keresztekkel szegélyezett úttal és tágas kilátással a nyugati partra."
+  },
+  "kallithea": {
+   "n": "Kallithea-forrás",
+   "d": "Felújított, 1920-as évekbeli fürdő a tengerparton, sziklás öblökkel fürdéshez és sznorkelezéshez."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Hosszú homokos strand, aquapark és pezsgő bárok. Nyüzsgő és szórakoztató."
+  },
+  "aq": {
+   "n": "Anthony Quinn-öböl",
+   "d": "Kis öböl a híresen tiszta vizéről, a színészről elnevezve, aki a közelben forgatta A navarone-i ágyúkat."
+  },
+  "petaloudes": {
+   "n": "Pillangók völgye",
+   "d": "Árnyas erdei ösvény patakokkal. Nyáron csíkos medvelepkék ezrei pihennek a fákon."
+  },
+  "kamiros": {
+   "n": "Az ókori Kamirosz",
+   "d": "Egy hellenisztikus város romjai a tengerre néző domboldalon."
+  },
+  "sevensprings": {
+   "n": "Hét forrás",
+   "d": "Zöld, árnyas völgy, ahol egy keskeny vízalagúton átgázolva juthatsz el egy tóhoz."
+  },
+  "kolymbia": {
+   "n": "Kolimbia",
+   "d": "Csendes partszakasz családbarát üdülőhelyekkel és nyugodt vízzel."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Hosszú homokos strand egy dombtetői kolostor alatt. Sekély víz, gyerekeknek ideális."
+  },
+  "lindos": {
+   "n": "Lindosz",
+   "d": "A fehér falu a sziklatetői akropolisz alatt, lent a Szent Pál-öböllel. Kora reggel és késő délután varázslatos."
+  },
+  "pefkos": {
+   "n": "Pefkosz",
+   "d": "Kicsi és laza hangulatú, strandi tavernákkal, tíz percre Lindosztól."
+  },
+  "monolithos": {
+   "n": "Monolithosz",
+   "d": "Vár egy hatalmas szikla tetején, és a sziget egyik legszebb naplementéje."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Ahol két tenger találkozik. Kiteszörf, szörf és vad tájak a sziget déli csücskén."
+  },
+  "symi": {
+   "n": "Szimi",
+   "d": "A pasztellszínű kikötőjéről híres sziget, kb. egyórányi hajóútra a Mandrakitól. A legnépszerűbb egynapos kirándulás Rodoszról.",
+   "cta": "Szimi-kirándulás foglalása"
+  },
+  "marmaris": {
+   "n": "Marmaris (Törökország)",
+   "d": "Gyorskomppal át Törökországba a bazárhoz és a tengerpartra. Vidd magaddal az útleveled, és nézd meg a beutazási szabályokat az állampolgárságod szerint.",
+   "cta": "Marmarisi kirándulások"
+  }
+ },
+ "drive": "Kb. {min} perc autóval a repülőtérről",
+ "btn_pickup": "Repülőtéri transzfer foglalása",
+ "btn_compare_transfers": "Transzferek összehasonlítása",
+ "btn_tours_here": "Túrák itt",
+ "btn_hotels_here": "Szállodák itt",
+ "day_n": "{n}. nap",
+ "days": [
+  {
+   "t": "Óváros és Mandraki",
+   "d": "Délelőtt sétálj végig a Lovagok utcáján és nézd meg a Nagymesteri palotát, aztán jöhetnek a falak és a várárokban kialakított kert. Vacsora a falakon belül.",
+   "cta": "Óvárosi túrák"
+  },
+  {
+   "t": "Lindosz a tenger felől",
+   "d": "Hajózz le a keleti part mentén fürdőzős megállókkal, aztán mássz fel az akropoliszhoz, és nézz le a Szent Pál-öbölre.",
+   "cta": "Lindoszi hajókirándulások"
+  },
+  {
+   "t": "Szimi",
+   "d": "Egy teljes nap a környék legszebb szigetén: a kikötő, a lépcsők fel Chorióba és egy hosszú, tenger gyümölcseiből álló ebéd.",
+   "cta": "Szimi-kirándulások"
+  },
+  {
+   "t": "A keleti part strandjai",
+   "d": "Délelőtt a Kallithea-forrás, sznorkelezés az Anthony Quinn-öbölben, délután pedig Tsambika.",
+   "cta": "Sznorkeles kirándulások"
+  },
+  {
+   "t": "A zöld belső vidék",
+   "d": "A Pillangók völgye, aztán a kilátásért a filerimoszi kolostor, végül vissza a városba a naplementére.",
+   "cta": "Pillangók völgye túrák"
+  },
+  {
+   "t": "A vad dél",
+   "d": "Autóval vagy dzsipszafarival Prasonisiig, aztán fel a nyugati parton a monolithoszi várhoz a naplementére.",
+   "cta": "Dzsipszafarik"
+  },
+  {
+   "t": "Egy ráérős utolsó nap",
+   "d": "Délelőtt strand, egy utolsó fürdés, és egy naplementés hajóút a Mandrakiból az utazás lezárásaként.",
+   "cta": "Naplementés hajóutak"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rodosz város",
+   "d": "Óvárosi hangulat, éttermek, éjszakai élet és kompok a szigetekre.",
+   "fit": "Ideális: első látogatás, párok, autó nélkül"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Pezsgő üdülőhely hosszú homokos strandon, aquaparkkal és bárokkal.",
+   "fit": "Ideális: baráti társaságok, kamaszokkal utazó családok"
+  },
+  {
+   "n": "Lindosz",
+   "d": "Fehérre meszelt falu az akropolisz alatt. Napközben nyüzsgő, éjjel varázslatos.",
+   "fit": "Ideális: párok, romantikus utak"
+  },
+  {
+   "n": "Ixia és Ialyssos",
+   "d": "Nyugati part, közel a repülőtérhez és a városhoz. Nagy üdülőhelyek és szörfözés.",
+   "fit": "Ideális: rövid tartózkodás, szörfösök"
+  },
+  {
+   "n": "Kolimbia",
+   "d": "A keleti part egy csendesebb szakasza családbarát üdülőhelyekkel és nyugodt vízzel.",
+   "fit": "Ideális: családok, all inclusive"
+  },
+  {
+   "n": "Pefkosz",
+   "d": "Kicsi és laza hangulatú Lindosz közelében, tavernákkal a strandon.",
+   "fit": "Ideális: nyugis strandnyaralás"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Sziklás öblök és remek sznorkelezés, rövid útra a várostól.",
+   "fit": "Ideális: úszók, csendes szállás a város közelében"
+  }
+ ],
+ "see_hotels": "Szállodák",
+ "dates_ok_one": "1 éjszaka. A szállodalinkek most már a te dátumaidra mutatják az árakat.",
+ "dates_ok_many": "{n} éjszaka. A szállodalinkek most már a te dátumaidra mutatják az árakat.",
+ "dates_bad": "A távozás napjának az érkezés utánra kell esnie.",
+ "dates_optional": "Nem kötelező",
+ "services": [
+  {
+   "kind": "Repülőtéri transzfer",
+   "name": "Welcome Pickups",
+   "d": "Fix ár és angolul beszélő sofőr, aki a neveddel vár az érkezési csarnokban. Egész Görögországban népszerű.",
+   "go": "Transzfer foglalása"
+  },
+  {
+   "kind": "Repülőtéri transzfer",
+   "name": "Kiwitaxi",
+   "d": "Privát transzfer a repülőtérről a sziget bármelyik szállodájába, kis autóktól a csoportoknak való kisbuszokig.",
+   "go": "Transzferek összehasonlítása"
+  },
+  {
+   "kind": "Mobilnet",
+   "name": "Airalo eSIM Görögországhoz",
+   "d": "Telepítsd indulás előtt, és már leszálláskor online leszel, roamingdíjak nélkül. A legtöbb újabb telefonon működik.",
+   "go": "Görög csomagok"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Mikor a legjobb Rodoszra utazni?",
+   "a": "Májusban, júniusban, szeptemberben és október elején meleg az idő és fürdésre alkalmas a tenger, a főszezoni tömeg nélkül. Sok tagunk kedvence a szeptember: a tenger ilyenkor a legmelegebb, a strandok pedig csendesebbek. Július és augusztus a legforróbb és legzsúfoltabb."
+  },
+  {
+   "q": "Hány napra van szükség Rodoszon?",
+   "a": "Három nap elég az óvárosra, Lindoszra és egy szimi kirándulásra. Öt nappal a keleti part strandjai és a zöld belső vidék is belefér. Egy héttel a vad délt is bejárhatod, és még pihenésre is marad időd."
+  },
+  {
+   "q": "Megéri Lindoszban megszállni?",
+   "a": "Igen, ha a hangulat a fontos: amikor az egynapos látogatók elmennek, a falu esténként gyönyörű. Dombos, sok a lépcső, a strandokat pedig a Szent Pál-öbölben vagy a fő strandon éred el. Azoknak a családoknak, akik nagy medencét és sík utat szeretnének a homokig, Kolimbia vagy Faliraki kényelmesebb."
+  },
+  {
+   "q": "Hogyan jutok el a rodoszi repülőtérről a szállodámba?",
+   "a": "Az érkezési csarnok előtt taxik várnak, és Rodosz városba közbusz is jár. Főszezonban egy előre lefoglalt transzferrel nincs sorban állás, és fix az ár, ami főleg késő esti érkezéskor és családoknak hasznos."
+  },
+  {
+   "q": "Lehet Rodoszról egynapos kirándulást tenni Szimire?",
+   "a": "Igen. Szezonban a legtöbb reggel indulnak hajók Rodosz város Mandraki kikötőjéből, és az út irányonként kb. egy óra. Sok egynapos kirándulás a sziget túloldalán lévő Panormitisz-kolostornál is megáll."
+  },
+  {
+   "q": "Rodosz melyik oldala szeles?",
+   "a": "A nyugati partot (Ixia, Ialyssos, délen pedig Prasonisi) éri a nyári meltemi szél, ami remek a szörfözéshez. A keleti part (Falirakitól Lindoszig) általában védett, nyugodtabb vízzel."
+  },
+  {
+   "q": "Jó választás Rodosz családoknak?",
+   "a": "Nagyon is. Tsambikán, Kolimbiában és Falirakin homokos, fokozatosan mélyülő strandok vannak, Falirakin aquapark is van, az óváros falai és várárka pedig igazi várkalandnak tűnnek a gyerekeknek."
+  }
+ ],
+ "credits_intro": "Fotók a Wikimedia Commonsról:",
+ "credits_end": "A fotókat webes megjelenítéshez átméreteztük.",
+ "credit_by": "{title} – szerző: {author} ({license})",
+ "fly_any": "Bármikor (legolcsóbb dátumok)",
+ "fly_go": "Járatok keresése innen: {city}",
+ "fly_go_month": "Járatok keresése innen: {city} ({month})",
+ "fly_guess": "A beállításaid alapján ezt választottuk: {city}. Ha máshonnan repülsz, fent módosíthatod.",
+ "fly_note": "Az árakat a következő oldalon a saját pénznemedben látod. Közvetlen járatok főleg áprilistól októberig közlekednek.",
+ "fly_also": "Innen is:",
+ "credit_titles": {
+  "lindos": "Lindosz a tenger felől",
+  "acropolis": "Lindosz akropolisza",
+  "symi": "Szimi",
+  "knights": "A Lovagok utcája",
+  "aqbay": "Anthony Quinn-öböl",
+  "prasonisi": "Prasonisi",
+  "mandraki": "A Mandraki kikötő éjjel",
+  "tsambika": "Tsambika",
+  "kallithea": "Kallithea-forrás",
+  "petaloudes": "Pillangók völgye"
+ },
+ "tour_alts": [
+  "Tiszta, türkizkék víz egy sziklás öbölben",
+  "Pasztellszínű neoklasszicista házak a szimi kikötő feletti domboldalon",
+  "A kövezett Lovagok utcája Rodosz óvárosában",
+  "Az éjjel kivilágított Szent Miklós-erőd a Mandraki kikötő bejáratánál",
+  "Lindosz akropoliszának ókori oszlopai a tenger fölött",
+  "A prasonisi homokpad két tenger között",
+  "Fatörzsön pihenő lepkék a Pillangók völgyében",
+  "A Kallithea-forrás felújított rotundája a tengerparton",
+  ""
+ ]
+}

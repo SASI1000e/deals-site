@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Wanneer gaan",
+  "s002": "Vluchten",
+  "s003": "Activiteiten",
+  "s004": "Eilandgids",
+  "s005": "Reisroutes",
+  "s006": "Overnachten",
+  "s007": "FAQ",
+  "s008": "Rhodos, gepland door mensen die er dol op zijn",
+  "s009": "Wanneer je het best kunt gaan, wat de moeite waard is om te boeken, waar je verblijft en hoe je het hele eiland ziet. Gebaseerd op de vragen die elke dag in de groep Rhodes Travellers worden gesteld.",
+  "s010": "Activiteiten zoeken",
+  "s011": "Lees de eilandgids",
+  "s012": "Lindos vanaf zee.",
+  "s013": "Wanneer ga je?",
+  "s014": "Strandseizoen",
+  "s015": "Tussenseizoen",
+  "s016": "Rustig seizoen",
+  "s017": "Kies een maand en bekijk het weer, de zeewatertemperatuur en welke uitstapjes er zijn.",
+  "s018": "Maximumtemperatuur",
+  "s019": "Zee",
+  "s020": "Regendagen",
+  "s021": "Vluchten naar Rhodos",
+  "s022": "Kies je luchthaven en data, en wij doorzoeken honderden maatschappijen tegelijk, inclusief prijsvechters en slimme overstappen.",
+  "s023": "Vertrek vanaf",
+  "s024": "Wanneer",
+  "s025": "Hoe lang",
+  "s026": "3 tot 5 nachten",
+  "s027": "7 tot 10 nachten",
+  "s028": "11 tot 14 nachten",
+  "s029": "Vluchten zoeken",
+  "s030": "Activiteiten",
+  "s031": "De tours die onze leden keer op keer boeken. De meeste kun je tot 24 uur van tevoren gratis annuleren.",
+  "s032": "Alles",
+  "s033": "Op het water",
+  "s034": "Geschiedenis",
+  "s035": "Natuur en avontuur",
+  "s036": "Dagtochten",
+  "s037": "Bekijk alle tours op Rhodos",
+  "s038": "De eilandgids",
+  "s039": "Rhodos is zo'n 80 km lang en elke kust heeft een eigen karakter. Tik op een plek op de kaart om te zien wat er te doen is.",
+  "s040": "Alles",
+  "s041": "Stranden",
+  "s042": "Bezienswaardigheden",
+  "s043": "Overnachten",
+  "s044": "Boottochten",
+  "s046": "Hele eiland",
+  "s047": "Tik op een pin. Sleep om te verplaatsen.",
+  "s048": "Rhodos-Stad en het noorden",
+  "s049": "De ommuurde oude stad staat op de UNESCO-Werelderfgoedlijst en is een van de best bewaarde middeleeuwse steden van Europa: de Ridderstraat, het Paleis van de Grootmeester en steegjes die 's avonds op hun mooist zijn. Dagboten naar Symi en de oostkust vertrekken vanuit de Mandraki-haven, net buiten de muren.",
+  "s050": "Rhodos-Stad",
+  "s051": "Ixia en Ialyssos",
+  "s052": "Thermen van Kallithea",
+  "s053": "De oostkust",
+  "s054": "Beschut tegen de zomerwind, dus de zee is meestal kalm. Faliraki is de levendige badplaats; Anthony Quinn Bay en Ladiko zijn kleine baaien met helder water om te snorkelen; Kolymbia en Tsambika zijn rustiger, met lange zandstranden.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinn Bay",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos en het zuidoosten",
+  "s060": "Een wit dorp onder een akropolis op de rotsen, met de Sint-Paulusbaai eronder. Rond het middaguur is het er in de zomer erg druk: ga vroeg in de ochtend, of blijf overnachten en heb het 's avonds bijna voor jezelf. Buurdorp Pefkos is kleiner en relaxter.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "Het ruige zuiden",
+  "s064": "Veel minder mensen, lege stranden en kleine dorpjes. Bij Prasonisi verbindt een zandbank het eiland met een eilandje, met aan de ene kant de Egeïsche Zee en aan de andere de Middellandse Zee. Een van de beste kitesurfspots van Europa.",
+  "s065": "Prasonisi",
+  "s066": "De westkust en het groene binnenland",
+  "s067": "In juli en augustus waait hier de meltemi, waardoor Ixia een uitvalsbasis voor windsurfers is. Landinwaarts liggen dennenbossen, het Vlinderdal, de oude stad Kamiros en het kasteel van Monolithos op zijn rots, een van de mooiste plekken voor de zonsondergang.",
+  "s068": "Vlinderdal",
+  "s069": "Oud-Kamiros",
+  "s070": "Monolithos",
+  "s071": "Praktische tips",
+  "s072": "Vanaf de luchthaven",
+  "s073": "Luchthaven Diagoras (RHO) ligt zo'n 20 tot 25 minuten van Rhodos-Stad en ongeveer een uur van Lindos. Buiten staan taxi's klaar, maar in het hoogseizoen bespaart een vooraf geboekte transfer je het wachten.",
+  "s074": "Vervoer op het eiland",
+  "s075": "KTEL-bussen rijden langs de oostkust naar Lindos; RODA-bussen rijden in Rhodos-Stad en langs de westkust. Voor het zuiden en het binnenland heb je eigen vervoer nodig.",
+  "s076": "Geld",
+  "s077": "In Griekenland betaal je met de euro. Pinnen kan bijna overal, maar neem wat contant geld mee voor kleine taverna's, strandbedjes en dorpskiosken.",
+  "s078": "Stekkers en stroom",
+  "s079": "Stopcontacten van type C en F (de Europese met twee pinnen), 230 V. Bezoekers uit het VK en de VS hebben een verloopstekker nodig.",
+  "s080": "Zon en wind",
+  "s081": "In juli en augustus wordt het regelmatig warmer dan 32°C. Plan wandelingen in de ochtend en kies op winderige dagen de oostkust, want de westkant vangt de meltemi.",
+  "s082": "Fooi",
+  "s083": "Niet verplicht, wel gewaardeerd. Afronden, of zo'n 5 tot 10% bij goede service tijdens het diner, is gebruikelijk.",
+  "s084": "Stranden naar stemming",
+  "s085": "Om te snorkelen",
+  "s086": "Anthony Quinn Bay",
+  "s087": "Een kleine rotsbaai met kristalhelder water, net ten zuiden van Faliraki. Kom vroeg, want de bedjes zijn snel bezet.",
+  "s088": "Voor gezinnen",
+  "s089": "Tsambika",
+  "s090": "Een lang strand dat geleidelijk afloopt, met zacht zand. Klim naar het klooster op de heuvel voor het uitzicht.",
+  "s091": "Voor wind en ruige uitzichten",
+  "s092": "Prasonisi",
+  "s093": "De zuidpunt van het eiland: aan de ene kant vlak water voor beginners, aan de andere kant golven. Een flinke rit, maar het is het waard.",
+  "s094": "Wat te eten",
+  "s095": "Naast gyros en Griekse salade loont het om op de menukaart naar deze gerechten te zoeken.",
+  "s096": "Pitaroudia",
+  "s097": "Krokante beignets van kikkererwten en tomaat, een specialiteit van Rhodos.",
+  "s098": "Melekouni",
+  "s099": "Een reep van sesam en honing, van oudsher gemaakt voor bruiloften.",
+  "s100": "Verse vis per kilo",
+  "s101": "In de havenrestaurants afgerekend op gewicht. Vraag of je hem mag zien voordat hij wordt bereid.",
+  "s102": "Souma",
+  "s103": "De lokale druivendrank. Sterk, en meestal aangeboden na het eten.",
+  "s104": "Wijn uit Embonas",
+  "s105": "De wijndorpen van het eiland liggen op de hellingen van de Attavyros.",
+  "s106": "Loukoumades",
+  "s107": "Kleine, in honing gedrenkte donutbolletjes, hét klassieke dessert.",
+  "s108": "Reisroutes",
+  "s109": "Een dag-voor-dagplan om te volgen of naar eigen smaak te combineren. Langere reizen bouwen voort op de kortere.",
+  "s110": "3 dagen",
+  "s111": "5 dagen",
+  "s112": "7 dagen",
+  "s113": "Overnachten",
+  "s114": "Kies eerst de omgeving, dan het hotel. Vul je data in voor actuele prijzen.",
+  "s115": "Inchecken",
+  "s116": "Uitchecken",
+  "s117": "Optioneel",
+  "s118": "Landen en meteen op pad",
+  "s119": "Twee dingen die je het best regelt voordat je vertrekt.",
+  "s120": "Vragen die we elke dag krijgen",
+  "s121": "Een community van meer dan 127.000 mensen die van Rhodos houden. Praat mee, stel je vragen en deel je foto's in de groep.",
+  "s122": "Word lid van de groep op Facebook",
+  "s123": "Sommige links op deze pagina zijn affiliatelinks. Als je via die links boekt, ontvangen we mogelijk een kleine commissie, zonder extra kosten voor jou. Zo houden we de groep draaiende. Prijzen, beschikbaarheid en annuleringsvoorwaarden worden door elke aanbieder zelf bepaald. Weergegevens zijn gemiddelden, geen voorspellingen.",
+  "s124": "Activiteiten zoeken",
+  "a01": "De Akropolis van Lindos op de rotsen boven het witte dorp, gezien vanaf een boot op diepblauw water",
+  "a02": "Turquoise water in de rotsbaai van Anthony Quinn Bay",
+  "a03": "Luchtfoto van het lange zandstrand van Tsambika onder een heuvel met een klooster",
+  "a04": "De zandbank bij Prasonisi die Rhodos met een klein eilandje verbindt, met kitesurfers",
+  "a05": "Logo van Rhodes Travellers",
+  "r01": "Onderdelen",
+  "r02": "Kies je reismaand",
+  "r03": "Reisduur",
+  "r04": "Activiteiten filteren",
+  "r05": "Tonen op de kaart",
+  "r06": "Kaart van Rhodos, Symi en de Turkse kust. Kies een plek om te zien wat er te doen is.",
+  "r07": "Inzoomen",
+  "r08": "Uitzoomen",
+  "r09": "Reisduur"
+ },
+ "meta_title": "Rhodos-reisplanner",
+ "meta_desc": "Een praktische reisgids voor Rhodos: wanneer je gaat, wat je doet, waar je verblijft, hoe je je verplaatst, dag-voor-dagroutes en de boottochten die het boeken waard zijn.",
+ "lang_label": "Taal",
+ "climate": [
+  {
+   "title": "Rustig en groen",
+   "text": "Veel strandhotels en rondvaartboten zijn gesloten. Een fijne tijd voor de oude stad, musea en wandelen zonder hitte, maar niet om te zwemmen."
+  },
+  {
+   "title": "Rustig en groen",
+   "text": "Het eiland is op zijn rustigst. Reken op wat regen, open cafés in Rhodos-Stad en heel weinig tours."
+  },
+  {
+   "title": "De lente komt eraan",
+   "text": "Wilde bloemen en zacht wandelweer. De meeste badplaatsen gaan eind van de maand weer open, en Pasen is hier een groot, prachtig feest."
+  },
+  {
+   "title": "Warme dagen, frisse zee",
+   "text": "Ideaal voor bezienswaardigheden en wandelen. In de loop van de maand starten de boottochten; om te zwemmen is de zee nog fris."
+  },
+  {
+   "title": "Een van de beste maanden",
+   "text": "Warm, zonnig en nog niet druk. Alle tours gaan door, de zee warmt op en de prijzen liggen onder het zomerniveau."
+  },
+  {
+   "title": "De zomer begint",
+   "text": "Elke dag strandweer, lange avonden en het seizoen in het Vlinderdal begint. Boek populaire boottochten een paar dagen vooruit."
+  },
+  {
+   "title": "Heet en levendig",
+   "text": "De grootste hitte en de meeste drukte. De meltemi koelt de westkust af; aan de oostkust blijft de zee kalm om te zwemmen. Boek op tijd."
+  },
+  {
+   "title": "Hoogseizoen",
+   "text": "De heetste en drukste maand, met het warmste zeewater. Bezoek Lindos en de oude stad vroeg in de ochtend en boek alles vooruit."
+  },
+  {
+   "title": "De favoriet van kenners",
+   "text": "De zee is op zijn warmst, de drukte neemt af en het licht is goudkleurig. Veel leden vinden dit de beste maand om te gaan."
+  },
+  {
+   "title": "Een zomerse toegift",
+   "text": "Nog warm genoeg om te zwemmen, met rustigere stranden. Tours gaan door tot het einde van de maand, daarna sluiten veel badplaatsen."
+  },
+  {
+   "title": "Einde van het seizoen",
+   "text": "De meeste strandhotels en boottochten zijn gestopt. Rhodos-Stad is het hele jaar open en leuk voor een stedentrip."
+  },
+  {
+   "title": "Winter in de oude stad",
+   "text": "Rustig, feestelijk en authentiek. Leuk voor een korte stedentrip; houd rekening met regen en een beperkte veerdienstregeling."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Boottocht naar Lindos en de baaien van de oostkust",
+   "d": "Een hele dag langs de kust vanuit de Mandraki-haven, met zwemstops in heldere baaien en vrije tijd in het dorp Lindos.",
+   "time": "Hele dag"
+  },
+  {
+   "t": "Dagtocht naar Symi",
+   "d": "Het eiland met de pastelkleurige haven, een uur varen. Veel tochten stoppen ook bij het klooster van Panormitis.",
+   "time": "Hele dag"
+  },
+  {
+   "t": "Wandeltour door de oude stad",
+   "d": "De Ridderstraat, het Paleis van de Grootmeester en de verhalen achter de muren.",
+   "time": "2 tot 3 uur"
+  },
+  {
+   "t": "Zonsondergangscruise",
+   "d": "Een avondtocht langs de kust met een zwemstop, drankjes en de zon die in zee zakt.",
+   "time": "3 uur"
+  },
+  {
+   "t": "Lindos en de Akropolis",
+   "d": "Rondleidingen bij de tempel van Athena op de rotsen, vaak met een stop bij Tsambika of Anthony Quinn Bay.",
+   "time": "Halve of hele dag"
+  },
+  {
+   "t": "Jeepsafari naar het zuiden",
+   "d": "Offroad door bergdorpjes en over bospaden naar de ongerepte stranden van het zuiden.",
+   "time": "Hele dag"
+  },
+  {
+   "t": "Vlinderdal",
+   "d": "Een schaduwrijk bospad langs een beekje. In de zomer rusten duizenden Spaanse vlaggen op de bomen.",
+   "time": "Halve dag"
+  },
+  {
+   "t": "Snorkelen en duiken",
+   "d": "Proefduiken voor beginners en snorkelen onder begeleiding in het heldere water rond Kallithea.",
+   "time": "Halve dag"
+  },
+  {
+   "t": "Dagtocht naar Marmaris, Turkije",
+   "d": "Met de snelle veerboot naar de overkant voor de bazaar en de boulevard. Neem je paspoort mee en controleer de inreisregels voor jouw nationaliteit.",
+   "time": "Hele dag"
+  }
+ ],
+ "season_runs": "Van {from} tot {to}",
+ "season_all": "Het hele jaar",
+ "season_off": "Meestal niet in {month}",
+ "see_tours_prices": "Bekijk tours en prijzen",
+ "map_aegean": "Egeïsche Zee",
+ "map_med": "Middellandse Zee",
+ "map_turkey": "Turkije",
+ "map_peak": "Attavyros 1.216 m",
+ "cat_stay": "Overnachten",
+ "cat_beach": "Strand",
+ "cat_sight": "Bezienswaardigheid",
+ "cat_trip": "Boottocht",
+ "cat_arrive": "Luchthaven",
+ "places": {
+  "town": {
+   "n": "Rhodos-Stad",
+   "d": "De ommuurde middeleeuwse oude stad, de Mandraki-haven, restaurants en uitgaansleven. Hier vertrekken de dagboten naar Lindos en Symi."
+  },
+  "airport": {
+   "n": "Luchthaven Rhodos (RHO)",
+   "d": "Luchthaven Diagoras, aan de noordwestkust. Boek vooraf een transfer en je chauffeur wacht met een naambord in de aankomsthal."
+  },
+  "ixia": {
+   "n": "Ixia en Ialyssos",
+   "d": "Grote resorts tussen de luchthaven en de stad. Door de zomerwind een uitvalsbasis voor windsurfers."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Een klooster op een heuvel met pauwen, een lang pad met kruisen en weids uitzicht over de westkust."
+  },
+  "kallithea": {
+   "n": "Thermen van Kallithea",
+   "d": "Een gerestaureerd kuuroord uit de jaren 20 aan zee, met rotsbaaitjes om te zwemmen en te snorkelen."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Een lang zandstrand, een waterpark en levendige bars. Druk en gezellig."
+  },
+  "aq": {
+   "n": "Anthony Quinn Bay",
+   "d": "Een kleine baai met beroemd helder water, vernoemd naar de acteur die vlakbij The Guns of Navarone filmde."
+  },
+  "petaloudes": {
+   "n": "Vlinderdal",
+   "d": "Een schaduwrijk bospad met beekjes. In de zomer rusten duizenden Spaanse vlaggen op de bomen."
+  },
+  "kamiros": {
+   "n": "Oud-Kamiros",
+   "d": "De ruïnes van een Hellenistische stad op een heuvel met uitzicht op zee."
+  },
+  "sevensprings": {
+   "n": "Zeven Bronnen",
+   "d": "Een groen, schaduwrijk dal waar je door een smalle watertunnel naar een meertje kunt waden."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "Een rustig stuk kust met gezinsresorts en kalm water."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Een lang zandstrand onder een klooster op een heuvel. Ondiep en ideaal voor kinderen."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "Het witte dorp onder de Akropolis op de rotsen, met de Sint-Paulusbaai eronder. Magisch vroeg in de ochtend en aan het eind van de dag."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Klein en relaxed, met strandtaverna's, tien minuten van Lindos."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "Een kasteel boven op een enorme rots, en een van de mooiste zonsondergangen van het eiland."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Waar twee zeeën samenkomen. Kitesurfen, windsurfen en ruige uitzichten op de zuidpunt."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "Het eiland met de pastelkleurige haven, ongeveer een uur varen vanaf Mandraki. De populairste dagtocht vanaf Rhodos.",
+   "cta": "Boek een dagtocht naar Symi"
+  },
+  "marmaris": {
+   "n": "Marmaris, Turkije",
+   "d": "Met de snelle veerboot naar Turkije voor de bazaar en de boulevard. Neem je paspoort mee en controleer de inreisregels voor jouw nationaliteit.",
+   "cta": "Bekijk tochten naar Marmaris"
+  }
+ },
+ "drive": "Ongeveer {min} min rijden vanaf de luchthaven",
+ "btn_pickup": "Boek een luchthaventransfer",
+ "btn_compare_transfers": "Vergelijk transfers",
+ "btn_tours_here": "Tours hier",
+ "btn_hotels_here": "Hotels hier",
+ "day_n": "Dag {n}",
+ "days": [
+  {
+   "t": "Oude stad en Mandraki",
+   "d": "Loop 's ochtends door de Ridderstraat en naar het Paleis van de Grootmeester, daarna over de muren en door de slotgracht. Diner binnen de muren.",
+   "cta": "Zoek een tour door de oude stad"
+  },
+  {
+   "t": "Lindos over zee",
+   "d": "Neem de dagboot langs de oostkust met zwemstops, klim dan naar de Akropolis en kijk uit over de Sint-Paulusbaai.",
+   "cta": "Boottochten naar Lindos"
+  },
+  {
+   "t": "Symi",
+   "d": "Een hele dag op het mooiste eiland in de buurt: de haven, de trappen naar Chorio en een uitgebreide lunch met zeevruchten.",
+   "cta": "Tochten naar Symi"
+  },
+  {
+   "t": "Stranden van de oostkust",
+   "d": "'s Ochtends de Thermen van Kallithea, Anthony Quinn Bay om te snorkelen en de middag in Tsambika.",
+   "cta": "Snorkeltochten bekijken"
+  },
+  {
+   "t": "Het groene binnenland",
+   "d": "Het Vlinderdal, daarna het klooster van Filerimos voor het uitzicht en terug naar de stad voor de zonsondergang.",
+   "cta": "Tours naar het Vlinderdal"
+  },
+  {
+   "t": "Het ruige zuiden",
+   "d": "Rij zelf of ga mee op jeepsafari naar Prasonisi, en dan langs de westkust omhoog naar kasteel Monolithos voor de zonsondergang.",
+   "cta": "Jeepsafari's bekijken"
+  },
+  {
+   "t": "Een rustige laatste dag",
+   "d": "'s Ochtends naar het strand, nog een laatste duik en als afsluiter een zonsondergangscruise vanuit Mandraki.",
+   "cta": "Zonsondergangscruises"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rhodos-Stad",
+   "d": "De sfeer van de oude stad, restaurants, uitgaansleven en veerboten naar de eilanden.",
+   "fit": "Ideaal voor: eerste bezoek, stellen, zonder auto"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Een levendige badplaats aan een lang zandstrand, met een waterpark en bars.",
+   "fit": "Ideaal voor: vriendengroepen, gezinnen met tieners"
+  },
+  {
+   "n": "Lindos",
+   "d": "Witgekalkt dorp onder de Akropolis. Overdag druk, 's avonds magisch.",
+   "fit": "Ideaal voor: stellen, romantische reizen"
+  },
+  {
+   "n": "Ixia en Ialyssos",
+   "d": "Westkust, dicht bij de luchthaven en de stad. Grote resorts en windsurfen.",
+   "fit": "Ideaal voor: korte verblijven, windsurfers"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "Een rustiger deel van de oostkust met gezinsresorts en kalm water.",
+   "fit": "Ideaal voor: gezinnen, all-inclusive"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Klein en relaxed vlak bij Lindos, met taverna's aan het strand.",
+   "fit": "Ideaal voor: ontspannen strandvakanties"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Rotsbaaitjes en goed snorkelwater, op korte afstand van de stad.",
+   "fit": "Ideaal voor: zwemmers, rustig verblijf dicht bij de stad"
+  }
+ ],
+ "see_hotels": "Bekijk hotels",
+ "dates_ok_one": "1 nacht. De hotellinks tonen nu prijzen voor jouw data.",
+ "dates_ok_many": "{n} nachten. De hotellinks tonen nu prijzen voor jouw data.",
+ "dates_bad": "De uitcheckdatum moet na de incheckdatum liggen.",
+ "dates_optional": "Optioneel",
+ "services": [
+  {
+   "kind": "Luchthaventransfer",
+   "name": "Welcome Pickups",
+   "d": "Een vaste prijs en een Engelssprekende chauffeur die met je naam in de aankomsthal staat. Populair in heel Griekenland.",
+   "go": "Boek een transfer"
+  },
+  {
+   "kind": "Luchthaventransfer",
+   "name": "Kiwitaxi",
+   "d": "Privétransfers van de luchthaven naar elk hotel op het eiland, van kleine auto's tot minibusjes voor groepen.",
+   "go": "Vergelijk transfers"
+  },
+  {
+   "kind": "Mobiele data",
+   "name": "Airalo eSIM voor Griekenland",
+   "d": "Installeer hem voor vertrek en je bent online zodra je landt, zonder roamingkosten. Werkt op de meeste recente telefoons.",
+   "go": "Bundels voor Griekenland"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wat is de beste tijd om Rhodos te bezoeken?",
+   "a": "Mei, juni, september en begin oktober bieden warm weer en zwembaar zeewater zonder de grootste drukte. September is de favoriet van veel leden: de zee is dan op zijn warmst en de stranden zijn rustiger. Juli en augustus zijn het heetst en het drukst."
+  },
+  {
+   "q": "Hoeveel dagen heb ik nodig op Rhodos?",
+   "a": "In drie dagen zie je de oude stad, Lindos en maak je een dagtocht naar Symi. Met vijf dagen komen de stranden van de oostkust en het groene binnenland erbij. Met een week zie je ook het ruige zuiden en heb je nog tijd om te ontspannen."
+  },
+  {
+   "q": "Is het de moeite waard om in Lindos te overnachten?",
+   "a": "Ja, als je van sfeer houdt: zodra de dagjesmensen weg zijn, is het dorp 's avonds prachtig. Het is heuvelachtig met veel trappen, en je bereikt het strand via de Sint-Paulusbaai of het hoofdstrand. Voor gezinnen die een groot zwembad en een vlakke wandeling naar het zand willen, zijn Kolymbia of Faliraki makkelijker."
+  },
+  {
+   "q": "Hoe kom ik van de luchthaven van Rhodos naar mijn hotel?",
+   "a": "Taxi's staan buiten de aankomsthal en er rijdt een lijnbus naar Rhodos-Stad. In het hoogseizoen betekent een vooraf geboekte transfer geen wachtrij en een vaste prijs, wat vooral handig is bij een late aankomst en voor gezinnen."
+  },
+  {
+   "q": "Kan ik vanaf Rhodos een dagtocht naar Symi maken?",
+   "a": "Ja. In het seizoen vertrekken er bijna elke ochtend boten vanuit de Mandraki-haven in Rhodos-Stad, en de overtocht duurt ongeveer een uur per richting. Veel dagtochten stoppen ook bij het klooster van Panormitis aan de andere kant van het eiland."
+  },
+  {
+   "q": "Welke kant van Rhodos is winderig?",
+   "a": "De westkust (Ixia, Ialyssos en Prasonisi in het zuiden) vangt in de zomer de meltemi, ideaal om te windsurfen. De oostkust (van Faliraki tot Lindos) is meestal beschut en heeft kalmer water."
+  },
+  {
+   "q": "Is Rhodos geschikt voor gezinnen?",
+   "a": "Zeker. Tsambika, Kolymbia en Faliraki hebben zandstranden die geleidelijk aflopen, in Faliraki is een waterpark, en de muren en slotgracht van de oude stad voelen voor kinderen als een echt kasteelavontuur."
+  }
+ ],
+ "credits_intro": "Foto's via Wikimedia Commons:",
+ "credits_end": "Foto's verkleind voor het web.",
+ "credit_by": "{title} door {author} ({license})",
+ "fly_any": "Altijd (goedkoopste data)",
+ "fly_go": "Zoek vluchten vanaf {city}",
+ "fly_go_month": "Zoek vluchten vanaf {city} in {month}",
+ "fly_guess": "We hebben {city} gekozen op basis van je instellingen. Pas het hierboven aan als je ergens anders vandaan vliegt.",
+ "fly_note": "Op de volgende pagina zie je de prijzen in je eigen valuta. Rechtstreekse vluchten zijn er vooral van april tot oktober.",
+ "fly_also": "Ook vanaf:",
+ "credit_titles": {
+  "lindos": "Lindos vanaf zee",
+  "acropolis": "Akropolis van Lindos",
+  "symi": "Symi",
+  "knights": "Ridderstraat",
+  "aqbay": "Anthony Quinn Bay",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Mandraki-haven bij nacht",
+  "tsambika": "Tsambika",
+  "kallithea": "Thermen van Kallithea",
+  "petaloudes": "Vlinderdal"
+ },
+ "tour_alts": [
+  "Helder turquoise water in een rotsbaai",
+  "Pastelkleurige neoclassicistische huizen op de heuvel boven de haven van Symi",
+  "De stenen Ridderstraat in de oude stad van Rhodos",
+  "Fort Sint-Nicolaas 's nachts verlicht bij de ingang van de Mandraki-haven",
+  "Oude zuilen van de Akropolis van Lindos boven de zee",
+  "De zandbank van Prasonisi tussen twee zeeën",
+  "Vlinders op een boomstam in het Vlinderdal",
+  "De gerestaureerde rotonde van de Thermen van Kallithea aan zee",
+  ""
+ ]
+}

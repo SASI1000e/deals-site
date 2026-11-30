@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -50,12 +50,24 @@
   .brand { font-family: var(--display); font-size: 21px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
   .brand { flex-shrink: 0; }
   .brand img { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; }
-  .bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline-start: auto; }
   .bar nav::-webkit-scrollbar { display: none; }
   .bar nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: 999px; white-space: nowrap; color: rgba(255,255,255,.82); }
   .bar nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
   .bar nav a[aria-current="true"] { color: var(--aegean); background: #fff; }
 
+  .lang { display: inline-flex; align-items: center; gap: 6px; color: #fff; flex-shrink: 0; position: relative; }
+  .lang select { font: 600 14px var(--text); color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+  .lang select option { color: #13202F; }
+  .i18n-wait main, .i18n-wait footer { opacity: 0; }
+  main, footer { transition: opacity .2s; }
+  [dir="rtl"] .credit-hero { right: auto; left: 12px; }
+  [dir="rtl"] .faq summary { padding: 18px 0 18px 40px; }
+  [dir="rtl"] .faq summary::after { right: auto; left: 4px; }
+  [dir="rtl"] .tip:not(:nth-child(3n+1)) { padding-left: 0; padding-right: 24px; border-left: 0; border-right: 1px solid var(--line); }
+  [dir="rtl"] .tip { padding: 22px 0 24px 24px; }
+  [dir="rtl"] .fly::after { right: auto; left: -60px; }
+  .map-frame svg { direction: ltr; }
   /* ---------- hero ---------- */
   .hero { position: relative; color: #fff; background: #335A85; overflow: hidden; }
   .hero-copy { position: relative; z-index: 2; padding: clamp(48px, 8vh, 88px) 0 0; }
@@ -326,15 +338,16 @@
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
-    <nav aria-label="Sections">
-      <a href="#when">When to go</a>
-      <a href="#flights">Flights</a>
-      <a href="#do">Things to do</a>
-      <a href="#guide">Island guide</a>
-      <a href="#plans">Itineraries</a>
-      <a href="#stay">Where to stay</a>
-      <a href="#faq">FAQ</a>
+    <nav aria-label="Sections" data-i18n-aria="r01">
+      <a href="#when" data-i18n="s001">When to go</a>
+      <a href="#flights" data-i18n="s002">Flights</a>
+      <a href="#do" data-i18n="s003">Things to do</a>
+      <a href="#guide" data-i18n="s004">Island guide</a>
+      <a href="#plans" data-i18n="s005">Itineraries</a>
+      <a href="#stay" data-i18n="s006">Where to stay</a>
+      <a href="#faq" data-i18n="s007">FAQ</a>
     </nav>
+    <label class="lang"><span class="sr" id="lang-label">Language</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select id="lang" aria-labelledby="lang-label"></select></label>
   </div>
 </header>
 
@@ -342,33 +355,33 @@
   <section class="hero">
     <div class="hero-copy">
       <div class="wrap">
-        <h1>Rhodes, planned by people who love it</h1>
-        <p>When to go, what's worth booking, where to stay and how to see the whole island. Built from the questions asked every day in the Rhodes Travellers group.</p>
+        <h1 data-i18n="s008">Rhodes, planned by people who love it</h1>
+        <p data-i18n="s009">When to go, what's worth booking, where to stay and how to see the whole island. Built from the questions asked every day in the Rhodes Travellers group.</p>
         <div class="ctas">
-          <a class="btn btn-bloom" href="#do">Find things to do</a>
-          <a class="btn btn-ghost" href="#guide">Read the island guide</a>
+          <a class="btn btn-bloom" href="#do" data-i18n="s010">Find things to do</a>
+          <a class="btn btn-ghost" href="#guide" data-i18n="s011">Read the island guide</a>
         </div>
       </div>
     </div>
-    <img src="img/lindos.jpg" width="1280" height="721" alt="The Acropolis of Lindos on its cliff above the white village, seen from a boat on deep blue water" fetchpriority="high">
-    <span class="credit-hero">Lindos from the sea. Photo: Ввласенко, CC BY-SA 3.0</span>
+    <img src="img/lindos.jpg" width="1280" height="721" alt="The Acropolis of Lindos on its cliff above the white village, seen from a boat on deep blue water" data-i18n-alt="a01" fetchpriority="high">
+    <span class="credit-hero"><span data-i18n="s012">Lindos from the sea.</span> Photo: Ввласенко, CC BY-SA 3.0</span>
   </section>
 
   <div class="wrap planner" id="when">
     <div class="planner-card">
-      <h2>When are you going?</h2>
-      <div class="months" id="months" role="group" aria-label="Choose your travel month"></div>
+      <h2 data-i18n="s013">When are you going?</h2>
+      <div class="months" id="months" role="group" aria-label="Choose your travel month" data-i18n-aria="r02"></div>
       <div class="legend" aria-hidden="true">
-        <span><i style="background:var(--sea)"></i>Beach season</span>
-        <span><i style="background:color-mix(in srgb, var(--sea) 45%, var(--line))"></i>Shoulder</span>
-        <span><i style="background:var(--line)"></i>Quiet season</span>
+        <span><i style="background:var(--sea)"></i><span data-i18n="s014">Beach season</span></span>
+        <span><i style="background:color-mix(in srgb, var(--sea) 45%, var(--line))"></i><span data-i18n="s015">Shoulder</span></span>
+        <span><i style="background:var(--line)"></i><span data-i18n="s016">Quiet season</span></span>
       </div>
-      <p class="empty" id="month-empty">Pick a month to see the weather, the sea temperature and which trips are running.</p>
+      <p class="empty" id="month-empty" data-i18n="s017">Pick a month to see the weather, the sea temperature and which trips are running.</p>
       <div class="readout" id="readout" hidden aria-live="polite">
         <div class="stats">
-          <div class="stat"><b id="r-air"></b><span>Daytime high</span></div>
-          <div class="stat"><b id="r-sea"></b><span>Sea</span></div>
-          <div class="stat"><b id="r-rain"></b><span>Rainy days</span></div>
+          <div class="stat"><b id="r-air"></b><span data-i18n="s018">Daytime high</span></div>
+          <div class="stat"><b id="r-sea"></b><span data-i18n="s019">Sea</span></div>
+          <div class="stat"><b id="r-rain"></b><span data-i18n="s020">Rainy days</span></div>
         </div>
         <div class="verdict"><h3 id="r-title"></h3><p id="r-text"></p></div>
       </div>
@@ -379,25 +392,25 @@
   <section class="section wrap" id="flights">
     <div class="section-head">
       <div>
-        <h2>Flights to Rhodes</h2>
-        <p>Pick your airport and dates, and we'll search hundreds of airlines at once, including low-cost carriers and smart connections.</p>
+        <h2 data-i18n="s021">Flights to Rhodes</h2>
+        <p data-i18n="s022">Pick your airport and dates, and we'll search hundreds of airlines at once, including low-cost carriers and smart connections.</p>
       </div>
     </div>
     <div class="fly">
       <div class="fly-row">
-        <label>Flying from <select id="f-from" aria-describedby="f-note"></select></label>
-        <label>When <select id="f-month"></select></label>
+        <label><span data-i18n="s023">Flying from</span> <select id="f-from" aria-describedby="f-note"></select></label>
+        <label><span data-i18n="s024">When</span> <select id="f-month"></select></label>
       </div>
       <div>
-        <label style="margin-bottom:6px">How long</label>
-        <div class="nights" id="f-nights" role="group" aria-label="Trip length">
-          <button type="button" aria-pressed="false" data-n="3-5">3 to 5 nights</button>
-          <button type="button" aria-pressed="true" data-n="7-10">7 to 10 nights</button>
-          <button type="button" aria-pressed="false" data-n="11-14">11 to 14 nights</button>
+        <label style="margin-bottom:6px"><span data-i18n="s025">How long</span></label>
+        <div class="nights" id="f-nights" role="group" aria-label="Trip length" data-i18n-aria="r03">
+          <button type="button" aria-pressed="false" data-n="3-5" data-i18n="s026">3 to 5 nights</button>
+          <button type="button" aria-pressed="true" data-n="7-10" data-i18n="s027">7 to 10 nights</button>
+          <button type="button" aria-pressed="false" data-n="11-14" data-i18n="s028">11 to 14 nights</button>
         </div>
       </div>
       <div class="fly-go">
-        <a class="btn btn-bloom" id="f-go" href="#" target="_blank" rel="sponsored noopener">Search flights</a>
+        <a class="btn btn-bloom" id="f-go" href="#" target="_blank" rel="sponsored noopener" data-i18n="s029">Search flights</a>
         <p class="fly-note" id="f-note"></p>
       </div>
       <div class="fly-near" id="f-near"></div>
@@ -408,104 +421,104 @@
   <section class="section wrap" id="do">
     <div class="section-head">
       <div>
-        <h2>Things to do</h2>
-        <p>The tours our members book again and again. Most have free cancellation up to 24 hours before.</p>
+        <h2 data-i18n="s030">Things to do</h2>
+        <p data-i18n="s031">The tours our members book again and again. Most have free cancellation up to 24 hours before.</p>
       </div>
-      <div class="chips" id="tour-filter" role="group" aria-label="Filter things to do">
-        <button class="chip" aria-pressed="true" data-f="all">All</button>
-        <button class="chip" aria-pressed="false" data-f="water">On the water</button>
-        <button class="chip" aria-pressed="false" data-f="history">History</button>
-        <button class="chip" aria-pressed="false" data-f="nature">Nature and adventure</button>
-        <button class="chip" aria-pressed="false" data-f="daytrip">Day trips</button>
+      <div class="chips" id="tour-filter" role="group" aria-label="Filter things to do" data-i18n-aria="r04">
+        <button class="chip" aria-pressed="true" data-f="all" data-i18n="s032">All</button>
+        <button class="chip" aria-pressed="false" data-f="water" data-i18n="s033">On the water</button>
+        <button class="chip" aria-pressed="false" data-f="history" data-i18n="s034">History</button>
+        <button class="chip" aria-pressed="false" data-f="nature" data-i18n="s035">Nature and adventure</button>
+        <button class="chip" aria-pressed="false" data-f="daytrip" data-i18n="s036">Day trips</button>
       </div>
     </div>
     <div class="tours" id="tours"></div>
-    <p class="all-link"><a class="btn btn-line" data-gyg="Rhodes" href="#">Browse all tours in Rhodes</a></p>
+    <p class="all-link"><a class="btn btn-line" data-gyg="Rhodes" href="#" data-i18n="s037">Browse all tours in Rhodes</a></p>
   </section>
 
   <!-- ISLAND GUIDE -->
   <section class="section wrap" id="guide">
     <div class="section-head">
       <div>
-        <h2>The island guide</h2>
-        <p>Rhodes is about 80 km long, and each coast has a different character. Tap a place on the map to see what's there.</p>
+        <h2 data-i18n="s038">The island guide</h2>
+        <p data-i18n="s039">Rhodes is about 80 km long, and each coast has a different character. Tap a place on the map to see what's there.</p>
       </div>
     </div>
     <div class="island">
       <div class="map">
-        <div class="layers" id="layers" role="group" aria-label="Show on the map">
-          <button type="button" aria-pressed="true" data-l="all">Everything</button>
-          <button type="button" aria-pressed="false" data-l="beach"><i style="background:var(--sea)"></i>Beaches</button>
-          <button type="button" aria-pressed="false" data-l="sight"><i style="background:var(--stone)"></i>Sights</button>
-          <button type="button" aria-pressed="false" data-l="stay"><i style="background:var(--pin)"></i>Places to stay</button>
-          <button type="button" aria-pressed="false" data-l="trip"><i style="background:var(--bloom)"></i>Boat trips</button>
+        <div class="layers" id="layers" role="group" aria-label="Show on the map" data-i18n-aria="r05">
+          <button type="button" aria-pressed="true" data-l="all" data-i18n="s040">Everything</button>
+          <button type="button" aria-pressed="false" data-l="beach"><i style="background:var(--sea)"></i><span data-i18n="s041">Beaches</span></button>
+          <button type="button" aria-pressed="false" data-l="sight"><i style="background:var(--stone)"></i><span data-i18n="s042">Sights</span></button>
+          <button type="button" aria-pressed="false" data-l="stay"><i style="background:var(--pin)"></i><span data-i18n="s043">Places to stay</span></button>
+          <button type="button" aria-pressed="false" data-l="trip"><i style="background:var(--bloom)"></i><span data-i18n="s044">Boat trips</span></button>
         </div>
         <div class="map-frame">
-          <svg id="map-svg" viewBox="0 0 386.5 636" role="group" aria-label="Map of Rhodes, Symi and the Turkish coast. Select a place to see what's there."></svg>
+          <svg id="map-svg" viewBox="0 0 386.5 636" role="group" aria-label="Map of Rhodes, Symi and the Turkish coast. Select a place to see what's there." data-i18n-aria="r06"></svg>
           <div class="map-ctl">
-            <button type="button" id="z-in" aria-label="Zoom in">+</button>
-            <button type="button" id="z-out" aria-label="Zoom out">&minus;</button>
-            <button type="button" class="reset" id="z-reset">Whole island</button>
+            <button type="button" id="z-in" aria-label="Zoom in" data-i18n-aria="r07">+</button>
+            <button type="button" id="z-out" aria-label="Zoom out" data-i18n-aria="r08">&minus;</button>
+            <button type="button" class="reset" id="z-reset" data-i18n="s046">Whole island</button>
           </div>
-          <span class="map-hint" id="map-hint">Tap a pin. Drag to move.</span>
+          <span class="map-hint" id="map-hint" data-i18n="s047">Tap a pin. Drag to move.</span>
         </div>
         <div class="place-card" id="place" aria-live="polite"></div>
       </div>
 
       <div class="regions">
         <article class="region">
-          <h3>Rhodes Town and the north</h3>
-          <p>The walled Old Town is a UNESCO World Heritage site and one of the best-preserved medieval towns in Europe: the Street of the Knights, the Palace of the Grand Master, and lanes that are lovely after dark. Day boats to Symi and the east coast leave from Mandraki harbour, just outside the walls.</p>
-          <div class="tags"><button data-pin="town">Rhodes Town</button><button data-pin="ixia">Ixia and Ialyssos</button><button data-pin="kallithea">Kallithea Springs</button></div>
+          <h3 data-i18n="s048">Rhodes Town and the north</h3>
+          <p data-i18n="s049">The walled Old Town is a UNESCO World Heritage site and one of the best-preserved medieval towns in Europe: the Street of the Knights, the Palace of the Grand Master, and lanes that are lovely after dark. Day boats to Symi and the east coast leave from Mandraki harbour, just outside the walls.</p>
+          <div class="tags"><button data-pin="town" data-i18n="s050">Rhodes Town</button><button data-pin="ixia" data-i18n="s051">Ixia and Ialyssos</button><button data-pin="kallithea" data-i18n="s052">Kallithea Springs</button></div>
         </article>
         <article class="region">
-          <h3>The east coast</h3>
-          <p>Sheltered from the summer wind, so the sea is usually calm. Faliraki is the lively resort; Anthony Quinn Bay and Ladiko are small coves with clear water for snorkelling; Kolymbia and Tsambika are quieter, with long sandy beaches.</p>
-          <div class="tags"><button data-pin="faliraki">Faliraki</button><button data-pin="aq">Anthony Quinn Bay</button><button data-pin="kolymbia">Kolymbia</button><button data-pin="tsambika">Tsambika</button></div>
+          <h3 data-i18n="s053">The east coast</h3>
+          <p data-i18n="s054">Sheltered from the summer wind, so the sea is usually calm. Faliraki is the lively resort; Anthony Quinn Bay and Ladiko are small coves with clear water for snorkelling; Kolymbia and Tsambika are quieter, with long sandy beaches.</p>
+          <div class="tags"><button data-pin="faliraki" data-i18n="s055">Faliraki</button><button data-pin="aq" data-i18n="s056">Anthony Quinn Bay</button><button data-pin="kolymbia" data-i18n="s057">Kolymbia</button><button data-pin="tsambika" data-i18n="s058">Tsambika</button></div>
         </article>
         <article class="region">
-          <h3>Lindos and the south-east</h3>
-          <p>A white village under a clifftop acropolis, with St Paul's Bay below. It gets very busy at midday in summer: go early in the morning, or stay overnight and have it to yourself in the evening. Pefkos next door is smaller and slower.</p>
-          <div class="tags"><button data-pin="lindos">Lindos</button><button data-pin="pefkos">Pefkos</button></div>
+          <h3 data-i18n="s059">Lindos and the south-east</h3>
+          <p data-i18n="s060">A white village under a clifftop acropolis, with St Paul's Bay below. It gets very busy at midday in summer: go early in the morning, or stay overnight and have it to yourself in the evening. Pefkos next door is smaller and slower.</p>
+          <div class="tags"><button data-pin="lindos" data-i18n="s061">Lindos</button><button data-pin="pefkos" data-i18n="s062">Pefkos</button></div>
         </article>
         <article class="region">
-          <h3>The wild south</h3>
-          <p>Far fewer people, empty beaches and small villages. At Prasonisi a sandbar joins the island to an islet, with the Aegean on one side and the Mediterranean on the other. It's one of the best kitesurfing spots in Europe.</p>
-          <div class="tags"><button data-pin="prasonisi">Prasonisi</button></div>
+          <h3 data-i18n="s063">The wild south</h3>
+          <p data-i18n="s064">Far fewer people, empty beaches and small villages. At Prasonisi a sandbar joins the island to an islet, with the Aegean on one side and the Mediterranean on the other. It's one of the best kitesurfing spots in Europe.</p>
+          <div class="tags"><button data-pin="prasonisi" data-i18n="s065">Prasonisi</button></div>
         </article>
         <article class="region">
-          <h3>The west coast and the green interior</h3>
-          <p>The meltemi wind blows here in July and August, which makes Ixia a windsurfing base. Inland are pine forests, the Valley of the Butterflies, the ancient city of Kamiros and the castle of Monolithos on its rock, one of the island's best sunset spots.</p>
-          <div class="tags"><button data-pin="petaloudes">Valley of the Butterflies</button><button data-pin="kamiros">Ancient Kamiros</button><button data-pin="monolithos">Monolithos</button></div>
+          <h3 data-i18n="s066">The west coast and the green interior</h3>
+          <p data-i18n="s067">The meltemi wind blows here in July and August, which makes Ixia a windsurfing base. Inland are pine forests, the Valley of the Butterflies, the ancient city of Kamiros and the castle of Monolithos on its rock, one of the island's best sunset spots.</p>
+          <div class="tags"><button data-pin="petaloudes" data-i18n="s068">Valley of the Butterflies</button><button data-pin="kamiros" data-i18n="s069">Ancient Kamiros</button><button data-pin="monolithos" data-i18n="s070">Monolithos</button></div>
         </article>
       </div>
     </div>
 
-    <h3 class="sr">Practical tips</h3>
+    <h3 class="sr" data-i18n="s071">Practical tips</h3>
     <div class="practical" style="margin-top:56px">
-      <div class="tip"><h3>Getting from the airport</h3><p>Diagoras airport (RHO) is about 20 to 25 minutes from Rhodes Town and about an hour from Lindos. Taxis queue outside, but in high season a pre-booked transfer saves the wait.</p></div>
-      <div class="tip"><h3>Getting around</h3><p>KTEL buses run down the east coast to Lindos; RODA buses cover Rhodes Town and the west coast. To see the south and the interior, you'll want your own wheels.</p></div>
-      <div class="tip"><h3>Money</h3><p>Greece uses the euro. Cards are widely accepted, but carry some cash for small tavernas, beach sunbeds and village kiosks.</p></div>
-      <div class="tip"><h3>Plugs and power</h3><p>Type C and F sockets (the two-pin European kind), 230 V. UK and US visitors need an adapter.</p></div>
-      <div class="tip"><h3>The sun and the wind</h3><p>July and August regularly pass 32°C. Plan walks for the morning, and choose the east coast on windy days, since the west takes the meltemi.</p></div>
-      <div class="tip"><h3>Tipping</h3><p>Not expected, but appreciated. Rounding up, or about 5 to 10% for good service at dinner, is normal.</p></div>
+      <div class="tip"><h3 data-i18n="s072">Getting from the airport</h3><p data-i18n="s073">Diagoras airport (RHO) is about 20 to 25 minutes from Rhodes Town and about an hour from Lindos. Taxis queue outside, but in high season a pre-booked transfer saves the wait.</p></div>
+      <div class="tip"><h3 data-i18n="s074">Getting around</h3><p data-i18n="s075">KTEL buses run down the east coast to Lindos; RODA buses cover Rhodes Town and the west coast. To see the south and the interior, you'll want your own wheels.</p></div>
+      <div class="tip"><h3 data-i18n="s076">Money</h3><p data-i18n="s077">Greece uses the euro. Cards are widely accepted, but carry some cash for small tavernas, beach sunbeds and village kiosks.</p></div>
+      <div class="tip"><h3 data-i18n="s078">Plugs and power</h3><p data-i18n="s079">Type C and F sockets (the two-pin European kind), 230 V. UK and US visitors need an adapter.</p></div>
+      <div class="tip"><h3 data-i18n="s080">The sun and the wind</h3><p data-i18n="s081">July and August regularly pass 32°C. Plan walks for the morning, and choose the east coast on windy days, since the west takes the meltemi.</p></div>
+      <div class="tip"><h3 data-i18n="s082">Tipping</h3><p data-i18n="s083">Not expected, but appreciated. Rounding up, or about 5 to 10% for good service at dinner, is normal.</p></div>
     </div>
 
-    <div class="section-head" style="margin-top:72px"><div><h2 style="font-size:clamp(28px,3.6vw,40px)">Beaches by mood</h2></div></div>
+    <div class="section-head" style="margin-top:72px"><div><h2 style="font-size:clamp(28px,3.6vw,40px)" data-i18n="s084">Beaches by mood</h2></div></div>
     <div class="beaches">
-      <article class="beach"><img src="img/aqbay.jpg" loading="lazy" width="900" height="675" alt="Turquoise water in the rocky cove of Anthony Quinn Bay"><div><small>For snorkelling</small><h3>Anthony Quinn Bay</h3><p>A small, rocky cove with very clear water, just south of Faliraki. Arrive early, because sunbeds go fast.</p></div></article>
-      <article class="beach"><img src="img/tsambika.jpg" loading="lazy" width="900" height="600" alt="Aerial view of the long sandy Tsambika beach below a hill with a monastery"><div><small>For families</small><h3>Tsambika</h3><p>A long, sandy beach with a shallow entry and soft sand. Climb to the monastery on the hill for the view.</p></div></article>
-      <article class="beach"><img src="img/prasonisi.jpg" loading="lazy" width="900" height="660" alt="The sandbar at Prasonisi joining Rhodes to a small islet, with kitesurfers"><div><small>For wind and wild views</small><h3>Prasonisi</h3><p>The island's southern tip: flat water on one side for beginners, waves on the other. A long drive, and worth it.</p></div></article>
+      <article class="beach"><img src="img/aqbay.jpg" loading="lazy" width="900" height="675" alt="Turquoise water in the rocky cove of Anthony Quinn Bay" data-i18n-alt="a02"><div><small data-i18n="s085">For snorkelling</small><h3 data-i18n="s086">Anthony Quinn Bay</h3><p data-i18n="s087">A small, rocky cove with very clear water, just south of Faliraki. Arrive early, because sunbeds go fast.</p></div></article>
+      <article class="beach"><img src="img/tsambika.jpg" loading="lazy" width="900" height="600" alt="Aerial view of the long sandy Tsambika beach below a hill with a monastery" data-i18n-alt="a03"><div><small data-i18n="s088">For families</small><h3 data-i18n="s089">Tsambika</h3><p data-i18n="s090">A long, sandy beach with a shallow entry and soft sand. Climb to the monastery on the hill for the view.</p></div></article>
+      <article class="beach"><img src="img/prasonisi.jpg" loading="lazy" width="900" height="660" alt="The sandbar at Prasonisi joining Rhodes to a small islet, with kitesurfers" data-i18n-alt="a04"><div><small data-i18n="s091">For wind and wild views</small><h3 data-i18n="s092">Prasonisi</h3><p data-i18n="s093">The island's southern tip: flat water on one side for beginners, waves on the other. A long drive, and worth it.</p></div></article>
     </div>
 
-    <div class="section-head" style="margin-top:72px"><div><h2 style="font-size:clamp(28px,3.6vw,40px)">What to eat</h2><p>Beyond gyros and Greek salad, look out for these on menus.</p></div></div>
+    <div class="section-head" style="margin-top:72px"><div><h2 style="font-size:clamp(28px,3.6vw,40px)" data-i18n="s094">What to eat</h2><p data-i18n="s095">Beyond gyros and Greek salad, look out for these on menus.</p></div></div>
     <div class="food">
-      <div class="dish"><b>Pitaroudia</b><span>Crisp chickpea and tomato fritters, a Rhodes speciality.</span></div>
-      <div class="dish"><b>Melekouni</b><span>A sesame and honey bar, traditionally made for weddings.</span></div>
-      <div class="dish"><b>Fresh fish by the kilo</b><span>Priced by weight in harbour tavernas. Ask to see it before it's cooked.</span></div>
-      <div class="dish"><b>Souma</b><span>The local grape spirit. Strong, and usually offered after dinner.</span></div>
-      <div class="dish"><b>Wine from Embonas</b><span>The island's wine villages sit on the slopes of Mount Attavyros.</span></div>
-      <div class="dish"><b>Loukoumades</b><span>Small honey-soaked doughnuts, the classic dessert.</span></div>
+      <div class="dish"><b data-i18n="s096">Pitaroudia</b><span data-i18n="s097">Crisp chickpea and tomato fritters, a Rhodes speciality.</span></div>
+      <div class="dish"><b data-i18n="s098">Melekouni</b><span data-i18n="s099">A sesame and honey bar, traditionally made for weddings.</span></div>
+      <div class="dish"><b data-i18n="s100">Fresh fish by the kilo</b><span data-i18n="s101">Priced by weight in harbour tavernas. Ask to see it before it's cooked.</span></div>
+      <div class="dish"><b data-i18n="s102">Souma</b><span data-i18n="s103">The local grape spirit. Strong, and usually offered after dinner.</span></div>
+      <div class="dish"><b data-i18n="s104">Wine from Embonas</b><span data-i18n="s105">The island's wine villages sit on the slopes of Mount Attavyros.</span></div>
+      <div class="dish"><b data-i18n="s106">Loukoumades</b><span data-i18n="s107">Small honey-soaked doughnuts, the classic dessert.</span></div>
     </div>
   </section>
 
@@ -513,13 +526,13 @@
   <section class="section wrap" id="plans">
     <div class="section-head">
       <div>
-        <h2>Itineraries</h2>
-        <p>A day-by-day plan you can follow or mix and match. Longer trips build on the shorter ones.</p>
+        <h2 data-i18n="s108">Itineraries</h2>
+        <p data-i18n="s109">A day-by-day plan you can follow or mix and match. Longer trips build on the shorter ones.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Trip length">
-        <button role="tab" aria-selected="true" data-days="3">3 days</button>
-        <button role="tab" aria-selected="false" data-days="5">5 days</button>
-        <button role="tab" aria-selected="false" data-days="7">7 days</button>
+      <div class="tabs" role="tablist" aria-label="Trip length" data-i18n-aria="r09">
+        <button role="tab" aria-selected="true" data-days="3" data-i18n="s110">3 days</button>
+        <button role="tab" aria-selected="false" data-days="5" data-i18n="s111">5 days</button>
+        <button role="tab" aria-selected="false" data-days="7" data-i18n="s112">7 days</button>
       </div>
     </div>
     <ol class="days" id="days" role="tabpanel"></ol>
@@ -529,14 +542,14 @@
   <section class="section wrap" id="stay">
     <div class="section-head">
       <div>
-        <h2>Where to stay</h2>
-        <p>Choose the area first, then the hotel. Add your dates to see live prices.</p>
+        <h2 data-i18n="s113">Where to stay</h2>
+        <p data-i18n="s114">Choose the area first, then the hotel. Add your dates to see live prices.</p>
       </div>
     </div>
     <div class="dates">
-      <label>Check-in <input type="date" id="checkin"></label>
-      <label>Check-out <input type="date" id="checkout"></label>
-      <small id="dates-note">Optional</small>
+      <label><span data-i18n="s115">Check-in</span> <input type="date" id="checkin"></label>
+      <label><span data-i18n="s116">Check-out</span> <input type="date" id="checkout"></label>
+      <small id="dates-note" data-i18n="s117">Optional</small>
     </div>
     <div class="areas" id="areas"></div>
   </section>
@@ -545,8 +558,8 @@
   <section class="section wrap" id="arrive">
     <div class="section-head">
       <div>
-        <h2>Land and get going</h2>
-        <p>Two things worth sorting before you fly.</p>
+        <h2 data-i18n="s118">Land and get going</h2>
+        <p data-i18n="s119">Two things worth sorting before you fly.</p>
       </div>
     </div>
     <div class="arrive" id="services"></div>
@@ -554,501 +567,524 @@
 
   <!-- FAQ -->
   <section class="section wrap" id="faq">
-    <div class="section-head"><div><h2>Questions we get every day</h2></div></div>
+    <div class="section-head"><div><h2 data-i18n="s120">Questions we get every day</h2></div></div>
     <div class="faq" id="faq-list"></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <img src="img/logo-160.webp" width="88" height="88" alt="Rhodes Travellers logo" style="border-radius:50%;margin-bottom:14px">
+    <img src="img/logo-160.webp" width="88" height="88" alt="Rhodes Travellers logo" data-i18n-alt="a05" style="border-radius:50%;margin-bottom:14px">
     <h2>Rhodes Travellers</h2>
-    <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in <a href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener" style="color:#fff">the group on Facebook</a>.</p>
-    <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
+    <p><span data-i18n="s121">A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</span> <a href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener" style="color:#fff"><span data-i18n="s122">Join the group on Facebook</span></a></p>
+    <p data-i18n="s123">Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
     <p class="credits" id="credits"></p>
   </div>
 </footer>
 
-<div class="dock" id="dock"><a class="btn btn-bloom" href="#do">Find things to do</a></div>
+<div class="dock" id="dock"><a class="btn btn-bloom" href="#do" data-i18n="s124">Find things to do</a></div>
 
 <script>
 (function () {
   "use strict";
-  var MARKER = "312658";
-  var g = (new URLSearchParams(location.search).get("g") || "rhodes-page").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "rhodes-page";
-
-  function gyg(q) { return "https://www.getyourguide.com/s/?" + new URLSearchParams({ q: q, partner_id: "UFE9XFV", cmp: g }); }
-  function tp(prog, url) {
-    return "https://tp.media/r?" + new URLSearchParams({ campaign_id: prog.campaign_id, marker: MARKER, p: prog.p, sub_id: g, trs: prog.trs, u: url });
-  }
-  var EXPEDIA = { trs: "489655", p: "8645", campaign_id: "594" };
-  var WELCOME = { trs: "608671", p: "8919", campaign_id: "627" };
-  var KIWI    = { trs: "608671", p: "647",  campaign_id: "1" };
-  var AIRALO  = { trs: "608671", p: "8310", campaign_id: "541" };
-  function ext(a) { a.target = "_blank"; a.rel = "sponsored noopener"; return a; }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  var MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  /* ================= language ================= */
+  var LANGS = [
+    ["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"], ["es", "Español"],
+    ["nl", "Nederlands"], ["sv", "Svenska"], ["no", "Norsk"], ["da", "Dansk"], ["fi", "Suomi"],
+    ["pl", "Polski"], ["cs", "Čeština"], ["hu", "Magyar"], ["el", "Ελληνικά"], ["he", "עברית"]
+  ];
+  var CODES = LANGS.map(function (l) { return l[0]; });
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-
-  /* ---------- month planner ---------- */
-  // [air high °C, sea °C, rainy days, season 0 quiet / 1 shoulder / 2 beach, title, text]
-  var CLIMATE = [
-    [15,17,12,0,"Quiet and green","Many beach hotels and tour boats are closed. A good time for the Old Town, museums and walking without the heat, but not for swimming."],
-    [16,16,10,0,"Quiet and green","The island is at its calmest. Expect some rain, open cafés in Rhodes Town, and very few tours running."],
-    [18,17,7,0,"Spring is coming","Wildflowers and mild walking weather. Most resorts reopen at the end of the month, and Easter here is a big, beautiful celebration."],
-    [21,18,4,1,"Warm days, cool sea","Great for sightseeing and hiking. Boat trips start running during the month; the sea is still bracing for swimming."],
-    [25,20,2,1,"One of the best months","Warm, sunny and not yet crowded. All tours are running, the sea is warming up, and prices are below summer levels."],
-    [29,23,0,2,"Summer starts","Beach weather every day, long evenings, and the Valley of the Butterflies season begins. Book popular boat trips a few days ahead."],
-    [31,25,0,2,"Hot and lively","Peak heat and peak crowds. The meltemi wind cools the west coast; the east coast stays calm for swimming. Book early."],
-    [32,26,0,2,"Peak season","The hottest and busiest month, with the warmest sea. Visit Lindos and the Old Town early in the morning and book everything in advance."],
-    [29,25,1,2,"The insiders' favourite","The sea is at its warmest, the crowds thin out and the light is golden. Many members say this is the best month to visit."],
-    [25,23,4,1,"Summer's encore","Still warm enough to swim, with quieter beaches. Tours run until the end of the month, then many resorts start to close."],
-    [20,20,8,0,"End of the season","Most beach hotels and boat trips have stopped. Rhodes Town stays open year-round and is pleasant for a city break."],
-    [17,18,12,0,"Winter in the Old Town","Quiet, festive and local. Good for a short city break; plan around rain and limited ferry schedules."]
-  ];
-  var mBox = document.getElementById("months"), current = null;
-  CLIMATE.forEach(function (c, i) {
-    var b = el("button"); b.type = "button"; b.dataset.m = i; b.dataset.s = c[3];
-    b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", MONTHS_LONG[i]);
-    b.appendChild(document.createTextNode(MONTHS[i])); b.appendChild(el("i"));
-    b.addEventListener("click", function () { setMonth(i, true); });
-    mBox.appendChild(b);
-  });
-  function setMonth(i, save) {
-    current = i;
-    var c = CLIMATE[i];
-    [].forEach.call(mBox.children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.m === i)); });
-    document.getElementById("month-empty").hidden = true;
-    document.getElementById("readout").hidden = false;
-    document.getElementById("r-air").textContent = c[0] + "°";
-    document.getElementById("r-sea").textContent = c[1] + "°";
-    document.getElementById("r-rain").textContent = c[2];
-    document.getElementById("r-title").textContent = MONTHS_LONG[i] + ": " + c[4];
-    document.getElementById("r-text").textContent = c[5];
-    var sb = mBox.children[i]; mBox.scrollLeft = sb.offsetLeft - mBox.clientWidth / 2 + sb.offsetWidth / 2;
-    if (save) store("rhodes-month", String(i));
-    renderTours();
-    if (typeof syncFlightMonth === "function" && fMonth) syncFlightMonth(i);
+  function norm(c) { c = String(c || "").toLowerCase().split(/[-_]/)[0]; if (c === "nb" || c === "nn") c = "no"; if (c === "iw") c = "he"; return CODES.indexOf(c) >= 0 ? c : null; }
+  var params = new URLSearchParams(location.search);
+  var LANG = norm(params.get("lang")) || norm(store("rhodes-lang"));
+  if (!LANG) { var nl = navigator.languages || [navigator.language]; for (var i = 0; i < nl.length && !LANG; i++) LANG = norm(nl[i]); }
+  LANG = LANG || "en";
+  var INTL = LANG === "no" ? "nb" : LANG;
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "he" ? "rtl" : "ltr";
+  if (LANG !== "en") document.documentElement.classList.add("i18n-wait");
+  var FONTS = { he: ["Frank+Ruhl+Libre:wght@400;500", "Heebo:wght@400;500;600;700", "\"Frank Ruhl Libre\", serif", "\"Heebo\", system-ui, sans-serif"],
+                el: ["Noto+Serif+Display:wght@400", "Noto+Sans:wght@400;500;600;700", "\"Noto Serif Display\", serif", "\"Noto Sans\", system-ui, sans-serif"] };
+  if (FONTS[LANG]) {
+    var fl = document.createElement("link"); fl.rel = "stylesheet";
+    fl.href = "https://fonts.googleapis.com/css2?family=" + FONTS[LANG][0] + "&family=" + FONTS[LANG][1] + "&display=swap";
+    document.head.appendChild(fl);
+    document.documentElement.style.setProperty("--display", FONTS[LANG][2]);
+    document.documentElement.style.setProperty("--text", FONTS[LANG][3]);
   }
 
-  /* ---------- things to do ---------- */
-  // season: [first month, last month] (0-based), null = all year
-  var TOURS = [
-    { t: "Boat trip to Lindos and the east-coast bays", d: "A full day down the coast from Mandraki harbour, with swim stops in clear coves and free time in Lindos village.", img: "aqbay.jpg", alt: "Clear turquoise water in a rocky cove", q: "Rhodes boat trip to Lindos", cat: "water", time: "Full day", season: [4, 9], feature: true },
-    { t: "Day trip to Symi", d: "The pastel harbour island an hour away by boat. Many trips also stop at Panormitis monastery.", img: "symi.jpg", alt: "Pastel neoclassical houses on the hillside above Symi harbour", q: "Symi day trip from Rhodes", cat: "daytrip water", time: "Full day", season: [3, 9] },
-    { t: "Old Town walking tour", d: "The Street of the Knights, the Grand Master's Palace and the stories behind the walls.", img: "knights.jpg", alt: "The stone Street of the Knights in Rhodes Old Town", q: "Rhodes Old Town walking tour", cat: "history", time: "2 to 3 hours", season: null },
-    { t: "Sunset cruise", d: "An evening sail along the coast with a swim stop, drinks and the sun going down over the water.", img: "mandraki.jpg", alt: "Saint Nicholas fort lit up at night at the entrance to Mandraki harbour", q: "Rhodes sunset cruise", cat: "water", time: "3 hours", season: [4, 9] },
-    { t: "Lindos and its Acropolis", d: "Guided visits to the clifftop temple of Athena, often with a stop at Tsambika or Anthony Quinn Bay.", img: "acropolis.jpg", alt: "Ancient columns of the Acropolis of Lindos above the sea", q: "Lindos Acropolis tour", cat: "history daytrip", time: "Half or full day", season: null },
-    { t: "Jeep safari to the south", d: "Off-road through mountain villages and forest tracks to the wild beaches of the south.", img: "prasonisi.jpg", alt: "The Prasonisi sandbar between two seas", q: "Rhodes jeep safari", cat: "nature", time: "Full day", season: [3, 9] },
-    { t: "Valley of the Butterflies", d: "A shaded forest trail along a stream. In summer, thousands of Jersey tiger moths rest on the trees.", img: "petaloudes.jpg", alt: "Butterflies resting on a tree trunk in the Valley of the Butterflies", q: "Rhodes Valley of the Butterflies", cat: "nature", time: "Half day", season: [5, 8] },
-    { t: "Snorkelling and diving", d: "Try-dives for beginners and guided snorkelling in the clear water around Kallithea.", img: "kallithea.jpg", alt: "The restored Kallithea Springs rotunda by the sea", q: "Rhodes scuba diving", cat: "water nature", time: "Half day", season: [3, 10] },
-    { t: "Day trip to Marmaris, Turkey", d: "A fast ferry across for the bazaar and the seafront. Bring your passport and check the entry rules for your nationality.", img: null, q: "Marmaris day trip from Rhodes", cat: "daytrip", time: "Full day", season: [4, 9] }
-  ];
-  var toursBox = document.getElementById("tours"), filter = "all";
-  function inSeason(s, m) { return !s || m == null || (m >= s[0] && m <= s[1]); }
-  function seasonText(s) { return s ? "Runs " + MONTHS[s[0]] + " to " + MONTHS[s[1]] : "All year"; }
-  function renderTours() {
-    toursBox.textContent = "";
-    TOURS.forEach(function (x) {
-      var a = ext(el("a", "tour" + (x.feature ? " feature" : "") + (x.img ? "" : " text")));
-      a.href = gyg(x.q);
-      a.hidden = filter !== "all" && x.cat.split(" ").indexOf(filter) < 0;
-      var ph = el("div", "ph");
-      if (x.img) { var im = el("img"); im.src = "img/" + x.img; im.alt = x.alt; im.loading = "lazy"; ph.appendChild(im); }
-      var ok = inSeason(x.season, current);
-      var badge = el("span", "season" + (ok ? "" : " off"), ok ? seasonText(x.season) : "Not usually running in " + MONTHS_LONG[current]);
-      if (x.img) ph.appendChild(badge);
-      a.appendChild(ph);
-      a.appendChild(el("h3", null, x.t));
-      a.appendChild(el("p", null, x.d));
-      var meta = el("div", "meta"); meta.appendChild(el("span", null, x.time));
-      if (!x.img) meta.appendChild(el("span", null, ok ? seasonText(x.season) : "Not usually running in " + MONTHS_LONG[current]));
-      a.appendChild(meta);
-      a.appendChild(el("span", "go", "See tours and prices"));
-      toursBox.appendChild(a);
+  var sel = document.getElementById("lang");
+  LANGS.forEach(function (l) { var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o); });
+  sel.value = LANG;
+  sel.addEventListener("change", function () {
+    store("rhodes-lang", sel.value);
+    var p = new URLSearchParams(location.search); p.set("lang", sel.value);
+    location.search = p.toString();
+  });
+
+  function load(code) { return fetch("i18n/" + code + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  load("en").then(function (EN) {
+    if (LANG === "en") return start(EN, EN);
+    return load(LANG).then(function (T) { start(T, EN); }, function () { start(EN, EN); });
+  }).catch(function () { document.documentElement.classList.remove("i18n-wait"); });
+
+  /* ================= app ================= */
+  function start(T, EN) {
+    function tr(key) { return (T.static && T.static[key]) || EN.static[key]; }
+    function f(str, vars) { return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; }); }
+    function get(path) {
+      var a = path.split("."), x = T, y = EN;
+      for (var i = 0; i < a.length; i++) { x = x == null ? x : x[a[i]]; y = y == null ? y : y[a[i]]; }
+      return x != null && x !== "" ? x : y;
+    }
+    // static text
+    document.querySelectorAll("[data-i18n]").forEach(function (e) { var v = tr(e.dataset.i18n); if (v) e.textContent = v; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (e) { var v = tr(e.dataset.i18nAlt); if (v) e.alt = v; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (e) { var v = tr(e.dataset.i18nAria); if (v) e.setAttribute("aria-label", v); });
+    document.title = get("meta_title");
+    var md = document.querySelector('meta[name="description"]'); if (md) md.content = get("meta_desc");
+    document.getElementById("lang-label").textContent = get("lang_label");
+    document.documentElement.classList.remove("i18n-wait");
+
+    var MARKER = "312658";
+    var g = (params.get("g") || "rhodes-page").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "rhodes-page";
+    var sub = g + (LANG === "en" ? "" : "-" + LANG);
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+
+    /* ---- partner links, per language ---- */
+    var GYG_LOC = { de: "de-de", fr: "fr-fr", it: "it-it", es: "es-es", nl: "nl-nl", sv: "sv-se", no: "no-no", da: "da-dk", fi: "fi-fi", pl: "pl-pl", cs: "cs-cz", hu: "hu-hu", el: "el-gr", he: "he-il" };
+    function gyg(q) { return "https://www.getyourguide.com/" + (GYG_LOC[LANG] ? GYG_LOC[LANG] + "/" : "") + "s/?" + new URLSearchParams({ q: q, partner_id: "UFE9XFV", cmp: sub }); }
+    function tp(prog, url) { return "https://tp.media/r?" + new URLSearchParams({ campaign_id: prog.campaign_id, marker: MARKER, p: prog.p, sub_id: sub, trs: prog.trs, u: url }); }
+    var EXPEDIA = { trs: "489655", p: "8645", campaign_id: "594" };
+    var WELCOME = { trs: "608671", p: "8919", campaign_id: "627" };
+    var KIWI    = { trs: "608671", p: "647",  campaign_id: "1" };
+    var AIRALO  = { trs: "608671", p: "8310", campaign_id: "541" };
+    var KIWI_FLY = { trs: "608671", p: "4136", campaign_id: "111" };
+    var EXP_DOM = { de: "www.expedia.de", fr: "www.expedia.fr", it: "www.expedia.it", es: "www.expedia.es", nl: "www.expedia.nl", sv: "www.expedia.se", no: "www.expedia.no", da: "www.expedia.dk", fi: "www.expedia.fi" };
+    var expDom = EXP_DOM[LANG] || (LANG === "en" && /^Europe\/(London|Belfast)$/.test(tz) ? "www.expedia.co.uk" : LANG === "en" && tz === "Europe/Dublin" ? "www.expedia.ie" : "www.expedia.com");
+    if (LANG === "de" && tz === "Europe/Vienna") expDom = "www.expedia.at";
+    if (LANG === "de" && tz === "Europe/Zurich") expDom = "www.expedia.ch";
+    var welcomeUrl = "https://www.welcomepickups.com/" + ({ fr: "fr/", de: "de/", it: "it/", es: "es/", el: "el/", pl: "pl/", sv: "sv/" }[LANG] || "");
+    var kiwitaxiUrl = "https://kiwitaxi.com/" + ({ de: "de", fr: "fr", it: "it", es: "es", pl: "pl", nl: "nl", hu: "hu" }[LANG] || "en");
+    var airaloUrl = "https://www.airalo.com/" + (LANG === "en" ? "" : (LANG === "no" ? "nb" : LANG) + "/") + "greece-esim";
+    var KIWI_LOC = { en: "en", de: "de", fr: "fr", it: "it", es: "es", nl: "nl", sv: "sv", no: "no", da: "da", fi: "fi", pl: "pl", cs: "cz", hu: "hu", el: "el", he: "il" }[LANG];
+
+    function ext(a) { a.target = "_blank"; a.rel = "sponsored noopener"; return a; }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    var MS = [], ML = [];
+    for (var mi = 0; mi < 12; mi++) {
+      var d0 = new Date(2027, mi, 15);
+      MS.push(d0.toLocaleDateString(INTL, { month: "short" }).replace(".", ""));
+      ML.push(d0.toLocaleDateString(INTL, { month: "long" }));
+    }
+    function cap(s) { return s.charAt(0).toLocaleUpperCase(INTL) + s.slice(1); }
+
+    /* ---------- month planner ---------- */
+    var CLIMATE = [[15,17,12,0],[16,16,10,0],[18,17,7,0],[21,18,4,1],[25,20,2,1],[29,23,0,2],[31,25,0,2],[32,26,0,2],[29,25,1,2],[25,23,4,1],[20,20,8,0],[17,18,12,0]];
+    var mBox = document.getElementById("months"), current = null;
+    CLIMATE.forEach(function (c, i) {
+      var b = el("button"); b.type = "button"; b.dataset.m = i; b.dataset.s = c[3];
+      b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", cap(ML[i]));
+      b.appendChild(document.createTextNode(cap(MS[i]))); b.appendChild(el("i"));
+      b.addEventListener("click", function () { setMonth(i, true); });
+      mBox.appendChild(b);
     });
-  }
-  document.getElementById("tour-filter").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    filter = b.dataset.f;
-    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
-    renderTours();
-  });
-  document.querySelectorAll("[data-gyg]").forEach(function (a) { a.href = gyg(a.dataset.gyg); ext(a); });
+    function setMonth(i, save) {
+      current = i;
+      var c = CLIMATE[i], txt = get("climate")[i];
+      [].forEach.call(mBox.children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.m === i)); });
+      var sb = mBox.children[i]; mBox.scrollLeft = sb.offsetLeft - mBox.clientWidth / 2 + sb.offsetWidth / 2;
+      document.getElementById("month-empty").hidden = true;
+      document.getElementById("readout").hidden = false;
+      document.getElementById("r-air").textContent = c[0] + "°";
+      document.getElementById("r-sea").textContent = c[1] + "°";
+      document.getElementById("r-rain").textContent = c[2];
+      document.getElementById("r-title").textContent = f(get("month_title"), { month: cap(ML[i]), title: txt.title });
+      document.getElementById("r-text").textContent = txt.text;
+      if (save) store("rhodes-month", String(i));
+      renderTours();
+      if (fMonth) syncFlightMonth(i);
+    }
 
-  /* ---------- map (real coastline: OpenStreetMap / Natural Earth) ---------- */
-  var SHAPES = {"w":386.5,"h":636.0,"rhodes":"M30.7,448.4 30.9,449.8 32.1,450.4 32,452 34.2,453.7 35,453 36.6,453.9 37.5,452.6 40.6,452.6 41.5,450.9 42.2,451 41.6,453.7 42.3,456.5 43.7,457.1 44.9,456.4 44.2,458.2 45.3,458.1 45.2,460 46.6,461 46.3,464.2 44.8,466.3 43,466.5 42,467.9 44.2,470.1 43.7,472.1 48.4,472.4 50.7,473.4 51.1,474.7 52.6,474 53.6,475.5 56.4,476.4 56.5,477.8 57.1,477 62.9,476.6 66.1,480.4 67.6,485.4 68.2,500 67,509.2 68.1,511.9 65.3,531.9 61.5,544.5 53.7,565.4 51.4,570.5 48.8,572.3 49,573.8 47.4,575.5 48.1,576.7 49.5,576.3 51.5,577.9 52.1,579.9 51.6,581 54.3,585.3 55.9,586.4 54.7,589.5 55.2,590.6 58.4,592.7 63.1,594.2 63.6,596.8 65.4,597.2 65,597.7 67.4,597.7 68.1,600.5 69.4,601.7 69.3,603.5 71.6,603.5 73,604.8 73.3,608.1 76.2,606.8 78.2,607.5 79.8,606.6 81.8,608 83.1,606 84.3,606.7 86.2,605.8 86.6,604.2 89.5,602.6 90,600.8 92.8,599.9 92.8,598.5 94.6,598.2 95.2,599.3 95.6,598.1 94.7,596.8 95.1,595.7 101,590.6 106,589.8 107.5,592.4 109,592.2 107.1,590.3 108.8,586.9 113.5,582.8 117.1,583.8 117.3,580.8 119.1,580.7 118.4,580 119.8,578.6 119.6,576.9 123.5,570.7 128.3,564.8 131.5,564.6 131.9,561.6 146,534 155.5,518.7 161.2,512.9 166,510.8 168.6,511.8 168.7,510.4 170.4,510.1 170.6,508.8 173.6,505.8 181.9,501.8 181.6,500 183.4,500.3 184.5,498.7 185.7,499.4 185.7,498.5 188.6,498 190.8,495.1 201.4,493.4 206.9,495 206.8,496.7 208.3,497.2 209.7,499.5 208.1,500.8 208.2,501.7 210.8,500.8 212.2,502.9 214.3,503.6 215.7,501.7 217.6,503.8 223.4,505.8 224,507.6 225.7,507.4 224.9,503.8 219.6,495.9 222.3,491.9 224.2,491.6 225.2,490.4 227.3,491.5 227.4,488.7 226.7,487.8 225.9,488.4 225.9,487.5 228.6,483.4 226.6,482.9 225.9,483.7 224.8,482 225.9,481.2 226,479.8 228.3,481.4 229.3,479.5 230.3,480.2 231.8,477.5 227,478.2 226.6,476.9 223.4,475.5 220.5,476.1 218.9,477.7 216.4,475.5 215.8,473.7 216.8,472.6 217.4,465.7 220.1,454.3 227.4,441.2 228.9,441.2 230,439.6 231.2,441 232.5,440.6 232.3,439 233.2,437.7 231.4,437.1 231.1,435 231.6,433.8 233.5,433.2 234.1,431 235.9,431.7 236.4,430.6 239.4,430.2 241.4,427.9 243.5,427.3 246,429.2 246.3,428.3 248,428.3 249.6,429.3 251.1,424.9 250.1,420.4 252.8,419.7 252.4,417.9 251.2,417.5 251.3,415.4 252.4,413.7 251.9,413.5 252.6,413.8 252.1,412.7 253.1,410.1 255.3,409.6 254.2,408.8 255.7,406.4 254.4,405.9 254.8,403.9 257.3,400.5 259.6,400.2 260.4,401.3 261.1,398.3 262.3,396.7 261.7,394.4 264.1,390.7 265.9,390.8 265.3,390.3 266.2,389.9 266.8,391.4 268.1,390.8 268.6,387.7 265,387.2 263.9,383.1 267.8,371.7 276.8,354.8 280.2,353.2 282.6,350 282.4,348.9 283.5,348.8 283,347.6 283.9,347.3 284.3,348.4 286.2,347.8 286.7,346.3 285.5,347.3 284.8,346.4 287.9,343.5 287.8,342.7 285.8,342.2 286,341 284.2,339.9 284.3,339.3 284.8,339.2 284.7,338.9 283.5,338.5 282.7,337 282.5,334.6 283.7,330.5 291.5,318.3 293.2,316.6 296.3,317.1 295.6,315.6 298.2,315 298.4,314 299.8,313.2 298.6,312.9 300.1,309.3 301.3,309.5 303.2,307.9 299.9,304.6 297.2,303.7 297.5,302 295.7,301.1 296.4,299.5 294.9,299.3 293.9,297.9 294.2,296.4 295.5,296.1 294.4,295.3 294.4,293.7 295.5,293.3 295.2,292.6 296.7,289.8 296.6,288.1 296.5,289.9 295.6,290.1 296.2,288.4 295.3,287.7 296.3,286.8 296.5,283.6 297.4,282.2 298.8,282.5 300,280.3 299.9,277.5 299.8,280.4 299.3,281 298.8,279.9 299.4,279.9 298.7,279.9 298.7,279 299.5,279 298.7,278.6 299.5,278.4 298.8,276.7 299,271.4 298.1,270.8 298.9,271.4 298.8,273.2 298,273.4 297.6,275.4 296.3,275 295.7,271.4 295.7,273.3 294.5,273.9 294.2,272.5 293.7,272.9 293.9,272.3 294.6,272.2 293.8,271.7 293.9,269.2 293,269.3 293.7,269.6 293.2,271.6 292.4,269.7 292.4,268.4 293.4,268.1 291.5,267.6 289.9,265.1 289.2,267.5 284.2,273.7 279.2,283 274.2,287.4 268.6,288.2 258.4,285.6 239.9,288.8 231.7,293.1 226.4,294.4 209.5,301.2 200.9,307.4 196.5,309.7 193.5,310.2 188.1,315 175.1,319.6 171.9,321.9 172.2,320.8 168.7,325 163.9,328.4 158.8,329.4 157,330.9 154.2,330.6 149.3,333.5 142.7,334.3 139.9,337.3 134.1,340.1 129.5,344.7 124.8,346.4 121.7,353.4 115.6,362.7 107,371.6 104.5,371.9 99.9,376.6 98.9,376.7 98.8,375.9 95.7,376.6 93.2,375.3 91.8,377.5 89.6,377.7 90,381.2 88.7,382.3 88.5,385.2 84.9,387.1 84,393.1 81.8,394.6 81.5,399.4 82.3,401.4 80.6,405.3 82,407.4 81.6,408.4 78.7,414.2 77.7,414.5 77.4,417.7 75.5,419.3 71.2,427.2 70.3,427.7 67.6,426.6 66,428.5 64.9,427.4 57.3,435.2 58,437.2 55.9,436.9 55.6,438.8 52.9,437.9 50,440.3 48.2,440.2 46.6,441.4 38.6,442.2 35,445.1 31.4,446.1 31.6,448.1 30.7,448.4Z","symi":"M70.2,177.8 70.4,178.5 71.7,177.7 74.4,178.2 74.6,179.7 73.7,180.2 73.7,183 72.6,184.2 73.1,185.6 71.8,186.7 72.1,187.7 76.1,186.3 76.5,185.4 77.3,186 77,187.8 78.7,187.8 79.8,189.1 82.8,188.5 85,189.1 85,189.9 86.3,189.4 87.4,186 89.1,185.8 90.1,187.7 91.9,185.9 93.8,186.6 94.1,188.8 93.3,190.3 94,191.6 87.9,193.8 89.3,196.6 87.7,197.8 85.6,196.6 84.5,197.4 85,200.6 87.1,201.2 88.1,199.5 90.7,199.7 93,197.5 93.8,201 95,200.2 95,197.3 99.2,196.2 99.5,198.1 102.3,200.3 103.8,200.1 103.7,200.8 105,201.4 107.1,201.1 108.9,202.6 109.6,202 111.6,205.7 109.2,206.4 107.5,208.4 108.1,209 110.3,207.9 109.9,210.1 108.5,211.2 107.3,210.8 107.6,209.5 106.5,209 102.7,209.9 103.2,213.5 100.6,215.5 101,216.3 104.3,215.3 105.1,217.4 112.6,217.6 113.4,215.5 118.9,213.7 116.6,212.6 119.2,211.1 124.3,210.9 120.5,207.9 124.3,208 124.5,206.3 119.3,203.5 120.1,202.9 119.9,202 116.8,199.8 118.9,199.1 122.4,199.7 121.6,198.9 125.2,196.5 124.6,196.4 124.5,193.7 116.9,192.5 115.6,191.2 115.9,189.7 123.4,188.2 124.4,187.3 124,186.1 124.9,185.6 125,183.9 121.3,181.6 121.7,180.5 125.6,179.9 125,176.8 126.1,176.1 125,173.1 125,169.6 122.7,169.3 120.3,171.2 117.8,170.9 115.2,172.6 113.8,171.1 115.3,169.7 119.2,169.5 121.3,168 122.1,166.2 120.9,165.7 122.1,161.1 118.1,162.2 116.1,164.1 111.9,164.5 106.7,170.1 104.6,170.7 104.1,170.3 105.9,169.1 104.9,168 106.1,167.5 104.2,165.6 99.4,166.2 98.5,167.2 94.5,166.4 94.6,165.1 97.3,163 97.6,159.3 103.6,157.5 105.2,155.2 105,153.7 104.1,153.5 99.3,154.5 95.5,156.2 94.3,158.2 92.8,158.3 93.9,160.1 93.5,161.3 89.6,161.1 87.3,162.9 87.3,161.6 83.7,164.1 82.8,166.1 86.6,166.4 86,167.5 86.8,168.3 85.1,169.9 85.9,172.2 82.8,172.5 83.2,174.3 79.3,174 79.2,177 80,177.8 79.3,178.8 77.8,178.7 77.5,176.6 74.8,177.6 75.2,175.3 73.8,173.1 71.7,174.5 71.1,177.6 70.2,177.8Z","turkey":"M425.1,-30 425.1,300 425.1,61 424.1,60.9 418.8,59 425.1,55 425.1,50.4 414.5,50.4 407.7,48.7 403.9,42.9 402.3,30.3 405.6,30.5 407.8,30 408.9,28 408.3,24.4 407.1,22.8 405.9,21.7 405.3,19.8 404.2,13.5 402,9.8 399.8,10.2 398.7,15.7 394.3,21.2 384.7,24.2 370.7,25.8 365.6,27.3 365.9,31 369,35.2 372.3,38.4 375.3,38.8 379.3,37.5 383.9,37.7 388.8,42.5 383.7,51.2 380,60.1 374.9,66.3 365.7,66.7 340.6,53.9 335.7,50.4 332.8,50.4 334.7,59.8 335.7,63 323,63.8 318,62.1 315.9,56.9 318.1,51.5 323.2,48.9 335.7,46.6 335.7,42.5 329.8,38.6 323,32.5 315.5,28.8 307.8,32.3 301.1,42.1 297.9,52.1 299.3,60.7 306,66.7 303.8,79.9 323,94.5 326.2,108.1 320.3,104 312.7,101.5 305.9,103.3 302.7,112.6 299.5,110.7 296.4,108.1 296.3,111 295.6,112.9 294.5,114.4 292.5,116.3 294.9,117.2 295.5,117.3 296.4,120.4 271.5,129.2 262,136.4 253.3,149.4 246.7,162.6 237.5,177.5 226.2,186.6 213.4,182.2 211.5,186 210.2,188.1 208,189.2 203.8,190.4 204.8,192.3 205.9,196.5 206.8,198.6 200.9,201.1 196.1,201.8 192.4,199.8 190.3,194.5 185.4,202.9 179.2,204.1 172.8,200.6 167.2,194.5 168.1,192.6 169.5,188.2 170.5,186.3 167.9,184.4 166.5,182.6 163.9,178.5 200.2,178.5 209.7,174.2 215.2,168.3 220,161.2 226.9,153.5 220.3,145.3 211,154.2 206.8,157.3 206.8,153.5 211.5,148.3 213.2,141.2 211.6,134 206.8,128.9 201.9,125.6 200.7,127.5 200.2,134.9 197.9,137.8 192.7,137.2 187.1,134.9 183.7,132.7 179.5,134.5 174,134.5 169.2,132.1 167.2,126.7 169.7,124.5 187,120.4 183.7,116.3 193.9,117 196.9,116.3 199.2,114.5 202.1,111.6 204.1,108.9 203.8,108.1 222.1,106.8 226.9,104 225.1,113.6 232.2,114.2 239.8,108.7 240.1,99.9 235.5,96.5 225.9,95.5 223.3,91.7 224.2,87.8 227.9,84.4 233.5,79.4 236.7,74.9 238.4,79.1 240.4,81.7 246.7,87.6 244.1,77.2 243.4,64.9 240.8,59.6 235.1,58.2 229.5,59.1 225.3,62 217,74.9 206.4,82 202.6,81.3 200.2,74.9 193.1,82.1 174.3,87.7 167.2,91.7 163.9,91.7 161.4,84.2 156.9,86.2 150.9,92.1 143.8,95.8 141.3,87.5 137.9,88.3 134.2,92.8 130.6,95.8 127.1,93.7 124.1,89.5 121,88.4 117.4,95.8 114.1,95.8 108.1,90.6 99.6,85.5 90.1,83.5 81.1,87.6 81.1,83.5 75.4,86.4 69.8,86.1 63.6,84.5 56.1,83.5 48,86.2 37.9,99.5 31,104 31,108.1 32.3,113.3 25.7,132.2 24.7,145.3 8.7,137.2 -0.1,134.1 -8.2,132.7 -16.8,133.8 -24,135.7 -29.1,135.2 -31.6,128.9 -33.8,129.7 -33.8,82.9 -30.6,82.4 -13.3,83.5 -4.1,80.8 -1.5,74.3 -1,66.2 1.6,59 12.3,56.1 34.4,69.4 41.3,66.7 48.9,71 55.7,70.6 61.9,69.4 67.6,71.2 80,59.3 86.5,56 128.7,54.7 133.9,52.6 137,56.5 144.8,60.2 154.6,62.6 163.9,63 180.8,61 188.7,63.4 196.9,71.2 198.5,65 201.4,61.6 210.4,54.9 207.3,47.6 202.7,44 196,42.7 187,42.5 190.3,38.4 194.8,40.1 195.5,36.5 192.6,30.8 187,25.8 189.2,25.4 190.6,24.6 192,23.4 193.9,22.1 197.4,23.9 201.1,22.4 205.3,19.6 210.4,17.6 210.4,13.9 200.7,4 196.9,-1.5 193.9,-7 200.2,-2.5 203.8,-7 200.9,-8.8 199.6,-10.6 198.6,-12.8 196.9,-15.6 200.9,-15.3 209.3,-15.9 213.4,-15.6 213.4,-19.3 203.8,-19.3 203.8,-23.3 215.2,-23.6 219.8,-22.4 223.3,-19.3 226.4,-22 228.8,-22.7 231,-21.7 233.5,-19.3 236.7,-19.3 241.6,-22.6 252.2,-17.2 256.9,-19.3 259.6,-19.3 260.5,-14.8 263.4,-7 264.8,-10.1 265,-11.3 264.3,-12.5 263.4,-15.6 265,-18.1 264.8,-20.1 262.9,-21.7 259.6,-23.3 259.6,-27.5 264,-28.2 267.9,-27.6 270.9,-26 273.1,-23.3 277,-30Z M242.8,180.8 244.1,179.5 245.8,180.5 244.7,181.8 242.8,180.8Z"};
-  var LON0 = 27.62, LAT1 = 36.90, KX = Math.cos(36.37 * Math.PI / 180) * 600, KY = 600;
-  function proj(lon, lat) { return [(lon - LON0) * KX, (LAT1 - lat) * KY]; }
-  var AIRPORT = [28.0862, 36.4054];
-  function driveMin(ll) {
-    var dx = (ll[0] - AIRPORT[0]) * 111.32 * Math.cos(36.37 * Math.PI / 180), dy = (ll[1] - AIRPORT[1]) * 110.57;
-    var km = Math.sqrt(dx * dx + dy * dy); return Math.max(10, Math.round(km * 1.35 / 50 * 60 / 5) * 5);
-  }
-  var CAT = {
-    stay:   { c: "var(--pin)",   name: "Place to stay" },
-    beach:  { c: "var(--sea)",   name: "Beach" },
-    sight:  { c: "var(--stone)", name: "Sight" },
-    trip:   { c: "var(--bloom)", name: "Boat trip" },
-    arrive: { c: "var(--muted)", name: "Airport" }
-  };
-  var PLACES = {
-    town:        { ll: [28.2265, 36.4460], n: "Rhodes Town", cats: ["stay", "sight", "trip"], major: true, img: "knights.jpg", d: "The walled medieval Old Town, Mandraki harbour, restaurants and nightlife. Day boats to Lindos and Symi leave from here.", tours: "Rhodes Old Town", hotels: "Rhodes Town, Rhodes, Greece" },
-    airport:     { ll: AIRPORT, n: "Rhodes airport (RHO)", cats: ["arrive"], side: "l", d: "Diagoras airport, on the north-west coast. Pre-book a pickup and your driver waits at arrivals with your name.", transfer: true },
-    ixia:        { ll: [28.1880, 36.4180], n: "Ixia and Ialyssos", cats: ["stay"], side: "l", d: "Big resorts between the airport and town. The summer wind makes it a windsurfing base.", hotels: "Ixia, Rhodes, Greece" },
-    filerimos:   { ll: [28.1402, 36.3925], n: "Filerimos", cats: ["sight"], side: "l", d: "A hilltop monastery with peacocks, a long cross-lined path and wide views over the west coast.", tours: "Filerimos Rhodes" },
-    kallithea:   { ll: [28.2390, 36.3810], n: "Kallithea Springs", cats: ["beach", "sight"], img: "kallithea.jpg", d: "A restored 1920s spa by the sea, with rocky coves for swimming and snorkelling.", tours: "Kallithea Springs Rhodes" },
-    faliraki:    { ll: [28.2050, 36.3430], n: "Faliraki", cats: ["stay", "beach"], major: true, d: "A long sandy beach, a water park and lively bars. Busy and fun.", hotels: "Faliraki, Rhodes, Greece", tours: "Faliraki" },
-    aq:          { ll: [28.2140, 36.3170], n: "Anthony Quinn Bay", cats: ["beach"], img: "aqbay.jpg", d: "A small cove with famously clear water, named after the actor who filmed The Guns of Navarone nearby.", tours: "Anthony Quinn Bay" },
-    petaloudes:  { ll: [28.0640, 36.3370], n: "Valley of the Butterflies", cats: ["sight"], side: "l", img: "petaloudes.jpg", d: "A shaded forest trail with streams. In summer, thousands of Jersey tiger moths rest on the trees.", tours: "Rhodes Valley of the Butterflies" },
-    kamiros:     { ll: [27.9220, 36.3360], n: "Ancient Kamiros", cats: ["sight"], side: "l", d: "The ruins of a Hellenistic city on a hillside facing the sea.", tours: "Kamiros Rhodes" },
-    sevensprings:{ ll: [28.1110, 36.2486], n: "Seven Springs", cats: ["sight"], side: "l", d: "A green, shady valley where you can wade through a narrow water tunnel to a lake.", tours: "Seven Springs Rhodes" },
-    kolymbia:    { ll: [28.1580, 36.2480], n: "Kolymbia", cats: ["stay"], d: "A quiet stretch of family resorts and calm water.", hotels: "Kolymbia, Rhodes, Greece" },
-    tsambika:    { ll: [28.1440, 36.2310], n: "Tsambika", cats: ["beach"], img: "tsambika.jpg", d: "A long sandy beach under a hilltop monastery. Shallow and good for kids.", tours: "Tsambika" },
-    lindos:      { ll: [28.0880, 36.0918], n: "Lindos", cats: ["stay", "sight", "trip"], major: true, img: "acropolis.jpg", d: "The white village under the clifftop Acropolis, with St Paul's Bay below. Magical early and late in the day.", tours: "Lindos", hotels: "Lindos, Rhodes, Greece" },
-    pefkos:      { ll: [28.0640, 36.0690], n: "Pefkos", cats: ["stay", "beach"], d: "Small and laid-back, with beach tavernas, ten minutes from Lindos.", hotels: "Pefkos, Rhodes, Greece" },
-    monolithos:  { ll: [27.7230, 36.1330], n: "Monolithos", cats: ["sight"], d: "A castle on top of a huge rock, and one of the best sunsets on the island.", tours: "Monolithos Rhodes" },
-    prasonisi:   { ll: [27.7700, 35.8840], n: "Prasonisi", cats: ["beach"], major: true, img: "prasonisi.jpg", d: "Where two seas meet. Kitesurfing, windsurfing and wild views at the southern tip.", tours: "Prasonisi Rhodes" },
-    symi:        { ll: [27.8370, 36.6150], n: "Symi", cats: ["trip"], major: true, side: "l", img: "symi.jpg", d: "The pastel harbour island, about an hour by boat from Mandraki. The most popular day trip from Rhodes.", tours: "Symi day trip from Rhodes", cta: "Book a Symi day trip" },
-    marmaris:    { ll: [28.2740, 36.8530], n: "Marmaris, Turkey", cats: ["trip"], major: true, side: "l", d: "A fast ferry across to Turkey for the bazaar and seafront. Bring your passport and check the entry rules for your nationality.", tours: "Marmaris day trip from Rhodes", cta: "See Marmaris trips" }
-  };
-  var ROUTES = [
-    { to: "symi",     pts: [[28.2265, 36.4520], [28.15, 36.53], [27.98, 36.585], [27.845, 36.608]] },
-    { to: "lindos",   pts: [[28.2300, 36.4500], [28.262, 36.40], [28.252, 36.31], [28.20, 36.22], [28.135, 36.12], [28.095, 36.088]] },
-    { to: "marmaris", pts: [[28.2300, 36.4530], [28.30, 36.58], [28.31, 36.74], [28.28, 36.845]] }
-  ];
-  var svg = document.getElementById("map-svg"), NS = "http://www.w3.org/2000/svg";
-  function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
-  var defs = mk("defs", {}, svg);
-  var lg = mk("radialGradient", { id: "landfill", cx: "45%", cy: "52%", r: "60%" }, defs);
-  mk("stop", { offset: "0", "stop-color": "var(--land-hi)" }, lg); mk("stop", { offset: "1", "stop-color": "var(--land)" }, lg);
-  var blur = mk("filter", { id: "soft", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs); mk("feGaussianBlur", { stdDeviation: "3" }, blur);
-  var world = mk("g", {}, svg);
-  mk("path", { d: SHAPES.turkey, class: "m-tr" }, world);
-  [SHAPES.rhodes, SHAPES.symi].forEach(function (d) { mk("path", { d: d, class: "m-shallow", filter: "url(#soft)" }, world); });
-  [SHAPES.rhodes, SHAPES.symi].forEach(function (d) { mk("path", { d: d, class: "m-land" }, world); });
-  var t;
-  t = mk("text", { x: 18, y: 300, class: "m-sea" }, world); t.textContent = "Aegean Sea";
-  t = mk("text", { x: 210, y: 600, class: "m-sea" }, world); t.textContent = "Mediterranean";
-  t = mk("text", { x: 300, y: 92, class: "m-country" }, world); t.textContent = "Turkey";
-  var pk = proj(27.858, 36.2093); mk("path", { d: "M" + (pk[0] - 5) + "," + (pk[1] + 3) + " l5,-8 l5,8z", fill: "var(--land-line)" }, world);
-  t = mk("text", { x: pk[0] + 8, y: pk[1] + 2, class: "m-peak" }, world); t.textContent = "Mt Attavyros 1,216 m";
-  var routeG = mk("g", {}, world);
-  ROUTES.forEach(function (r) {
-    var d = r.pts.map(function (ll, i) { var q = proj(ll[0], ll[1]); return (i ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
-    var rp = mk("path", { d: d, class: "route" }, routeG); rp.dataset.to = r.to;
-  });
-  var pinG = mk("g", {}, world), pinEls = {};
-  Object.keys(PLACES).forEach(function (k) {
-    var p = PLACES[k], q = proj(p.ll[0], p.ll[1]); p.xy = q;
-    var gEl = mk("g", { class: "pin" + (p.major ? " major" : ""), tabindex: "0", role: "button", "aria-label": p.n, style: "--c:" + CAT[p.cats[0]].c }, pinG);
-    gEl.dataset.k = k;
-    mk("circle", { class: "halo", r: 14 }, gEl);
-    mk("circle", { class: "dot", r: 6.5 }, gEl);
-    var lb = mk("text", { class: "lbl", x: p.side === "l" ? -11 : 11, y: 3.6, "text-anchor": p.side === "l" ? "end" : "start" }, gEl); lb.textContent = p.n;
-    gEl.addEventListener("click", function (e) { if (dragMoved) return; select(k, true); });
-    gEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(k, true); } });
-    pinEls[k] = gEl;
-  });
-
-  // viewBox camera
-  var FULL = { x: 0, y: 0, w: SHAPES.w, h: SHAPES.h }, cam = { x: 0, y: 0, w: FULL.w, h: FULL.h };
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function clampCam(c) {
-    c.w = Math.max(70, Math.min(FULL.w, c.w)); c.h = c.w * FULL.h / FULL.w;
-    c.x = Math.max(0, Math.min(FULL.w - c.w, c.x)); c.y = Math.max(0, Math.min(FULL.h - c.h, c.y)); return c;
-  }
-  function apply() {
-    svg.setAttribute("viewBox", cam.x.toFixed(2) + " " + cam.y.toFixed(2) + " " + cam.w.toFixed(2) + " " + cam.h.toFixed(2));
-    var k = cam.w / FULL.w;
-    Object.keys(pinEls).forEach(function (key) { var q = PLACES[key].xy; pinEls[key].setAttribute("transform", "translate(" + q[0].toFixed(1) + " " + q[1].toFixed(1) + ") scale(" + k.toFixed(3) + ")"); });
-    routeG.style.strokeWidth = ""; [].forEach.call(routeG.children, function (r) { r.style.strokeWidth = (1.6 * k).toFixed(2); r.style.strokeDasharray = (4 * k).toFixed(2) + " " + (4 * k).toFixed(2); });
-    svg.classList.toggle("zoomed", k < 0.62);
-  }
-  var anim = null;
-  function flyTo(target) {
-    target = clampCam(target);
-    if (anim) cancelAnimationFrame(anim);
-    if (reduce) { cam = target; apply(); return; }
-    var from = { x: cam.x, y: cam.y, w: cam.w }, t0 = performance.now(), D = 650;
-    (function step(now) {
-      var u = Math.min(1, (now - t0) / D), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-      cam.x = from.x + (target.x - from.x) * e; cam.y = from.y + (target.y - from.y) * e; cam.w = from.w + (target.w - from.w) * e; cam.h = cam.w * FULL.h / FULL.w;
-      apply(); if (u < 1) anim = requestAnimationFrame(step);
-    })(t0);
-  }
-  function zoomAround(cx, cy, w) { var h = w * FULL.h / FULL.w; flyTo({ x: cx - w / 2, y: cy - h / 2, w: w }); }
-  document.getElementById("z-in").addEventListener("click", function () { zoomAround(cam.x + cam.w / 2, cam.y + cam.h / 2, cam.w / 1.6); });
-  document.getElementById("z-out").addEventListener("click", function () { zoomAround(cam.x + cam.w / 2, cam.y + cam.h / 2, cam.w * 1.6); });
-  document.getElementById("z-reset").addEventListener("click", function () { flyTo({ x: 0, y: 0, w: FULL.w }); });
-
-  // drag to pan
-  var drag = null, dragMoved = false;
-  svg.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; dragMoved = false; });
-  window.addEventListener("pointermove", function (e) {
-    if (!drag) return;
-    var r = svg.getBoundingClientRect(), s = cam.w / r.width, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 4) { dragMoved = true; svg.classList.add("dragging"); }
-    if (dragMoved && cam.w < FULL.w - 1) { cam.x = drag.cx - dx * s; cam.y = drag.cy - dy * s; clampCam(cam); apply(); }
-  });
-  window.addEventListener("pointerup", function () { drag = null; svg.classList.remove("dragging"); setTimeout(function () { dragMoved = false; }, 0); });
-
-  // layers
-  var layer = "all";
-  document.getElementById("layers").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    layer = b.dataset.l;
-    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
-    Object.keys(pinEls).forEach(function (k) { pinEls[k].classList.toggle("dim", layer !== "all" && PLACES[k].cats.indexOf(layer) < 0); });
-    svg.classList.toggle("filtered", layer !== "all");
-    svg.classList.toggle("show-routes", layer === "trip");
-    if (layer === "trip") flyTo({ x: 0, y: 0, w: FULL.w });
-  });
-
-  // place card
-  var hotelLinks = [];
-  function select(k, fly) {
-    var p = PLACES[k], box = document.getElementById("place"), cat = CAT[p.cats[0]];
-    Object.keys(pinEls).forEach(function (n) { pinEls[n].classList.toggle("on", n === k); });
-    svg.classList.toggle("show-routes", layer === "trip" || p.cats.indexOf("trip") >= 0);
-    box.textContent = ""; box.style.setProperty("--c", cat.c);
-    if (p.img) { var im = el("img"); im.src = "img/" + p.img; im.alt = ""; box.appendChild(im); }
-    var pc = el("div", "pc");
-    pc.appendChild(el("span", "tag", p.cats.map(function (c) { return CAT[c].name; }).join(", ")));
-    pc.appendChild(el("h3", null, p.n));
-    pc.appendChild(el("p", null, p.d));
-    if (k !== "airport" && k !== "symi" && k !== "marmaris") pc.appendChild(el("div", "dist", "About " + driveMin(p.ll) + " min drive from the airport"));
-    var acts = el("div", "acts");
-    function btn(text, href, cls) { var a = ext(el("a", "btn " + cls, text)); a.href = href; acts.appendChild(a); return a; }
-    if (p.transfer) { btn("Book an airport pickup", tp(WELCOME, "https://www.welcomepickups.com/"), "btn-bloom"); btn("Compare transfers", tp(KIWI, "https://kiwitaxi.com/en"), "btn-soft"); }
-    if (p.tours) btn(p.cta || "See tours here", gyg(p.tours), "btn-bloom");
-    if (p.hotels) { var h = btn("Hotels here", hotelUrl(p.hotels), "btn-soft"); h.dataset.dest = p.hotels; }
-    pc.appendChild(acts); box.appendChild(pc);
-    if (fly) zoomAround(p.xy[0], p.xy[1], Math.min(cam.w, 150));
-  }
-  function showPlace(k, scroll) {
-    select(k, true);
-    if (scroll && window.matchMedia("(max-width: 640px)").matches) document.querySelector(".map").scrollIntoView({ block: "start" });
-  }
-  document.querySelectorAll("[data-pin]").forEach(function (b) { b.addEventListener("click", function () { showPlace(b.dataset.pin, true); }); });
-  apply();
-
-  /* ---------- itineraries ---------- */
-  var DAYS = [
-    ["Old Town and Mandraki", "Walk the Street of the Knights and the Grand Master's Palace in the morning, then the walls and the moat garden. Dinner inside the walls.", "Rhodes Old Town walking tour", "Find an Old Town tour"],
-    ["Lindos by sea", "Take the day boat down the east coast with swim stops, then climb to the Acropolis and look down on St Paul's Bay.", "Rhodes boat trip to Lindos", "See Lindos boat trips"],
-    ["Symi", "A full day on the prettiest island nearby: the harbour, the steps up to Chorio and a long seafood lunch.", "Symi day trip from Rhodes", "See Symi trips"],
-    ["East-coast beaches", "Kallithea Springs in the morning, Anthony Quinn Bay for snorkelling, and Tsambika for the afternoon.", "Rhodes snorkeling", "See snorkelling trips"],
-    ["The green interior", "The Valley of the Butterflies, then Filerimos monastery for the view, and back to town for sunset.", "Rhodes Valley of the Butterflies", "See butterfly valley tours"],
-    ["The wild south", "Drive or join a jeep safari to Prasonisi, then up the west coast to Monolithos castle for sunset.", "Rhodes jeep safari", "See jeep safaris"],
-    ["A slow last day", "Beach in the morning, a last swim, and a sunset cruise from Mandraki to finish the trip.", "Rhodes sunset cruise", "See sunset cruises"]
-  ];
-  var daysBox = document.getElementById("days");
-  function renderDays(n) {
-    daysBox.textContent = "";
-    var order = n === 3 ? [0, 1, 2] : n === 5 ? [0, 1, 2, 3, 4] : [0, 1, 2, 3, 4, 5, 6];
-    order.forEach(function (idx, i) {
-      var d = DAYS[idx], li = el("li", "day");
-      li.appendChild(el("span", "n", "Day " + (i + 1)));
-      var body = el("div"); body.appendChild(el("h3", null, d[0])); body.appendChild(el("p", null, d[1]));
-      var a = ext(el("a", null, d[3])); a.href = gyg(d[2]); body.appendChild(a);
-      li.appendChild(body); daysBox.appendChild(li);
-    });
-  }
-  document.querySelector(".tabs").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    [].forEach.call(this.children, function (c) { c.setAttribute("aria-selected", String(c === b)); });
-    renderDays(+b.dataset.days);
-  });
-  renderDays(3);
-
-  /* ---------- where to stay ---------- */
-  var AREAS = [
-    ["Rhodes Town", "Old Town atmosphere, restaurants, nightlife and ferries to the islands.", "Best for: first visits, couples, no car", "Rhodes Town, Rhodes, Greece"],
-    ["Faliraki", "A lively resort on a long sandy beach, with a water park and bars.", "Best for: groups of friends, families with teens", "Faliraki, Rhodes, Greece"],
-    ["Lindos", "Whitewashed village under the Acropolis. Busy by day, magical at night.", "Best for: couples, romantic trips", "Lindos, Rhodes, Greece"],
-    ["Ixia and Ialyssos", "West coast, close to the airport and town. Big resorts and windsurfing.", "Best for: short stays, windsurfers", "Ixia, Rhodes, Greece"],
-    ["Kolymbia", "A quieter stretch of the east coast with family resorts and calm water.", "Best for: families, all-inclusive", "Kolymbia, Rhodes, Greece"],
-    ["Pefkos", "Small and laid-back near Lindos, with tavernas on the beach.", "Best for: relaxed beach holidays", "Pefkos, Rhodes, Greece"],
-    ["Kallithea", "Rocky coves and good snorkelling, a short ride from town.", "Best for: swimmers, quiet stays near town", "Kallithea, Rhodes, Greece"]
-  ];
-  var inEl = document.getElementById("checkin"), outEl = document.getElementById("checkout");
-  function hotelUrl(dest) {
-    var q = { destination: dest, adults: "2" };
-    if (inEl.value && outEl.value && outEl.value > inEl.value) { q.startDate = inEl.value; q.endDate = outEl.value; }
-    return tp(EXPEDIA, "https://www.expedia.com/Hotel-Search?" + new URLSearchParams(q));
-  }
-  var areasBox = document.getElementById("areas");
-  AREAS.forEach(function (r) {
-    var a = ext(el("a", "area")); a.dataset.dest = r[3]; a.href = hotelUrl(r[3]);
-    a.appendChild(el("h3", null, r[0])); a.appendChild(el("span", "go", "See hotels"));
-    a.appendChild(el("p", null, r[1])); a.appendChild(el("span", "fit", r[2]));
-    areasBox.appendChild(a);
-  });
-  function refreshHotels() {
-    document.querySelectorAll("[data-dest]").forEach(function (a) { a.href = hotelUrl(a.dataset.dest); });
-    var ok = inEl.value && outEl.value && outEl.value > inEl.value;
-    var nights = ok ? Math.round((new Date(outEl.value) - new Date(inEl.value)) / 864e5) : 0;
-    document.getElementById("dates-note").textContent = ok ? nights + (nights === 1 ? " night. Hotel links now show prices for your dates." : " nights. Hotel links now show prices for your dates.") : (inEl.value && outEl.value ? "Check-out needs to be after check-in." : "Optional");
-  }
-  var today = new Date().toISOString().slice(0, 10);
-  inEl.min = today; outEl.min = today;
-  inEl.addEventListener("change", function () { if (inEl.value) outEl.min = inEl.value; refreshHotels(); });
-  outEl.addEventListener("change", refreshHotels);
-
-  /* ---------- services ---------- */
-  var SERVICES = [
-    ["Airport transfer", "Welcome Pickups", "A fixed price and an English-speaking driver waiting at arrivals with your name. Popular all over Greece.", tp(WELCOME, "https://www.welcomepickups.com/"), "Book a pickup"],
-    ["Airport transfer", "Kiwitaxi", "Private transfers from the airport to any hotel on the island, from small cars to minibuses for groups.", tp(KIWI, "https://kiwitaxi.com/en"), "Compare transfers"],
-    ["Mobile data", "Airalo eSIM for Greece", "Install before you fly and you're online the moment you land, without roaming charges. Works on most recent phones.", tp(AIRALO, "https://www.airalo.com/greece-esim"), "See Greece plans"]
-  ];
-  var sBox = document.getElementById("services");
-  SERVICES.forEach(function (s) {
-    var a = ext(el("a", "service")); a.href = s[3];
-    a.appendChild(el("small", null, s[0])); a.appendChild(el("h3", null, s[1])); a.appendChild(el("p", null, s[2])); a.appendChild(el("span", "go", s[4]));
-    sBox.appendChild(a);
-  });
-
-  /* ---------- FAQ (+ structured data for search engines) ---------- */
-  var FAQ = [
-    ["When is the best time to visit Rhodes?", "May, June, September and early October give you warm weather and a swimmable sea without the peak crowds. September is many members' favourite: the sea is at its warmest and the beaches are quieter. July and August are hottest and busiest."],
-    ["How many days do I need in Rhodes?", "Three days covers the Old Town, Lindos and a day trip to Symi. Five days adds the east-coast beaches and the green interior. With a week you can see the wild south and still have time to relax."],
-    ["Is it worth staying in Lindos?", "Yes, if you want atmosphere: once the day-trippers leave, the village is beautiful in the evening. It's hilly with lots of steps, and beach access is via St Paul's Bay or the main beach. For families who want a big pool and a flat walk to the sand, Kolymbia or Faliraki are easier."],
-    ["How do I get from Rhodes airport to my hotel?", "Taxis wait outside arrivals, and a public bus runs to Rhodes Town. In high season, a pre-booked transfer means no queue and a fixed price, which helps most for late arrivals and families."],
-    ["Can I do a day trip to Symi from Rhodes?", "Yes. Boats leave from Mandraki harbour in Rhodes Town most mornings in season and take about an hour each way. Many day trips also stop at Panormitis monastery on the other side of the island."],
-    ["Which side of Rhodes is windy?", "The west coast (Ixia, Ialyssos, and Prasonisi in the south) takes the summer meltemi wind, which is great for windsurfing. The east coast (Faliraki to Lindos) is usually sheltered with calmer water."],
-    ["Is Rhodes good for families?", "Very. Tsambika, Kolymbia and Faliraki have sandy beaches with shallow entry, there's a water park in Faliraki, and the Old Town's walls and moat feel like a castle adventure for kids."]
-  ];
-  var fBox = document.getElementById("faq-list");
-  FAQ.forEach(function (f) { var d = el("details"); d.appendChild(el("summary", null, f[0])); d.appendChild(el("p", null, f[1])); fBox.appendChild(d); });
-  var ld = el("script"); ld.type = "application/ld+json";
-  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(function (f) { return { "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } }; }) });
-  document.head.appendChild(ld);
-
-  /* ---------- photo credits ---------- */
-  var CREDITS = [
-    ["Lindos from the sea", "Ввласенко", "CC BY-SA 3.0", "Lindos._View_of_the_Acropolis_and_town_from_the_north-east._Rhodes,_Greece.jpg"],
-    ["Acropolis of Lindos", "Bernard Gagnon", "CC BY-SA 3.0", "Acropolis_of_Lindos_02.jpg"],
-    ["Symi", "Jebulon", "CC0", "Symi_houses_Greece.jpg"],
-    ["Street of the Knights", "Julian Lupyan", "CC0", "Street_of_the_Knights,_Medieval_City_of_Rhodes,_Greece.jpg"],
-    ["Anthony Quinn Bay", "Pjotr Mahhonin", "CC BY-SA 4.0", "Anthony_Quinn_Beach_Anthony_Quinn_Bay_Rhodes_31_August_2024.jpg"],
-    ["Prasonisi", "Ввласенко", "CC BY-SA 3.0", "Peninsula_of_Prasonisi_and_Prasonisi_Kite_Beach._Rhodes,_Greece.jpg"],
-    ["Mandraki harbour at night", "Jebulon", "CC0", "Saint_Nicolas_Fort_Rhodes_Harbour_night.jpg"],
-    ["Tsambika", "dronepicr", "CC BY 2.0", "Aerial_view_of_Tsambika_Monastery_and_Tsambika_Beach,_Rhodes,_Greece_(51698552836).jpg"],
-    ["Kallithea Springs", "Georg Karl Ell", "CC BY-SA 4.0", "Rhodos,_Kallithea_Springs_02.jpg"],
-    ["Valley of the Butterflies", "INDALOMANIA", "CC BY-SA 3.0", "Petaloudes_-_butterflies_-_panoramio.jpg"]
-  ];
-  var cr = document.getElementById("credits");
-  cr.appendChild(document.createTextNode("Photos via Wikimedia Commons: "));
-  CREDITS.forEach(function (c, i) {
-    var a = el("a", null, c[0] + " by " + c[1] + " (" + c[2] + ")");
-    a.href = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(c[3]).replace(/%2C/g, ",").replace(/%28/g, "(").replace(/%29/g, ")");
-    a.target = "_blank"; a.rel = "noopener";
-    cr.appendChild(a); if (i < CREDITS.length - 1) cr.appendChild(document.createTextNode("; "));
-  });
-  cr.appendChild(document.createTextNode(". Photos resized for the web."));
-
-  /* ---------- nav highlight + mobile dock ---------- */
-  var links = document.querySelectorAll(".bar nav a");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (l) { l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + en.target.id)); });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    ["when", "flights", "do", "guide", "plans", "stay", "faq"].forEach(function (id) { io.observe(document.getElementById(id)); });
-    var dock = document.getElementById("dock");
-    var dio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var doVisible = en.target.id === "do" ? en.isIntersecting : null;
-        if (en.target.classList.contains("hero")) dock.dataset.hero = en.isIntersecting ? "1" : "0";
-        if (doVisible !== null) dock.dataset.dovis = doVisible ? "1" : "0";
-      });
-      dock.classList.toggle("show", dock.dataset.hero === "0" && dock.dataset.dovis !== "1");
-    });
-    dio.observe(document.querySelector(".hero")); dio.observe(document.getElementById("do"));
-  }
-
-  /* ---------- flights (Kiwi.com via Travelpayouts) ---------- */
-  var KIWI_FLY = { trs: "608671", p: "4136", campaign_id: "111" };
-  var ORIGINS = {
-    "United Kingdom": [["london-united-kingdom","London"],["manchester-united-kingdom","Manchester"],["birmingham-united-kingdom","Birmingham"],["bristol-united-kingdom","Bristol"],["nottingham-united-kingdom","East Midlands (Nottingham)"],["leeds-united-kingdom","Leeds Bradford"],["newcastle-upon-tyne-united-kingdom","Newcastle"],["liverpool-united-kingdom","Liverpool"],["edinburgh-united-kingdom","Edinburgh"],["glasgow-united-kingdom","Glasgow"],["belfast-united-kingdom","Belfast"]],
-    "Ireland": [["dublin-ireland","Dublin"]],
-    "Germany": [["berlin-germany","Berlin"],["frankfurt-germany","Frankfurt"],["munich-germany","Munich"],["dusseldorf-germany","Düsseldorf"],["hamburg-germany","Hamburg"],["cologne-germany","Cologne"],["stuttgart-germany","Stuttgart"]],
-    "Netherlands": [["amsterdam-netherlands","Amsterdam"]],
-    "France": [["paris-france","Paris"]],
-    "Italy": [["rome-italy","Rome"],["milan-italy","Milan"]],
-    "Spain": [["madrid-spain","Madrid"]],
-    "Austria": [["vienna-austria","Vienna"]],
-    "Switzerland": [["zurich-switzerland","Zürich"]],
-    "Scandinavia": [["stockholm-sweden","Stockholm"],["oslo-norway","Oslo"],["copenhagen-denmark","Copenhagen"],["helsinki-finland","Helsinki"]],
-    "Central Europe": [["warsaw-poland","Warsaw"],["prague-czechia","Prague"],["budapest-hungary","Budapest"]],
-    "Greece": [["athens-greece","Athens"]],
-    "Israel": [["tel-aviv-israel","Tel Aviv"]],
-    "United States": [["new-york-city-new-york-united-states","New York"]]
-  };
-  var TZ = { "Europe/London": "United Kingdom", "Europe/Belfast": "United Kingdom", "Europe/Dublin": "Ireland", "Europe/Berlin": "Germany", "Europe/Busingen": "Germany", "Europe/Amsterdam": "Netherlands", "Europe/Paris": "France", "Europe/Rome": "Italy", "Europe/Madrid": "Spain", "Europe/Vienna": "Austria", "Europe/Zurich": "Switzerland", "Europe/Stockholm": "Scandinavia", "Europe/Oslo": "Scandinavia", "Europe/Copenhagen": "Scandinavia", "Europe/Helsinki": "Scandinavia", "Europe/Warsaw": "Central Europe", "Europe/Prague": "Central Europe", "Europe/Budapest": "Central Europe", "Europe/Athens": "Greece", "Asia/Jerusalem": "Israel", "Asia/Tel_Aviv": "Israel", "America/New_York": "United States" };
-  var fFrom = document.getElementById("f-from"), fMonth = document.getElementById("f-month"), fGo = document.getElementById("f-go"), fNote = document.getElementById("f-note"), nights = "7-10";
-  var NAME = {};
-  Object.keys(ORIGINS).forEach(function (c) {
-    var og = el("optgroup"); og.label = c;
-    ORIGINS[c].forEach(function (o) { var op = el("option", null, o[1]); op.value = o[0]; NAME[o[0]] = o[1]; og.appendChild(op); });
-    fFrom.appendChild(og);
-  });
-  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  var region = TZ[tz] || (/^en-GB/i.test(navigator.language || "") ? "United Kingdom" : null);
-  var savedFrom = store("rhodes-from");
-  fFrom.value = (savedFrom && NAME[savedFrom]) ? savedFrom : (region ? ORIGINS[region][0][0] : "london-united-kingdom");
-  var guessed = !savedFrom && !!region;
-  var now = new Date(), firstY = now.getFullYear(), firstM = now.getMonth() + 1;
-  var anyOpt = el("option", null, "Any time (cheapest dates)"); anyOpt.value = "anytime"; fMonth.appendChild(anyOpt);
-  for (var i = 0; i < 12; i++) {
-    var dt = new Date(firstY, firstM - 1 + i, 1), op = el("option", null, MONTHS_LONG[dt.getMonth()] + " " + dt.getFullYear());
-    op.value = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0"); op.dataset.m = dt.getMonth(); fMonth.appendChild(op);
-  }
-  function monthRange(v) {
-    if (v === "anytime") return "anytime";
-    var y = +v.slice(0, 4), m = +v.slice(5, 7), last = new Date(y, m, 0).getDate();
-    return v + "-01_" + v + "-" + String(last).padStart(2, "0");
-  }
-  function updateFlights() {
-    var slug = fFrom.value, url = "https://www.kiwi.com/en/search/results/" + slug + "/rhodes-greece/" + monthRange(fMonth.value) + "/" + nights;
-    fGo.href = tp(KIWI_FLY, url);
-    var when = fMonth.value === "anytime" ? "" : " in " + fMonth.options[fMonth.selectedIndex].text.split(" ")[0];
-    fGo.textContent = "Search flights from " + NAME[slug] + when;
-    fNote.textContent = guessed ? "We picked " + NAME[slug] + " from your time zone. Change it above if you fly from somewhere else." : "Prices shown in your currency on the next page. Direct flights run mainly April to October.";
-    var near = document.getElementById("f-near"); near.textContent = "";
-    var grp = null; Object.keys(ORIGINS).forEach(function (c) { ORIGINS[c].forEach(function (o) { if (o[0] === slug) grp = c; }); });
-    var others = (ORIGINS[grp] || []).filter(function (o) { return o[0] !== slug; }).slice(0, 8);
-    if (others.length) {
-      near.appendChild(el("span", null, "Also from:"));
-      others.forEach(function (o) {
-        var a = ext(el("a", null, o[1])); a.href = tp(KIWI_FLY, "https://www.kiwi.com/en/search/results/" + o[0] + "/rhodes-greece/" + monthRange(fMonth.value) + "/" + nights); near.appendChild(a);
+    /* ---------- things to do ---------- */
+    var TOURS = [
+      { img: "aqbay.jpg", q: "Rhodes boat trip to Lindos", cat: "water", season: [4, 9], feature: true },
+      { img: "symi.jpg", q: "Symi day trip from Rhodes", cat: "daytrip water", season: [3, 9] },
+      { img: "knights.jpg", q: "Rhodes Old Town walking tour", cat: "history", season: null },
+      { img: "mandraki.jpg", q: "Rhodes sunset cruise", cat: "water", season: [4, 9] },
+      { img: "acropolis.jpg", q: "Lindos Acropolis tour", cat: "history daytrip", season: null },
+      { img: "prasonisi.jpg", q: "Rhodes jeep safari", cat: "nature", season: [3, 9] },
+      { img: "petaloudes.jpg", q: "Rhodes Valley of the Butterflies", cat: "nature", season: [5, 8] },
+      { img: "kallithea.jpg", q: "Rhodes scuba diving", cat: "water nature", season: [3, 10] },
+      { img: null, q: "Marmaris day trip from Rhodes", cat: "daytrip", season: [4, 9] }
+    ];
+    var toursBox = document.getElementById("tours"), filter = "all";
+    function inSeason(s, m) { return !s || m == null || (m >= s[0] && m <= s[1]); }
+    function seasonText(s) { return s ? f(get("season_runs"), { from: cap(MS[s[0]]), to: cap(MS[s[1]]) }) : get("season_all"); }
+    function renderTours() {
+      toursBox.textContent = "";
+      TOURS.forEach(function (x, i) {
+        var tt = get("tours")[i];
+        var a = ext(el("a", "tour" + (x.feature ? " feature" : "") + (x.img ? "" : " text")));
+        a.href = gyg(x.q);
+        a.hidden = filter !== "all" && x.cat.split(" ").indexOf(filter) < 0;
+        var ph = el("div", "ph");
+        if (x.img) { var im = el("img"); im.src = "img/" + x.img; im.alt = get("tour_alts")[i] || ""; im.loading = "lazy"; ph.appendChild(im); }
+        var ok = inSeason(x.season, current);
+        var stext = ok ? seasonText(x.season) : f(get("season_off"), { month: ML[current] });
+        if (x.img) ph.appendChild(el("span", "season" + (ok ? "" : " off"), stext));
+        a.appendChild(ph);
+        a.appendChild(el("h3", null, tt.t));
+        a.appendChild(el("p", null, tt.d));
+        var meta = el("div", "meta"); meta.appendChild(el("span", null, tt.time));
+        if (!x.img) meta.appendChild(el("span", null, stext));
+        a.appendChild(meta);
+        a.appendChild(el("span", "go", get("see_tours_prices")));
+        toursBox.appendChild(a);
       });
     }
-  }
-  function syncFlightMonth(m) {
-    var y = now.getMonth() <= m ? now.getFullYear() : now.getFullYear() + 1;
-    var v = y + "-" + String(m + 1).padStart(2, "0");
-    if ([].some.call(fMonth.options, function (o) { return o.value === v; })) fMonth.value = v;
-    updateFlights();
-  }
-  fFrom.addEventListener("change", function () { guessed = false; store("rhodes-from", fFrom.value); updateFlights(); });
-  fMonth.addEventListener("change", updateFlights);
-  document.getElementById("f-nights").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return; nights = b.dataset.n;
-    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
-    updateFlights();
-  });
-  fMonth.value = "anytime";
-  updateFlights();
+    document.getElementById("tour-filter").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      filter = b.dataset.f;
+      [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      renderTours();
+    });
+    document.querySelectorAll("[data-gyg]").forEach(function (a) { a.href = gyg(a.dataset.gyg); ext(a); });
 
-  /* ---------- start ---------- */
-  var saved = store("rhodes-month");
-  if (saved !== null && saved !== "" && !isNaN(+saved) && +saved >= 0 && +saved < 12) setMonth(+saved, false); else renderTours();
-  select("lindos", false);
+    /* ---------- map (real coastline: OpenStreetMap / Natural Earth) ---------- */
+    var SHAPES = {"w":386.5,"h":636.0,"rhodes":"M30.7,448.4 30.9,449.8 32.1,450.4 32,452 34.2,453.7 35,453 36.6,453.9 37.5,452.6 40.6,452.6 41.5,450.9 42.2,451 41.6,453.7 42.3,456.5 43.7,457.1 44.9,456.4 44.2,458.2 45.3,458.1 45.2,460 46.6,461 46.3,464.2 44.8,466.3 43,466.5 42,467.9 44.2,470.1 43.7,472.1 48.4,472.4 50.7,473.4 51.1,474.7 52.6,474 53.6,475.5 56.4,476.4 56.5,477.8 57.1,477 62.9,476.6 66.1,480.4 67.6,485.4 68.2,500 67,509.2 68.1,511.9 65.3,531.9 61.5,544.5 53.7,565.4 51.4,570.5 48.8,572.3 49,573.8 47.4,575.5 48.1,576.7 49.5,576.3 51.5,577.9 52.1,579.9 51.6,581 54.3,585.3 55.9,586.4 54.7,589.5 55.2,590.6 58.4,592.7 63.1,594.2 63.6,596.8 65.4,597.2 65,597.7 67.4,597.7 68.1,600.5 69.4,601.7 69.3,603.5 71.6,603.5 73,604.8 73.3,608.1 76.2,606.8 78.2,607.5 79.8,606.6 81.8,608 83.1,606 84.3,606.7 86.2,605.8 86.6,604.2 89.5,602.6 90,600.8 92.8,599.9 92.8,598.5 94.6,598.2 95.2,599.3 95.6,598.1 94.7,596.8 95.1,595.7 101,590.6 106,589.8 107.5,592.4 109,592.2 107.1,590.3 108.8,586.9 113.5,582.8 117.1,583.8 117.3,580.8 119.1,580.7 118.4,580 119.8,578.6 119.6,576.9 123.5,570.7 128.3,564.8 131.5,564.6 131.9,561.6 146,534 155.5,518.7 161.2,512.9 166,510.8 168.6,511.8 168.7,510.4 170.4,510.1 170.6,508.8 173.6,505.8 181.9,501.8 181.6,500 183.4,500.3 184.5,498.7 185.7,499.4 185.7,498.5 188.6,498 190.8,495.1 201.4,493.4 206.9,495 206.8,496.7 208.3,497.2 209.7,499.5 208.1,500.8 208.2,501.7 210.8,500.8 212.2,502.9 214.3,503.6 215.7,501.7 217.6,503.8 223.4,505.8 224,507.6 225.7,507.4 224.9,503.8 219.6,495.9 222.3,491.9 224.2,491.6 225.2,490.4 227.3,491.5 227.4,488.7 226.7,487.8 225.9,488.4 225.9,487.5 228.6,483.4 226.6,482.9 225.9,483.7 224.8,482 225.9,481.2 226,479.8 228.3,481.4 229.3,479.5 230.3,480.2 231.8,477.5 227,478.2 226.6,476.9 223.4,475.5 220.5,476.1 218.9,477.7 216.4,475.5 215.8,473.7 216.8,472.6 217.4,465.7 220.1,454.3 227.4,441.2 228.9,441.2 230,439.6 231.2,441 232.5,440.6 232.3,439 233.2,437.7 231.4,437.1 231.1,435 231.6,433.8 233.5,433.2 234.1,431 235.9,431.7 236.4,430.6 239.4,430.2 241.4,427.9 243.5,427.3 246,429.2 246.3,428.3 248,428.3 249.6,429.3 251.1,424.9 250.1,420.4 252.8,419.7 252.4,417.9 251.2,417.5 251.3,415.4 252.4,413.7 251.9,413.5 252.6,413.8 252.1,412.7 253.1,410.1 255.3,409.6 254.2,408.8 255.7,406.4 254.4,405.9 254.8,403.9 257.3,400.5 259.6,400.2 260.4,401.3 261.1,398.3 262.3,396.7 261.7,394.4 264.1,390.7 265.9,390.8 265.3,390.3 266.2,389.9 266.8,391.4 268.1,390.8 268.6,387.7 265,387.2 263.9,383.1 267.8,371.7 276.8,354.8 280.2,353.2 282.6,350 282.4,348.9 283.5,348.8 283,347.6 283.9,347.3 284.3,348.4 286.2,347.8 286.7,346.3 285.5,347.3 284.8,346.4 287.9,343.5 287.8,342.7 285.8,342.2 286,341 284.2,339.9 284.3,339.3 284.8,339.2 284.7,338.9 283.5,338.5 282.7,337 282.5,334.6 283.7,330.5 291.5,318.3 293.2,316.6 296.3,317.1 295.6,315.6 298.2,315 298.4,314 299.8,313.2 298.6,312.9 300.1,309.3 301.3,309.5 303.2,307.9 299.9,304.6 297.2,303.7 297.5,302 295.7,301.1 296.4,299.5 294.9,299.3 293.9,297.9 294.2,296.4 295.5,296.1 294.4,295.3 294.4,293.7 295.5,293.3 295.2,292.6 296.7,289.8 296.6,288.1 296.5,289.9 295.6,290.1 296.2,288.4 295.3,287.7 296.3,286.8 296.5,283.6 297.4,282.2 298.8,282.5 300,280.3 299.9,277.5 299.8,280.4 299.3,281 298.8,279.9 299.4,279.9 298.7,279.9 298.7,279 299.5,279 298.7,278.6 299.5,278.4 298.8,276.7 299,271.4 298.1,270.8 298.9,271.4 298.8,273.2 298,273.4 297.6,275.4 296.3,275 295.7,271.4 295.7,273.3 294.5,273.9 294.2,272.5 293.7,272.9 293.9,272.3 294.6,272.2 293.8,271.7 293.9,269.2 293,269.3 293.7,269.6 293.2,271.6 292.4,269.7 292.4,268.4 293.4,268.1 291.5,267.6 289.9,265.1 289.2,267.5 284.2,273.7 279.2,283 274.2,287.4 268.6,288.2 258.4,285.6 239.9,288.8 231.7,293.1 226.4,294.4 209.5,301.2 200.9,307.4 196.5,309.7 193.5,310.2 188.1,315 175.1,319.6 171.9,321.9 172.2,320.8 168.7,325 163.9,328.4 158.8,329.4 157,330.9 154.2,330.6 149.3,333.5 142.7,334.3 139.9,337.3 134.1,340.1 129.5,344.7 124.8,346.4 121.7,353.4 115.6,362.7 107,371.6 104.5,371.9 99.9,376.6 98.9,376.7 98.8,375.9 95.7,376.6 93.2,375.3 91.8,377.5 89.6,377.7 90,381.2 88.7,382.3 88.5,385.2 84.9,387.1 84,393.1 81.8,394.6 81.5,399.4 82.3,401.4 80.6,405.3 82,407.4 81.6,408.4 78.7,414.2 77.7,414.5 77.4,417.7 75.5,419.3 71.2,427.2 70.3,427.7 67.6,426.6 66,428.5 64.9,427.4 57.3,435.2 58,437.2 55.9,436.9 55.6,438.8 52.9,437.9 50,440.3 48.2,440.2 46.6,441.4 38.6,442.2 35,445.1 31.4,446.1 31.6,448.1 30.7,448.4Z","symi":"M70.2,177.8 70.4,178.5 71.7,177.7 74.4,178.2 74.6,179.7 73.7,180.2 73.7,183 72.6,184.2 73.1,185.6 71.8,186.7 72.1,187.7 76.1,186.3 76.5,185.4 77.3,186 77,187.8 78.7,187.8 79.8,189.1 82.8,188.5 85,189.1 85,189.9 86.3,189.4 87.4,186 89.1,185.8 90.1,187.7 91.9,185.9 93.8,186.6 94.1,188.8 93.3,190.3 94,191.6 87.9,193.8 89.3,196.6 87.7,197.8 85.6,196.6 84.5,197.4 85,200.6 87.1,201.2 88.1,199.5 90.7,199.7 93,197.5 93.8,201 95,200.2 95,197.3 99.2,196.2 99.5,198.1 102.3,200.3 103.8,200.1 103.7,200.8 105,201.4 107.1,201.1 108.9,202.6 109.6,202 111.6,205.7 109.2,206.4 107.5,208.4 108.1,209 110.3,207.9 109.9,210.1 108.5,211.2 107.3,210.8 107.6,209.5 106.5,209 102.7,209.9 103.2,213.5 100.6,215.5 101,216.3 104.3,215.3 105.1,217.4 112.6,217.6 113.4,215.5 118.9,213.7 116.6,212.6 119.2,211.1 124.3,210.9 120.5,207.9 124.3,208 124.5,206.3 119.3,203.5 120.1,202.9 119.9,202 116.8,199.8 118.9,199.1 122.4,199.7 121.6,198.9 125.2,196.5 124.6,196.4 124.5,193.7 116.9,192.5 115.6,191.2 115.9,189.7 123.4,188.2 124.4,187.3 124,186.1 124.9,185.6 125,183.9 121.3,181.6 121.7,180.5 125.6,179.9 125,176.8 126.1,176.1 125,173.1 125,169.6 122.7,169.3 120.3,171.2 117.8,170.9 115.2,172.6 113.8,171.1 115.3,169.7 119.2,169.5 121.3,168 122.1,166.2 120.9,165.7 122.1,161.1 118.1,162.2 116.1,164.1 111.9,164.5 106.7,170.1 104.6,170.7 104.1,170.3 105.9,169.1 104.9,168 106.1,167.5 104.2,165.6 99.4,166.2 98.5,167.2 94.5,166.4 94.6,165.1 97.3,163 97.6,159.3 103.6,157.5 105.2,155.2 105,153.7 104.1,153.5 99.3,154.5 95.5,156.2 94.3,158.2 92.8,158.3 93.9,160.1 93.5,161.3 89.6,161.1 87.3,162.9 87.3,161.6 83.7,164.1 82.8,166.1 86.6,166.4 86,167.5 86.8,168.3 85.1,169.9 85.9,172.2 82.8,172.5 83.2,174.3 79.3,174 79.2,177 80,177.8 79.3,178.8 77.8,178.7 77.5,176.6 74.8,177.6 75.2,175.3 73.8,173.1 71.7,174.5 71.1,177.6 70.2,177.8Z","turkey":"M425.1,-30 425.1,300 425.1,61 424.1,60.9 418.8,59 425.1,55 425.1,50.4 414.5,50.4 407.7,48.7 403.9,42.9 402.3,30.3 405.6,30.5 407.8,30 408.9,28 408.3,24.4 407.1,22.8 405.9,21.7 405.3,19.8 404.2,13.5 402,9.8 399.8,10.2 398.7,15.7 394.3,21.2 384.7,24.2 370.7,25.8 365.6,27.3 365.9,31 369,35.2 372.3,38.4 375.3,38.8 379.3,37.5 383.9,37.7 388.8,42.5 383.7,51.2 380,60.1 374.9,66.3 365.7,66.7 340.6,53.9 335.7,50.4 332.8,50.4 334.7,59.8 335.7,63 323,63.8 318,62.1 315.9,56.9 318.1,51.5 323.2,48.9 335.7,46.6 335.7,42.5 329.8,38.6 323,32.5 315.5,28.8 307.8,32.3 301.1,42.1 297.9,52.1 299.3,60.7 306,66.7 303.8,79.9 323,94.5 326.2,108.1 320.3,104 312.7,101.5 305.9,103.3 302.7,112.6 299.5,110.7 296.4,108.1 296.3,111 295.6,112.9 294.5,114.4 292.5,116.3 294.9,117.2 295.5,117.3 296.4,120.4 271.5,129.2 262,136.4 253.3,149.4 246.7,162.6 237.5,177.5 226.2,186.6 213.4,182.2 211.5,186 210.2,188.1 208,189.2 203.8,190.4 204.8,192.3 205.9,196.5 206.8,198.6 200.9,201.1 196.1,201.8 192.4,199.8 190.3,194.5 185.4,202.9 179.2,204.1 172.8,200.6 167.2,194.5 168.1,192.6 169.5,188.2 170.5,186.3 167.9,184.4 166.5,182.6 163.9,178.5 200.2,178.5 209.7,174.2 215.2,168.3 220,161.2 226.9,153.5 220.3,145.3 211,154.2 206.8,157.3 206.8,153.5 211.5,148.3 213.2,141.2 211.6,134 206.8,128.9 201.9,125.6 200.7,127.5 200.2,134.9 197.9,137.8 192.7,137.2 187.1,134.9 183.7,132.7 179.5,134.5 174,134.5 169.2,132.1 167.2,126.7 169.7,124.5 187,120.4 183.7,116.3 193.9,117 196.9,116.3 199.2,114.5 202.1,111.6 204.1,108.9 203.8,108.1 222.1,106.8 226.9,104 225.1,113.6 232.2,114.2 239.8,108.7 240.1,99.9 235.5,96.5 225.9,95.5 223.3,91.7 224.2,87.8 227.9,84.4 233.5,79.4 236.7,74.9 238.4,79.1 240.4,81.7 246.7,87.6 244.1,77.2 243.4,64.9 240.8,59.6 235.1,58.2 229.5,59.1 225.3,62 217,74.9 206.4,82 202.6,81.3 200.2,74.9 193.1,82.1 174.3,87.7 167.2,91.7 163.9,91.7 161.4,84.2 156.9,86.2 150.9,92.1 143.8,95.8 141.3,87.5 137.9,88.3 134.2,92.8 130.6,95.8 127.1,93.7 124.1,89.5 121,88.4 117.4,95.8 114.1,95.8 108.1,90.6 99.6,85.5 90.1,83.5 81.1,87.6 81.1,83.5 75.4,86.4 69.8,86.1 63.6,84.5 56.1,83.5 48,86.2 37.9,99.5 31,104 31,108.1 32.3,113.3 25.7,132.2 24.7,145.3 8.7,137.2 -0.1,134.1 -8.2,132.7 -16.8,133.8 -24,135.7 -29.1,135.2 -31.6,128.9 -33.8,129.7 -33.8,82.9 -30.6,82.4 -13.3,83.5 -4.1,80.8 -1.5,74.3 -1,66.2 1.6,59 12.3,56.1 34.4,69.4 41.3,66.7 48.9,71 55.7,70.6 61.9,69.4 67.6,71.2 80,59.3 86.5,56 128.7,54.7 133.9,52.6 137,56.5 144.8,60.2 154.6,62.6 163.9,63 180.8,61 188.7,63.4 196.9,71.2 198.5,65 201.4,61.6 210.4,54.9 207.3,47.6 202.7,44 196,42.7 187,42.5 190.3,38.4 194.8,40.1 195.5,36.5 192.6,30.8 187,25.8 189.2,25.4 190.6,24.6 192,23.4 193.9,22.1 197.4,23.9 201.1,22.4 205.3,19.6 210.4,17.6 210.4,13.9 200.7,4 196.9,-1.5 193.9,-7 200.2,-2.5 203.8,-7 200.9,-8.8 199.6,-10.6 198.6,-12.8 196.9,-15.6 200.9,-15.3 209.3,-15.9 213.4,-15.6 213.4,-19.3 203.8,-19.3 203.8,-23.3 215.2,-23.6 219.8,-22.4 223.3,-19.3 226.4,-22 228.8,-22.7 231,-21.7 233.5,-19.3 236.7,-19.3 241.6,-22.6 252.2,-17.2 256.9,-19.3 259.6,-19.3 260.5,-14.8 263.4,-7 264.8,-10.1 265,-11.3 264.3,-12.5 263.4,-15.6 265,-18.1 264.8,-20.1 262.9,-21.7 259.6,-23.3 259.6,-27.5 264,-28.2 267.9,-27.6 270.9,-26 273.1,-23.3 277,-30Z M242.8,180.8 244.1,179.5 245.8,180.5 244.7,181.8 242.8,180.8Z"};
+    var LON0 = 27.62, LAT1 = 36.90, KX = Math.cos(36.37 * Math.PI / 180) * 600, KY = 600;
+    function proj(lon, lat) { return [(lon - LON0) * KX, (LAT1 - lat) * KY]; }
+    var AIRPORT = [28.0862, 36.4054];
+    function driveMin(ll) {
+      var dx = (ll[0] - AIRPORT[0]) * 111.32 * Math.cos(36.37 * Math.PI / 180), dy = (ll[1] - AIRPORT[1]) * 110.57;
+      var km = Math.sqrt(dx * dx + dy * dy); return Math.max(10, Math.round(km * 1.35 / 50 * 60 / 5) * 5);
+    }
+    var CAT = { stay: "var(--pin)", beach: "var(--sea)", sight: "var(--stone)", trip: "var(--bloom)", arrive: "var(--muted)" };
+    var PLACES = {
+      town:        { ll: [28.2265, 36.4460], cats: ["stay", "sight", "trip"], major: true, img: "knights.jpg", tours: "Rhodes Old Town", hotels: "Rhodes Town, Rhodes, Greece" },
+      airport:     { ll: AIRPORT, cats: ["arrive"], side: "l", transfer: true },
+      ixia:        { ll: [28.1880, 36.4180], cats: ["stay"], side: "l", hotels: "Ixia, Rhodes, Greece" },
+      filerimos:   { ll: [28.1402, 36.3925], cats: ["sight"], side: "l", tours: "Filerimos Rhodes" },
+      kallithea:   { ll: [28.2390, 36.3810], cats: ["beach", "sight"], img: "kallithea.jpg", tours: "Kallithea Springs Rhodes" },
+      faliraki:    { ll: [28.2050, 36.3430], cats: ["stay", "beach"], major: true, hotels: "Faliraki, Rhodes, Greece", tours: "Faliraki" },
+      aq:          { ll: [28.2140, 36.3170], cats: ["beach"], img: "aqbay.jpg", tours: "Anthony Quinn Bay" },
+      petaloudes:  { ll: [28.0640, 36.3370], cats: ["sight"], side: "l", img: "petaloudes.jpg", tours: "Rhodes Valley of the Butterflies" },
+      kamiros:     { ll: [27.9220, 36.3360], cats: ["sight"], side: "l", tours: "Kamiros Rhodes" },
+      sevensprings:{ ll: [28.1110, 36.2486], cats: ["sight"], side: "l", tours: "Seven Springs Rhodes" },
+      kolymbia:    { ll: [28.1580, 36.2480], cats: ["stay"], hotels: "Kolymbia, Rhodes, Greece" },
+      tsambika:    { ll: [28.1440, 36.2310], cats: ["beach"], img: "tsambika.jpg", tours: "Tsambika" },
+      lindos:      { ll: [28.0880, 36.0918], cats: ["stay", "sight", "trip"], major: true, img: "acropolis.jpg", tours: "Lindos", hotels: "Lindos, Rhodes, Greece" },
+      pefkos:      { ll: [28.0640, 36.0690], cats: ["stay", "beach"], hotels: "Pefkos, Rhodes, Greece" },
+      monolithos:  { ll: [27.7230, 36.1330], cats: ["sight"], tours: "Monolithos Rhodes" },
+      prasonisi:   { ll: [27.7700, 35.8840], cats: ["beach"], major: true, img: "prasonisi.jpg", tours: "Prasonisi Rhodes" },
+      symi:        { ll: [27.8370, 36.6150], cats: ["trip"], major: true, side: "l", img: "symi.jpg", tours: "Symi day trip from Rhodes" },
+      marmaris:    { ll: [28.2740, 36.8530], cats: ["trip"], major: true, side: "l", tours: "Marmaris day trip from Rhodes" }
+    };
+    var ROUTES = [
+      [[28.2265, 36.4520], [28.15, 36.53], [27.98, 36.585], [27.845, 36.608]],
+      [[28.2300, 36.4500], [28.262, 36.40], [28.252, 36.31], [28.20, 36.22], [28.135, 36.12], [28.095, 36.088]],
+      [[28.2300, 36.4530], [28.30, 36.58], [28.31, 36.74], [28.28, 36.845]]
+    ];
+    var svg = document.getElementById("map-svg"), NS = "http://www.w3.org/2000/svg";
+    function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+    var defs = mk("defs", {}, svg);
+    var lg = mk("radialGradient", { id: "landfill", cx: "45%", cy: "52%", r: "60%" }, defs);
+    mk("stop", { offset: "0", "stop-color": "var(--land-hi)" }, lg); mk("stop", { offset: "1", "stop-color": "var(--land)" }, lg);
+    var blur = mk("filter", { id: "soft", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs); mk("feGaussianBlur", { stdDeviation: "3" }, blur);
+    var world = mk("g", {}, svg);
+    mk("path", { d: SHAPES.turkey, class: "m-tr" }, world);
+    [SHAPES.rhodes, SHAPES.symi].forEach(function (d) { mk("path", { d: d, class: "m-shallow", filter: "url(#soft)" }, world); });
+    [SHAPES.rhodes, SHAPES.symi].forEach(function (d) { mk("path", { d: d, class: "m-land" }, world); });
+    var tx;
+    tx = mk("text", { x: 18, y: 300, class: "m-sea" }, world); tx.textContent = get("map_aegean");
+    tx = mk("text", { x: 210, y: 600, class: "m-sea" }, world); tx.textContent = get("map_med");
+    tx = mk("text", { x: 300, y: 92, class: "m-country" }, world); tx.textContent = get("map_turkey");
+    var pk = proj(27.858, 36.2093); mk("path", { d: "M" + (pk[0] - 5) + "," + (pk[1] + 3) + " l5,-8 l5,8z", fill: "var(--land-line)" }, world);
+    tx = mk("text", { x: pk[0] + 8, y: pk[1] + 2, class: "m-peak" }, world); tx.textContent = get("map_peak");
+    var routeG = mk("g", {}, world);
+    ROUTES.forEach(function (r) {
+      mk("path", { d: r.map(function (ll, i) { var q = proj(ll[0], ll[1]); return (i ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "), class: "route" }, routeG);
+    });
+    var pinG = mk("g", {}, world), pinEls = {}, dragMoved = false;
+    Object.keys(PLACES).forEach(function (k) {
+      var p = PLACES[k], q = proj(p.ll[0], p.ll[1]); p.xy = q; p.txt = get("places")[k] || EN.places[k];
+      var gEl = mk("g", { class: "pin" + (p.major ? " major" : ""), tabindex: "0", role: "button", "aria-label": p.txt.n, style: "--c:" + CAT[p.cats[0]] }, pinG);
+      gEl.dataset.k = k;
+      mk("circle", { class: "halo", r: 14 }, gEl);
+      mk("circle", { class: "dot", r: 6.5 }, gEl);
+      var lb = mk("text", { class: "lbl", x: p.side === "l" ? -11 : 11, y: 3.6, "text-anchor": p.side === "l" ? "end" : "start" }, gEl); lb.textContent = p.txt.n;
+      gEl.addEventListener("click", function () { if (dragMoved) return; select(k, true); });
+      gEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(k, true); } });
+      pinEls[k] = gEl;
+    });
+    var FULL = { x: 0, y: 0, w: SHAPES.w, h: SHAPES.h }, cam = { x: 0, y: 0, w: FULL.w, h: FULL.h };
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function clampCam(c) {
+      c.w = Math.max(70, Math.min(FULL.w, c.w)); c.h = c.w * FULL.h / FULL.w;
+      c.x = Math.max(0, Math.min(FULL.w - c.w, c.x)); c.y = Math.max(0, Math.min(FULL.h - c.h, c.y)); return c;
+    }
+    function apply() {
+      svg.setAttribute("viewBox", cam.x.toFixed(2) + " " + cam.y.toFixed(2) + " " + cam.w.toFixed(2) + " " + cam.h.toFixed(2));
+      var k = cam.w / FULL.w;
+      Object.keys(pinEls).forEach(function (key) { var q = PLACES[key].xy; pinEls[key].setAttribute("transform", "translate(" + q[0].toFixed(1) + " " + q[1].toFixed(1) + ") scale(" + k.toFixed(3) + ")"); });
+      [].forEach.call(routeG.children, function (r) { r.style.strokeWidth = (1.6 * k).toFixed(2); r.style.strokeDasharray = (4 * k).toFixed(2) + " " + (4 * k).toFixed(2); });
+      svg.classList.toggle("zoomed", k < 0.62);
+    }
+    var anim = null;
+    function flyTo(target) {
+      target = clampCam(target);
+      if (anim) cancelAnimationFrame(anim);
+      if (reduce) { cam = target; apply(); return; }
+      var from = { x: cam.x, y: cam.y, w: cam.w }, t0 = performance.now(), D = 650;
+      (function step(now) {
+        var u = Math.min(1, (now - t0) / D), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        cam.x = from.x + (target.x - from.x) * e; cam.y = from.y + (target.y - from.y) * e; cam.w = from.w + (target.w - from.w) * e; cam.h = cam.w * FULL.h / FULL.w;
+        apply(); if (u < 1) anim = requestAnimationFrame(step);
+      })(t0);
+    }
+    function zoomAround(cx, cy, w) { var h = w * FULL.h / FULL.w; flyTo({ x: cx - w / 2, y: cy - h / 2, w: w }); }
+    document.getElementById("z-in").addEventListener("click", function () { zoomAround(cam.x + cam.w / 2, cam.y + cam.h / 2, cam.w / 1.6); });
+    document.getElementById("z-out").addEventListener("click", function () { zoomAround(cam.x + cam.w / 2, cam.y + cam.h / 2, cam.w * 1.6); });
+    document.getElementById("z-reset").addEventListener("click", function () { flyTo({ x: 0, y: 0, w: FULL.w }); });
+    var drag = null;
+    svg.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; dragMoved = false; });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var r = svg.getBoundingClientRect(), s = cam.w / r.width, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) { dragMoved = true; svg.classList.add("dragging"); }
+      if (dragMoved && cam.w < FULL.w - 1) { cam.x = drag.cx - dx * s; cam.y = drag.cy - dy * s; clampCam(cam); apply(); }
+    });
+    window.addEventListener("pointerup", function () { drag = null; svg.classList.remove("dragging"); setTimeout(function () { dragMoved = false; }, 0); });
+    var layer = "all";
+    document.getElementById("layers").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      layer = b.dataset.l;
+      [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      Object.keys(pinEls).forEach(function (k) { pinEls[k].classList.toggle("dim", layer !== "all" && PLACES[k].cats.indexOf(layer) < 0); });
+      svg.classList.toggle("filtered", layer !== "all");
+      svg.classList.toggle("show-routes", layer === "trip");
+      if (layer === "trip") flyTo({ x: 0, y: 0, w: FULL.w });
+    });
+    function select(k, fly) {
+      var p = PLACES[k], box = document.getElementById("place");
+      Object.keys(pinEls).forEach(function (n) { pinEls[n].classList.toggle("on", n === k); });
+      svg.classList.toggle("show-routes", layer === "trip" || p.cats.indexOf("trip") >= 0);
+      box.textContent = ""; box.style.setProperty("--c", CAT[p.cats[0]]);
+      if (p.img) { var im = el("img"); im.src = "img/" + p.img; im.alt = ""; box.appendChild(im); }
+      var pc = el("div", "pc");
+      pc.appendChild(el("span", "tag", p.cats.map(function (c) { return get("cat_" + c); }).join(", ")));
+      pc.appendChild(el("h3", null, p.txt.n));
+      pc.appendChild(el("p", null, p.txt.d));
+      if (k !== "airport" && k !== "symi" && k !== "marmaris") pc.appendChild(el("div", "dist", f(get("drive"), { min: driveMin(p.ll) })));
+      var acts = el("div", "acts");
+      function btn(text, href, cls) { var a = ext(el("a", "btn " + cls, text)); a.href = href; acts.appendChild(a); return a; }
+      if (p.transfer) { btn(get("btn_pickup"), tp(WELCOME, welcomeUrl), "btn-bloom"); btn(get("btn_compare_transfers"), tp(KIWI, kiwitaxiUrl), "btn-soft"); }
+      if (p.tours) btn(p.txt.cta || get("btn_tours_here"), gyg(p.tours), "btn-bloom");
+      if (p.hotels) { var h = btn(get("btn_hotels_here"), hotelUrl(p.hotels), "btn-soft"); h.dataset.dest = p.hotels; }
+      pc.appendChild(acts); box.appendChild(pc);
+      if (fly) zoomAround(p.xy[0], p.xy[1], Math.min(cam.w, 150));
+    }
+    document.querySelectorAll("[data-pin]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        select(b.dataset.pin, true);
+        if (window.matchMedia("(max-width: 640px)").matches) document.querySelector(".map").scrollIntoView({ block: "start" });
+      });
+    });
+
+    /* ---------- itineraries ---------- */
+    var DAYQ = ["Rhodes Old Town walking tour", "Rhodes boat trip to Lindos", "Symi day trip from Rhodes", "Rhodes snorkeling", "Rhodes Valley of the Butterflies", "Rhodes jeep safari", "Rhodes sunset cruise"];
+    var daysBox = document.getElementById("days");
+    function renderDays(n) {
+      daysBox.textContent = "";
+      for (var i = 0; i < n; i++) {
+        var d = get("days")[i], li = el("li", "day");
+        li.appendChild(el("span", "n", f(get("day_n"), { n: i + 1 })));
+        var body = el("div"); body.appendChild(el("h3", null, d.t)); body.appendChild(el("p", null, d.d));
+        var a = ext(el("a", null, d.cta)); a.href = gyg(DAYQ[i]); body.appendChild(a);
+        li.appendChild(body); daysBox.appendChild(li);
+      }
+    }
+    document.querySelector(".tabs").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      [].forEach.call(this.children, function (c) { c.setAttribute("aria-selected", String(c === b)); });
+      renderDays(+b.dataset.days);
+    });
+    renderDays(3);
+
+    /* ---------- where to stay ---------- */
+    var AREA_DEST = ["Rhodes Town, Rhodes, Greece", "Faliraki, Rhodes, Greece", "Lindos, Rhodes, Greece", "Ixia, Rhodes, Greece", "Kolymbia, Rhodes, Greece", "Pefkos, Rhodes, Greece", "Kallithea, Rhodes, Greece"];
+    var inEl = document.getElementById("checkin"), outEl = document.getElementById("checkout");
+    function hotelUrl(dest) {
+      var q = { destination: dest, adults: "2" };
+      if (inEl.value && outEl.value && outEl.value > inEl.value) { q.startDate = inEl.value; q.endDate = outEl.value; }
+      return tp(EXPEDIA, "https://" + expDom + "/Hotel-Search?" + new URLSearchParams(q));
+    }
+    var areasBox = document.getElementById("areas");
+    AREA_DEST.forEach(function (dest, i) {
+      var r = get("areas")[i];
+      var a = ext(el("a", "area")); a.dataset.dest = dest; a.href = hotelUrl(dest);
+      a.appendChild(el("h3", null, r.n)); a.appendChild(el("span", "go", get("see_hotels")));
+      a.appendChild(el("p", null, r.d)); a.appendChild(el("span", "fit", r.fit));
+      areasBox.appendChild(a);
+    });
+    function refreshHotels() {
+      document.querySelectorAll("[data-dest]").forEach(function (a) { a.href = hotelUrl(a.dataset.dest); });
+      var ok = inEl.value && outEl.value && outEl.value > inEl.value;
+      var nights = ok ? Math.round((new Date(outEl.value) - new Date(inEl.value)) / 864e5) : 0;
+      document.getElementById("dates-note").textContent = ok ? (nights === 1 ? get("dates_ok_one") : f(get("dates_ok_many"), { n: nights })) : (inEl.value && outEl.value ? get("dates_bad") : get("dates_optional"));
+    }
+    var today = new Date().toISOString().slice(0, 10);
+    inEl.min = today; outEl.min = today;
+    inEl.addEventListener("change", function () { if (inEl.value) outEl.min = inEl.value; refreshHotels(); });
+    outEl.addEventListener("change", refreshHotels);
+
+    /* ---------- services ---------- */
+    var SERV_URL = [tp(WELCOME, welcomeUrl), tp(KIWI, kiwitaxiUrl), tp(AIRALO, airaloUrl)];
+    var sBox = document.getElementById("services");
+    get("services").forEach(function (s, i) {
+      var a = ext(el("a", "service")); a.href = SERV_URL[i];
+      a.appendChild(el("small", null, s.kind)); a.appendChild(el("h3", null, s.name)); a.appendChild(el("p", null, s.d)); a.appendChild(el("span", "go", s.go));
+      sBox.appendChild(a);
+    });
+
+    /* ---------- FAQ (+ structured data) ---------- */
+    var FAQ = get("faq"), fBox = document.getElementById("faq-list");
+    FAQ.forEach(function (x) { var d = el("details"); d.appendChild(el("summary", null, x.q)); d.appendChild(el("p", null, x.a)); fBox.appendChild(d); });
+    var ld = el("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: LANG, mainEntity: FAQ.map(function (x) { return { "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } }; }) });
+    document.head.appendChild(ld);
+
+    /* ---------- photo credits ---------- */
+    var CREDITS = [
+      ["lindos", "Ввласенко", "CC BY-SA 3.0", "Lindos._View_of_the_Acropolis_and_town_from_the_north-east._Rhodes,_Greece.jpg"],
+      ["acropolis", "Bernard Gagnon", "CC BY-SA 3.0", "Acropolis_of_Lindos_02.jpg"],
+      ["symi", "Jebulon", "CC0", "Symi_houses_Greece.jpg"],
+      ["knights", "Julian Lupyan", "CC0", "Street_of_the_Knights,_Medieval_City_of_Rhodes,_Greece.jpg"],
+      ["aqbay", "Pjotr Mahhonin", "CC BY-SA 4.0", "Anthony_Quinn_Beach_Anthony_Quinn_Bay_Rhodes_31_August_2024.jpg"],
+      ["prasonisi", "Ввласенко", "CC BY-SA 3.0", "Peninsula_of_Prasonisi_and_Prasonisi_Kite_Beach._Rhodes,_Greece.jpg"],
+      ["mandraki", "Jebulon", "CC0", "Saint_Nicolas_Fort_Rhodes_Harbour_night.jpg"],
+      ["tsambika", "dronepicr", "CC BY 2.0", "Aerial_view_of_Tsambika_Monastery_and_Tsambika_Beach,_Rhodes,_Greece_(51698552836).jpg"],
+      ["kallithea", "Georg Karl Ell", "CC BY-SA 4.0", "Rhodos,_Kallithea_Springs_02.jpg"],
+      ["petaloudes", "INDALOMANIA", "CC BY-SA 3.0", "Petaloudes_-_butterflies_-_panoramio.jpg"]
+    ];
+    var cr = document.getElementById("credits");
+    cr.appendChild(document.createTextNode(get("credits_intro") + " "));
+    CREDITS.forEach(function (c, i) {
+      var a = el("a", null, f(get("credit_by"), { title: get("credit_titles")[c[0]], author: c[1], license: c[2] }));
+      a.href = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(c[3]).replace(/%2C/g, ",").replace(/%28/g, "(").replace(/%29/g, ")");
+      a.target = "_blank"; a.rel = "noopener";
+      cr.appendChild(a); if (i < CREDITS.length - 1) cr.appendChild(document.createTextNode("; "));
+    });
+    cr.appendChild(document.createTextNode(". " + get("credits_end")));
+
+    /* ---------- flights (Kiwi.com via Travelpayouts) ---------- */
+    var ORIGINS = [
+      ["GB", [["london_gb","London"],["manchester_gb","Manchester"],["birmingham_gb","Birmingham"],["bristol_gb","Bristol"],["nottingham_gb","East Midlands (Nottingham)"],["leeds_gb","Leeds Bradford"],["newcastle-upon-tyne_gb","Newcastle"],["liverpool_gb","Liverpool"],["edinburgh_gb","Edinburgh"],["glasgow_gb","Glasgow"],["belfast_gb","Belfast"]]],
+      ["IE", [["dublin_ie","Dublin"]]],
+      ["DE", [["berlin_de","Berlin"],["frankfurt_de","Frankfurt"],["munich_de","München"],["dusseldorf_de","Düsseldorf"],["hamburg_de","Hamburg"],["cologne_de","Köln"],["stuttgart_de","Stuttgart"]]],
+      ["AT", [["vienna_at","Wien"]]],
+      ["CH", [["zurich_ch","Zürich"]]],
+      ["NL", [["amsterdam_nl","Amsterdam"]]],
+      ["BE", [["brussels_be","Brussels"]]],
+      ["FR", [["paris_fr","Paris"]]],
+      ["IT", [["rome_it","Roma"],["milan_it","Milano"]]],
+      ["ES", [["madrid_es","Madrid"]]],
+      ["SE", [["stockholm_se","Stockholm"]]],
+      ["NO", [["oslo_no","Oslo"]]],
+      ["DK", [["copenhagen_dk","København"]]],
+      ["FI", [["helsinki_fi","Helsinki"]]],
+      ["PL", [["warsaw_pl","Warszawa"]]],
+      ["CZ", [["prague_cz","Praha"]]],
+      ["HU", [["budapest_hu","Budapest"]]],
+      ["GR", [["athens_gr","Athens"]]],
+      ["IL", [["tel-aviv_il","Tel Aviv"]]],
+      ["US", [["new-york-city_ny_us","New York"]]]
+    ];
+    var TZC = { "Europe/London": "GB", "Europe/Belfast": "GB", "Europe/Dublin": "IE", "Europe/Berlin": "DE", "Europe/Busingen": "DE", "Europe/Vienna": "AT", "Europe/Zurich": "CH", "Europe/Amsterdam": "NL", "Europe/Brussels": "BE", "Europe/Paris": "FR", "Europe/Rome": "IT", "Europe/Madrid": "ES", "Europe/Stockholm": "SE", "Europe/Oslo": "NO", "Europe/Copenhagen": "DK", "Europe/Helsinki": "FI", "Europe/Warsaw": "PL", "Europe/Prague": "CZ", "Europe/Budapest": "HU", "Europe/Athens": "GR", "Asia/Jerusalem": "IL", "Asia/Tel_Aviv": "IL", "America/New_York": "US" };
+    var LANGC = { en: "GB", de: "DE", fr: "FR", it: "IT", es: "ES", nl: "NL", sv: "SE", no: "NO", da: "DK", fi: "FI", pl: "PL", cs: "CZ", hu: "HU", el: "GR", he: "IL" };
+    var regionName = function (c) { try { return new Intl.DisplayNames([INTL], { type: "region" }).of(c); } catch (e) { return c; } };
+    var fFrom = document.getElementById("f-from"), fMonth = document.getElementById("f-month"), fGo = document.getElementById("f-go"), fNote = document.getElementById("f-note"), nights = "7-10";
+    var NAME = {}, GROUP = {};
+    ORIGINS.forEach(function (grp) {
+      var og = el("optgroup"); og.label = regionName(grp[0]);
+      grp[1].forEach(function (o) { var op = el("option", null, o[1]); op.value = o[0]; NAME[o[0]] = o[1]; GROUP[o[0]] = grp[0]; og.appendChild(op); });
+      fFrom.appendChild(og);
+    });
+    function firstOf(cc) { for (var i = 0; i < ORIGINS.length; i++) if (ORIGINS[i][0] === cc) return ORIGINS[i][1][0][0]; return null; }
+    var savedFrom = store("rhodes-from2");
+    var guessC = TZC[tz] || LANGC[LANG];
+    fFrom.value = (savedFrom && NAME[savedFrom]) ? savedFrom : (firstOf(guessC) || "london_gb");
+    var guessed = !savedFrom;
+    var now = new Date();
+    var anyOpt = el("option", null, get("fly_any")); anyOpt.value = "anytime"; fMonth.appendChild(anyOpt);
+    for (var k2 = 0; k2 < 12; k2++) {
+      var dt = new Date(now.getFullYear(), now.getMonth() + k2, 1), op = el("option", null, cap(ML[dt.getMonth()]) + " " + dt.getFullYear());
+      op.value = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0"); fMonth.appendChild(op);
+    }
+    function monthRange(v) {
+      if (v === "anytime") return "anytime";
+      var y = +v.slice(0, 4), m = +v.slice(5, 7), last = new Date(y, m, 0).getDate();
+      return v + "-01_" + v + "-" + String(last).padStart(2, "0");
+    }
+    function kiwiUrl(id) { return tp(KIWI_FLY, "https://www.kiwi.com/" + KIWI_LOC + "/search/results/" + id + "/rhodes_gr/" + monthRange(fMonth.value) + "/" + nights + "/"); }
+    function updateFlights() {
+      var id = fFrom.value;
+      fGo.href = kiwiUrl(id);
+      fGo.textContent = fMonth.value === "anytime" ? f(get("fly_go"), { city: NAME[id] }) : f(get("fly_go_month"), { city: NAME[id], month: ML[+fMonth.value.slice(5, 7) - 1] });
+      fNote.textContent = guessed ? f(get("fly_guess"), { city: NAME[id] }) : get("fly_note");
+      var near = document.getElementById("f-near"); near.textContent = "";
+      var others = [];
+      ORIGINS.forEach(function (grp) { if (grp[0] === GROUP[id]) grp[1].forEach(function (o) { if (o[0] !== id) others.push(o); }); });
+      if (others.length) {
+        near.appendChild(el("span", null, get("fly_also")));
+        others.slice(0, 8).forEach(function (o) { var a = ext(el("a", null, o[1])); a.href = kiwiUrl(o[0]); near.appendChild(a); });
+      }
+    }
+    function syncFlightMonth(m) {
+      var y = now.getMonth() <= m ? now.getFullYear() : now.getFullYear() + 1;
+      var v = y + "-" + String(m + 1).padStart(2, "0");
+      if ([].some.call(fMonth.options, function (o) { return o.value === v; })) fMonth.value = v;
+      updateFlights();
+    }
+    fFrom.addEventListener("change", function () { guessed = false; store("rhodes-from2", fFrom.value); updateFlights(); });
+    fMonth.addEventListener("change", updateFlights);
+    document.getElementById("f-nights").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return; nights = b.dataset.n;
+      [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      updateFlights();
+    });
+    fMonth.value = "anytime";
+    updateFlights();
+
+    /* ---------- nav highlight + mobile dock ---------- */
+    var links = document.querySelectorAll(".bar nav a");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (l) { l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + en.target.id)); });
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      ["when", "flights", "do", "guide", "plans", "stay", "faq"].forEach(function (id) { io.observe(document.getElementById(id)); });
+      var dock = document.getElementById("dock");
+      var dio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.target.classList.contains("hero")) dock.dataset.hero = en.isIntersecting ? "1" : "0";
+          if (en.target.id === "do") dock.dataset.dovis = en.isIntersecting ? "1" : "0";
+        });
+        dock.classList.toggle("show", dock.dataset.hero === "0" && dock.dataset.dovis !== "1");
+      });
+      dio.observe(document.querySelector(".hero")); dio.observe(document.getElementById("do"));
+    }
+
+    /* ---------- start ---------- */
+    apply();
+    var saved = store("rhodes-month");
+    if (saved !== null && saved !== "" && !isNaN(+saved) && +saved >= 0 && +saved < 12) setMonth(+saved, false); else renderTours();
+    select("lindos", false);
+  }
 })();
 </script>
 </body>

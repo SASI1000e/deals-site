@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Kiedy jechać",
+  "s002": "Loty",
+  "s003": "Atrakcje",
+  "s004": "Przewodnik po wyspie",
+  "s005": "Plany podróży",
+  "s006": "Gdzie spać",
+  "s007": "FAQ",
+  "s008": "Rodos zaplanowany przez ludzi, którzy go kochają",
+  "s009": "Kiedy jechać, co warto zarezerwować, gdzie się zatrzymać i jak zobaczyć całą wyspę. Na podstawie pytań, które codziennie padają w grupie Rhodes Travellers.",
+  "s010": "Znajdź atrakcje",
+  "s011": "Przeczytaj przewodnik",
+  "s012": "Lindos od strony morza.",
+  "s013": "Kiedy jedziesz?",
+  "s014": "Sezon plażowy",
+  "s015": "Przedsezon i posezon",
+  "s016": "Spokojny sezon",
+  "s017": "Wybierz miesiąc, by sprawdzić pogodę, temperaturę morza i dostępne wycieczki.",
+  "s018": "Temp. w dzień",
+  "s019": "Morze",
+  "s020": "Dni deszczowe",
+  "s021": "Loty na Rodos",
+  "s022": "Wybierz lotnisko i daty, a my przeszukamy jednocześnie setki linii lotniczych, w tym tanie linie i sprytne połączenia z przesiadką.",
+  "s023": "Wylot z",
+  "s024": "Kiedy",
+  "s025": "Na ile",
+  "s026": "3–5 nocy",
+  "s027": "7–10 nocy",
+  "s028": "11–14 nocy",
+  "s029": "Szukaj lotów",
+  "s030": "Atrakcje",
+  "s031": "Wycieczki, które nasi członkowie rezerwują wciąż na nowo. Większość można bezpłatnie odwołać do 24 godzin przed rozpoczęciem.",
+  "s032": "Wszystkie",
+  "s033": "Na wodzie",
+  "s034": "Historia",
+  "s035": "Natura i przygoda",
+  "s036": "Wycieczki jednodniowe",
+  "s037": "Zobacz wszystkie wycieczki na Rodosie",
+  "s038": "Przewodnik po wyspie",
+  "s039": "Rodos ma około 80 km długości, a każde wybrzeże ma inny charakter. Dotknij miejsca na mapie, by zobaczyć, co tam jest.",
+  "s040": "Wszystko",
+  "s041": "Plaże",
+  "s042": "Zabytki",
+  "s043": "Noclegi",
+  "s044": "Rejsy",
+  "s046": "Cała wyspa",
+  "s047": "Dotknij pinezki. Przeciągnij, by przesunąć.",
+  "s048": "Miasto Rodos i północ",
+  "s049": "Otoczone murami Stare Miasto jest wpisane na listę światowego dziedzictwa UNESCO i należy do najlepiej zachowanych średniowiecznych miast w Europie: Ulica Rycerzy, Pałac Wielkich Mistrzów i uliczki, które po zmroku są przeurocze. Łodzie na jednodniowe wycieczki na Symi i wschodnie wybrzeże wypływają z portu Mandraki, tuż za murami.",
+  "s050": "Miasto Rodos",
+  "s051": "Ixia i Ialyssos",
+  "s052": "Źródła Kallithea",
+  "s053": "Wschodnie wybrzeże",
+  "s054": "Osłonięte przed letnim wiatrem, więc morze jest zwykle spokojne. Faliraki to tętniący życiem kurort, Zatoka Anthony'ego Quinna i Ladiko to małe zatoczki z krystaliczną wodą do snorkelingu, a Kolymbia i Tsambika są spokojniejsze, z długimi piaszczystymi plażami.",
+  "s055": "Faliraki",
+  "s056": "Zatoka Anthony'ego Quinna",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos i południowy wschód",
+  "s060": "Białe miasteczko pod akropolem na szczycie klifu, a poniżej Zatoka św. Pawła. Latem w południe bywa tu bardzo tłoczno: przyjedź wcześnie rano albo zostań na noc i miej je wieczorem tylko dla siebie. Sąsiednie Pefkos jest mniejsze i spokojniejsze.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "Dzikie południe",
+  "s064": "Znacznie mniej ludzi, puste plaże i małe wioski. W Prasonisi piaszczysta mierzeja łączy wyspę z wysepką, z Morzem Egejskim po jednej stronie i Śródziemnym po drugiej. To jedno z najlepszych miejsc do kitesurfingu w Europie.",
+  "s065": "Prasonisi",
+  "s066": "Zachodnie wybrzeże i zielone wnętrze wyspy",
+  "s067": "W lipcu i sierpniu wieje tu wiatr meltemi, dzięki czemu Ixia jest bazą windsurferów. W głębi lądu czekają lasy sosnowe, Dolina Motyli, starożytny Kamiros i zamek Monolithos na skale, jedno z najlepszych miejsc na wyspie do oglądania zachodu słońca.",
+  "s068": "Dolina Motyli",
+  "s069": "Starożytny Kamiros",
+  "s070": "Monolithos",
+  "s071": "Praktyczne wskazówki",
+  "s072": "Dojazd z lotniska",
+  "s073": "Lotnisko Diagoras (RHO) leży około 20–25 minut od miasta Rodos i około godziny od Lindos. Na zewnątrz czekają taksówki, ale w szczycie sezonu wcześniej zarezerwowany transfer oszczędzi ci czekania.",
+  "s074": "Poruszanie się po wyspie",
+  "s075": "Autobusy KTEL kursują wschodnim wybrzeżem do Lindos, a autobusy RODA obsługują miasto Rodos i zachodnie wybrzeże. Żeby zobaczyć południe i wnętrze wyspy, warto mieć własny środek transportu.",
+  "s076": "Pieniądze",
+  "s077": "W Grecji płaci się w euro. Karty są powszechnie akceptowane, ale miej przy sobie trochę gotówki na małe tawerny, leżaki na plaży i wiejskie kioski.",
+  "s078": "Gniazdka i prąd",
+  "s079": "Gniazdka typu C i F (europejskie, na dwa bolce), 230 V. Goście z Wielkiej Brytanii i USA potrzebują przejściówki.",
+  "s080": "Słońce i wiatr",
+  "s081": "W lipcu i sierpniu temperatura często przekracza 32°C. Spacery planuj na rano, a w wietrzne dni wybieraj wschodnie wybrzeże, bo zachodnie bierze na siebie meltemi.",
+  "s082": "Napiwki",
+  "s083": "Nieobowiązkowe, ale mile widziane. Zaokrąglenie rachunku lub około 5–10% za dobrą obsługę przy kolacji to norma.",
+  "s084": "Plaże na każdy nastrój",
+  "s085": "Do snorkelingu",
+  "s086": "Zatoka Anthony'ego Quinna",
+  "s087": "Mała, skalista zatoczka z bardzo przejrzystą wodą, tuż na południe od Faliraki. Przyjdź wcześnie, bo leżaki szybko znikają.",
+  "s088": "Dla rodzin",
+  "s089": "Tsambika",
+  "s090": "Długa plaża z miękkim piaskiem i płytkim wejściem do wody. Wejdź do klasztoru na wzgórzu dla widoku.",
+  "s091": "Wiatr i dzikie widoki",
+  "s092": "Prasonisi",
+  "s093": "Południowy cypel wyspy: z jednej strony gładka woda dla początkujących, z drugiej fale. Długa jazda, ale warto.",
+  "s094": "Co zjeść",
+  "s095": "Oprócz gyrosa i sałatki greckiej szukaj w menu tych pozycji.",
+  "s096": "Pitaroudia",
+  "s097": "Chrupiące placuszki z ciecierzycy i pomidorów, specjalność Rodosu.",
+  "s098": "Melekouni",
+  "s099": "Batonik z sezamu i miodu, tradycyjnie przygotowywany na wesela.",
+  "s100": "Świeże ryby na wagę",
+  "s101": "W portowych tawernach cena zależy od wagi. Poproś, by pokazano ci rybę przed przyrządzeniem.",
+  "s102": "Souma",
+  "s103": "Lokalny destylat z winogron. Mocny, zwykle podawany po kolacji.",
+  "s104": "Wino z Embonas",
+  "s105": "Winiarskie wioski wyspy leżą na zboczach góry Attavyros.",
+  "s106": "Loukoumades",
+  "s107": "Małe pączki nasączone miodem, klasyczny deser.",
+  "s108": "Plany podróży",
+  "s109": "Plan dzień po dniu, którego możesz się trzymać albo dowolnie go łączyć. Dłuższe wyjazdy rozbudowują krótsze.",
+  "s110": "3 dni",
+  "s111": "5 dni",
+  "s112": "7 dni",
+  "s113": "Gdzie spać",
+  "s114": "Najpierw wybierz okolicę, potem hotel. Dodaj daty, by zobaczyć aktualne ceny.",
+  "s115": "Zameldowanie",
+  "s116": "Wymeldowanie",
+  "s117": "Opcjonalnie",
+  "s118": "Wyląduj i ruszaj",
+  "s119": "Dwie rzeczy, które warto załatwić przed wylotem.",
+  "s120": "Pytania, które słyszymy codziennie",
+  "s121": "Społeczność ponad 127 000 osób, które kochają Rodos. Dołącz do rozmowy, zadawaj pytania i dziel się zdjęciami w grupie.",
+  "s122": "Dołącz do grupy na Facebooku",
+  "s123": "Niektóre linki na tej stronie są linkami partnerskimi. Jeśli zarezerwujesz coś za ich pośrednictwem, możemy otrzymać niewielką prowizję, bez dodatkowych kosztów dla ciebie. Pomaga to utrzymać grupę. Ceny, dostępność i warunki anulowania ustala każdy dostawca. Dane pogodowe to typowe średnie, nie prognozy.",
+  "s124": "Znajdź atrakcje",
+  "a01": "Akropol w Lindos na klifie nad białym miasteczkiem, widziany z łodzi na granatowym morzu",
+  "a02": "Turkusowa woda w skalistej Zatoce Anthony'ego Quinna",
+  "a03": "Widok z lotu ptaka na długą piaszczystą plażę Tsambika pod wzgórzem z klasztorem",
+  "a04": "Piaszczysta mierzeja w Prasonisi łącząca Rodos z małą wysepką, z kitesurferami",
+  "a05": "Logo Rhodes Travellers",
+  "r01": "Sekcje",
+  "r02": "Wybierz miesiąc podróży",
+  "r03": "Długość pobytu",
+  "r04": "Filtruj atrakcje",
+  "r05": "Pokaż na mapie",
+  "r06": "Mapa Rodosu, Symi i wybrzeża Turcji. Wybierz miejsce, by zobaczyć, co tam jest.",
+  "r07": "Powiększ",
+  "r08": "Pomniejsz",
+  "r09": "Długość pobytu"
+ },
+ "meta_title": "Planer podróży na Rodos",
+ "meta_desc": "Praktyczny przewodnik po Rodosie: kiedy jechać, co robić, gdzie spać, jak się poruszać, plany dzień po dniu i rejsy, które warto zarezerwować.",
+ "lang_label": "Język",
+ "climate": [
+  {
+   "title": "Spokojnie i zielono",
+   "text": "Wiele hoteli przy plaży i łodzi wycieczkowych jest zamkniętych. Dobry czas na Stare Miasto, muzea i spacery bez upału, ale nie na kąpiele."
+  },
+  {
+   "title": "Spokojnie i zielono",
+   "text": "Wyspa jest najspokojniejsza. Licz się z deszczem; kawiarnie w mieście Rodos są otwarte, a wycieczek jest bardzo niewiele."
+  },
+  {
+   "title": "Idzie wiosna",
+   "text": "Polne kwiaty i łagodna pogoda na spacery. Większość kurortów otwiera się pod koniec miesiąca, a Wielkanoc to tu wielkie, piękne święto."
+  },
+  {
+   "title": "Ciepłe dni, chłodne morze",
+   "text": "Świetny czas na zwiedzanie i wędrówki. W ciągu miesiąca ruszają rejsy, ale morze wciąż jest rześkie do kąpieli."
+  },
+  {
+   "title": "Jeden z najlepszych miesięcy",
+   "text": "Ciepło, słonecznie i jeszcze bez tłumów. Wszystkie wycieczki działają, morze się nagrzewa, a ceny są niższe niż latem."
+  },
+  {
+   "title": "Zaczyna się lato",
+   "text": "Plażowa pogoda codziennie, długie wieczory i początek sezonu w Dolinie Motyli. Popularne rejsy rezerwuj kilka dni wcześniej."
+  },
+  {
+   "title": "Gorąco i gwarno",
+   "text": "Szczyt upałów i tłumów. Wiatr meltemi chłodzi zachodnie wybrzeże, a wschodnie pozostaje spokojne do kąpieli. Rezerwuj wcześnie."
+  },
+  {
+   "title": "Szczyt sezonu",
+   "text": "Najgorętszy i najbardziej zatłoczony miesiąc, z najcieplejszym morzem. Lindos i Stare Miasto odwiedzaj wcześnie rano, a wszystko rezerwuj z wyprzedzeniem."
+  },
+  {
+   "title": "Ulubiony miesiąc bywalców",
+   "text": "Morze jest najcieplejsze, tłumy się przerzedzają, a światło jest złote. Wielu członków uważa, że to najlepszy miesiąc na wyjazd."
+  },
+  {
+   "title": "Lato na bis",
+   "text": "Wciąż na tyle ciepło, by się kąpać, a plaże są spokojniejsze. Wycieczki działają do końca miesiąca, potem wiele kurortów zaczyna się zamykać."
+  },
+  {
+   "title": "Koniec sezonu",
+   "text": "Większość hoteli przy plaży i rejsów już nie działa. Miasto Rodos jest otwarte przez cały rok i świetnie nadaje się na city break."
+  },
+  {
+   "title": "Zima na Starym Mieście",
+   "text": "Spokojnie, świątecznie i lokalnie. Dobry czas na krótki city break; uwzględnij deszcz i ograniczone rozkłady promów."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Rejs do Lindos i zatok wschodniego wybrzeża",
+   "d": "Cały dzień wzdłuż wybrzeża z portu Mandraki, z postojami na kąpiel w przejrzystych zatoczkach i czasem wolnym w Lindos.",
+   "time": "Cały dzień"
+  },
+  {
+   "t": "Wycieczka na Symi",
+   "d": "Wyspa z pastelowym portem, godzinę rejsu stąd. Wiele wycieczek zatrzymuje się też przy klasztorze Panormitis.",
+   "time": "Cały dzień"
+  },
+  {
+   "t": "Spacer po Starym Mieście",
+   "d": "Ulica Rycerzy, Pałac Wielkich Mistrzów i historie ukryte za murami.",
+   "time": "2–3 godziny"
+  },
+  {
+   "t": "Rejs o zachodzie słońca",
+   "d": "Wieczorny rejs wzdłuż wybrzeża z postojem na kąpiel, drinkami i słońcem zachodzącym nad wodą.",
+   "time": "3 godziny"
+  },
+  {
+   "t": "Lindos i akropol",
+   "d": "Zwiedzanie z przewodnikiem świątyni Ateny na szczycie klifu, często z postojem w Tsambice lub Zatoce Anthony'ego Quinna.",
+   "time": "Pół dnia lub cały dzień"
+  },
+  {
+   "t": "Jeep safari na południe",
+   "d": "Bezdrożami przez górskie wioski i leśne dukty na dzikie plaże południa.",
+   "time": "Cały dzień"
+  },
+  {
+   "t": "Dolina Motyli",
+   "d": "Zacieniony leśny szlak wzdłuż strumienia. Latem na drzewach odpoczywają tysiące krasopani hera.",
+   "time": "Pół dnia"
+  },
+  {
+   "t": "Snorkeling i nurkowanie",
+   "d": "Nurkowania próbne dla początkujących i snorkeling z przewodnikiem w krystalicznej wodzie wokół Kallithei.",
+   "time": "Pół dnia"
+  },
+  {
+   "t": "Wycieczka do Marmaris w Turcji",
+   "d": "Szybkim promem na bazar i nadmorską promenadę. Weź paszport i sprawdź zasady wjazdu dla swojego obywatelstwa.",
+   "time": "Cały dzień"
+  }
+ ],
+ "season_runs": "Dostępne: {from}–{to}",
+ "season_all": "Cały rok",
+ "season_off": "{month}: zwykle niedostępne",
+ "see_tours_prices": "Zobacz wycieczki i ceny",
+ "map_aegean": "Morze Egejskie",
+ "map_med": "Morze Śródziemne",
+ "map_turkey": "Turcja",
+ "map_peak": "Attavyros 1216 m",
+ "cat_stay": "Nocleg",
+ "cat_beach": "Plaża",
+ "cat_sight": "Zabytek",
+ "cat_trip": "Rejs",
+ "cat_arrive": "Lotnisko",
+ "places": {
+  "town": {
+   "n": "Miasto Rodos",
+   "d": "Otoczone murami średniowieczne Stare Miasto, port Mandraki, restauracje i życie nocne. Stąd wypływają łodzie na wycieczki do Lindos i na Symi."
+  },
+  "airport": {
+   "n": "Lotnisko Rodos (RHO)",
+   "d": "Lotnisko Diagoras na północno-zachodnim wybrzeżu. Zarezerwuj odbiór z wyprzedzeniem, a kierowca będzie czekał w hali przylotów z twoim nazwiskiem."
+  },
+  "ixia": {
+   "n": "Ixia i Ialyssos",
+   "d": "Duże kurorty między lotniskiem a miastem. Dzięki letniemu wiatrowi to baza windsurferów."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Klasztor na wzgórzu z pawiami, długa ścieżka z krzyżami i szerokie widoki na zachodnie wybrzeże."
+  },
+  "kallithea": {
+   "n": "Źródła Kallithea",
+   "d": "Odrestaurowane uzdrowisko z lat 20. XX wieku nad morzem, ze skalistymi zatoczkami do kąpieli i snorkelingu."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Długa piaszczysta plaża, park wodny i gwarne bary. Tłoczno i wesoło."
+  },
+  "aq": {
+   "n": "Zatoka Anthony'ego Quinna",
+   "d": "Mała zatoczka słynąca z krystalicznej wody, nazwana na cześć aktora, który kręcił w pobliżu „Działa Navarony”."
+  },
+  "petaloudes": {
+   "n": "Dolina Motyli",
+   "d": "Zacieniony leśny szlak ze strumieniami. Latem na drzewach odpoczywają tysiące krasopani hera."
+  },
+  "kamiros": {
+   "n": "Starożytny Kamiros",
+   "d": "Ruiny hellenistycznego miasta na zboczu wzgórza zwróconym ku morzu."
+  },
+  "sevensprings": {
+   "n": "Siedem Źródeł",
+   "d": "Zielona, cienista dolina, gdzie można przejść w wodzie przez wąski tunel aż do jeziorka."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "Spokojny odcinek wybrzeża z rodzinnymi hotelami i łagodnym morzem."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Długa piaszczysta plaża pod klasztorem na wzgórzu. Płytko i dobrze dla dzieci."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "Białe miasteczko pod akropolem na szczycie klifu, a poniżej Zatoka św. Pawła. Magiczne wcześnie rano i wieczorem."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Małe i niespieszne, z tawernami na plaży, dziesięć minut od Lindos."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "Zamek na szczycie ogromnej skały i jeden z najpiękniejszych zachodów słońca na wyspie."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Miejsce, gdzie spotykają się dwa morza. Kitesurfing, windsurfing i dzikie widoki na południowym krańcu."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "Wyspa z pastelowym portem, około godziny rejsu z Mandraki. Najpopularniejsza jednodniowa wycieczka z Rodosu.",
+   "cta": "Zarezerwuj wycieczkę na Symi"
+  },
+  "marmaris": {
+   "n": "Marmaris, Turcja",
+   "d": "Szybkim promem do Turcji na bazar i nadmorską promenadę. Weź paszport i sprawdź zasady wjazdu dla swojego obywatelstwa.",
+   "cta": "Zobacz wycieczki do Marmaris"
+  }
+ },
+ "drive": "Około {min} min jazdy z lotniska",
+ "btn_pickup": "Zarezerwuj odbiór z lotniska",
+ "btn_compare_transfers": "Porównaj transfery",
+ "btn_tours_here": "Wycieczki stąd",
+ "btn_hotels_here": "Hotele w okolicy",
+ "day_n": "Dzień {n}",
+ "days": [
+  {
+   "t": "Stare Miasto i Mandraki",
+   "d": "Rano Ulica Rycerzy i Pałac Wielkich Mistrzów, potem mury i ogród w fosie. Kolacja w obrębie murów.",
+   "cta": "Znajdź wycieczkę po Starym Mieście"
+  },
+  {
+   "t": "Lindos od strony morza",
+   "d": "Popłyń łodzią wzdłuż wschodniego wybrzeża z postojami na kąpiel, potem wejdź na akropol i spójrz z góry na Zatokę św. Pawła.",
+   "cta": "Zobacz rejsy do Lindos"
+  },
+  {
+   "t": "Symi",
+   "d": "Cały dzień na najpiękniejszej wyspie w okolicy: port, schody do Chorio i długi lunch z owocami morza.",
+   "cta": "Zobacz wycieczki na Symi"
+  },
+  {
+   "t": "Plaże wschodniego wybrzeża",
+   "d": "Rano Źródła Kallithea, potem Zatoka Anthony'ego Quinna na snorkeling, a po południu Tsambika.",
+   "cta": "Zobacz wycieczki snorkelingowe"
+  },
+  {
+   "t": "Zielone wnętrze wyspy",
+   "d": "Dolina Motyli, potem klasztor Filerimos dla widoku i powrót do miasta na zachód słońca.",
+   "cta": "Zobacz wycieczki do Doliny Motyli"
+  },
+  {
+   "t": "Dzikie południe",
+   "d": "Pojedź sam albo wybierz się na jeep safari do Prasonisi, a potem w górę zachodniego wybrzeża do zamku Monolithos na zachód słońca.",
+   "cta": "Zobacz jeep safari"
+  },
+  {
+   "t": "Leniwy ostatni dzień",
+   "d": "Rano plaża, ostatnia kąpiel, a na zakończenie podróży rejs o zachodzie słońca z Mandraki.",
+   "cta": "Zobacz rejsy o zachodzie słońca"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Miasto Rodos",
+   "d": "Klimat Starego Miasta, restauracje, życie nocne i promy na wyspy.",
+   "fit": "Dla kogo: pierwsza wizyta, pary, bez samochodu"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Tętniący życiem kurort przy długiej piaszczystej plaży, z parkiem wodnym i barami.",
+   "fit": "Dla kogo: paczki znajomych, rodziny z nastolatkami"
+  },
+  {
+   "n": "Lindos",
+   "d": "Bielone miasteczko pod akropolem. Gwarne za dnia, magiczne nocą.",
+   "fit": "Dla kogo: pary, romantyczne wyjazdy"
+  },
+  {
+   "n": "Ixia i Ialyssos",
+   "d": "Zachodnie wybrzeże, blisko lotniska i miasta. Duże kurorty i windsurfing.",
+   "fit": "Dla kogo: krótkie pobyty, windsurferzy"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "Spokojniejszy odcinek wschodniego wybrzeża z rodzinnymi hotelami i łagodnym morzem.",
+   "fit": "Dla kogo: rodziny, all inclusive"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Małe i niespieszne, niedaleko Lindos, z tawernami na plaży.",
+   "fit": "Dla kogo: relaks na plaży"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Skaliste zatoczki i świetny snorkeling, niedaleko miasta.",
+   "fit": "Dla kogo: miłośnicy pływania, spokojny pobyt blisko miasta"
+  }
+ ],
+ "see_hotels": "Zobacz hotele",
+ "dates_ok_one": "1 noc. Linki do hoteli pokazują teraz ceny na twoje daty.",
+ "dates_ok_many": "Liczba nocy: {n}. Linki do hoteli pokazują teraz ceny na twoje daty.",
+ "dates_bad": "Data wymeldowania musi być późniejsza niż data zameldowania.",
+ "dates_optional": "Opcjonalnie",
+ "services": [
+  {
+   "kind": "Transfer z lotniska",
+   "name": "Welcome Pickups",
+   "d": "Stała cena i anglojęzyczny kierowca czekający w hali przylotów z twoim nazwiskiem. Popularne w całej Grecji.",
+   "go": "Zarezerwuj odbiór"
+  },
+  {
+   "kind": "Transfer z lotniska",
+   "name": "Kiwitaxi",
+   "d": "Prywatne transfery z lotniska do dowolnego hotelu na wyspie, od małych aut po minibusy dla grup.",
+   "go": "Porównaj transfery"
+  },
+  {
+   "kind": "Internet w telefonie",
+   "name": "Airalo eSIM na Grecję",
+   "d": "Zainstaluj przed wylotem, a będziesz online od razu po wylądowaniu, bez opłat za roaming. Działa na większości nowszych telefonów.",
+   "go": "Zobacz pakiety na Grecję"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kiedy najlepiej jechać na Rodos?",
+   "a": "Maj, czerwiec, wrzesień i początek października to ciepła pogoda i morze nadające się do kąpieli bez największych tłumów. Wrzesień to ulubiony miesiąc wielu członków: morze jest najcieplejsze, a plaże spokojniejsze. Lipiec i sierpień są najgorętsze i najbardziej zatłoczone."
+  },
+  {
+   "q": "Ile dni potrzeba na Rodos?",
+   "a": "W trzy dni zobaczysz Stare Miasto, Lindos i zrobisz wycieczkę na Symi. Pięć dni pozwala dodać plaże wschodniego wybrzeża i zielone wnętrze wyspy. W tydzień zobaczysz dzikie południe i wciąż znajdziesz czas na odpoczynek."
+  },
+  {
+   "q": "Czy warto nocować w Lindos?",
+   "a": "Tak, jeśli zależy ci na klimacie: gdy wyjadą jednodniowi turyści, miasteczko jest wieczorem przepiękne. Jest tu stromo i dużo schodów, a na plażę dojdziesz przez Zatokę św. Pawła albo główną plażę. Rodzinom, które chcą dużego basenu i płaskiej drogi na plażę, łatwiej będzie w Kolymbii lub Faliraki."
+  },
+  {
+   "q": "Jak dostać się z lotniska na Rodosie do hotelu?",
+   "a": "Taksówki czekają przed halą przylotów, a do miasta Rodos jeździ autobus miejski. W szczycie sezonu wcześniej zarezerwowany transfer oznacza brak kolejki i stałą cenę, co szczególnie pomaga przy późnych przylotach i podróżach z rodziną."
+  },
+  {
+   "q": "Czy można zrobić jednodniową wycieczkę na Symi z Rodosu?",
+   "a": "Tak. W sezonie łodzie wypływają z portu Mandraki w mieście Rodos w większość poranków, a rejs trwa około godziny w każdą stronę. Wiele wycieczek zatrzymuje się też przy klasztorze Panormitis po drugiej stronie wyspy."
+  },
+  {
+   "q": "Która strona Rodosu jest wietrzna?",
+   "a": "Zachodnie wybrzeże (Ixia, Ialyssos i Prasonisi na południu) bierze na siebie letni wiatr meltemi, idealny do windsurfingu. Wschodnie wybrzeże (od Faliraki do Lindos) jest zwykle osłonięte, a woda spokojniejsza."
+  },
+  {
+   "q": "Czy Rodos jest dobry dla rodzin?",
+   "a": "Bardzo. Tsambika, Kolymbia i Faliraki mają piaszczyste plaże z płytkim wejściem do wody, w Faliraki jest park wodny, a mury i fosa Starego Miasta to dla dzieci prawdziwa zamkowa przygoda."
+  }
+ ],
+ "credits_intro": "Zdjęcia z Wikimedia Commons:",
+ "credits_end": "Zdjęcia zmniejszone na potrzeby strony.",
+ "credit_by": "{title}, autor: {author} ({license})",
+ "fly_any": "Dowolny termin (najtańsze daty)",
+ "fly_go": "Szukaj lotów – wylot: {city}",
+ "fly_go_month": "Szukaj lotów – wylot: {city}, {month}",
+ "fly_guess": "Na podstawie twoich ustawień wybraliśmy: {city}. Zmień to powyżej, jeśli lecisz skądinąd.",
+ "fly_note": "Ceny na następnej stronie są podane w twojej walucie. Loty bezpośrednie kursują głównie od kwietnia do października.",
+ "fly_also": "Także z:",
+ "credit_titles": {
+  "lindos": "Lindos od strony morza",
+  "acropolis": "Akropol w Lindos",
+  "symi": "Symi",
+  "knights": "Ulica Rycerzy",
+  "aqbay": "Zatoka Anthony'ego Quinna",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Port Mandraki nocą",
+  "tsambika": "Tsambika",
+  "kallithea": "Źródła Kallithea",
+  "petaloudes": "Dolina Motyli"
+ },
+ "tour_alts": [
+  "Przejrzysta turkusowa woda w skalistej zatoczce",
+  "Pastelowe neoklasycystyczne domy na zboczu nad portem na Symi",
+  "Kamienna Ulica Rycerzy na Starym Mieście w Rodosie",
+  "Podświetlony nocą fort św. Mikołaja u wejścia do portu Mandraki",
+  "Starożytne kolumny akropolu w Lindos nad morzem",
+  "Piaszczysta mierzeja Prasonisi między dwoma morzami",
+  "Motyle odpoczywające na pniu drzewa w Dolinie Motyli",
+  "Odrestaurowana rotunda Źródeł Kallithea nad morzem",
+  ""
+ ]
+}

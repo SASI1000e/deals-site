@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Milloin matkustaa",
+  "s002": "Lennot",
+  "s003": "Tekemistä",
+  "s004": "Saariopas",
+  "s005": "Reittiehdotukset",
+  "s006": "Majoitus",
+  "s007": "UKK",
+  "s008": "Rodos – suunniteltu saaren ystävien voimin",
+  "s009": "Milloin kannattaa lähteä, mitä kannattaa varata, missä yöpyä ja miten näet koko saaren. Koottu kysymyksistä, joita Rhodes Travellers -ryhmässä kysytään joka päivä.",
+  "s010": "Löydä tekemistä",
+  "s011": "Lue saariopas",
+  "s012": "Lindos mereltä nähtynä.",
+  "s013": "Milloin olet lähdössä?",
+  "s014": "Rantakausi",
+  "s015": "Välikausi",
+  "s016": "Hiljainen kausi",
+  "s017": "Valitse kuukausi, niin näet sään, meriveden lämpötilan ja tarjolla olevat retket.",
+  "s018": "Päivän ylin",
+  "s019": "Meri",
+  "s020": "Sadepäiviä",
+  "s021": "Lennot Rodokselle",
+  "s022": "Valitse lentokenttä ja päivät, niin haemme kerralla sadoilta lentoyhtiöiltä, myös halpalentoyhtiöiltä ja fiksuilla vaihtoyhteyksillä.",
+  "s023": "Lähtökenttä",
+  "s024": "Milloin",
+  "s025": "Kesto",
+  "s026": "3–5 yötä",
+  "s027": "7–10 yötä",
+  "s028": "11–14 yötä",
+  "s029": "Hae lentoja",
+  "s030": "Tekemistä",
+  "s031": "Retket, joita jäsenemme varaavat yhä uudelleen. Useimmat voi perua maksutta 24 tuntiin asti ennen alkua.",
+  "s032": "Kaikki",
+  "s033": "Merellä",
+  "s034": "Historia",
+  "s035": "Luonto ja seikkailu",
+  "s036": "Päiväretket",
+  "s037": "Selaa kaikkia Rodoksen retkiä",
+  "s038": "Saariopas",
+  "s039": "Rodos on noin 80 km pitkä, ja jokaisella rannikolla on oma luonteensa. Napauta paikkaa kartalla nähdäksesi, mitä siellä on.",
+  "s040": "Kaikki",
+  "s041": "Rannat",
+  "s042": "Nähtävyydet",
+  "s043": "Majoitusalueet",
+  "s044": "Veneretket",
+  "s046": "Koko saari",
+  "s047": "Napauta merkkiä. Siirrä vetämällä.",
+  "s048": "Rodoksen kaupunki ja pohjoinen",
+  "s049": "Muurien ympäröimä vanhakaupunki on UNESCOn maailmanperintökohde ja yksi Euroopan parhaiten säilyneistä keskiaikaisista kaupungeista: Ritarien katu, Suurmestarin palatsi ja kujat, jotka ovat ihania pimeän tultua. Päiväveneet Symille ja itärannikolle lähtevät Mandrakin satamasta aivan muurien ulkopuolelta.",
+  "s050": "Rodoksen kaupunki",
+  "s051": "Ixia ja Ialyssos",
+  "s052": "Kallithean lähteet",
+  "s053": "Itärannikko",
+  "s054": "Suojassa kesätuulilta, joten meri on yleensä tyyni. Faliraki on vilkas lomakohde, Anthony Quinnin lahti ja Ladiko ovat pieniä poukamia, joiden kirkas vesi sopii snorklaukseen, ja Kolymbia ja Tsambika ovat rauhallisempia, pitkine hiekkarantoineen.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinnin lahti",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos ja kaakkoisrannikko",
+  "s060": "Valkoinen kylä jyrkänteen päällä kohoavan akropoliin juurella, alapuolellaan Pyhän Paavalin lahti. Kesällä keskipäivällä on hyvin ruuhkaista: mene aikaisin aamulla tai jää yöksi, niin saat kylän illalla itsellesi. Naapurissa oleva Pefkos on pienempi ja rauhallisempi.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "Villi etelä",
+  "s064": "Paljon vähemmän ihmisiä, tyhjiä rantoja ja pieniä kyliä. Prasonisissa hiekkasärkkä yhdistää saaren pikkusaareen, ja toisella puolella on Egeanmeri, toisella Välimeri. Se on yksi Euroopan parhaista leijalautailupaikoista.",
+  "s065": "Prasonisi",
+  "s066": "Länsirannikko ja vihreä sisämaa",
+  "s067": "Meltemi-tuuli puhaltaa täällä heinä- ja elokuussa, minkä ansiosta Ixia on purjelautailijoiden suosikki. Sisämaassa on mäntymetsiä, Perhoslaakso, muinainen Kamiros ja kalliolla kohoava Monolithoksen linna, yksi saaren parhaista auringonlaskupaikoista.",
+  "s068": "Perhoslaakso",
+  "s069": "Muinainen Kamiros",
+  "s070": "Monolithos",
+  "s071": "Käytännön vinkit",
+  "s072": "Lentokentältä perille",
+  "s073": "Diagorasin lentoasema (RHO) on noin 20–25 minuutin päässä Rodoksen kaupungista ja noin tunnin päässä Lindoksesta. Taksit odottavat jonossa ulkona, mutta sesonkiaikaan ennakkoon varattu kuljetus säästää odottelulta.",
+  "s074": "Liikkuminen",
+  "s075": "KTEL-bussit kulkevat itärannikkoa pitkin Lindokseen, ja RODA-bussit liikennöivät Rodoksen kaupungissa ja länsirannikolla. Jos haluat nähdä etelän ja sisämaan, tarvitset oman kulkupelin.",
+  "s076": "Raha",
+  "s077": "Kreikassa käytetään euroa. Kortti käy useimmissa paikoissa, mutta pidä mukana käteistä pieniä tavernoja, rantatuoleja ja kylien kioskeja varten.",
+  "s078": "Pistorasiat ja sähkö",
+  "s079": "C- ja F-tyypin pistorasiat (tavalliset eurooppalaiset kaksipiikkiset), 230 V. Britanniasta ja Yhdysvalloista tulevat tarvitsevat adapterin.",
+  "s080": "Aurinko ja tuuli",
+  "s081": "Heinä- ja elokuussa lämpötila nousee usein yli 32 °C:n. Ajoita kävelyt aamuun ja valitse tuulisina päivinä itärannikko, sillä länsirannikko on meltemin armoilla.",
+  "s082": "Tippi",
+  "s083": "Ei pakollista, mutta arvostettua. Summan pyöristäminen ylöspäin tai noin 5–10 % hyvästä palvelusta illallisella on tavallista.",
+  "s084": "Rannat tunnelman mukaan",
+  "s085": "Snorklaukseen",
+  "s086": "Anthony Quinnin lahti",
+  "s087": "Pieni, kivikkoinen poukama erittäin kirkkaalla vedellä, heti Falirakista etelään. Tule ajoissa, sillä aurinkotuolit viedään nopeasti.",
+  "s088": "Perheille",
+  "s089": "Tsambika",
+  "s090": "Pitkä ranta, jossa on pehmeä hiekka ja loivasti syvenevä vesi. Kiipeä mäellä olevalle luostarille näkymien vuoksi.",
+  "s091": "Tuulta ja villejä maisemia",
+  "s092": "Prasonisi",
+  "s093": "Saaren eteläkärki: toisella puolella tyyntä vettä aloittelijoille, toisella aaltoja. Pitkä ajomatka, mutta sen arvoinen.",
+  "s094": "Mitä syödä",
+  "s095": "Gyrosin ja kreikkalaisen salaatin lisäksi kannattaa etsiä ruokalistoilta näitä.",
+  "s096": "Pitaroudia",
+  "s097": "Rapeita kikherne-tomaattipyöryköitä, Rodoksen erikoisuus.",
+  "s098": "Melekouni",
+  "s099": "Seesami-hunajapatukka, jota on perinteisesti tehty häihin.",
+  "s100": "Tuoretta kalaa kilohintaan",
+  "s101": "Satamatavernoissa hinta määräytyy painon mukaan. Pyydä nähdä kala ennen kuin se valmistetaan.",
+  "s102": "Souma",
+  "s103": "Paikallinen rypäleviina. Vahvaa, ja sitä tarjotaan yleensä illallisen jälkeen.",
+  "s104": "Viiniä Embonasista",
+  "s105": "Saaren viinikylät sijaitsevat Attavyros-vuoren rinteillä.",
+  "s106": "Loukoumades",
+  "s107": "Pieniä hunajaan kastettuja munkkeja, klassinen jälkiruoka.",
+  "s108": "Reittiehdotukset",
+  "s109": "Päiväkohtainen suunnitelma, jota voit seurata sellaisenaan tai yhdistellä vapaasti. Pidemmät matkat rakentuvat lyhyempien varaan.",
+  "s110": "3 päivää",
+  "s111": "5 päivää",
+  "s112": "7 päivää",
+  "s113": "Majoitus",
+  "s114": "Valitse ensin alue, sitten hotelli. Lisää päivämäärät, niin näet ajantasaiset hinnat.",
+  "s115": "Sisäänkirjautuminen",
+  "s116": "Uloskirjautuminen",
+  "s117": "Valinnainen",
+  "s118": "Laskeudu ja lähde liikkeelle",
+  "s119": "Kaksi asiaa, jotka kannattaa hoitaa ennen lähtöä.",
+  "s120": "Kysymyksiä, joita saamme joka päivä",
+  "s121": "Yli 127 000 Rodosta rakastavan ihmisen yhteisö. Liity keskusteluun, kysy ja jaa kuviasi ryhmässä.",
+  "s122": "Liity ryhmään Facebookissa",
+  "s123": "Osa tämän sivun linkeistä on kumppanilinkkejä. Jos varaat niiden kautta, voimme saada pienen palkkion ilman lisäkuluja sinulle. Se auttaa pitämään ryhmän toiminnassa. Hinnat, saatavuuden ja peruutusehdot määrittää kukin palveluntarjoaja. Säätiedot ovat tyypillisiä keskiarvoja, eivät ennusteita.",
+  "s124": "Löydä tekemistä",
+  "a01": "Lindoksen akropolis jyrkänteellä valkoisen kylän yllä, kuvattuna veneestä syvänsinisellä merellä",
+  "a02": "Turkoosia vettä Anthony Quinnin lahden kivikkoisessa poukamassa",
+  "a03": "Ilmakuva pitkästä Tsambikan hiekkarannasta mäen alla, jonka päällä on luostari",
+  "a04": "Prasonisin hiekkasärkkä, joka yhdistää Rodoksen pieneen saareen, ja leijalautailijoita",
+  "a05": "Rhodes Travellers -logo",
+  "r01": "Osiot",
+  "r02": "Valitse matkakuukausi",
+  "r03": "Matkan kesto",
+  "r04": "Suodata tekemistä",
+  "r05": "Näytä kartalla",
+  "r06": "Kartta Rodoksesta, Symistä ja Turkin rannikosta. Valitse paikka nähdäksesi, mitä siellä on.",
+  "r07": "Lähennä",
+  "r08": "Loitonna",
+  "r09": "Matkan kesto"
+ },
+ "meta_title": "Rodoksen matkasuunnittelija",
+ "meta_desc": "Käytännöllinen Rodoksen matkaopas: milloin lähteä, mitä tehdä, missä yöpyä, miten liikkua, päiväkohtaiset reittiehdotukset ja varaamisen arvoiset veneretket.",
+ "lang_label": "Kieli",
+ "climate": [
+  {
+   "title": "Hiljaista ja vihreää",
+   "text": "Monet rantahotellit ja retkiveneet ovat kiinni. Hyvää aikaa vanhallekaupungille, museoille ja kävelylle ilman helteitä, mutta ei uimiseen."
+  },
+  {
+   "title": "Hiljaista ja vihreää",
+   "text": "Saari on rauhallisimmillaan. Sadetta voi tulla, Rodoksen kaupungin kahvilat ovat auki ja retkiä on tarjolla hyvin vähän."
+  },
+  {
+   "title": "Kevät tulee",
+   "text": "Luonnonkukkia ja leppoisaa kävelysäätä. Useimmat lomakohteet avautuvat uudelleen kuun lopussa, ja pääsiäinen on täällä suuri ja kaunis juhla."
+  },
+  {
+   "title": "Lämpimiä päiviä, viileä meri",
+   "text": "Loistavaa aikaa nähtävyyksille ja vaellukselle. Veneretket alkavat kuun aikana, mutta meri on vielä virkistävän viileä uida."
+  },
+  {
+   "title": "Yksi parhaista kuukausista",
+   "text": "Lämmintä, aurinkoista eikä vielä ruuhkaista. Kaikki retket ovat käynnissä, meri lämpenee ja hinnat ovat kesätason alapuolella."
+  },
+  {
+   "title": "Kesä alkaa",
+   "text": "Rantasäätä joka päivä, pitkiä iltoja, ja Perhoslaakson kausi alkaa. Varaa suosituimmat veneretket muutama päivä etukäteen."
+  },
+  {
+   "title": "Kuumaa ja vilkasta",
+   "text": "Kovimmat helteet ja eniten väkeä. Meltemi-tuuli viilentää länsirannikkoa, ja itärannikko pysyy tyynenä uimiseen. Varaa ajoissa."
+  },
+  {
+   "title": "Huippusesonki",
+   "text": "Kuumin ja vilkkain kuukausi, jolloin meri on lämpimimmillään. Käy Lindoksessa ja vanhassakaupungissa aikaisin aamulla ja varaa kaikki etukäteen."
+  },
+  {
+   "title": "Tietäjien suosikki",
+   "text": "Meri on lämpimimmillään, väkijoukot harvenevat ja valo on kultaista. Moni jäsen pitää tätä parhaana matkakuukautena."
+  },
+  {
+   "title": "Kesän encore",
+   "text": "Vielä tarpeeksi lämmintä uimiseen, ja rannat ovat rauhallisempia. Retkiä on kuun loppuun asti, minkä jälkeen moni lomakohde alkaa sulkeutua."
+  },
+  {
+   "title": "Kausi päättyy",
+   "text": "Useimmat rantahotellit ja veneretket ovat lopettaneet. Rodoksen kaupunki on auki ympäri vuoden ja sopii mukavasti kaupunkilomaan."
+  },
+  {
+   "title": "Talvi vanhassakaupungissa",
+   "text": "Hiljaista, juhlavaa ja paikallista. Hyvä lyhyelle kaupunkilomalle, kunhan varaudut sateeseen ja harvempiin lauttavuoroihin."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Veneretki Lindokseen ja itärannikon lahdille",
+   "d": "Koko päivän retki rannikkoa pitkin Mandrakin satamasta, uintitaukoja kirkkaissa poukamissa ja vapaata aikaa Lindoksen kylässä.",
+   "time": "Koko päivä"
+  },
+  {
+   "t": "Päiväretki Symille",
+   "d": "Pastellisävyinen satamasaari tunnin venematkan päässä. Monet retket pysähtyvät myös Panormitisin luostarissa.",
+   "time": "Koko päivä"
+  },
+  {
+   "t": "Kävelykierros vanhassakaupungissa",
+   "d": "Ritarien katu, Suurmestarin palatsi ja muurien takaiset tarinat.",
+   "time": "2–3 tuntia"
+  },
+  {
+   "t": "Auringonlaskuristeily",
+   "d": "Iltapurjehdus rannikkoa pitkin, uintitauko, juomia ja aurinko laskemassa mereen.",
+   "time": "3 tuntia"
+  },
+  {
+   "t": "Lindos ja akropolis",
+   "d": "Opastettuja käyntejä jyrkänteen huipulla olevalle Athenen temppelille, usein pysähdys Tsambikassa tai Anthony Quinnin lahdella.",
+   "time": "Puoli tai koko päivää"
+  },
+  {
+   "t": "Jeep-safari etelään",
+   "d": "Maastoajoa vuoristokylien ja metsäpolkujen kautta etelän villeille rannoille.",
+   "time": "Koko päivä"
+  },
+  {
+   "t": "Perhoslaakso",
+   "d": "Varjoisa metsäpolku puron varrella. Kesällä tuhannet perhoset lepäävät puiden rungoilla.",
+   "time": "Puoli päivää"
+  },
+  {
+   "t": "Snorklaus ja sukellus",
+   "d": "Kokeilusukelluksia aloittelijoille ja opastettua snorklausta Kallithean kirkkaissa vesissä.",
+   "time": "Puoli päivää"
+  },
+  {
+   "t": "Päiväretki Turkin Marmarikseen",
+   "d": "Pikalautalla basaariin ja rantabulevardille. Ota passi mukaan ja tarkista omaa kansalaisuuttasi koskevat maahantulosäännöt.",
+   "time": "Koko päivä"
+  }
+ ],
+ "season_runs": "Tarjolla {from}–{to}",
+ "season_all": "Ympäri vuoden",
+ "season_off": "{month}: ei yleensä tarjolla",
+ "see_tours_prices": "Katso retket ja hinnat",
+ "map_aegean": "Egeanmeri",
+ "map_med": "Välimeri",
+ "map_turkey": "Turkki",
+ "map_peak": "Attavyros 1 216 m",
+ "cat_stay": "Majoitus",
+ "cat_beach": "Ranta",
+ "cat_sight": "Nähtävyys",
+ "cat_trip": "Veneretki",
+ "cat_arrive": "Lentoasema",
+ "places": {
+  "town": {
+   "n": "Rodoksen kaupunki",
+   "d": "Muurien ympäröimä keskiaikainen vanhakaupunki, Mandrakin satama, ravintoloita ja yöelämää. Päiväveneet Lindokseen ja Symille lähtevät täältä."
+  },
+  "airport": {
+   "n": "Rodoksen lentoasema (RHO)",
+   "d": "Diagorasin lentoasema luoteisrannikolla. Varaa nouto etukäteen, niin kuljettaja odottaa saapumisaulassa nimikyltin kanssa."
+  },
+  "ixia": {
+   "n": "Ixia ja Ialyssos",
+   "d": "Suuria lomakohteita lentoaseman ja kaupungin välissä. Kesätuulen ansiosta alue on purjelautailijoiden suosikki."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Mäen päällä oleva luostari riikinkukkoineen, pitkä ristien reunustama polku ja laajat näkymät länsirannikolle."
+  },
+  "kallithea": {
+   "n": "Kallithean lähteet",
+   "d": "Kunnostettu 1920-luvun kylpylä meren rannalla, ja kivikkoisia poukamia uimiseen ja snorklaukseen."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "Pitkä hiekkaranta, vesipuisto ja vilkkaita baareja. Vauhdikasta ja hauskaa."
+  },
+  "aq": {
+   "n": "Anthony Quinnin lahti",
+   "d": "Pieni poukama, joka on kuuluisa kirkkaasta vedestään. Nimetty näyttelijän mukaan, joka kuvasi lähistöllä elokuvaa Navaronen tykit."
+  },
+  "petaloudes": {
+   "n": "Perhoslaakso",
+   "d": "Varjoisa metsäpolku puroineen. Kesällä tuhannet perhoset lepäävät puiden rungoilla."
+  },
+  "kamiros": {
+   "n": "Muinainen Kamiros",
+   "d": "Hellenistisen kaupungin rauniot merelle päin viettävällä rinteellä."
+  },
+  "sevensprings": {
+   "n": "Seitsemän lähdettä",
+   "d": "Vihreä, varjoisa laakso, jossa voit kahlata kapean vesitunnelin läpi järvelle."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "Rauhallinen rannikkokaistale perhehotelleineen ja tyynine vesineen."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "Pitkä hiekkaranta mäen päällä olevan luostarin alla. Matala ja lapsille sopiva."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "Valkoinen kylä jyrkänteen päällä kohoavan akropoliin juurella, alapuolellaan Pyhän Paavalin lahti. Maaginen aikaisin aamulla ja myöhään illalla."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Pieni ja leppoisa, rantatavernoja, kymmenen minuutin päässä Lindoksesta."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "Linna valtavan kallion huipulla ja yksi saaren upeimmista auringonlaskuista."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Kahden meren kohtauspaikka. Leijalautailua, purjelautailua ja villejä maisemia saaren eteläkärjessä."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "Pastellisävyinen satamasaari noin tunnin venematkan päässä Mandrakista. Rodoksen suosituin päiväretki.",
+   "cta": "Varaa päiväretki Symille"
+  },
+  "marmaris": {
+   "n": "Marmaris, Turkki",
+   "d": "Pikalautalla Turkkiin basaariin ja rantabulevardille. Ota passi mukaan ja tarkista omaa kansalaisuuttasi koskevat maahantulosäännöt.",
+   "cta": "Katso Marmaris-retket"
+  }
+ },
+ "drive": "Noin {min} min ajomatka lentoasemalta",
+ "btn_pickup": "Varaa lentokenttänouto",
+ "btn_compare_transfers": "Vertaa kuljetuksia",
+ "btn_tours_here": "Retket täällä",
+ "btn_hotels_here": "Hotellit täällä",
+ "day_n": "Päivä {n}",
+ "days": [
+  {
+   "t": "Vanhakaupunki ja Mandraki",
+   "d": "Kävele aamulla Ritarien katu ja Suurmestarin palatsi, sitten muurit ja vallihaudan puutarha. Illallinen muurien sisäpuolella.",
+   "cta": "Löydä vanhankaupungin kierros"
+  },
+  {
+   "t": "Lindos meritse",
+   "d": "Matkaa päiväveneellä itärannikkoa pitkin uintitaukojen kera, kiipeä sitten akropolille ja katso alas Pyhän Paavalin lahdelle.",
+   "cta": "Katso Lindoksen veneretket"
+  },
+  {
+   "t": "Symi",
+   "d": "Koko päivä lähiseudun kauneimmalla saarella: satama, portaat ylös Chorioon ja pitkä kala- ja äyriäislounas.",
+   "cta": "Katso Symin retket"
+  },
+  {
+   "t": "Itärannikon rannat",
+   "d": "Kallithean lähteet aamulla, Anthony Quinnin lahti snorklaukseen ja Tsambika iltapäiväksi.",
+   "cta": "Katso snorklausretket"
+  },
+  {
+   "t": "Vihreä sisämaa",
+   "d": "Perhoslaakso, sitten Filerimosin luostari näkymien vuoksi ja takaisin kaupunkiin auringonlaskuksi.",
+   "cta": "Katso Perhoslaakson retket"
+  },
+  {
+   "t": "Villi etelä",
+   "d": "Aja itse tai lähde jeep-safarille Prasonisiin, ja jatka länsirannikkoa ylös Monolithoksen linnalle auringonlaskuksi.",
+   "cta": "Katso jeep-safarit"
+  },
+  {
+   "t": "Rauhallinen viimeinen päivä",
+   "d": "Aamulla rannalle, viimeinen uinti ja matkan päätteeksi auringonlaskuristeily Mandrakista.",
+   "cta": "Katso auringonlaskuristeilyt"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rodoksen kaupunki",
+   "d": "Vanhankaupungin tunnelmaa, ravintoloita, yöelämää ja lauttoja saarille.",
+   "fit": "Sopii: ensikertalaisille, pariskunnille, autottomille"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Vilkas lomakohde pitkän hiekkarannan äärellä, vesipuisto ja baareja.",
+   "fit": "Sopii: kaveriporukoille, teinien perheille"
+  },
+  {
+   "n": "Lindos",
+   "d": "Valkoiseksi kalkittu kylä akropoliin juurella. Päivällä vilkas, illalla maaginen.",
+   "fit": "Sopii: pariskunnille, romanttisille matkoille"
+  },
+  {
+   "n": "Ixia ja Ialyssos",
+   "d": "Länsirannikko lähellä lentoasemaa ja kaupunkia. Suuria lomakohteita ja purjelautailua.",
+   "fit": "Sopii: lyhyille lomille, purjelautailijoille"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "Rauhallisempi osa itärannikkoa perhehotelleineen ja tyynine vesineen.",
+   "fit": "Sopii: perheille, all inclusive -lomille"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Pieni ja leppoisa paikka Lindoksen lähellä, tavernoja rannalla.",
+   "fit": "Sopii: rentoon rantalomaan"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Kivikkoisia poukamia ja hyvää snorklausta, lyhyen matkan päässä kaupungista.",
+   "fit": "Sopii: uimareille, rauhalliseen majoitukseen lähellä kaupunkia"
+  }
+ ],
+ "see_hotels": "Katso hotellit",
+ "dates_ok_one": "1 yö. Hotellilinkit näyttävät nyt hinnat valitsemillesi päiville.",
+ "dates_ok_many": "{n} yötä. Hotellilinkit näyttävät nyt hinnat valitsemillesi päiville.",
+ "dates_bad": "Uloskirjautumisen on oltava sisäänkirjautumisen jälkeen.",
+ "dates_optional": "Valinnainen",
+ "services": [
+  {
+   "kind": "Lentokenttäkuljetus",
+   "name": "Welcome Pickups",
+   "d": "Kiinteä hinta ja englantia puhuva kuljettaja, joka odottaa saapumisaulassa nimikyltin kanssa. Suosittu kaikkialla Kreikassa.",
+   "go": "Varaa nouto"
+  },
+  {
+   "kind": "Lentokenttäkuljetus",
+   "name": "Kiwitaxi",
+   "d": "Yksityiskuljetukset lentoasemalta mihin tahansa saaren hotelliin, pienistä autoista ryhmien pikkubusseihin.",
+   "go": "Vertaa kuljetuksia"
+  },
+  {
+   "kind": "Mobiilidata",
+   "name": "Airalo eSIM Kreikkaan",
+   "d": "Asenna ennen lähtöä, niin olet verkossa heti laskeuduttuasi ilman verkkovierailumaksuja. Toimii useimmissa uusissa puhelimissa.",
+   "go": "Katso Kreikan liittymät"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Milloin Rodokselle kannattaa matkustaa?",
+   "a": "Touko-, kesä- ja syyskuussa sekä lokakuun alussa on lämmintä ja meri uimakelpoinen ilman pahimpia ruuhkia. Syyskuu on monen jäsenen suosikki: meri on lämpimimmillään ja rannat rauhallisempia. Heinä- ja elokuu ovat kuumimmat ja vilkkaimmat kuukaudet."
+  },
+  {
+   "q": "Montako päivää Rodoksella tarvitsee?",
+   "a": "Kolmessa päivässä ehdit nähdä vanhankaupungin, Lindoksen ja tehdä päiväretken Symille. Viidessä päivässä mukaan mahtuvat itärannikon rannat ja vihreä sisämaa. Viikossa ehdit nähdä villin etelän ja silti rentoutua."
+  },
+  {
+   "q": "Kannattaako Lindoksessa yöpyä?",
+   "a": "Kyllä, jos haluat tunnelmaa: kun päiväturistit lähtevät, kylä on illalla kaunis. Maasto on mäkistä ja portaita on paljon, ja rannalle pääsee Pyhän Paavalin lahdelta tai päärannan kautta. Perheille, jotka haluavat ison uima-altaan ja tasaisen kävelymatkan rantaan, Kolymbia tai Faliraki on helpompi valinta."
+  },
+  {
+   "q": "Miten pääsen Rodoksen lentoasemalta hotelliin?",
+   "a": "Taksit odottavat saapumisaulan ulkopuolella, ja julkinen bussi kulkee Rodoksen kaupunkiin. Sesonkiaikaan ennakkoon varattu kuljetus tarkoittaa, ettei tarvitse jonottaa ja hinta on kiinteä, mikä auttaa etenkin myöhään saapuessa ja perheiden kanssa."
+  },
+  {
+   "q": "Voiko Rodokselta tehdä päiväretken Symille?",
+   "a": "Kyllä. Veneet lähtevät Rodoksen kaupungin Mandrakin satamasta useimpina aamuina sesongin aikana, ja matka kestää noin tunnin suuntaansa. Monet päiväretket pysähtyvät myös Panormitisin luostarissa saaren toisella puolella."
+  },
+  {
+   "q": "Kumpi puoli Rodoksesta on tuulisempi?",
+   "a": "Länsirannikko (Ixia, Ialyssos ja etelässä Prasonisi) saa osansa kesän meltemi-tuulesta, mikä on loistavaa purjelautailuun. Itärannikko (Falirakista Lindokseen) on yleensä suojaisa, ja vesi on tyynempää."
+  },
+  {
+   "q": "Sopiiko Rodos perheille?",
+   "a": "Erinomaisesti. Tsambikassa, Kolymbiassa ja Falirakissa on loivasti syveneviä hiekkarantoja, Falirakissa on vesipuisto, ja vanhankaupungin muurit ja vallihauta tuntuvat lapsista linnaseikkailulta."
+  }
+ ],
+ "credits_intro": "Kuvat Wikimedia Commonsista:",
+ "credits_end": "Kuvat on pienennetty verkkokäyttöön.",
+ "credit_by": "{title}, kuva: {author} ({license})",
+ "fly_any": "Milloin tahansa (edullisimmat päivät)",
+ "fly_go": "Hae lentoja – lähtö: {city}",
+ "fly_go_month": "Hae lentoja – lähtö: {city}, {month}",
+ "fly_guess": "Valitsimme lähtöpaikaksi asetustesi perusteella: {city}. Vaihda se yllä, jos lennät muualta.",
+ "fly_note": "Hinnat näytetään omassa valuutassasi seuraavalla sivulla. Suoria lentoja on pääasiassa huhtikuusta lokakuuhun.",
+ "fly_also": "Myös täältä:",
+ "credit_titles": {
+  "lindos": "Lindos mereltä",
+  "acropolis": "Lindoksen akropolis",
+  "symi": "Symi",
+  "knights": "Ritarien katu",
+  "aqbay": "Anthony Quinnin lahti",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Mandrakin satama yöllä",
+  "tsambika": "Tsambika",
+  "kallithea": "Kallithean lähteet",
+  "petaloudes": "Perhoslaakso"
+ },
+ "tour_alts": [
+  "Kirkasta turkoosia vettä kivikkoisessa poukamassa",
+  "Pastellisävyisiä uusklassisia taloja rinteellä Symin sataman yllä",
+  "Kivetty Ritarien katu Rodoksen vanhassakaupungissa",
+  "Pyhän Nikolaoksen linnake valaistuna yöllä Mandrakin sataman suulla",
+  "Lindoksen akropoliin antiikkisia pylväitä meren yllä",
+  "Prasonisin hiekkasärkkä kahden meren välissä",
+  "Perhosia lepäämässä puunrungolla Perhoslaaksossa",
+  "Kallithean lähteiden kunnostettu rotunda meren rannalla",
+  ""
+ ]
+}

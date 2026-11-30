@@ -1,0 +1,498 @@
+{
+ "static": {
+  "s001": "Når reise",
+  "s002": "Fly",
+  "s003": "Opplevelser",
+  "s004": "Øyguide",
+  "s005": "Reiseruter",
+  "s006": "Hvor bo",
+  "s007": "Spørsmål og svar",
+  "s008": "Rhodos, planlagt av folk som elsker øya",
+  "s009": "Når du bør reise, hva som er verdt å bestille, hvor du bør bo og hvordan du får sett hele øya. Laget ut fra spørsmålene vi får hver dag i Rhodes Travellers-gruppen.",
+  "s010": "Finn opplevelser",
+  "s011": "Les øyguiden",
+  "s012": "Lindos sett fra sjøen.",
+  "s013": "Når skal du reise?",
+  "s014": "Badesesong",
+  "s015": "Mellomsesong",
+  "s016": "Rolig sesong",
+  "s017": "Velg en måned for å se været, sjøtemperaturen og hvilke turer som går.",
+  "s018": "Maks dagtemp.",
+  "s019": "Sjøen",
+  "s020": "Regndager",
+  "s021": "Fly til Rhodos",
+  "s022": "Velg flyplass og datoer, så søker vi hos hundrevis av flyselskaper samtidig, inkludert lavprisselskaper og smarte forbindelser.",
+  "s023": "Fra",
+  "s024": "Når",
+  "s025": "Hvor lenge",
+  "s026": "3 til 5 netter",
+  "s027": "7 til 10 netter",
+  "s028": "11 til 14 netter",
+  "s029": "Søk etter fly",
+  "s030": "Opplevelser",
+  "s031": "Turene medlemmene våre bestiller igjen og igjen. De fleste har gratis avbestilling frem til 24 timer før.",
+  "s032": "Alle",
+  "s033": "På sjøen",
+  "s034": "Historie",
+  "s035": "Natur og eventyr",
+  "s036": "Dagsturer",
+  "s037": "Se alle turer på Rhodos",
+  "s038": "Øyguiden",
+  "s039": "Rhodos er rundt 80 km lang, og hver kyst har sin egen karakter. Trykk på et sted på kartet for å se hva som finnes der.",
+  "s040": "Alt",
+  "s041": "Strender",
+  "s042": "Severdigheter",
+  "s043": "Overnatting",
+  "s044": "Båtturer",
+  "s046": "Hele øya",
+  "s047": "Trykk på en nål. Dra for å flytte.",
+  "s048": "Rhodos by og nord",
+  "s049": "Den bymurte gamlebyen står på UNESCOs verdensarvliste og er en av Europas best bevarte middelalderbyer: Riddergata, Stormesterpalasset og smug som er nydelige etter mørkets frembrudd. Dagsbåter til Symi og østkysten går fra Mandraki havn, like utenfor murene.",
+  "s050": "Rhodos by",
+  "s051": "Ixia og Ialyssos",
+  "s052": "Kallithea-kildene",
+  "s053": "Østkysten",
+  "s054": "Skjermet for sommervinden, så sjøen er som regel rolig. Faliraki er det livlige feriestedet, Anthony Quinn-bukta og Ladiko er små viker med klart vann for snorkling, mens Kolymbia og Tsambika er roligere, med lange sandstrender.",
+  "s055": "Faliraki",
+  "s056": "Anthony Quinn-bukta",
+  "s057": "Kolymbia",
+  "s058": "Tsambika",
+  "s059": "Lindos og sørøst",
+  "s060": "En hvit landsby under en akropolis på klippetoppen, med St. Paulus-bukta nedenfor. Midt på dagen om sommeren blir det svært folksomt: dra tidlig om morgenen, eller overnatt og ha landsbyen for deg selv om kvelden. Nabobyen Pefkos er mindre og roligere.",
+  "s061": "Lindos",
+  "s062": "Pefkos",
+  "s063": "Det ville sør",
+  "s064": "Langt færre folk, tomme strender og små landsbyer. Ved Prasonisi binder en sandtange øya sammen med en holme, med Egeerhavet på den ene siden og Middelhavet på den andre. Det er et av Europas beste steder for kitesurfing.",
+  "s065": "Prasonisi",
+  "s066": "Vestkysten og det grønne innlandet",
+  "s067": "Meltemi-vinden blåser her i juli og august, noe som gjør Ixia til et sentrum for windsurfing. Lenger inn i landet finner du furuskog, Sommerfugldalen, oldtidsbyen Kamiros og borgen Monolithos på sin klippe, et av øyas beste steder for solnedgang.",
+  "s068": "Sommerfugldalen",
+  "s069": "Oldtidsbyen Kamiros",
+  "s070": "Monolithos",
+  "s071": "Praktiske tips",
+  "s072": "Fra flyplassen",
+  "s073": "Diagoras lufthavn (RHO) ligger rundt 20 til 25 minutter fra Rhodos by og rundt en time fra Lindos. Det står taxier i kø utenfor, men i høysesongen slipper du ventetiden med forhåndsbestilt transfer.",
+  "s074": "Å komme seg rundt",
+  "s075": "KTEL-bussene kjører langs østkysten til Lindos, mens RODA-bussene dekker Rhodos by og vestkysten. Vil du se sør og innlandet, trenger du egen bil eller scooter.",
+  "s076": "Penger",
+  "s077": "Hellas bruker euro. Kort tas imot de fleste steder, men ha med litt kontanter til små tavernaer, solsenger på stranden og kiosker i landsbyene.",
+  "s078": "Stikkontakter og strøm",
+  "s079": "Kontakter av type C og F (vanlige europeiske med to pinner), 230 V. Besøkende fra Storbritannia og USA trenger adapter.",
+  "s080": "Sol og vind",
+  "s081": "I juli og august går temperaturen ofte over 32 °C. Legg turer til morgenen, og velg østkysten på vindfulle dager, siden vestkysten tar imot meltemien.",
+  "s082": "Tips",
+  "s083": "Ikke forventet, men satt pris på. Å runde opp, eller rundt 5 til 10 % for god service på middag, er vanlig.",
+  "s084": "Strender etter humør",
+  "s085": "For snorkling",
+  "s086": "Anthony Quinn-bukta",
+  "s087": "En liten, steinete vik med svært klart vann, like sør for Faliraki. Kom tidlig, for solsengene går fort.",
+  "s088": "For familier",
+  "s089": "Tsambika",
+  "s090": "En lang strand med myk sand og grunt vann. Gå opp til klosteret på åsen for utsikten.",
+  "s091": "For vind og vill natur",
+  "s092": "Prasonisi",
+  "s093": "Øyas sørspiss: blikkstille vann for nybegynnere på den ene siden, bølger på den andre. En lang kjøretur, men verdt det.",
+  "s094": "Hva du bør spise",
+  "s095": "I tillegg til gyros og gresk salat bør du se etter disse på menyen.",
+  "s096": "Pitaroudia",
+  "s097": "Sprø kikerte- og tomatkaker, en spesialitet fra Rhodos.",
+  "s098": "Melekouni",
+  "s099": "En sesam- og honningbar, tradisjonelt laget til bryllup.",
+  "s100": "Fersk fisk per kilo",
+  "s101": "Prises etter vekt på havnetavernaene. Be om å få se fisken før den tilberedes.",
+  "s102": "Souma",
+  "s103": "Den lokale druebrennevinen. Sterk, og serveres gjerne etter middagen.",
+  "s104": "Vin fra Embonas",
+  "s105": "Øyas vinlandsbyer ligger i skråningene av fjellet Attavyros.",
+  "s106": "Loukoumades",
+  "s107": "Små honningdynkede smultringer, den klassiske desserten.",
+  "s108": "Reiseruter",
+  "s109": "En plan dag for dag som du kan følge eller plukke fra. De lengre turene bygger videre på de kortere.",
+  "s110": "3 dager",
+  "s111": "5 dager",
+  "s112": "7 dager",
+  "s113": "Hvor bo",
+  "s114": "Velg område først, så hotell. Legg inn datoene dine for å se aktuelle priser.",
+  "s115": "Innsjekking",
+  "s116": "Utsjekking",
+  "s117": "Valgfritt",
+  "s118": "Land og kom i gang",
+  "s119": "To ting det lønner seg å ordne før du reiser.",
+  "s120": "Spørsmål vi får hver dag",
+  "s121": "Et fellesskap på over 127 000 mennesker som elsker Rhodos. Bli med i samtalen, still spørsmål og del bildene dine i gruppen.",
+  "s122": "Bli med i gruppen på Facebook",
+  "s123": "Noen lenker på denne siden er affiliatelenker. Hvis du bestiller via dem, kan vi få en liten provisjon, uten ekstra kostnad for deg. Det hjelper oss å drive gruppen. Priser, tilgjengelighet og avbestillingsvilkår fastsettes av hver enkelt leverandør. Værtallene er typiske gjennomsnitt, ikke prognoser.",
+  "s124": "Finn opplevelser",
+  "a01": "Akropolis i Lindos på klippen over den hvite landsbyen, sett fra en båt på dypblått vann",
+  "a02": "Turkist vann i den steinete viken Anthony Quinn-bukta",
+  "a03": "Flyfoto av den lange sandstranden Tsambika under en ås med et kloster",
+  "a04": "Sandtangen ved Prasonisi som binder Rhodos sammen med en liten holme, med kitesurfere",
+  "a05": "Rhodes Travellers-logo",
+  "r01": "Seksjoner",
+  "r02": "Velg reisemåned",
+  "r03": "Reiselengde",
+  "r04": "Filtrer opplevelser",
+  "r05": "Vis på kartet",
+  "r06": "Kart over Rhodos, Symi og tyrkerkysten. Velg et sted for å se hva som finnes der.",
+  "r07": "Zoom inn",
+  "r08": "Zoom ut",
+  "r09": "Reiselengde"
+ },
+ "meta_title": "Reiseplanlegger for Rhodos",
+ "meta_desc": "En praktisk reiseguide til Rhodos: når du bør reise, hva du kan gjøre, hvor du bør bo, hvordan du kommer deg rundt, reiseruter dag for dag og båtturene som er verdt å bestille.",
+ "lang_label": "Språk",
+ "climate": [
+  {
+   "title": "Rolig og grønt",
+   "text": "Mange strandhoteller og turbåter er stengt. En fin tid for gamlebyen, museer og turer uten varmen, men ikke for bading."
+  },
+  {
+   "title": "Rolig og grønt",
+   "text": "Øya er på sitt roligste. Regn med litt regn, åpne kafeer i Rhodos by og svært få turer i gang."
+  },
+  {
+   "title": "Våren er på vei",
+   "text": "Ville blomster og mildt turvær. De fleste feriestedene åpner igjen i slutten av måneden, og påsken her er en stor og vakker feiring."
+  },
+  {
+   "title": "Varme dager, kjølig sjø",
+   "text": "Flott for sightseeing og fotturer. Båtturene starter i løpet av måneden, men sjøen er fortsatt frisk å bade i."
+  },
+  {
+   "title": "En av de beste månedene",
+   "text": "Varmt, solrikt og ennå ikke overfylt. Alle turer går, sjøen blir varmere, og prisene ligger under sommernivå."
+  },
+  {
+   "title": "Sommeren starter",
+   "text": "Strandvær hver dag, lange kvelder, og sesongen i Sommerfugldalen begynner. Bestill populære båtturer noen dager i forveien."
+  },
+  {
+   "title": "Varmt og livlig",
+   "text": "Høyeste varme og flest folk. Meltemi-vinden kjøler ned vestkysten, mens østkysten holder seg rolig for bading. Bestill tidlig."
+  },
+  {
+   "title": "Høysesong",
+   "text": "Den varmeste og travleste måneden, med den varmeste sjøen. Besøk Lindos og gamlebyen tidlig om morgenen, og bestill alt på forhånd."
+  },
+  {
+   "title": "Kjennernes favoritt",
+   "text": "Sjøen er på sitt varmeste, folkemengdene tynnes ut og lyset er gyllent. Mange medlemmer mener dette er den beste måneden å reise."
+  },
+  {
+   "title": "Sommerens ekstranummer",
+   "text": "Fortsatt varmt nok til å bade, med roligere strender. Turene går ut måneden, deretter begynner mange feriesteder å stenge."
+  },
+  {
+   "title": "Slutten på sesongen",
+   "text": "De fleste strandhoteller og båtturer har stoppet. Rhodos by er åpen hele året og passer fint for en byferie."
+  },
+  {
+   "title": "Vinter i gamlebyen",
+   "text": "Rolig, festlig og lokalt. Fint for en kort byferie, men ta høyde for regn og begrensede fergeruter."
+  }
+ ],
+ "month_title": "{month}: {title}",
+ "tours": [
+  {
+   "t": "Båttur til Lindos og buktene på østkysten",
+   "d": "En hel dag nedover kysten fra Mandraki havn, med badestopp i klare viker og fritid i Lindos.",
+   "time": "Hel dag"
+  },
+  {
+   "t": "Dagstur til Symi",
+   "d": "Havneøya med de pastellfargede husene, en time unna med båt. Mange turer stopper også ved Panormitis-klosteret.",
+   "time": "Hel dag"
+  },
+  {
+   "t": "Byvandring i gamlebyen",
+   "d": "Riddergata, Stormesterpalasset og historiene bak murene.",
+   "time": "2 til 3 timer"
+  },
+  {
+   "t": "Solnedgangscruise",
+   "d": "En kveldsseilas langs kysten med badestopp, drikke og solen som går ned over havet.",
+   "time": "3 timer"
+  },
+  {
+   "t": "Lindos og Akropolis",
+   "d": "Guidede besøk til Athena-tempelet på klippetoppen, ofte med stopp i Tsambika eller Anthony Quinn-bukta.",
+   "time": "Halv eller hel dag"
+  },
+  {
+   "t": "Jeepsafari til sør",
+   "d": "Terrengkjøring gjennom fjellandsbyer og skogsveier til de ville strendene i sør.",
+   "time": "Hel dag"
+  },
+  {
+   "t": "Sommerfugldalen",
+   "d": "En skyggefull skogssti langs en bekk. Om sommeren hviler tusenvis av sommerfugler på trærne.",
+   "time": "Halv dag"
+  },
+  {
+   "t": "Snorkling og dykking",
+   "d": "Prøvedykk for nybegynnere og guidet snorkling i det klare vannet rundt Kallithea.",
+   "time": "Halv dag"
+  },
+  {
+   "t": "Dagstur til Marmaris i Tyrkia",
+   "d": "En hurtigferge over til basaren og strandpromenaden. Ta med passet, og sjekk innreisereglene for ditt statsborgerskap.",
+   "time": "Hel dag"
+  }
+ ],
+ "season_runs": "Går fra {from} til {to}",
+ "season_all": "Hele året",
+ "season_off": "Går vanligvis ikke i {month}",
+ "see_tours_prices": "Se turer og priser",
+ "map_aegean": "Egeerhavet",
+ "map_med": "Middelhavet",
+ "map_turkey": "Tyrkia",
+ "map_peak": "Attavyros 1216 moh.",
+ "cat_stay": "Overnatting",
+ "cat_beach": "Strand",
+ "cat_sight": "Severdighet",
+ "cat_trip": "Båttur",
+ "cat_arrive": "Flyplass",
+ "places": {
+  "town": {
+   "n": "Rhodos by",
+   "d": "Den bymurte middelaldergamlebyen, Mandraki havn, restauranter og uteliv. Dagsbåter til Lindos og Symi går herfra."
+  },
+  "airport": {
+   "n": "Rhodos lufthavn (RHO)",
+   "d": "Diagoras lufthavn, på nordvestkysten. Forhåndsbestill henting, så venter sjåføren i ankomsthallen med navnet ditt."
+  },
+  "ixia": {
+   "n": "Ixia og Ialyssos",
+   "d": "Store feriesteder mellom flyplassen og byen. Sommervinden gjør stedet til et sentrum for windsurfing."
+  },
+  "filerimos": {
+   "n": "Filerimos",
+   "d": "Et kloster på en åstopp med påfugler, en lang sti med kors langs veien og vid utsikt over vestkysten."
+  },
+  "kallithea": {
+   "n": "Kallithea-kildene",
+   "d": "Et restaurert kurbad fra 1920-tallet ved sjøen, med steinete viker for bading og snorkling."
+  },
+  "faliraki": {
+   "n": "Faliraki",
+   "d": "En lang sandstrand, et badeland og livlige barer. Travelt og morsomt."
+  },
+  "aq": {
+   "n": "Anthony Quinn-bukta",
+   "d": "En liten vik med kjent klart vann, oppkalt etter skuespilleren som spilte inn «Kanonene på Navarone» i nærheten."
+  },
+  "petaloudes": {
+   "n": "Sommerfugldalen",
+   "d": "En skyggefull skogssti med bekker. Om sommeren hviler tusenvis av sommerfugler på trærne."
+  },
+  "kamiros": {
+   "n": "Oldtidsbyen Kamiros",
+   "d": "Ruinene av en hellenistisk by i en åsside med utsikt mot havet."
+  },
+  "sevensprings": {
+   "n": "Seven Springs",
+   "d": "En grønn, skyggefull dal der du kan vasse gjennom en smal vanntunnel til en innsjø."
+  },
+  "kolymbia": {
+   "n": "Kolymbia",
+   "d": "En rolig strekning med familiehoteller og stille vann."
+  },
+  "tsambika": {
+   "n": "Tsambika",
+   "d": "En lang sandstrand under et kloster på en åstopp. Grunt og fint for barn."
+  },
+  "lindos": {
+   "n": "Lindos",
+   "d": "Den hvite landsbyen under Akropolis på klippetoppen, med St. Paulus-bukta nedenfor. Magisk tidlig og sent på dagen."
+  },
+  "pefkos": {
+   "n": "Pefkos",
+   "d": "Lite og avslappet, med tavernaer på stranden, ti minutter fra Lindos."
+  },
+  "monolithos": {
+   "n": "Monolithos",
+   "d": "En borg på toppen av en enorm klippe, og en av øyas beste solnedganger."
+  },
+  "prasonisi": {
+   "n": "Prasonisi",
+   "d": "Der to hav møtes. Kitesurfing, windsurfing og vill utsikt på sørspissen."
+  },
+  "symi": {
+   "n": "Symi",
+   "d": "Havneøya med de pastellfargede husene, rundt en time med båt fra Mandraki. Den mest populære dagsturen fra Rhodos.",
+   "cta": "Bestill dagstur til Symi"
+  },
+  "marmaris": {
+   "n": "Marmaris, Tyrkia",
+   "d": "En hurtigferge over til Tyrkia for basaren og strandpromenaden. Ta med passet, og sjekk innreisereglene for ditt statsborgerskap.",
+   "cta": "Se turer til Marmaris"
+  }
+ },
+ "drive": "Rundt {min} min med bil fra flyplassen",
+ "btn_pickup": "Bestill henting på flyplassen",
+ "btn_compare_transfers": "Sammenlign transfer",
+ "btn_tours_here": "Se turer her",
+ "btn_hotels_here": "Hoteller her",
+ "day_n": "Dag {n}",
+ "days": [
+  {
+   "t": "Gamlebyen og Mandraki",
+   "d": "Gå gjennom Riddergata og Stormesterpalasset om morgenen, deretter langs murene og i vollgravhagen. Middag innenfor murene.",
+   "cta": "Finn en tur i gamlebyen"
+  },
+  {
+   "t": "Lindos fra sjøen",
+   "d": "Ta dagsbåten nedover østkysten med badestopp, gå så opp til Akropolis og se ned på St. Paulus-bukta.",
+   "cta": "Se båtturer til Lindos"
+  },
+  {
+   "t": "Symi",
+   "d": "En hel dag på den vakreste øya i nærheten: havnen, trappene opp til Chorio og en lang lunsj med sjømat.",
+   "cta": "Se turer til Symi"
+  },
+  {
+   "t": "Strendene på østkysten",
+   "d": "Kallithea-kildene om morgenen, Anthony Quinn-bukta for snorkling og Tsambika på ettermiddagen.",
+   "cta": "Se snorkleturer"
+  },
+  {
+   "t": "Det grønne innlandet",
+   "d": "Sommerfugldalen, deretter Filerimos-klosteret for utsikten, og tilbake til byen til solnedgang.",
+   "cta": "Se turer til Sommerfugldalen"
+  },
+  {
+   "t": "Det ville sør",
+   "d": "Kjør selv eller bli med på jeepsafari til Prasonisi, og fortsett opp vestkysten til borgen Monolithos for solnedgangen.",
+   "cta": "Se jeepsafarier"
+  },
+  {
+   "t": "En rolig siste dag",
+   "d": "Strand om morgenen, en siste dukkert og et solnedgangscruise fra Mandraki for å avslutte reisen.",
+   "cta": "Se solnedgangscruise"
+  }
+ ],
+ "areas": [
+  {
+   "n": "Rhodos by",
+   "d": "Stemning fra gamlebyen, restauranter, uteliv og ferger til øyene.",
+   "fit": "Passer for: førstegangsbesøkende, par, uten bil"
+  },
+  {
+   "n": "Faliraki",
+   "d": "Et livlig feriested ved en lang sandstrand, med badeland og barer.",
+   "fit": "Passer for: vennegjenger, familier med tenåringer"
+  },
+  {
+   "n": "Lindos",
+   "d": "Hvitkalket landsby under Akropolis. Travelt om dagen, magisk om kvelden.",
+   "fit": "Passer for: par, romantiske reiser"
+  },
+  {
+   "n": "Ixia og Ialyssos",
+   "d": "Vestkysten, nær flyplassen og byen. Store feriesteder og windsurfing.",
+   "fit": "Passer for: korte opphold, windsurfere"
+  },
+  {
+   "n": "Kolymbia",
+   "d": "En roligere del av østkysten med familiehoteller og stille vann.",
+   "fit": "Passer for: familier, all inclusive"
+  },
+  {
+   "n": "Pefkos",
+   "d": "Lite og avslappet nær Lindos, med tavernaer på stranden.",
+   "fit": "Passer for: avslappende strandferier"
+  },
+  {
+   "n": "Kallithea",
+   "d": "Steinete viker og fin snorkling, en kort tur fra byen.",
+   "fit": "Passer for: badeglade, rolige opphold nær byen"
+  }
+ ],
+ "see_hotels": "Se hoteller",
+ "dates_ok_one": "1 natt. Hotellenkene viser nå priser for datoene dine.",
+ "dates_ok_many": "{n} netter. Hotellenkene viser nå priser for datoene dine.",
+ "dates_bad": "Utsjekking må være etter innsjekking.",
+ "dates_optional": "Valgfritt",
+ "services": [
+  {
+   "kind": "Flyplasstransfer",
+   "name": "Welcome Pickups",
+   "d": "Fast pris og en engelsktalende sjåfør som venter i ankomsthallen med navnet ditt. Populært over hele Hellas.",
+   "go": "Bestill henting"
+  },
+  {
+   "kind": "Flyplasstransfer",
+   "name": "Kiwitaxi",
+   "d": "Private transfer fra flyplassen til alle hoteller på øya, fra små biler til minibusser for grupper.",
+   "go": "Sammenlign transfer"
+  },
+  {
+   "kind": "Mobildata",
+   "name": "Airalo eSIM for Hellas",
+   "d": "Installer før du reiser, så er du på nett i det øyeblikket du lander, uten roamingavgifter. Fungerer på de fleste nyere telefoner.",
+   "go": "Se abonnementer for Hellas"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Når er det best å reise til Rhodos?",
+   "a": "Mai, juni, september og begynnelsen av oktober gir varmt vær og badetemperatur i sjøen uten de største folkemengdene. September er mange medlemmers favoritt: sjøen er på sitt varmeste og strendene roligere. Juli og august er varmest og travlest."
+  },
+  {
+   "q": "Hvor mange dager trenger jeg på Rhodos?",
+   "a": "Med tre dager rekker du gamlebyen, Lindos og en dagstur til Symi. Fem dager gir deg i tillegg strendene på østkysten og det grønne innlandet. Med en uke kan du se det ville sør og fortsatt ha tid til å slappe av."
+  },
+  {
+   "q": "Er det verdt å bo i Lindos?",
+   "a": "Ja, hvis du vil ha stemning: når dagsturistene har dratt, er landsbyen nydelig om kvelden. Det er bakkete med mange trapper, og du kommer til stranden via St. Paulus-bukta eller hovedstranden. For familier som vil ha stort basseng og flat vei til sanden, er Kolymbia eller Faliraki enklere."
+  },
+  {
+   "q": "Hvordan kommer jeg meg fra flyplassen på Rhodos til hotellet?",
+   "a": "Taxier venter utenfor ankomsthallen, og en offentlig buss går til Rhodos by. I høysesongen betyr forhåndsbestilt transfer ingen kø og fast pris, noe som hjelper mest ved sene ankomster og for familier."
+  },
+  {
+   "q": "Kan jeg ta en dagstur til Symi fra Rhodos?",
+   "a": "Ja. Båtene går fra Mandraki havn i Rhodos by de fleste morgener i sesongen og bruker rundt en time hver vei. Mange dagsturer stopper også ved Panormitis-klosteret på den andre siden av øya."
+  },
+  {
+   "q": "Hvilken side av Rhodos er mest vindfull?",
+   "a": "Vestkysten (Ixia, Ialyssos og Prasonisi i sør) tar imot sommervinden meltemi, som er perfekt for windsurfing. Østkysten (fra Faliraki til Lindos) er som regel skjermet, med roligere vann."
+  },
+  {
+   "q": "Passer Rhodos for familier?",
+   "a": "Absolutt. Tsambika, Kolymbia og Faliraki har sandstrender med grunt vann, det finnes et badeland i Faliraki, og murene og vollgraven i gamlebyen føles som et borgeventyr for barna."
+  }
+ ],
+ "credits_intro": "Bilder fra Wikimedia Commons:",
+ "credits_end": "Bildene er skalert ned for nettet.",
+ "credit_by": "{title} av {author} ({license})",
+ "fly_any": "Når som helst (billigste datoer)",
+ "fly_go": "Søk etter fly fra {city}",
+ "fly_go_month": "Søk etter fly fra {city} i {month}",
+ "fly_guess": "Vi valgte {city} ut fra innstillingene dine. Endre det ovenfor hvis du flyr fra et annet sted.",
+ "fly_note": "Prisene vises i din valuta på neste side. Direktefly går hovedsakelig fra april til oktober.",
+ "fly_also": "Også fra:",
+ "credit_titles": {
+  "lindos": "Lindos fra sjøen",
+  "acropolis": "Akropolis i Lindos",
+  "symi": "Symi",
+  "knights": "Riddergata",
+  "aqbay": "Anthony Quinn-bukta",
+  "prasonisi": "Prasonisi",
+  "mandraki": "Mandraki havn om kvelden",
+  "tsambika": "Tsambika",
+  "kallithea": "Kallithea-kildene",
+  "petaloudes": "Sommerfugldalen"
+ },
+ "tour_alts": [
+  "Klart, turkist vann i en steinete vik",
+  "Pastellfargede nyklassisistiske hus i åssiden over havnen på Symi",
+  "Den brosteinsbelagte Riddergata i gamlebyen på Rhodos",
+  "Sankt Nikolaus-festningen opplyst om kvelden ved innløpet til Mandraki havn",
+  "Antikke søyler på Akropolis i Lindos over havet",
+  "Sandtangen ved Prasonisi mellom to hav",
+  "Sommerfugler som hviler på en trestamme i Sommerfugldalen",
+  "Den restaurerte rotunden ved Kallithea-kildene ved sjøen",
+  ""
+ ]
+}
