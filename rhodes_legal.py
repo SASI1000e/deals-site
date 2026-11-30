@@ -124,8 +124,8 @@ PAGES["accessibility"] = ("Accessibility statement – הצהרת נגישות",
 </ul>
 <p>אם נתקלתם ברכיב שאינו נגיש, נשמח לדעת ולתקן.</p>
 <h2>פרטי קשר לפניות בנושא נגישות</h2>
-<p>רכז/ת נגישות: Rhodes Travellers<br>דוא"ל: %(mail)s</p>
-<p>נשתדל להשיב לכל פנייה בתוך זמן סביר.</p>
+<p>רכז/ת נגישות: Rhodes Travellers<br>יצירת קשר: בדוא"ל בלבד, בכתובת %(mail)s</p>
+<p>נשתדל להשיב לכל פנייה בתוך זמן סביר. כדי שנוכל לטפל בפנייה, נשמח לקבל תיאור של הבעיה, העמוד שבו נתקלתם בה, והדפדפן או הטכנולוגיה המסייעת שבהם השתמשתם.</p>
 </div>
 <hr>
 <div lang="en">
@@ -148,7 +148,7 @@ PAGES["accessibility"] = ("Accessibility statement – הצהרת נגישות",
 <li>Booking links lead to third-party websites, whose accessibility we don't control.</li>
 </ul>
 <h3>Contact</h3>
-<p>If something isn't accessible to you, please tell us at %(mail)s and we'll do our best to fix it.</p>
+<p>Accessibility coordinator: Rhodes Travellers. Contact is by email only: %(mail)s. Please tell us what the problem is, which page it was on and which browser or assistive technology you used, and we'll do our best to fix it.</p>
 </div>
 """)
 
