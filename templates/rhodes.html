@@ -96,8 +96,9 @@
   .btn-line { background: transparent; color: var(--sea); box-shadow: inset 0 0 0 1.5px currentColor; }
 
   /* ---------- month planner ---------- */
-  .planner { position: relative; z-index: 5; margin-top: -88px; }
-  .planner-card { background: var(--surface); border-radius: 22px; box-shadow: 0 20px 50px rgba(8,28,50,.18); padding: 22px 24px 24px; }
+  .planner { position: relative; }
+  .planner .planner-card h2 { font-size: clamp(28px, 3.6vw, 40px); margin: 4px 0 16px; }
+  .planner-card { background: var(--surface); border-radius: 22px; box-shadow: 0 1px 0 var(--line), 0 12px 36px rgba(8,28,50,.08); padding: 22px 24px 24px; }
   .planner h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0 0 12px; }
   .months { position: relative; display: grid; grid-template-columns: repeat(12, minmax(46px, 1fr)); gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .months::-webkit-scrollbar { display: none; }
@@ -326,7 +327,6 @@
     .wrap { padding: 0 16px; }
     .hero img { height: 300px; object-position: 18% 80%; margin-top: -10px; }
     .credit-hero { bottom: 72px; }
-    .planner { margin-top: -64px; }
     .planner-card { padding: 18px 16px 20px; border-radius: 18px; }
     .months { grid-template-columns: repeat(12, 52px); margin: 0 -16px; padding: 0 16px 2px; }
     .readout { grid-template-columns: 1fr; }
@@ -354,10 +354,10 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
     <nav aria-label="Sections" data-i18n-aria="r01">
-      <a href="#when" data-i18n="s001">When to go</a>
-      <a href="#flights" data-i18n="s002">Flights</a>
       <a href="#do" data-i18n="s003">Things to do</a>
+      <a href="#flights" data-i18n="s002">Flights</a>
       <a href="#guide" data-i18n="s004">Island guide</a>
+      <a href="#when" data-i18n="s001">When to go</a>
       <a href="guides/" data-guides-nav="1">Guides</a>
       <a href="#plans" data-i18n="s005">Itineraries</a>
       <a href="#stay" data-i18n="s006">Where to stay</a>
@@ -387,26 +387,24 @@
     <span class="credit-hero"><span data-i18n="s012">Lindos from the sea.</span> Photo: Ввласенко, CC BY-SA 3.0</span>
   </section>
 
-  <div class="wrap planner" id="when">
-    <div class="planner-card">
-      <h2 data-i18n="s013">When are you going?</h2>
-      <div class="months" id="months" role="group" aria-label="Choose your travel month" data-i18n-aria="r02"></div>
-      <div class="legend" aria-hidden="true">
-        <span><i style="background:var(--sea)"></i><span data-i18n="s014">Beach season</span></span>
-        <span><i style="background:color-mix(in srgb, var(--sea) 45%, var(--line))"></i><span data-i18n="s015">Shoulder</span></span>
-        <span><i style="background:var(--line)"></i><span data-i18n="s016">Quiet season</span></span>
+  <!-- THINGS TO DO -->
+  <section class="section wrap" id="do">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="s030">Things to do</h2>
+        <p data-i18n="s031">The tours our members book again and again. Most have free cancellation up to 24 hours before.</p>
       </div>
-      <p class="empty" id="month-empty" data-i18n="s017">Pick a month to see the weather, the sea temperature and which trips are running.</p>
-      <div class="readout" id="readout" hidden aria-live="polite">
-        <div class="stats">
-          <div class="stat"><b id="r-air"></b><span data-i18n="s018">Daytime high</span></div>
-          <div class="stat"><b id="r-sea"></b><span data-i18n="s019">Sea</span></div>
-          <div class="stat"><b id="r-rain"></b><span data-i18n="s020">Rainy days</span></div>
-        </div>
-        <div class="verdict"><h3 id="r-title"></h3><p id="r-text"></p></div>
+      <div class="chips" id="tour-filter" role="group" aria-label="Filter things to do" data-i18n-aria="r04">
+        <button class="chip" aria-pressed="true" data-f="all" data-i18n="s032">All</button>
+        <button class="chip" aria-pressed="false" data-f="water" data-i18n="s033">On the water</button>
+        <button class="chip" aria-pressed="false" data-f="history" data-i18n="s034">History</button>
+        <button class="chip" aria-pressed="false" data-f="nature" data-i18n="s035">Nature and adventure</button>
+        <button class="chip" aria-pressed="false" data-f="daytrip" data-i18n="s036">Day trips</button>
       </div>
     </div>
-  </div>
+    <div class="tours" id="tours"></div>
+    <p class="all-link"><a class="btn btn-line" data-gyg="Rhodes" href="#" data-i18n="s037">Browse all tours in Rhodes</a></p>
+  </section>
 
   <!-- FLIGHTS -->
   <section class="section wrap" id="flights">
@@ -435,25 +433,6 @@
       </div>
       <div class="fly-near" id="f-near"></div>
     </div>
-  </section>
-
-  <!-- THINGS TO DO -->
-  <section class="section wrap" id="do">
-    <div class="section-head">
-      <div>
-        <h2 data-i18n="s030">Things to do</h2>
-        <p data-i18n="s031">The tours our members book again and again. Most have free cancellation up to 24 hours before.</p>
-      </div>
-      <div class="chips" id="tour-filter" role="group" aria-label="Filter things to do" data-i18n-aria="r04">
-        <button class="chip" aria-pressed="true" data-f="all" data-i18n="s032">All</button>
-        <button class="chip" aria-pressed="false" data-f="water" data-i18n="s033">On the water</button>
-        <button class="chip" aria-pressed="false" data-f="history" data-i18n="s034">History</button>
-        <button class="chip" aria-pressed="false" data-f="nature" data-i18n="s035">Nature and adventure</button>
-        <button class="chip" aria-pressed="false" data-f="daytrip" data-i18n="s036">Day trips</button>
-      </div>
-    </div>
-    <div class="tours" id="tours"></div>
-    <p class="all-link"><a class="btn btn-line" data-gyg="Rhodes" href="#" data-i18n="s037">Browse all tours in Rhodes</a></p>
   </section>
 
   <!-- ISLAND GUIDE -->
@@ -541,6 +520,29 @@
       <div class="dish"><b data-i18n="s106">Loukoumades</b><span data-i18n="s107">Small honey-soaked doughnuts, the classic dessert.</span></div>
     </div>
   </section>
+
+  <!-- WHEN TO GO -->
+  <div class="section wrap planner" id="when">
+    <div class="planner-card">
+      <h2 data-i18n="s013">When are you going?</h2>
+      <div class="months" id="months" role="group" aria-label="Choose your travel month" data-i18n-aria="r02"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--sea)"></i><span data-i18n="s014">Beach season</span></span>
+        <span><i style="background:color-mix(in srgb, var(--sea) 45%, var(--line))"></i><span data-i18n="s015">Shoulder</span></span>
+        <span><i style="background:var(--line)"></i><span data-i18n="s016">Quiet season</span></span>
+      </div>
+      <p class="empty" id="month-empty" data-i18n="s017">Pick a month to see the weather, the sea temperature and which trips are running.</p>
+      <div class="readout" id="readout" hidden aria-live="polite">
+        <div class="stats">
+          <div class="stat"><b id="r-air"></b><span data-i18n="s018">Daytime high</span></div>
+          <div class="stat"><b id="r-sea"></b><span data-i18n="s019">Sea</span></div>
+          <div class="stat"><b id="r-rain"></b><span data-i18n="s020">Rainy days</span></div>
+        </div>
+        <div class="verdict"><h3 id="r-title"></h3><p id="r-text"></p></div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- ITINERARIES -->
   <section class="section wrap" id="plans">
