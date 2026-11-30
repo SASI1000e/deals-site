@@ -239,6 +239,7 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
     <h2>Rhodes Travellers</h2>
     <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</p>
     <p><a class="fb-btn" href="%s" target="_blank" rel="noopener">%sJoin the group on Facebook</a></p>
+    <p>Advertise or partner with us (hotels, tours, restaurants, services): <a href="mailto:info@rhodestravelers.com?subject=Advertising%%20%%2F%%20partnership%%20-%%20Rhodes%%20Travellers" style="color:#fff">info@rhodestravelers.com</a></p>
     <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel.</p>
   </div>
 </footer>

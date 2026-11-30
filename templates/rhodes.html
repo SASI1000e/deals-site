@@ -292,6 +292,11 @@
   .faq details[open] summary::after { transform: rotate(45deg); }
   .faq details p { margin: 0 0 20px; color: var(--muted); max-width: 68ch; }
 
+  .work { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--stone-tint); border-radius: 22px; padding: 32px; }
+  .work h2 { margin-bottom: 8px; }
+  .work p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .work .btn { white-space: nowrap; }
+  @media (max-width: 760px) { .work { grid-template-columns: 1fr; padding: 22px 18px; } .work .btn { white-space: normal; justify-content: center; } }
   footer { margin-top: 100px; background: var(--aegean); color: rgba(255,255,255,.8); padding: 48px 0 110px; font-size: 14px; }
   footer h2 { font-family: var(--display); font-weight: 400; color: #fff; font-size: 26px; margin: 0 0 10px; }
   footer p { max-width: 70ch; }
@@ -587,6 +592,16 @@
     <div class="section-head"><div><h2 data-i18n="s120">Questions we get every day</h2></div></div>
     <div class="faq" id="faq-list"></div>
   </section>
+  <!-- WORK WITH US -->
+  <section class="section wrap" id="advertise">
+    <div class="work">
+      <div>
+        <h2 data-k="work_title">Advertise or partner with us</h2>
+        <p data-k="work_text">Promote your hotel, tour, restaurant or service to more than 240,000 people who love Rhodes, in our Facebook groups and on this website. We offer sponsored posts, featured listings and long-term partnerships.</p>
+      </div>
+      <a class="btn btn-bloom" href="mailto:info@rhodestravelers.com?subject=Advertising%20%2F%20partnership%20-%20Rhodes%20Travellers"><span data-k="work_btn">Email us</span>&nbsp;<bdi dir="ltr">info@rhodestravelers.com</bdi></a>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -596,6 +611,7 @@
     <p><span data-i18n="s121">A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</span> </p>
     <p><a class="fb-btn" href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><span data-i18n="s122">Join the group on Facebook</span></a></p>
     <p data-i18n="s123">Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
+    <p><span data-k="work_title">Advertise or partner with us</span> &middot; <a href="mailto:info@rhodestravelers.com" style="color:#fff"><bdi dir="ltr">info@rhodestravelers.com</bdi></a></p>
     <p class="credits" id="credits"></p>
   </div>
 </footer>

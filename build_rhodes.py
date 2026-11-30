@@ -111,6 +111,7 @@ def build():
         # static text, alt text, aria labels
         h = re.sub(r'(<(\w+)\b[^>]*\sdata-i18n="(\w+)"[^>]*>)([^<]*)(</\2>)',
                    lambda m: m.group(1) + esc(st(m.group(3))) + m.group(5), h)
+        h = re.sub(r'(<(\w+)\b[^>]*\sdata-k="(\w+)"[^>]*>)([^<]*)(</\2>)', lambda m: m.group(1) + esc(get(m.group(3))) + m.group(5), h)
         h = re.sub(r'alt="[^"]*" data-i18n-alt="(\w+)"', lambda m: 'alt="%s" data-i18n-alt="%s"' % (esc(st(m.group(1))), m.group(1)), h)
         h = re.sub(r'aria-label="[^"]*" data-i18n-aria="(\w+)"', lambda m: 'aria-label="%s" data-i18n-aria="%s"' % (esc(st(m.group(1))), m.group(1)), h)
         h = h.replace('<span class="sr" id="lang-label">Language</span>', '<span class="sr" id="lang-label">%s</span>' % esc(get("lang_label")))
@@ -231,7 +232,7 @@ def build():
     L += ["- **%s** %s" % (f["q"], f["a"]) for f in en["faq"]]
     if articles:
         L += ["", "## Guides (English)", ""] + ["- [%s](%s): %s" % (a["title"], site + "/guides/" + a["slug"] + "/", a["description"]) for a in articles]
-    L += ["", "## Community", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, ""]
+    L += ["", "## Community and contact", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, "- Advertising and business partnerships: info@rhodestravelers.com", ""]
     with open(os.path.join(SITE_DIR, "llms.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
     print("Rhodes pages built: %d languages, sitemap.xml, robots.txt, llms.txt (%s)" % (len(LANGS), site))
