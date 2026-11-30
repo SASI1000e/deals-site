@@ -15,7 +15,6 @@ import fetch_deals as FD
 OUT = os.path.join(FD.CACHE_DIR, "fly_deals.json")
 DAYS = 10
 MAX_PRICE = 99          # the goal: return flights up to $99
-KEEP_CHEAPEST = 12      # also keep the cheapest few per origin, for when nothing is under $99
 
 # Departure cities (Travelpayouts city codes)
 ORIGINS = ["TLV", "LON", "MAN", "DUB", "PAR", "BER", "FRA", "MUC", "HAM", "AMS", "BRU", "MAD", "BCN", "LIS",
@@ -53,7 +52,7 @@ def main():
         best = {}
         for r in rows:
             d = (r.get("departure_at") or "")[:10]
-            if not (start.isoformat() <= d <= end.isoformat()) or not r.get("price") or not r.get("link"):
+            if not (start.isoformat() <= d <= end.isoformat()) or not r.get("price") or not r.get("destination"):
                 continue
             k = r.get("destination")
             if k == o:
@@ -62,13 +61,9 @@ def main():
                 c = cities.get(k, {})
                 best[k] = {"to": k, "city": c.get("name") or k, "cc": c.get("country_code") or "",
                            "p": round(r["price"]), "d": d, "r": (r.get("return_at") or "")[:10],
-                           "direct": r.get("transfers") == 0 and r.get("return_transfers") == 0,
-                           "url": FD.flight_url(cfg, r["link"])}
+                           "direct": r.get("transfers") == 0 and r.get("return_transfers") == 0}
         offers = sorted(best.values(), key=lambda x: x["p"])
-        keep = [x for x in offers if x["p"] <= MAX_PRICE] or []
-        for x in offers[:KEEP_CHEAPEST]:
-            if x not in keep:
-                keep.append(x)
+        keep = [x for x in offers if x["p"] <= MAX_PRICE]
         oc = cities.get(o, {})
         out[o] = {"name": oc.get("name") or o, "cc": oc.get("country_code") or "", "offers": keep[:40]}
     data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "from": start.isoformat(),
