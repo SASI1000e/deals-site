@@ -12,3 +12,23 @@ __pycache__/
 .DS_Store
 set_token.sh
 add_token_to_github.command
+
+# Rhodes guide pages built by build_rhodes.py
+site/rhodes/index.html
+site/rhodes/de/
+site/rhodes/fr/
+site/rhodes/it/
+site/rhodes/es/
+site/rhodes/nl/
+site/rhodes/sv/
+site/rhodes/no/
+site/rhodes/da/
+site/rhodes/fi/
+site/rhodes/pl/
+site/rhodes/cs/
+site/rhodes/hu/
+site/rhodes/el/
+site/rhodes/he/
+site/sitemap.xml
+site/robots.txt
+site/llms.txt

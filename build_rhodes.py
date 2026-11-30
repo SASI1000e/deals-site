@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""
+Builds the Rhodes guide as one ready-made HTML page per language, so Google, Bing
+and AI assistants can read the full content without running JavaScript.
+
+  templates/rhodes.html  +  site/rhodes/i18n/*.json
+      -> site/rhodes/index.html            (English)
+      -> site/rhodes/<lang>/index.html     (14 more languages)
+      -> site/sitemap.xml, site/robots.txt, site/llms.txt
+
+The site address comes from config.json ("site_url"), so moving to your own domain
+means changing one line there.
+"""
+import html, json, os, re
+from urllib.parse import urlencode, quote
+
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+SITE_DIR = os.path.join(ROOT_DIR, "site")
+RH_DIR = os.path.join(SITE_DIR, "rhodes")
+I18N = os.path.join(RH_DIR, "i18n")
+
+LANGS = [("en", "English"), ("de", "Deutsch"), ("fr", "Français"), ("it", "Italiano"), ("es", "Español"),
+         ("nl", "Nederlands"), ("sv", "Svenska"), ("no", "Norsk"), ("da", "Dansk"), ("fi", "Suomi"),
+         ("pl", "Polski"), ("cs", "Čeština"), ("hu", "Magyar"), ("el", "Ελληνικά"), ("he", "עברית")]
+OG_LOCALE = {"en": "en_GB", "de": "de_DE", "fr": "fr_FR", "it": "it_IT", "es": "es_ES", "nl": "nl_NL", "sv": "sv_SE",
+             "no": "nb_NO", "da": "da_DK", "fi": "fi_FI", "pl": "pl_PL", "cs": "cs_CZ", "hu": "hu_HU", "el": "el_GR", "he": "he_IL"}
+HREFLANG = {"no": "nb"}
+GROUP_URL = "https://www.facebook.com/groups/691281086357454"
+
+# ---- partner links (same rules as the page's JavaScript) ----
+MARKER = "312658"
+EXPEDIA = ("489655", "8645", "594")
+WELCOME = ("608671", "8919", "627")
+KIWITAXI = ("608671", "647", "1")
+AIRALO = ("608671", "8310", "541")
+GYG_LOC = {"de": "de-de", "fr": "fr-fr", "it": "it-it", "es": "es-es", "nl": "nl-nl", "sv": "sv-se", "no": "no-no",
+           "da": "da-dk", "fi": "fi-fi", "pl": "pl-pl", "cs": "cs-cz", "hu": "hu-hu", "el": "el-gr", "he": "he-il"}
+EXP_DOM = {"de": "www.expedia.de", "fr": "www.expedia.fr", "it": "www.expedia.it", "es": "www.expedia.es", "nl": "www.expedia.nl",
+           "sv": "www.expedia.se", "no": "www.expedia.no", "da": "www.expedia.dk", "fi": "www.expedia.fi"}
+
+TOURS = [("aqbay.jpg", "Rhodes boat trip to Lindos", True), ("symi.jpg", "Symi day trip from Rhodes", False),
+         ("knights.jpg", "Rhodes Old Town walking tour", False), ("mandraki.jpg", "Rhodes sunset cruise", False),
+         ("acropolis.jpg", "Lindos Acropolis tour", False), ("prasonisi.jpg", "Rhodes jeep safari", False),
+         ("petaloudes.jpg", "Rhodes Valley of the Butterflies", False), ("kallithea.jpg", "Rhodes scuba diving", False),
+         (None, "Marmaris day trip from Rhodes", False)]
+DAYQ = ["Rhodes Old Town walking tour", "Rhodes boat trip to Lindos", "Symi day trip from Rhodes"]
+AREA_DEST = ["Rhodes Town, Rhodes, Greece", "Faliraki, Rhodes, Greece", "Lindos, Rhodes, Greece", "Ixia, Rhodes, Greece",
+             "Kolymbia, Rhodes, Greece", "Pefkos, Rhodes, Greece", "Kallithea, Rhodes, Greece"]
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def tp(prog, url, sub):
+    trs, p, c = prog
+    return "https://tp.media/r?" + urlencode({"campaign_id": c, "marker": MARKER, "p": p, "sub_id": sub, "trs": trs, "u": url})
+
+
+def links_for(lang):
+    sub = "rhodes-page" + ("" if lang == "en" else "-" + lang)
+    loc = GYG_LOC.get(lang)
+    gyg = lambda q: "https://www.getyourguide.com/" + (loc + "/" if loc else "") + "s/?" + urlencode({"q": q, "partner_id": "UFE9XFV", "cmp": sub})
+    dom = EXP_DOM.get(lang, "www.expedia.com")
+    hotel = lambda d: tp(EXPEDIA, "https://%s/Hotel-Search?%s" % (dom, urlencode({"destination": d, "adults": "2"})), sub)
+    welcome = "https://www.welcomepickups.com/" + ({"fr": "fr/", "de": "de/", "it": "it/", "es": "es/", "el": "el/", "pl": "pl/", "sv": "sv/"}.get(lang, ""))
+    kiwitaxi = "https://kiwitaxi.com/" + {"de": "de", "fr": "fr", "it": "it", "es": "es", "pl": "pl", "nl": "nl", "hu": "hu"}.get(lang, "en")
+    airalo = "https://www.airalo.com/" + ("" if lang == "en" else ("nb" if lang == "no" else lang) + "/") + "greece-esim"
+    services = [tp(WELCOME, welcome, sub), tp(KIWITAXI, kiwitaxi, sub), tp(AIRALO, airalo, sub)]
+    return gyg, hotel, services
+
+
+def page_url(site, lang):
+    return site + "/rhodes/" + ("" if lang == "en" else lang + "/")
+
+
+def build():
+    cfg = json.load(open(os.path.join(ROOT_DIR, "config.json"), encoding="utf-8"))
+    site = cfg.get("site_url", "https://sasi1000e.github.io/deals-site").rstrip("/")
+    tpl = open(os.path.join(ROOT_DIR, "templates", "rhodes.html"), encoding="utf-8").read()
+    en = json.load(open(os.path.join(I18N, "en.json"), encoding="utf-8"))
+
+    alternates = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
+    alternates += '\n<link rel="alternate" hreflang="x-default" href="%s">' % page_url(site, "en")
+
+    for lang, _ in LANGS:
+        T = json.load(open(os.path.join(I18N, lang + ".json"), encoding="utf-8")) if lang != "en" else en
+        def get(key):
+            v = T.get(key)
+            return v if v not in (None, "") else en[key]
+        st = lambda k: T["static"].get(k) or en["static"][k]
+        root = "" if lang == "en" else "../"
+        url = page_url(site, lang)
+        gyg, hotel, services = links_for(lang)
+        h = tpl
+
+        # <html>, title, meta
+        h = h.replace('<html lang="en" dir="ltr">', '<html lang="%s" dir="%s" data-root="%s">' % (lang, "rtl" if lang == "he" else "ltr", root), 1)
+        title, desc = get("meta_title"), get("meta_desc")
+        h = re.sub(r"<title>.*?</title>", "<title>%s</title>" % esc(title), h, count=1)
+        h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(desc), h, count=1)
+        h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % esc(title), h, count=1)
+        h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % esc(desc), h, count=1)
+        h = h.replace("https://sasi1000e.github.io/deals-site/rhodes/img/", site + "/rhodes/img/")
+
+        # static text, alt text, aria labels
+        h = re.sub(r'(<(\w+)\b[^>]*\sdata-i18n="(\w+)"[^>]*>)([^<]*)(</\2>)',
+                   lambda m: m.group(1) + esc(st(m.group(3))) + m.group(5), h)
+        h = re.sub(r'alt="[^"]*" data-i18n-alt="(\w+)"', lambda m: 'alt="%s" data-i18n-alt="%s"' % (esc(st(m.group(1))), m.group(1)), h)
+        h = re.sub(r'aria-label="[^"]*" data-i18n-aria="(\w+)"', lambda m: 'aria-label="%s" data-i18n-aria="%s"' % (esc(st(m.group(1))), m.group(1)), h)
+        h = h.replace('<span class="sr" id="lang-label">Language</span>', '<span class="sr" id="lang-label">%s</span>' % esc(get("lang_label")))
+
+        # asset paths for language sub-folders
+        if root:
+            h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/')
+
+        # pre-rendered sections (the script re-draws them with live data)
+        tours_html = []
+        for i, (img, q, feature) in enumerate(TOURS):
+            t = get("tours")[i]
+            cls = "tour" + (" feature" if feature else "") + ("" if img else " text")
+            ph = '<div class="ph">%s</div>' % ('<img src="%simg/%s" alt="%s" loading="lazy">' % (root, img, esc(get("tour_alts")[i])) if img else "")
+            tours_html.append('<a class="%s" href="%s" target="_blank" rel="sponsored noopener">%s<h3>%s</h3><p>%s</p><div class="meta"><span>%s</span></div><span class="go">%s</span></a>'
+                              % (cls, esc(gyg(q)), ph, esc(t["t"]), esc(t["d"]), esc(t["time"]), esc(get("see_tours_prices"))))
+        h = h.replace('<div class="tours" id="tours"></div>', '<div class="tours" id="tours">%s</div>' % "".join(tours_html))
+        areas_html = "".join('<a class="area" data-dest="%s" href="%s" target="_blank" rel="sponsored noopener"><h3>%s</h3><span class="go">%s</span><p>%s</p><span class="fit">%s</span></a>'
+                             % (esc(d), esc(hotel(d)), esc(a["n"]), esc(get("see_hotels")), esc(a["d"]), esc(a["fit"])) for d, a in zip(AREA_DEST, get("areas")))
+        h = h.replace('<div class="areas" id="areas"></div>', '<div class="areas" id="areas">%s</div>' % areas_html)
+        days_html = "".join('<li class="day"><span class="n">%s</span><div><h3>%s</h3><p>%s</p><a href="%s" target="_blank" rel="sponsored noopener">%s</a></div></li>'
+                            % (esc(get("day_n").replace("{n}", str(i + 1))), esc(d["t"]), esc(d["d"]), esc(gyg(DAYQ[i])), esc(d["cta"])) for i, d in enumerate(get("days")[:3]))
+        h = h.replace('<ol class="days" id="days" role="tabpanel"></ol>', '<ol class="days" id="days" role="tabpanel">%s</ol>' % days_html)
+        serv_html = "".join('<a class="service" href="%s" target="_blank" rel="sponsored noopener"><small>%s</small><h3>%s</h3><p>%s</p><span class="go">%s</span></a>'
+                            % (esc(u), esc(s["kind"]), esc(s["name"]), esc(s["d"]), esc(s["go"])) for u, s in zip(services, get("services")))
+        h = h.replace('<div class="arrive" id="services"></div>', '<div class="arrive" id="services">%s</div>' % serv_html)
+        faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(f["q"]), esc(f["a"])) for f in get("faq"))
+        h = h.replace('<div class="faq" id="faq-list"></div>', '<div class="faq" id="faq-list">%s</div>' % faq_html)
+
+        # language links in the footer (crawlable, and useful for people)
+        lang_links = " · ".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
+            esc(root + ("" if c == "en" else c + "/")) or "./", HREFLANG.get(c, c), c, ' aria-current="true"' if c == lang else "", esc(n)) for c, n in LANGS)
+        h = h.replace('    <p class="credits" id="credits"></p>', '    <p class="langs">%s</p>\n    <p class="credits" id="credits"></p>' % lang_links)
+
+        # structured data
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": lang,
+             "isPartOf": {"@type": "WebSite", "name": "Rhodes Travellers", "url": page_url(site, "en")},
+             "primaryImageOfPage": site + "/rhodes/img/lindos.jpg",
+             "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "url": page_url(site, "en"),
+                           "logo": site + "/rhodes/img/apple-touch-icon.png", "sameAs": [GROUP_URL]},
+             "about": {"@type": "TouristDestination", "name": "Rhodes", "alternateName": ["Rodos", "Ρόδος"],
+                       "geo": {"@type": "GeoCoordinates", "latitude": 36.17, "longitude": 27.92},
+                       "containedInPlace": {"@type": "Country", "name": "Greece"},
+                       "touristType": ["Beach holidays", "Culture and history", "Families", "Couples"]}},
+            {"@type": "ItemList", "name": st("s030"), "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": t["t"], "description": t["d"]} for i, t in enumerate(get("tours"))]},
+            {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+                {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in get("faq")]}]}
+        head_extra = ('<link rel="canonical" href="%s">\n%s\n<meta property="og:url" content="%s">\n<meta property="og:locale" content="%s">\n'
+                      '<script type="application/ld+json">%s</script>\n' % (url, alternates, url, OG_LOCALE[lang],
+                                                                          json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")))
+        h = h.replace("</head>", head_extra + "</head>", 1)
+
+        out_dir = RH_DIR if lang == "en" else os.path.join(RH_DIR, lang)
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(h)
+
+    # sitemap with language alternates
+    urls = []
+    alt = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
+    for c, _ in LANGS:
+        urls.append("  <url>\n    <loc>%s</loc>%s\n    <changefreq>weekly</changefreq>\n  </url>" % (page_url(site, c), alt))
+    urls.append("  <url>\n    <loc>%s/</loc>\n    <changefreq>hourly</changefreq>\n  </url>" % site)
+    with open(os.path.join(SITE_DIR, "sitemap.xml"), "w", encoding="utf-8") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s\n</urlset>\n' % "\n".join(urls))
+
+    # robots.txt (takes effect once the site sits at the root of its own domain)
+    with open(os.path.join(SITE_DIR, "robots.txt"), "w", encoding="utf-8") as fh:
+        fh.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % site)
+
+    # llms.txt: a plain summary for AI assistants
+    L = ["# Rhodes Travellers: Rhodes trip planner", "",
+         "> " + en["meta_desc"] + " Made by the Rhodes Travellers community on Facebook (127,000+ members). Free to use; some booking links are affiliate links.", "",
+         "## Pages", ""]
+    L += ["- [%s (%s)](%s)" % (json.load(open(os.path.join(I18N, c + ".json"), encoding="utf-8"))["meta_title"], n, page_url(site, c)) for c, n in LANGS]
+    L += ["- [Cheap direct flights from Tel Aviv (Hebrew)](%s/)" % site, "", "## What the guide covers", ""]
+    L += ["- When to go: month-by-month weather, sea temperature and which trips run.",
+          "- Flights to Rhodes from 38 cities in the UK, Europe, Israel and the US.",
+          "- Things to do: " + "; ".join(t["t"] for t in en["tours"]) + ".",
+          "- Island guide with an interactive map: " + "; ".join(p["n"] for p in en["places"].values()) + ".",
+          "- Itineraries for 3, 5 and 7 days.",
+          "- Where to stay: " + "; ".join("%s (%s)" % (a["n"], a["fit"].split(": ", 1)[-1]) for a in en["areas"]) + ".",
+          "- Airport transfers and eSIM for Greece.", "", "## FAQ", ""]
+    L += ["- **%s** %s" % (f["q"], f["a"]) for f in en["faq"]]
+    L += ["", "## Community", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, ""]
+    with open(os.path.join(SITE_DIR, "llms.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L))
+    print("Rhodes pages built: %d languages, sitemap.xml, robots.txt, llms.txt (%s)" % (len(LANGS), site))
+
+
+if __name__ == "__main__":
+    build()

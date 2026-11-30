@@ -11,6 +11,7 @@
   "min_nights": 2,
   "max_nights": 14,
   "marker": "312658",
+  "site_url": "https://sasi1000e.github.io/deals-site",
   "flights_program": {
     "trs": "608671",
     "p": "4114",

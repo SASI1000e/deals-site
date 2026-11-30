@@ -30,6 +30,8 @@ jobs:
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
         run: python fetch_deals.py
+      - name: Build Rhodes guide pages (all languages)
+        run: python build_rhodes.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
