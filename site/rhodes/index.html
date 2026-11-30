@@ -2,202 +2,778 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rhodes Trip Planner</title>
-<meta name="description" content="Best things to do in Rhodes, where to stay, airport transfers and eSIM – hand-picked for the Rhodes Travellers community.">
-<meta property="og:title" content="Rhodes Trip Planner – things to do, where to stay">
-<meta property="og:description" content="Boat trips to Lindos & Symi, Old Town tours, the best areas to stay, airport transfers and data for your phone.">
+<meta name="description" content="A practical Rhodes travel guide: when to go, what to do, where to stay, how to get around, day-by-day itineraries and the boat trips worth booking.">
+<meta name="theme-color" content="#0B2A4A">
+<meta property="og:title" content="Rhodes Trip Planner: the island guide from Rhodes Travellers">
+<meta property="og:description" content="When to go, what to do, where to stay and itineraries for 3, 5 and 7 days on Rhodes.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://sasi1000e.github.io/deals-site/rhodes/img/lindos.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/lindos.jpg" fetchpriority="high">
 <style>
   :root {
-    --bg: #f6f4ef; --surface: #ffffff; --ink: #14213d; --muted: #5d6778; --line: #e3dfd6;
-    --accent: #ff5a36; --accent-ink: #ffffff; --sea: #0b6fa4; --chip: #ece8df;
-    --shadow: 0 1px 2px rgba(20,33,61,.06), 0 6px 20px rgba(20,33,61,.06);
+    --bg: #F5F7F8; --surface: #FFFFFF; --ink: #13202F; --muted: #556372; --line: #DCE3E8;
+    --aegean: #0B2A4A; --sea: #1B6C9E; --sea-tint: #E3EFF6;
+    --stone: #9A6F33; --stone-tint: #F1E7D8;
+    --bloom: #B8326A; --bloom-ink: #FFFFFF;
+    --land: #E9DCC6; --land-line: #C9B08A; --water: #CFE3EF; --pin: #0B2A4A;
+    --radius: 14px;
+    --display: "Marcellus", "Times New Roman", serif;
+    --text: "Figtree", system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0e1422; --surface: #161e30; --ink: #eef1f7; --muted: #9aa5b8;
-      --line: #263049; --chip: #1f2940; --sea: #6ec3f0;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+      --bg: #0A1624; --surface: #102236; --ink: #E9EEF3; --muted: #9DB0C2; --line: #1F3550;
+      --sea: #6FB6E0; --sea-tint: #12304A; --stone: #D4A866; --stone-tint: #2A2418;
+      --bloom: #E0558E; --land: #2B3A4C; --land-line: #45607D; --water: #0E2740; --pin: #E9EEF3;
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Heebo", system-ui, sans-serif; line-height: 1.5; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
   a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  :focus-visible { outline: 3px solid var(--bloom); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  header { padding: 40px 0 8px; }
-  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .04em; font-size: 14px; text-transform: uppercase; }
-  h1 { font-size: clamp(30px, 6vw, 50px); line-height: 1.05; margin: 6px 0 10px; font-weight: 800; }
-  .sub { color: var(--muted); margin: 0; max-width: 640px; font-size: 17px; }
-  nav.jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 8px; }
-  nav.jump a { text-decoration: none; background: var(--chip); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+  /* ---------- header ---------- */
+  .bar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--aegean) 94%, transparent); backdrop-filter: blur(8px); color: #fff; }
+  .bar .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+  .brand { font-family: var(--display); font-size: 21px; text-decoration: none; white-space: nowrap; }
+  .bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .bar nav::-webkit-scrollbar { display: none; }
+  .bar nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: 999px; white-space: nowrap; color: rgba(255,255,255,.82); }
+  .bar nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
+  .bar nav a[aria-current="true"] { color: var(--aegean); background: #fff; }
 
-  section { padding: 28px 0 8px; }
-  h2 { font-size: 26px; margin: 0 0 4px; font-weight: 800; }
-  .lead { color: var(--muted); margin: 0 0 16px; }
+  /* ---------- hero ---------- */
+  .hero { position: relative; color: #fff; background: #335A85; overflow: hidden; }
+  .hero-copy { position: relative; z-index: 2; padding: clamp(48px, 8vh, 88px) 0 0; }
+  .hero img { width: 100%; height: clamp(300px, 46vw, 580px); object-fit: cover; object-position: 30% 78%; margin-top: -40px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%); mask-image: linear-gradient(180deg, transparent 0, #000 26%); }
+  .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 7.6vw, 96px); line-height: .98; letter-spacing: -.01em; margin: 0; max-width: 12ch; text-wrap: balance; }
+  .hero p { font-size: clamp(17px, 2vw, 20px); max-width: 40ch; margin: 18px 0 26px; color: rgba(255,255,255,.9); }
+  .hero .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero h1, .hero p, .hero .ctas { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero p { animation-delay: .12s; } .hero .ctas { animation-delay: .22s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .credit-hero { position: absolute; z-index: 2; right: 12px; bottom: 96px; font-size: 11px; color: rgba(255,255,255,.7); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-  .card {
-    display: flex; flex-direction: column; gap: 6px; text-decoration: none;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-    padding: 16px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s;
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer; font-family: inherit; }
+  .btn-bloom { background: var(--bloom); color: var(--bloom-ink); }
+  .btn-bloom:hover { filter: brightness(1.08); }
+  .btn-ghost { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+  .btn-ghost:hover { background: rgba(255,255,255,.24); }
+  .btn-line { background: transparent; color: var(--sea); box-shadow: inset 0 0 0 1.5px currentColor; }
+
+  /* ---------- month planner ---------- */
+  .planner { position: relative; z-index: 5; margin-top: -88px; }
+  .planner-card { background: var(--surface); border-radius: 22px; box-shadow: 0 20px 50px rgba(8,28,50,.18); padding: 22px 24px 24px; }
+  .planner h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0 0 12px; }
+  .months { position: relative; display: grid; grid-template-columns: repeat(12, minmax(46px, 1fr)); gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .months::-webkit-scrollbar { display: none; }
+  .months button { font: 600 15px/1 var(--text); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 0 10px; cursor: pointer; display: grid; gap: 6px; justify-items: center; }
+  .months button i { display: block; width: 18px; height: 4px; border-radius: 2px; background: var(--line); }
+  .months button[data-s="2"] i { background: var(--sea); }
+  .months button[data-s="1"] i { background: color-mix(in srgb, var(--sea) 45%, var(--line)); }
+  .months button:hover { border-color: var(--sea); }
+  .months button[aria-pressed="true"] { background: var(--aegean); border-color: var(--aegean); color: #fff; }
+  .months button[aria-pressed="true"] i { background: #fff; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 10px 0 0; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+  .readout { display: grid; grid-template-columns: auto 1fr; gap: 18px 32px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); align-items: start; }
+  .readout[hidden] { display: none; }
+  .stats { display: flex; gap: 26px; }
+  .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .verdict h3 { margin: 0 0 4px; font-size: 19px; }
+  .verdict p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .empty { margin: 16px 0 0; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  .section { padding-top: 88px; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+  .section h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.04; margin: 0; letter-spacing: -.005em; }
+  .section-head p { margin: 10px 0 0; color: var(--muted); max-width: 58ch; }
+
+  /* filters */
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font: 600 14px/1 var(--text); color: var(--ink); background: transparent; border: 1.5px solid var(--line); padding: 10px 14px; border-radius: 999px; cursor: pointer; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* things to do */
+  .tours { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+  .tour { grid-column: span 4; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .tour .ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--sea-tint); }
+  .tour .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .tour:hover .ph img { transform: scale(1.04); }
+  .tour h3 { font-size: 20px; line-height: 1.25; margin: 14px 0 4px; }
+  .tour p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tour .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; font-weight: 600; }
+  .tour .meta span { color: var(--muted); }
+  .tour .go { color: var(--sea); margin-top: 8px; font-weight: 600; font-size: 15px; }
+  .tour.feature { grid-column: span 8; grid-row: span 2; }
+  .tour.feature .ph { aspect-ratio: auto; flex: 1; min-height: 360px; }
+  .tour.feature h3 { font-family: var(--display); font-weight: 400; font-size: 32px; }
+  .tour.text .ph { display: none; }
+  .tour.text { background: var(--stone-tint); border-radius: var(--radius); padding: 22px; }
+  .tour.text h3 { margin-top: 0; }
+  .season { position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.94); color: #13202F; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+  .season.off { background: #13202F; color: #fff; }
+  .tour[hidden] { display: none; }
+  .all-link { margin-top: 28px; }
+
+  /* guide: map */
+  .island { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 40px; align-items: start; }
+  .map { position: sticky; top: 76px; background: var(--water); border-radius: 22px; padding: 14px; }
+  .map svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .map .land { fill: var(--land); stroke: var(--land-line); stroke-width: 1.5; }
+  .map .pin { cursor: pointer; }
+  .map .pin circle { fill: var(--surface); stroke: var(--pin); stroke-width: 2.5; transition: r .15s; }
+  .map .pin.stay circle { fill: var(--pin); stroke: var(--surface); }
+  .map .pin text { font: 600 10.5px var(--text); fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 3px; }
+  .map .pin.on circle { fill: var(--bloom); stroke: var(--surface); r: 8; }
+  .map .pin:focus-visible { outline: none; }
+  .map .pin:focus-visible circle { stroke: var(--bloom); stroke-width: 4; }
+  .map .sea-label { font: italic 13px var(--display); fill: var(--sea); letter-spacing: .08em; }
+  .map-key { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
+  .map-key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid var(--pin); margin-right: 6px; vertical-align: -1px; }
+  .map-key .k-stay i { background: var(--pin); }
+  .place-card { margin-top: 12px; background: var(--surface); border-radius: var(--radius); padding: 14px 16px; min-height: 92px; }
+  .place-card h3 { margin: 0 0 2px; font-size: 18px; }
+  .place-card p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+  .place-card .links { display: flex; gap: 14px; font-size: 15px; font-weight: 600; }
+  .place-card .links a { color: var(--sea); }
+
+  .regions { display: grid; gap: 34px; }
+  .region h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0 0 6px; }
+  .region p { margin: 0 0 10px; max-width: 62ch; }
+  .region .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .region .tags button { font: 600 13.5px/1 var(--text); background: var(--sea-tint); color: var(--ink); border: 0; padding: 8px 11px; border-radius: 999px; cursor: pointer; }
+  .region .tags button:hover { background: var(--aegean); color: #fff; }
+
+  /* practical */
+  .practical { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); margin-top: 8px; }
+  .tip { padding: 22px 24px 24px 0; border-bottom: 1px solid var(--line); }
+  .tip:not(:nth-child(3n+1)) { padding-left: 24px; border-left: 1px solid var(--line); }
+  .tip h3 { font-size: 17px; margin: 0 0 6px; }
+  .tip p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* beaches */
+  .beaches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .beach { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+  .beach img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .beach div { padding: 16px 18px 20px; }
+  .beach small { color: var(--stone); font-weight: 700; font-size: 13.5px; }
+  .beach h3 { margin: 2px 0 6px; font-size: 20px; }
+  .beach p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* food */
+  .food { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 28px; }
+  .dish { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .dish b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; }
+  .dish span { color: var(--muted); font-size: 15.5px; }
+
+  /* itineraries */
+  .tabs { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+  .tabs button { font: 600 15px/1 var(--text); color: var(--muted); background: transparent; border: 0; padding: 11px 18px; border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--aegean); color: #fff; }
+  .days { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 0; }
+  .day { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .day .n { font-family: var(--display); font-size: 22px; color: var(--stone); }
+  .day h3 { margin: 0 0 4px; font-size: 19px; }
+  .day p { margin: 0; color: var(--muted); max-width: 66ch; }
+  .day a { color: var(--sea); font-weight: 600; font-size: 15px; display: inline-block; margin-top: 6px; }
+
+  /* stay */
+  .dates { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 18px; }
+  .dates label { display: grid; gap: 4px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .dates input { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .dates small { color: var(--muted); font-size: 14px; align-self: center; }
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
+  .area { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; align-items: start; }
+  .area h3 { margin: 0; font-size: 19px; }
+  .area p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 15.5px; }
+  .area .fit { grid-column: 1 / -1; font-size: 13.5px; font-weight: 600; color: var(--stone); }
+  .area .go { color: var(--sea); font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .area:hover h3 { color: var(--sea); }
+
+  /* arrive */
+  .arrive { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .service { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: var(--radius); padding: 22px; text-decoration: none; color: inherit; box-shadow: inset 0 0 0 1px var(--line); }
+  .service:hover { box-shadow: inset 0 0 0 2px var(--sea); }
+  .service small { color: var(--muted); font-weight: 600; font-size: 13.5px; }
+  .service h3 { margin: 0; font-size: 21px; }
+  .service p { margin: 0; color: var(--muted); font-size: 15.5px; flex: 1; }
+  .service .go { color: var(--sea); font-weight: 600; margin-top: 8px; }
+
+  /* faq */
+  .faq { max-width: 820px; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 40px 18px 0; font-weight: 600; font-size: 18px; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font: 400 28px/1 var(--display); color: var(--sea); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 20px; color: var(--muted); max-width: 68ch; }
+
+  footer { margin-top: 100px; background: var(--aegean); color: rgba(255,255,255,.8); padding: 48px 0 110px; font-size: 14px; }
+  footer h2 { font-family: var(--display); font-weight: 400; color: #fff; font-size: 26px; margin: 0 0 10px; }
+  footer p { max-width: 70ch; }
+  footer .credits { margin-top: 28px; font-size: 12.5px; color: rgba(255,255,255,.6); }
+  footer .credits a { color: rgba(255,255,255,.75); }
+
+  /* mobile bottom CTA */
+  .dock { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: none; }
+  .dock .btn { width: 100%; justify-content: center; box-shadow: 0 10px 30px rgba(8,28,50,.35); }
+  .dock.show { display: block; animation: rise .3s ease both; }
+
+  @media (max-width: 900px) {
+    .tour, .tour.feature { grid-column: span 6; grid-row: auto; }
+    .tour.feature .ph { min-height: 0; aspect-ratio: 4 / 3; flex: none; }
+    .tour.feature h3 { font-size: 26px; }
+    .island { grid-template-columns: 300px 1fr; gap: 28px; }
+    .practical { grid-template-columns: 1fr 1fr; }
+    .tip:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+    .tip:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+    .beaches { grid-template-columns: 1fr 1fr; }
   }
-  .card:hover { transform: translateY(-2px); border-color: var(--sea); }
-  .card .ico { font-size: 26px; line-height: 1; }
-  .card h3 { margin: 4px 0 0; font-size: 18px; font-weight: 700; }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
-  .card .go { color: var(--sea); font-weight: 700; font-size: 14px; margin-top: 6px; }
-
-  .dates {
-    display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 0 0 14px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+  @media (max-width: 640px) {
+    body { font-size: 16.5px; }
+    .wrap { padding: 0 16px; }
+    .hero img { height: 300px; object-position: 18% 80%; margin-top: -10px; }
+    .credit-hero { bottom: 72px; }
+    .planner { margin-top: -64px; }
+    .planner-card { padding: 18px 16px 20px; border-radius: 18px; }
+    .months { grid-template-columns: repeat(12, 52px); margin: 0 -16px; padding: 0 16px 2px; }
+    .readout { grid-template-columns: 1fr; }
+    .stat b { font-size: 34px; }
+    .section { padding-top: 68px; }
+    .tour, .tour.feature { grid-column: 1 / -1; }
+    .island { grid-template-columns: 1fr; }
+    .map { position: relative; top: 0; max-width: 440px; }
+    .practical { grid-template-columns: 1fr; }
+    .tip:nth-child(even) { padding-left: 0; border-left: 0; }
+    .beaches { grid-template-columns: 1fr; }
+    .day { grid-template-columns: 1fr; gap: 2px; }
+    .tabs { display: flex; }
+    .tabs button { flex: 1; padding: 11px 8px; }
+    .bar .brand { font-size: 18px; }
   }
-  .dates label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
-  .dates input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
-  .dates .hint { font-size: 13px; color: var(--muted); flex-basis: 100%; }
-
-  .big { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-  .big .card { flex-direction: row; align-items: center; gap: 14px; }
-  .big .card .ico { font-size: 34px; }
-  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 12px; margin-top: 4px; }
-
-  footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; border-top: 1px solid var(--line); margin-top: 32px; }
+  @media (min-width: 641px) { .dock { display: none !important; } footer { padding-bottom: 56px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="kicker">Rhodes Travellers</div>
-    <h1>Plan your Rhodes trip</h1>
-    <p class="sub">The trips and tips our community asks about most: boat days to Lindos and Symi, the Old Town, where to stay, getting from the airport, and staying online.</p>
-    <nav class="jump" aria-label="Sections">
-      <a href="#do">⛵ Things to do</a>
-      <a href="#stay">🏨 Where to stay</a>
-      <a href="#arrive">🚐 Airport transfer</a>
-      <a href="#esim">📱 eSIM</a>
-    </nav>
-  </header>
 
-  <section id="do">
-    <h2>Top things to do in Rhodes</h2>
-    <p class="lead">Free cancellation on most tours. Prices and availability open on GetYourGuide.</p>
-    <div class="grid" id="do-grid"></div>
-    <p><a class="btn" data-gyg="Rhodes" href="#">See all Rhodes tours &amp; activities →</a></p>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Rhodes Travellers</a>
+    <nav aria-label="Sections">
+      <a href="#when">When to go</a>
+      <a href="#do">Things to do</a>
+      <a href="#guide">Island guide</a>
+      <a href="#plans">Itineraries</a>
+      <a href="#stay">Where to stay</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="wrap">
+        <h1>Rhodes, planned by people who love it</h1>
+        <p>When to go, what's worth booking, where to stay and how to see the whole island. Built from the questions asked every day in the Rhodes Travellers group.</p>
+        <div class="ctas">
+          <a class="btn btn-bloom" href="#do">Find things to do</a>
+          <a class="btn btn-ghost" href="#guide">Read the island guide</a>
+        </div>
+      </div>
+    </div>
+    <img src="img/lindos.jpg" width="1280" height="721" alt="The Acropolis of Lindos on its cliff above the white village, seen from a boat on deep blue water" fetchpriority="high">
+    <span class="credit-hero">Lindos from the sea. Photo: Ввласенко, CC BY-SA 3.0</span>
   </section>
 
-  <section id="stay">
-    <h2>Where to stay in Rhodes</h2>
-    <p class="lead">Each area has a different feel. Pick one to see hotels there.</p>
+  <div class="wrap planner" id="when">
+    <div class="planner-card">
+      <h2>When are you going?</h2>
+      <div class="months" id="months" role="group" aria-label="Choose your travel month"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--sea)"></i>Beach season</span>
+        <span><i style="background:color-mix(in srgb, var(--sea) 45%, var(--line))"></i>Shoulder</span>
+        <span><i style="background:var(--line)"></i>Quiet season</span>
+      </div>
+      <p class="empty" id="month-empty">Pick a month to see the weather, the sea temperature and which trips are running.</p>
+      <div class="readout" id="readout" hidden aria-live="polite">
+        <div class="stats">
+          <div class="stat"><b id="r-air"></b><span>Daytime high</span></div>
+          <div class="stat"><b id="r-sea"></b><span>Sea</span></div>
+          <div class="stat"><b id="r-rain"></b><span>Rainy days</span></div>
+        </div>
+        <div class="verdict"><h3 id="r-title"></h3><p id="r-text"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THINGS TO DO -->
+  <section class="section wrap" id="do">
+    <div class="section-head">
+      <div>
+        <h2>Things to do</h2>
+        <p>The tours our members book again and again. Most have free cancellation up to 24 hours before.</p>
+      </div>
+      <div class="chips" id="tour-filter" role="group" aria-label="Filter things to do">
+        <button class="chip" aria-pressed="true" data-f="all">All</button>
+        <button class="chip" aria-pressed="false" data-f="water">On the water</button>
+        <button class="chip" aria-pressed="false" data-f="history">History</button>
+        <button class="chip" aria-pressed="false" data-f="nature">Nature and adventure</button>
+        <button class="chip" aria-pressed="false" data-f="daytrip">Day trips</button>
+      </div>
+    </div>
+    <div class="tours" id="tours"></div>
+    <p class="all-link"><a class="btn btn-line" data-gyg="Rhodes" href="#">Browse all tours in Rhodes</a></p>
+  </section>
+
+  <!-- ISLAND GUIDE -->
+  <section class="section wrap" id="guide">
+    <div class="section-head">
+      <div>
+        <h2>The island guide</h2>
+        <p>Rhodes is about 80 km long, and each coast has a different character. Tap a place on the map to see what's there.</p>
+      </div>
+    </div>
+    <div class="island">
+      <div class="map">
+        <svg viewBox="0 0 340 420" role="img" aria-label="Map of Rhodes with main towns, beaches and sights">
+          <text class="sea-label" x="24" y="40">Aegean</text>
+          <text class="sea-label" x="168" y="404">Mediterranean</text>
+          <path class="land" d="M238,14 C242,14 246,27 249,34 C252,41 254,51 254,58 C254,65 252,72 250,78 C248,84 244,90 242,96 C240,102 239,109 237,116 C235,123 233,130 231,136 C229,142 228,145 226,152 C224,159 219,169 216,178 C213,187 210,199 207,208 C204,217 200,224 197,230 C194,236 191,237 186,246 C181,255 175,269 168,282 C161,295 154,313 146,326 C138,339 126,350 118,362 C110,374 102,396 96,400 C90,404 85,395 80,388 C75,381 70,367 66,356 C62,345 58,332 57,322 C56,312 58,306 60,296 C62,286 67,274 72,262 C77,250 83,237 88,226 C93,215 96,208 102,198 C108,188 116,177 124,168 C132,159 141,151 150,142 C159,133 168,121 176,112 C184,103 191,94 196,86 C201,78 204,70 208,62 C212,54 217,44 222,36 C227,28 234,14 238,14Z"/>
+          <g id="pins"></g>
+        </svg>
+        <div class="map-key"><span class="k-stay"><i></i>Places to stay</span><span><i></i>Sights and beaches</span></div>
+        <div class="place-card" id="place" aria-live="polite">
+          <h3>Rhodes Town</h3>
+          <p>Tap any point on the map.</p>
+        </div>
+      </div>
+
+      <div class="regions">
+        <article class="region">
+          <h3>Rhodes Town and the north</h3>
+          <p>The walled Old Town is a UNESCO World Heritage site and one of the best-preserved medieval towns in Europe: the Street of the Knights, the Palace of the Grand Master, and lanes that are lovely after dark. Day boats to Symi and the east coast leave from Mandraki harbour, just outside the walls.</p>
+          <div class="tags"><button data-pin="town">Rhodes Town</button><button data-pin="ixia">Ixia and Ialyssos</button><button data-pin="kallithea">Kallithea Springs</button></div>
+        </article>
+        <article class="region">
+          <h3>The east coast</h3>
+          <p>Sheltered from the summer wind, so the sea is usually calm. Faliraki is the lively resort; Anthony Quinn Bay and Ladiko are small coves with clear water for snorkelling; Kolymbia and Tsambika are quieter, with long sandy beaches.</p>
+          <div class="tags"><button data-pin="faliraki">Faliraki</button><button data-pin="aq">Anthony Quinn Bay</button><button data-pin="kolymbia">Kolymbia</button><button data-pin="tsambika">Tsambika</button></div>
+        </article>
+        <article class="region">
+          <h3>Lindos and the south-east</h3>
+          <p>A white village under a clifftop acropolis, with St Paul's Bay below. It gets very busy at midday in summer: go early in the morning, or stay overnight and have it to yourself in the evening. Pefkos next door is smaller and slower.</p>
+          <div class="tags"><button data-pin="lindos">Lindos</button><button data-pin="pefkos">Pefkos</button></div>
+        </article>
+        <article class="region">
+          <h3>The wild south</h3>
+          <p>Far fewer people, empty beaches and small villages. At Prasonisi a sandbar joins the island to an islet, with the Aegean on one side and the Mediterranean on the other. It's one of the best kitesurfing spots in Europe.</p>
+          <div class="tags"><button data-pin="prasonisi">Prasonisi</button></div>
+        </article>
+        <article class="region">
+          <h3>The west coast and the green interior</h3>
+          <p>The meltemi wind blows here in July and August, which makes Ixia a windsurfing base. Inland are pine forests, the Valley of the Butterflies, the ancient city of Kamiros and the castle of Monolithos on its rock, one of the island's best sunset spots.</p>
+          <div class="tags"><button data-pin="petaloudes">Valley of the Butterflies</button><button data-pin="kamiros">Ancient Kamiros</button><button data-pin="monolithos">Monolithos</button></div>
+        </article>
+      </div>
+    </div>
+
+    <h3 class="sr">Practical tips</h3>
+    <div class="practical" style="margin-top:56px">
+      <div class="tip"><h3>Getting from the airport</h3><p>Diagoras airport (RHO) is about 20 to 25 minutes from Rhodes Town and about an hour from Lindos. Taxis queue outside, but in high season a pre-booked transfer saves the wait.</p></div>
+      <div class="tip"><h3>Getting around</h3><p>KTEL buses run down the east coast to Lindos; RODA buses cover Rhodes Town and the west coast. To see the south and the interior, you'll want your own wheels.</p></div>
+      <div class="tip"><h3>Money</h3><p>Greece uses the euro. Cards are widely accepted, but carry some cash for small tavernas, beach sunbeds and village kiosks.</p></div>
+      <div class="tip"><h3>Plugs and power</h3><p>Type C and F sockets (the two-pin European kind), 230 V. UK and US visitors need an adapter.</p></div>
+      <div class="tip"><h3>The sun and the wind</h3><p>July and August regularly pass 32°C. Plan walks for the morning, and choose the east coast on windy days, since the west takes the meltemi.</p></div>
+      <div class="tip"><h3>Tipping</h3><p>Not expected, but appreciated. Rounding up, or about 5 to 10% for good service at dinner, is normal.</p></div>
+    </div>
+
+    <div class="section-head" style="margin-top:72px"><div><h2 style="font-size:clamp(28px,3.6vw,40px)">Beaches by mood</h2></div></div>
+    <div class="beaches">
+      <article class="beach"><img src="img/aqbay.jpg" loading="lazy" width="900" height="675" alt="Turquoise water in the rocky cove of Anthony Quinn Bay"><div><small>For snorkelling</small><h3>Anthony Quinn Bay</h3><p>A small, rocky cove with very clear water, just south of Faliraki. Arrive early, because sunbeds go fast.</p></div></article>
+      <article class="beach"><img src="img/tsambika.jpg" loading="lazy" width="900" height="600" alt="Aerial view of the long sandy Tsambika beach below a hill with a monastery"><div><small>For families</small><h3>Tsambika</h3><p>A long, sandy beach with a shallow entry and soft sand. Climb to the monastery on the hill for the view.</p></div></article>
+      <article class="beach"><img src="img/prasonisi.jpg" loading="lazy" width="900" height="660" alt="The sandbar at Prasonisi joining Rhodes to a small islet, with kitesurfers"><div><small>For wind and wild views</small><h3>Prasonisi</h3><p>The island's southern tip: flat water on one side for beginners, waves on the other. A long drive, and worth it.</p></div></article>
+    </div>
+
+    <div class="section-head" style="margin-top:72px"><div><h2 style="font-size:clamp(28px,3.6vw,40px)">What to eat</h2><p>Beyond gyros and Greek salad, look out for these on menus.</p></div></div>
+    <div class="food">
+      <div class="dish"><b>Pitaroudia</b><span>Crisp chickpea and tomato fritters, a Rhodes speciality.</span></div>
+      <div class="dish"><b>Melekouni</b><span>A sesame and honey bar, traditionally made for weddings.</span></div>
+      <div class="dish"><b>Fresh fish by the kilo</b><span>Priced by weight in harbour tavernas. Ask to see it before it's cooked.</span></div>
+      <div class="dish"><b>Souma</b><span>The local grape spirit. Strong, and usually offered after dinner.</span></div>
+      <div class="dish"><b>Wine from Embonas</b><span>The island's wine villages sit on the slopes of Mount Attavyros.</span></div>
+      <div class="dish"><b>Loukoumades</b><span>Small honey-soaked doughnuts, the classic dessert.</span></div>
+    </div>
+  </section>
+
+  <!-- ITINERARIES -->
+  <section class="section wrap" id="plans">
+    <div class="section-head">
+      <div>
+        <h2>Itineraries</h2>
+        <p>A day-by-day plan you can follow or mix and match. Longer trips build on the shorter ones.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Trip length">
+        <button role="tab" aria-selected="true" data-days="3">3 days</button>
+        <button role="tab" aria-selected="false" data-days="5">5 days</button>
+        <button role="tab" aria-selected="false" data-days="7">7 days</button>
+      </div>
+    </div>
+    <ol class="days" id="days" role="tabpanel"></ol>
+  </section>
+
+  <!-- STAY -->
+  <section class="section wrap" id="stay">
+    <div class="section-head">
+      <div>
+        <h2>Where to stay</h2>
+        <p>Choose the area first, then the hotel. Add your dates to see live prices.</p>
+      </div>
+    </div>
     <div class="dates">
       <label>Check-in <input type="date" id="checkin"></label>
       <label>Check-out <input type="date" id="checkout"></label>
-      <span class="hint">Optional: add your dates and the hotel links will show prices for them.</span>
+      <small id="dates-note">Optional</small>
     </div>
-    <div class="grid" id="stay-grid"></div>
+    <div class="areas" id="areas"></div>
   </section>
 
-  <section id="arrive">
-    <h2>Getting from Rhodes airport</h2>
-    <p class="lead">Rhodes airport (RHO) is on the west coast. Pre-book a ride so a driver is waiting when you land.</p>
-    <div class="big" id="arrive-grid"></div>
+  <!-- ARRIVE -->
+  <section class="section wrap" id="arrive">
+    <div class="section-head">
+      <div>
+        <h2>Land and get going</h2>
+        <p>Two things worth sorting before you fly.</p>
+      </div>
+    </div>
+    <div class="arrive" id="services"></div>
   </section>
 
-  <section id="esim">
-    <h2>Stay online in Greece</h2>
-    <p class="lead">Skip roaming fees: install an eSIM before you fly and you're connected the moment you land.</p>
-    <div class="big" id="esim-grid"></div>
+  <!-- FAQ -->
+  <section class="section wrap" id="faq">
+    <div class="section-head"><div><h2>Questions we get every day</h2></div></div>
+    <div class="faq" id="faq-list"></div>
   </section>
+</main>
 
-  <footer>
-    This page contains affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices and availability are set by each provider.
-  </footer>
-</div>
+<footer>
+  <div class="wrap">
+    <h2>Rhodes Travellers</h2>
+    <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in <a href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener" style="color:#fff">the group on Facebook</a>.</p>
+    <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
+    <p class="credits" id="credits"></p>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn btn-bloom" href="#do">Find things to do</a></div>
 
 <script>
 (function () {
+  "use strict";
   var MARKER = "312658";
-
-  // Which group the visitor came from: ?g=rhodes-travellers  (shows up in the partner reports)
   var g = (new URLSearchParams(location.search).get("g") || "rhodes-page").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "rhodes-page";
 
-  function gyg(q) {
-    return "https://www.getyourguide.com/s/?" + new URLSearchParams({ q: q, partner_id: "UFE9XFV", cmp: g }).toString();
-  }
-  // Travelpayouts partner link (same format their Links API returns)
+  function gyg(q) { return "https://www.getyourguide.com/s/?" + new URLSearchParams({ q: q, partner_id: "UFE9XFV", cmp: g }); }
   function tp(prog, url) {
-    return "https://tp.media/r?" + new URLSearchParams({
-      campaign_id: prog.campaign_id, marker: MARKER, p: prog.p, sub_id: g, trs: prog.trs, u: url
-    }).toString();
+    return "https://tp.media/r?" + new URLSearchParams({ campaign_id: prog.campaign_id, marker: MARKER, p: prog.p, sub_id: g, trs: prog.trs, u: url });
   }
   var EXPEDIA = { trs: "489655", p: "8645", campaign_id: "594" };
   var WELCOME = { trs: "608671", p: "8919", campaign_id: "627" };
   var KIWI    = { trs: "608671", p: "647",  campaign_id: "1" };
   var AIRALO  = { trs: "608671", p: "8310", campaign_id: "541" };
+  function ext(a) { a.target = "_blank"; a.rel = "sponsored noopener"; return a; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-  var THINGS = [
-    ["⛵", "Boat trip to Lindos", "A day on the water down the east coast, with swim stops and time in Lindos village.", "Rhodes Lindos boat trip"],
-    ["🏝️", "Day trip to Symi", "The colourful harbour island everyone posts about. Ferry from Mandraki harbour.", "Symi day trip from Rhodes"],
-    ["🏰", "Rhodes Old Town tour", "Walk the medieval walls, the Street of the Knights and the Grand Master's Palace.", "Rhodes Old Town walking tour"],
-    ["🌅", "Sunset cruise", "Evening sail with drinks and the sun dropping into the sea.", "Rhodes sunset cruise"],
-    ["🚙", "Jeep safari", "Off-road through the island's villages, mountains and hidden beaches.", "Rhodes jeep safari"],
-    ["🦋", "Valley of the Butterflies", "Shady forest trail, best in summer. Often combined with other island stops.", "Rhodes Valley of the Butterflies"],
-    ["🤿", "Snorkeling & diving", "Clear water and easy dive sites, including beginner try-dives.", "Rhodes scuba diving snorkeling"],
-    ["🇹🇷", "Day trip to Marmaris", "Hop across to Turkey for the bazaar and seafront. Bring your passport.", "Marmaris day trip from Rhodes"],
-    ["🏛️", "Lindos Acropolis", "Climb to the clifftop temple above the white village and St Paul's Bay.", "Lindos Acropolis"]
+  /* ---------- month planner ---------- */
+  // [air high °C, sea °C, rainy days, season 0 quiet / 1 shoulder / 2 beach, title, text]
+  var CLIMATE = [
+    [15,17,12,0,"Quiet and green","Many beach hotels and tour boats are closed. A good time for the Old Town, museums and walking without the heat, but not for swimming."],
+    [16,16,10,0,"Quiet and green","The island is at its calmest. Expect some rain, open cafés in Rhodes Town, and very few tours running."],
+    [18,17,7,0,"Spring is coming","Wildflowers and mild walking weather. Most resorts reopen at the end of the month, and Easter here is a big, beautiful celebration."],
+    [21,18,4,1,"Warm days, cool sea","Great for sightseeing and hiking. Boat trips start running during the month; the sea is still bracing for swimming."],
+    [25,20,2,1,"One of the best months","Warm, sunny and not yet crowded. All tours are running, the sea is warming up, and prices are below summer levels."],
+    [29,23,0,2,"Summer starts","Beach weather every day, long evenings, and the Valley of the Butterflies season begins. Book popular boat trips a few days ahead."],
+    [31,25,0,2,"Hot and lively","Peak heat and peak crowds. The meltemi wind cools the west coast; the east coast stays calm for swimming. Book early."],
+    [32,26,0,2,"Peak season","The hottest and busiest month, with the warmest sea. Visit Lindos and the Old Town early in the morning and book everything in advance."],
+    [29,25,1,2,"The insiders' favourite","The sea is at its warmest, the crowds thin out and the light is golden. Many members say this is the best month to visit."],
+    [25,23,4,1,"Summer's encore","Still warm enough to swim, with quieter beaches. Tours run until the end of the month, then many resorts start to close."],
+    [20,20,8,0,"End of the season","Most beach hotels and boat trips have stopped. Rhodes Town stays open year-round and is pleasant for a city break."],
+    [17,18,12,0,"Winter in the Old Town","Quiet, festive and local. Good for a short city break; plan around rain and limited ferry schedules."]
   ];
-
-  var AREAS = [
-    ["🏰", "Rhodes Town", "Old Town atmosphere, restaurants, nightlife and ferries to the islands.", "Rhodes Town, Rhodes, Greece"],
-    ["🏖️", "Faliraki", "Lively beach resort with long sandy beach, water park and bars.", "Faliraki, Rhodes, Greece"],
-    ["🤍", "Lindos", "Whitewashed village under the Acropolis. Romantic, busy by day, magical at night.", "Lindos, Rhodes, Greece"],
-    ["🌊", "Ixia & Ialyssos", "West coast, close to the airport and town. Big resorts and windsurfing.", "Ixia, Rhodes, Greece"],
-    ["🌴", "Kolymbia", "Quieter east-coast stretch with family resorts and calm beaches.", "Kolymbia, Rhodes, Greece"],
-    ["☀️", "Pefkos", "Small, laid-back and near Lindos, with tavernas on the beach.", "Pefkos, Rhodes, Greece"],
-    ["♨️", "Kallithea", "Rocky coves, the old springs and good snorkeling, a short ride from town.", "Kallithea, Rhodes, Greece"]
-  ];
-
-  function card(ico, title, text, href, go) {
-    var a = document.createElement("a");
-    a.className = "card"; a.href = href; a.target = "_blank"; a.rel = "sponsored noopener";
-    a.innerHTML = '<span class="ico"></span><h3></h3><p></p><span class="go"></span>';
-    a.children[0].textContent = ico; a.children[1].textContent = title;
-    a.children[2].textContent = text; a.children[3].textContent = go;
-    return a;
+  var mBox = document.getElementById("months"), current = null;
+  CLIMATE.forEach(function (c, i) {
+    var b = el("button"); b.type = "button"; b.dataset.m = i; b.dataset.s = c[3];
+    b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", MONTHS_LONG[i]);
+    b.appendChild(document.createTextNode(MONTHS[i])); b.appendChild(el("i"));
+    b.addEventListener("click", function () { setMonth(i, true); });
+    mBox.appendChild(b);
+  });
+  function setMonth(i, save) {
+    current = i;
+    var c = CLIMATE[i];
+    [].forEach.call(mBox.children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.m === i)); });
+    document.getElementById("month-empty").hidden = true;
+    document.getElementById("readout").hidden = false;
+    document.getElementById("r-air").textContent = c[0] + "°";
+    document.getElementById("r-sea").textContent = c[1] + "°";
+    document.getElementById("r-rain").textContent = c[2];
+    document.getElementById("r-title").textContent = MONTHS_LONG[i] + ": " + c[4];
+    document.getElementById("r-text").textContent = c[5];
+    var sb = mBox.children[i]; mBox.scrollLeft = sb.offsetLeft - mBox.clientWidth / 2 + sb.offsetWidth / 2;
+    if (save) store("rhodes-month", String(i));
+    renderTours();
   }
 
-  var doGrid = document.getElementById("do-grid");
-  THINGS.forEach(function (t) { doGrid.appendChild(card(t[0], t[1], t[2], gyg(t[3]), "See tours & prices →")); });
-  document.querySelectorAll("[data-gyg]").forEach(function (a) {
-    a.href = gyg(a.getAttribute("data-gyg")); a.target = "_blank"; a.rel = "sponsored noopener";
+  /* ---------- things to do ---------- */
+  // season: [first month, last month] (0-based), null = all year
+  var TOURS = [
+    { t: "Boat trip to Lindos and the east-coast bays", d: "A full day down the coast from Mandraki harbour, with swim stops in clear coves and free time in Lindos village.", img: "aqbay.jpg", alt: "Clear turquoise water in a rocky cove", q: "Rhodes boat trip to Lindos", cat: "water", time: "Full day", season: [4, 9], feature: true },
+    { t: "Day trip to Symi", d: "The pastel harbour island an hour away by boat. Many trips also stop at Panormitis monastery.", img: "symi.jpg", alt: "Pastel neoclassical houses on the hillside above Symi harbour", q: "Symi day trip from Rhodes", cat: "daytrip water", time: "Full day", season: [3, 9] },
+    { t: "Old Town walking tour", d: "The Street of the Knights, the Grand Master's Palace and the stories behind the walls.", img: "knights.jpg", alt: "The stone Street of the Knights in Rhodes Old Town", q: "Rhodes Old Town walking tour", cat: "history", time: "2 to 3 hours", season: null },
+    { t: "Sunset cruise", d: "An evening sail along the coast with a swim stop, drinks and the sun going down over the water.", img: "mandraki.jpg", alt: "Saint Nicholas fort lit up at night at the entrance to Mandraki harbour", q: "Rhodes sunset cruise", cat: "water", time: "3 hours", season: [4, 9] },
+    { t: "Lindos and its Acropolis", d: "Guided visits to the clifftop temple of Athena, often with a stop at Tsambika or Anthony Quinn Bay.", img: "acropolis.jpg", alt: "Ancient columns of the Acropolis of Lindos above the sea", q: "Lindos Acropolis tour", cat: "history daytrip", time: "Half or full day", season: null },
+    { t: "Jeep safari to the south", d: "Off-road through mountain villages and forest tracks to the wild beaches of the south.", img: "prasonisi.jpg", alt: "The Prasonisi sandbar between two seas", q: "Rhodes jeep safari", cat: "nature", time: "Full day", season: [3, 9] },
+    { t: "Valley of the Butterflies", d: "A shaded forest trail along a stream. In summer, thousands of Jersey tiger moths rest on the trees.", img: "petaloudes.jpg", alt: "Butterflies resting on a tree trunk in the Valley of the Butterflies", q: "Rhodes Valley of the Butterflies", cat: "nature", time: "Half day", season: [5, 8] },
+    { t: "Snorkelling and diving", d: "Try-dives for beginners and guided snorkelling in the clear water around Kallithea.", img: "kallithea.jpg", alt: "The restored Kallithea Springs rotunda by the sea", q: "Rhodes scuba diving", cat: "water nature", time: "Half day", season: [3, 10] },
+    { t: "Day trip to Marmaris, Turkey", d: "A fast ferry across for the bazaar and the seafront. Bring your passport and check the entry rules for your nationality.", img: null, q: "Marmaris day trip from Rhodes", cat: "daytrip", time: "Full day", season: [4, 9] }
+  ];
+  var toursBox = document.getElementById("tours"), filter = "all";
+  function inSeason(s, m) { return !s || m == null || (m >= s[0] && m <= s[1]); }
+  function seasonText(s) { return s ? "Runs " + MONTHS[s[0]] + " to " + MONTHS[s[1]] : "All year"; }
+  function renderTours() {
+    toursBox.textContent = "";
+    TOURS.forEach(function (x) {
+      var a = ext(el("a", "tour" + (x.feature ? " feature" : "") + (x.img ? "" : " text")));
+      a.href = gyg(x.q);
+      a.hidden = filter !== "all" && x.cat.split(" ").indexOf(filter) < 0;
+      var ph = el("div", "ph");
+      if (x.img) { var im = el("img"); im.src = "img/" + x.img; im.alt = x.alt; im.loading = "lazy"; ph.appendChild(im); }
+      var ok = inSeason(x.season, current);
+      var badge = el("span", "season" + (ok ? "" : " off"), ok ? seasonText(x.season) : "Not usually running in " + MONTHS_LONG[current]);
+      if (x.img) ph.appendChild(badge);
+      a.appendChild(ph);
+      a.appendChild(el("h3", null, x.t));
+      a.appendChild(el("p", null, x.d));
+      var meta = el("div", "meta"); meta.appendChild(el("span", null, x.time));
+      if (!x.img) meta.appendChild(el("span", null, ok ? seasonText(x.season) : "Not usually running in " + MONTHS_LONG[current]));
+      a.appendChild(meta);
+      a.appendChild(el("span", "go", "See tours and prices"));
+      toursBox.appendChild(a);
+    });
+  }
+  document.getElementById("tour-filter").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    filter = b.dataset.f;
+    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+    renderTours();
   });
+  document.querySelectorAll("[data-gyg]").forEach(function (a) { a.href = gyg(a.dataset.gyg); ext(a); });
 
-  var stayGrid = document.getElementById("stay-grid");
+  /* ---------- map ---------- */
+  var PLACES = {
+    town:       { x: 236, y: 28,  n: "Rhodes Town", stay: true, d: "The medieval Old Town, Mandraki harbour, restaurants and nightlife. Boats to Symi leave from here.", tours: "Rhodes Old Town", hotels: "Rhodes Town, Rhodes, Greece", lx: -76, ly: 4 },
+    ixia:       { x: 205, y: 64,  n: "Ixia and Ialyssos", stay: true, d: "Big resorts close to the airport and town. Windy in summer, perfect for windsurfing.", hotels: "Ixia, Rhodes, Greece", tours: "Ialyssos Filerimos", lx: -96, ly: 4 },
+    kallithea:  { x: 250, y: 70,  n: "Kallithea Springs", d: "A restored 1920s spa building by the sea, with rocky coves for swimming and snorkelling.", tours: "Kallithea Springs Rhodes", lx: 10, ly: 4 },
+    faliraki:   { x: 241, y: 96,  n: "Faliraki", stay: true, d: "Long sandy beach, water park and lively bars. Busy and fun.", hotels: "Faliraki, Rhodes, Greece", tours: "Faliraki", lx: 10, ly: 4 },
+    aq:         { x: 238, y: 110, n: "Anthony Quinn Bay", d: "A small cove with famously clear water, named after the actor who filmed The Guns of Navarone nearby.", tours: "Anthony Quinn Bay", lx: 10, ly: 6 },
+    kolymbia:   { x: 231, y: 134, n: "Kolymbia", stay: true, d: "A quiet stretch of family resorts and calm water.", hotels: "Kolymbia, Rhodes, Greece", lx: 10, ly: 4 },
+    tsambika:   { x: 226, y: 154, n: "Tsambika", d: "A long, sandy beach under a hilltop monastery. Shallow and good for kids.", tours: "Tsambika", lx: 10, ly: 4 },
+    lindos:     { x: 206, y: 210, n: "Lindos", stay: true, d: "The white village and clifftop acropolis. Magical in the early morning and evening.", hotels: "Lindos, Rhodes, Greece", tours: "Lindos", lx: 10, ly: 4 },
+    pefkos:     { x: 195, y: 232, n: "Pefkos", stay: true, d: "Small and laid-back, with beach tavernas, ten minutes from Lindos.", hotels: "Pefkos, Rhodes, Greece", lx: 10, ly: 6 },
+    prasonisi:  { x: 94,  y: 396, n: "Prasonisi", d: "Where two seas meet. Kitesurfing, windsurfing and wild views at the southern tip.", tours: "Prasonisi Rhodes", lx: 10, ly: -6 },
+    monolithos: { x: 66,  y: 296, n: "Monolithos", d: "A castle on top of a huge rock, with one of the best sunsets on the island.", tours: "Monolithos Rhodes", lx: 10, ly: 4 },
+    kamiros:    { x: 104, y: 196, n: "Ancient Kamiros", d: "The ruins of a Hellenistic city on a hillside facing the sea.", tours: "Kamiros Rhodes", lx: 10, ly: 4 },
+    petaloudes: { x: 156, y: 146, n: "Valley of the Butterflies", d: "Forest trail with streams and, in summer, thousands of tiger moths.", tours: "Rhodes Valley of the Butterflies", lx: -8, ly: -12, anchor: "end" }
+  };
+  var pinsG = document.getElementById("pins"), NS = "http://www.w3.org/2000/svg";
+  Object.keys(PLACES).forEach(function (k) {
+    var p = PLACES[k];
+    var gEl = document.createElementNS(NS, "g");
+    gEl.setAttribute("class", "pin" + (p.stay ? " stay" : "")); gEl.setAttribute("tabindex", "0"); gEl.setAttribute("role", "button");
+    gEl.setAttribute("aria-label", p.n); gEl.dataset.k = k;
+    var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("r", 6);
+    var t = document.createElementNS(NS, "text"); t.setAttribute("x", p.x + p.lx); t.setAttribute("y", p.y + p.ly); t.textContent = p.n;
+    if (p.lx < 0 && !p.anchor) t.setAttribute("text-anchor", "start");
+    if (p.anchor) t.setAttribute("text-anchor", p.anchor);
+    gEl.appendChild(c); gEl.appendChild(t); pinsG.appendChild(gEl);
+    gEl.addEventListener("click", function () { showPlace(k); });
+    gEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showPlace(k); } });
+  });
+  var hotelLinks = [];
+  function showPlace(k, scroll) {
+    var p = PLACES[k], box = document.getElementById("place");
+    box.textContent = "";
+    box.appendChild(el("h3", null, p.n)); box.appendChild(el("p", null, p.d));
+    var l = el("div", "links");
+    if (p.tours) { var a = ext(el("a", null, "Tours here")); a.href = gyg(p.tours); l.appendChild(a); }
+    if (p.hotels) { var h = ext(el("a", null, "Hotels here")); h.dataset.dest = p.hotels; h.href = hotelUrl(p.hotels); l.appendChild(h); }
+    box.appendChild(l);
+    [].forEach.call(pinsG.children, function (n) { n.classList.toggle("on", n.dataset.k === k); });
+    if (scroll && window.matchMedia("(max-width: 900px)").matches) document.querySelector(".map").scrollIntoView({ block: "start" });
+  }
+  document.querySelectorAll("[data-pin]").forEach(function (b) { b.addEventListener("click", function () { showPlace(b.dataset.pin, true); }); });
+
+  /* ---------- itineraries ---------- */
+  var DAYS = [
+    ["Old Town and Mandraki", "Walk the Street of the Knights and the Grand Master's Palace in the morning, then the walls and the moat garden. Dinner inside the walls.", "Rhodes Old Town walking tour", "Find an Old Town tour"],
+    ["Lindos by sea", "Take the day boat down the east coast with swim stops, then climb to the Acropolis and look down on St Paul's Bay.", "Rhodes boat trip to Lindos", "See Lindos boat trips"],
+    ["Symi", "A full day on the prettiest island nearby: the harbour, the steps up to Chorio and a long seafood lunch.", "Symi day trip from Rhodes", "See Symi trips"],
+    ["East-coast beaches", "Kallithea Springs in the morning, Anthony Quinn Bay for snorkelling, and Tsambika for the afternoon.", "Rhodes snorkeling", "See snorkelling trips"],
+    ["The green interior", "The Valley of the Butterflies, then Filerimos monastery for the view, and back to town for sunset.", "Rhodes Valley of the Butterflies", "See butterfly valley tours"],
+    ["The wild south", "Drive or join a jeep safari to Prasonisi, then up the west coast to Monolithos castle for sunset.", "Rhodes jeep safari", "See jeep safaris"],
+    ["A slow last day", "Beach in the morning, a last swim, and a sunset cruise from Mandraki to finish the trip.", "Rhodes sunset cruise", "See sunset cruises"]
+  ];
+  var daysBox = document.getElementById("days");
+  function renderDays(n) {
+    daysBox.textContent = "";
+    var order = n === 3 ? [0, 1, 2] : n === 5 ? [0, 1, 2, 3, 4] : [0, 1, 2, 3, 4, 5, 6];
+    order.forEach(function (idx, i) {
+      var d = DAYS[idx], li = el("li", "day");
+      li.appendChild(el("span", "n", "Day " + (i + 1)));
+      var body = el("div"); body.appendChild(el("h3", null, d[0])); body.appendChild(el("p", null, d[1]));
+      var a = ext(el("a", null, d[3])); a.href = gyg(d[2]); body.appendChild(a);
+      li.appendChild(body); daysBox.appendChild(li);
+    });
+  }
+  document.querySelector(".tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call(this.children, function (c) { c.setAttribute("aria-selected", String(c === b)); });
+    renderDays(+b.dataset.days);
+  });
+  renderDays(3);
+
+  /* ---------- where to stay ---------- */
+  var AREAS = [
+    ["Rhodes Town", "Old Town atmosphere, restaurants, nightlife and ferries to the islands.", "Best for: first visits, couples, no car", "Rhodes Town, Rhodes, Greece"],
+    ["Faliraki", "A lively resort on a long sandy beach, with a water park and bars.", "Best for: groups of friends, families with teens", "Faliraki, Rhodes, Greece"],
+    ["Lindos", "Whitewashed village under the Acropolis. Busy by day, magical at night.", "Best for: couples, romantic trips", "Lindos, Rhodes, Greece"],
+    ["Ixia and Ialyssos", "West coast, close to the airport and town. Big resorts and windsurfing.", "Best for: short stays, windsurfers", "Ixia, Rhodes, Greece"],
+    ["Kolymbia", "A quieter stretch of the east coast with family resorts and calm water.", "Best for: families, all-inclusive", "Kolymbia, Rhodes, Greece"],
+    ["Pefkos", "Small and laid-back near Lindos, with tavernas on the beach.", "Best for: relaxed beach holidays", "Pefkos, Rhodes, Greece"],
+    ["Kallithea", "Rocky coves and good snorkelling, a short ride from town.", "Best for: swimmers, quiet stays near town", "Kallithea, Rhodes, Greece"]
+  ];
   var inEl = document.getElementById("checkin"), outEl = document.getElementById("checkout");
   function hotelUrl(dest) {
     var q = { destination: dest, adults: "2" };
     if (inEl.value && outEl.value && outEl.value > inEl.value) { q.startDate = inEl.value; q.endDate = outEl.value; }
-    return tp(EXPEDIA, "https://www.expedia.com/Hotel-Search?" + new URLSearchParams(q).toString());
+    return tp(EXPEDIA, "https://www.expedia.com/Hotel-Search?" + new URLSearchParams(q));
   }
-  var stayCards = AREAS.map(function (r) {
-    var c = card(r[0], r[1], r[2], hotelUrl(r[3]), "See hotels →");
-    stayGrid.appendChild(c); return [c, r[3]];
+  var areasBox = document.getElementById("areas");
+  AREAS.forEach(function (r) {
+    var a = ext(el("a", "area")); a.dataset.dest = r[3]; a.href = hotelUrl(r[3]);
+    a.appendChild(el("h3", null, r[0])); a.appendChild(el("span", "go", "See hotels"));
+    a.appendChild(el("p", null, r[1])); a.appendChild(el("span", "fit", r[2]));
+    areasBox.appendChild(a);
   });
-  function refreshHotels() { stayCards.forEach(function (x) { x[0].href = hotelUrl(x[1]); }); }
+  function refreshHotels() {
+    document.querySelectorAll("[data-dest]").forEach(function (a) { a.href = hotelUrl(a.dataset.dest); });
+    var ok = inEl.value && outEl.value && outEl.value > inEl.value;
+    var nights = ok ? Math.round((new Date(outEl.value) - new Date(inEl.value)) / 864e5) : 0;
+    document.getElementById("dates-note").textContent = ok ? nights + (nights === 1 ? " night. Hotel links now show prices for your dates." : " nights. Hotel links now show prices for your dates.") : (inEl.value && outEl.value ? "Check-out needs to be after check-in." : "Optional");
+  }
   var today = new Date().toISOString().slice(0, 10);
   inEl.min = today; outEl.min = today;
   inEl.addEventListener("change", function () { if (inEl.value) outEl.min = inEl.value; refreshHotels(); });
   outEl.addEventListener("change", refreshHotels);
 
-  var arrive = document.getElementById("arrive-grid");
-  arrive.appendChild(card("🚐", "Welcome Pickups", "Fixed price, English-speaking driver waiting at arrivals with your name. Popular across Greece.", tp(WELCOME, "https://www.welcomepickups.com/"), "Book a pickup →"));
-  arrive.appendChild(card("🚕", "Kiwitaxi", "Private transfers from the airport to any hotel on the island, from small cars to minibuses.", tp(KIWI, "https://kiwitaxi.com/en"), "Compare transfers →"));
+  /* ---------- services ---------- */
+  var SERVICES = [
+    ["Airport transfer", "Welcome Pickups", "A fixed price and an English-speaking driver waiting at arrivals with your name. Popular all over Greece.", tp(WELCOME, "https://www.welcomepickups.com/"), "Book a pickup"],
+    ["Airport transfer", "Kiwitaxi", "Private transfers from the airport to any hotel on the island, from small cars to minibuses for groups.", tp(KIWI, "https://kiwitaxi.com/en"), "Compare transfers"],
+    ["Mobile data", "Airalo eSIM for Greece", "Install before you fly and you're online the moment you land, without roaming charges. Works on most recent phones.", tp(AIRALO, "https://www.airalo.com/greece-esim"), "See Greece plans"]
+  ];
+  var sBox = document.getElementById("services");
+  SERVICES.forEach(function (s) {
+    var a = ext(el("a", "service")); a.href = s[3];
+    a.appendChild(el("small", null, s[0])); a.appendChild(el("h3", null, s[1])); a.appendChild(el("p", null, s[2])); a.appendChild(el("span", "go", s[4]));
+    sBox.appendChild(a);
+  });
 
-  document.getElementById("esim-grid").appendChild(
-    card("📱", "Airalo – Greece eSIM", "Data packages for Greece from a few days to a month. Works on most recent phones.", tp(AIRALO, "https://www.airalo.com/greece-esim"), "See Greece plans →"));
+  /* ---------- FAQ (+ structured data for search engines) ---------- */
+  var FAQ = [
+    ["When is the best time to visit Rhodes?", "May, June, September and early October give you warm weather and a swimmable sea without the peak crowds. September is many members' favourite: the sea is at its warmest and the beaches are quieter. July and August are hottest and busiest."],
+    ["How many days do I need in Rhodes?", "Three days covers the Old Town, Lindos and a day trip to Symi. Five days adds the east-coast beaches and the green interior. With a week you can see the wild south and still have time to relax."],
+    ["Is it worth staying in Lindos?", "Yes, if you want atmosphere: once the day-trippers leave, the village is beautiful in the evening. It's hilly with lots of steps, and beach access is via St Paul's Bay or the main beach. For families who want a big pool and a flat walk to the sand, Kolymbia or Faliraki are easier."],
+    ["How do I get from Rhodes airport to my hotel?", "Taxis wait outside arrivals, and a public bus runs to Rhodes Town. In high season, a pre-booked transfer means no queue and a fixed price, which helps most for late arrivals and families."],
+    ["Can I do a day trip to Symi from Rhodes?", "Yes. Boats leave from Mandraki harbour in Rhodes Town most mornings in season and take about an hour each way. Many day trips also stop at Panormitis monastery on the other side of the island."],
+    ["Which side of Rhodes is windy?", "The west coast (Ixia, Ialyssos, and Prasonisi in the south) takes the summer meltemi wind, which is great for windsurfing. The east coast (Faliraki to Lindos) is usually sheltered with calmer water."],
+    ["Is Rhodes good for families?", "Very. Tsambika, Kolymbia and Faliraki have sandy beaches with shallow entry, there's a water park in Faliraki, and the Old Town's walls and moat feel like a castle adventure for kids."]
+  ];
+  var fBox = document.getElementById("faq-list");
+  FAQ.forEach(function (f) { var d = el("details"); d.appendChild(el("summary", null, f[0])); d.appendChild(el("p", null, f[1])); fBox.appendChild(d); });
+  var ld = el("script"); ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(function (f) { return { "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } }; }) });
+  document.head.appendChild(ld);
+
+  /* ---------- photo credits ---------- */
+  var CREDITS = [
+    ["Lindos from the sea", "Ввласенко", "CC BY-SA 3.0", "Lindos._View_of_the_Acropolis_and_town_from_the_north-east._Rhodes,_Greece.jpg"],
+    ["Acropolis of Lindos", "Bernard Gagnon", "CC BY-SA 3.0", "Acropolis_of_Lindos_02.jpg"],
+    ["Symi", "Jebulon", "CC0", "Symi_houses_Greece.jpg"],
+    ["Street of the Knights", "Julian Lupyan", "CC0", "Street_of_the_Knights,_Medieval_City_of_Rhodes,_Greece.jpg"],
+    ["Anthony Quinn Bay", "Pjotr Mahhonin", "CC BY-SA 4.0", "Anthony_Quinn_Beach_Anthony_Quinn_Bay_Rhodes_31_August_2024.jpg"],
+    ["Prasonisi", "Ввласенко", "CC BY-SA 3.0", "Peninsula_of_Prasonisi_and_Prasonisi_Kite_Beach._Rhodes,_Greece.jpg"],
+    ["Mandraki harbour at night", "Jebulon", "CC0", "Saint_Nicolas_Fort_Rhodes_Harbour_night.jpg"],
+    ["Tsambika", "dronepicr", "CC BY 2.0", "Aerial_view_of_Tsambika_Monastery_and_Tsambika_Beach,_Rhodes,_Greece_(51698552836).jpg"],
+    ["Kallithea Springs", "Georg Karl Ell", "CC BY-SA 4.0", "Rhodos,_Kallithea_Springs_02.jpg"],
+    ["Valley of the Butterflies", "INDALOMANIA", "CC BY-SA 3.0", "Petaloudes_-_butterflies_-_panoramio.jpg"]
+  ];
+  var cr = document.getElementById("credits");
+  cr.appendChild(document.createTextNode("Photos via Wikimedia Commons: "));
+  CREDITS.forEach(function (c, i) {
+    var a = el("a", null, c[0] + " by " + c[1] + " (" + c[2] + ")");
+    a.href = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(c[3]).replace(/%2C/g, ",").replace(/%28/g, "(").replace(/%29/g, ")");
+    a.target = "_blank"; a.rel = "noopener";
+    cr.appendChild(a); if (i < CREDITS.length - 1) cr.appendChild(document.createTextNode("; "));
+  });
+  cr.appendChild(document.createTextNode(". Photos resized for the web."));
+
+  /* ---------- nav highlight + mobile dock ---------- */
+  var links = document.querySelectorAll(".bar nav a");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + en.target.id)); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["when", "do", "guide", "plans", "stay", "faq"].forEach(function (id) { io.observe(document.getElementById(id)); });
+    var dock = document.getElementById("dock");
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var doVisible = en.target.id === "do" ? en.isIntersecting : null;
+        if (en.target.classList.contains("hero")) dock.dataset.hero = en.isIntersecting ? "1" : "0";
+        if (doVisible !== null) dock.dataset.dovis = doVisible ? "1" : "0";
+      });
+      dock.classList.toggle("show", dock.dataset.hero === "0" && dock.dataset.dovis !== "1");
+    });
+    dio.observe(document.querySelector(".hero")); dio.observe(document.getElementById("do"));
+  }
+
+  /* ---------- start ---------- */
+  var saved = store("rhodes-month");
+  if (saved !== null && saved !== "" && !isNaN(+saved) && +saved >= 0 && +saved < 12) setMonth(+saved, false); else renderTours();
+  showPlace("town");
 })();
 </script>
 </body>
