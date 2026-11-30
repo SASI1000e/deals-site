@@ -152,11 +152,11 @@
   },
   {
    "title": "De lente komt eraan",
-   "text": "Wilde bloemen en zacht wandelweer. De meeste badplaatsen gaan eind van de maand weer open, en Pasen is hier een groot, prachtig feest."
+   "text": "Wilde bloemen en zacht wandelweer. De meeste badplaatsen gaan eind van de maand weer open."
   },
   {
    "title": "Warme dagen, frisse zee",
-   "text": "Ideaal voor bezienswaardigheden en wandelen. In de loop van de maand starten de boottochten; om te zwemmen is de zee nog fris."
+   "text": "Ideaal voor bezienswaardigheden en wandelen. In de loop van de maand starten de boottochten; om te zwemmen is de zee nog fris. Het Griekse Pasen valt meestal in april en is een groot, prachtig feest."
   },
   {
    "title": "Een van de beste maanden",
@@ -494,5 +494,8 @@
   "Vlinders op een boomstam in het Vlinderdal",
   "De gerestaureerde rotonde van de Thermen van Kallithea aan zee",
   ""
- ]
+ ],
+ "guides_nav": "Gidsen",
+ "guides_title": "Reisgidsen over Rhodos",
+ "guides_sub": "Duidelijke antwoorden op de vragen die elke dag in de groep worden gesteld. De gidsen zijn in het Engels."
 }

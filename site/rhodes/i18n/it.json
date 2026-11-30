@@ -152,11 +152,11 @@
   },
   {
    "title": "Arriva la primavera",
-   "text": "Fiori di campo e clima mite, perfetto per camminare. La maggior parte delle località riapre a fine mese, e la Pasqua qui è una festa grande e bellissima."
+   "text": "Fiori di campo e clima mite, perfetto per camminare. La maggior parte delle località riapre a fine mese."
   },
   {
    "title": "Giornate calde, mare fresco",
-   "text": "Ottimo per visite ed escursioni a piedi. Le gite in barca ripartono nel corso del mese; il mare è ancora frizzante per fare il bagno."
+   "text": "Ottimo per visite ed escursioni a piedi. Le gite in barca ripartono nel corso del mese; il mare è ancora frizzante per fare il bagno. La Pasqua ortodossa cade di solito ad aprile ed è una festa grande e bellissima."
   },
   {
    "title": "Uno dei mesi migliori",
@@ -494,5 +494,8 @@
   "Farfalle posate su un tronco nella Valle delle Farfalle",
   "La rotonda restaurata delle Terme di Kallithea sul mare",
   ""
- ]
+ ],
+ "guides_nav": "Guide",
+ "guides_title": "Guide di viaggio su Rodi",
+ "guides_sub": "Risposte chiare alle domande che arrivano ogni giorno nel gruppo. Le guide sono in inglese."
 }

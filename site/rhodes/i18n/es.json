@@ -152,11 +152,11 @@
   },
   {
    "title": "Llega la primavera",
-   "text": "Flores silvestres y un tiempo suave para caminar. La mayoría de los centros turísticos reabren a finales de mes, y aquí la Semana Santa es una gran y preciosa celebración."
+   "text": "Flores silvestres y un tiempo suave para caminar. La mayoría de los centros turísticos reabren a finales de mes."
   },
   {
    "title": "Días cálidos, mar fresco",
-   "text": "Ideal para hacer turismo y senderismo. Los paseos en barco empiezan a lo largo del mes; el mar todavía está fresquito para bañarse."
+   "text": "Ideal para hacer turismo y senderismo. Los paseos en barco empiezan a lo largo del mes; el mar todavía está fresquito para bañarse. La Pascua ortodoxa suele caer en abril y es una celebración grande y preciosa."
   },
   {
    "title": "Uno de los mejores meses",
@@ -494,5 +494,8 @@
   "Mariposas posadas en un tronco en el Valle de las Mariposas",
   "La rotonda restaurada de las termas de Kallithea junto al mar",
   ""
- ]
+ ],
+ "guides_nav": "Guías",
+ "guides_title": "Guías de viaje de Rodas",
+ "guides_sub": "Respuestas claras a las preguntas que llegan cada día al grupo. Las guías están en inglés."
 }

@@ -152,11 +152,11 @@
   },
   {
    "title": "Våren är på väg",
-   "text": "Vilda blommor och milt vandringsväder. De flesta semesterorter öppnar igen i slutet av månaden, och påsken firas här stort och vackert."
+   "text": "Vilda blommor och milt vandringsväder. De flesta semesterorter öppnar igen i slutet av månaden."
   },
   {
    "title": "Varma dagar, svalt hav",
-   "text": "Perfekt för sightseeing och vandring. Båtturerna kommer igång under månaden; havet är fortfarande friskt att bada i."
+   "text": "Perfekt för sightseeing och vandring. Båtturerna kommer igång under månaden; havet är fortfarande friskt att bada i. Den grekiska påsken infaller oftast i april och firas stort och vackert."
   },
   {
    "title": "En av de bästa månaderna",
@@ -494,5 +494,8 @@
   "Fjärilar som vilar på en trädstam i Fjärilsdalen",
   "Den restaurerade rotundan i Kallithea Springs vid havet",
   ""
- ]
+ ],
+ "guides_nav": "Guider",
+ "guides_title": "Reseguider om Rhodos",
+ "guides_sub": "Raka svar på frågorna som ställs varje dag i gruppen. Guiderna är på engelska."
 }

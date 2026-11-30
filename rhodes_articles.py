@@ -1,0 +1,317 @@
+"""Renders the English Rhodes guide articles (templates/articles/*.md) into static pages.
+
+Used by build_rhodes.py. Plain standard library: a small Markdown subset, booking
+boxes ([[tours: ...]] etc.), Article/FAQ/Breadcrumb structured data.
+"""
+import html, json, os, re
+from urllib.parse import urlencode
+
+GROUP_URL = "https://www.facebook.com/groups/691281086357454"
+FB_SVG = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>')
+PHOTO_CREDITS = {
+    "lindos.jpg": ("Ввласенко", "CC BY-SA 3.0", "Lindos._View_of_the_Acropolis_and_town_from_the_north-east._Rhodes,_Greece.jpg"),
+    "acropolis.jpg": ("Bernard Gagnon", "CC BY-SA 3.0", "Acropolis_of_Lindos_02.jpg"),
+    "symi.jpg": ("Jebulon", "CC0", "Symi_houses_Greece.jpg"),
+    "knights.jpg": ("Julian Lupyan", "CC0", "Street_of_the_Knights,_Medieval_City_of_Rhodes,_Greece.jpg"),
+    "aqbay.jpg": ("Pjotr Mahhonin", "CC BY-SA 4.0", "Anthony_Quinn_Beach_Anthony_Quinn_Bay_Rhodes_31_August_2024.jpg"),
+    "prasonisi.jpg": ("Ввласенко", "CC BY-SA 3.0", "Peninsula_of_Prasonisi_and_Prasonisi_Kite_Beach._Rhodes,_Greece.jpg"),
+    "mandraki.jpg": ("Jebulon", "CC0", "Saint_Nicolas_Fort_Rhodes_Harbour_night.jpg"),
+    "tsambika.jpg": ("dronepicr", "CC BY 2.0", "Aerial_view_of_Tsambika_Monastery_and_Tsambika_Beach,_Rhodes,_Greece_(51698552836).jpg"),
+    "kallithea.jpg": ("Georg Karl Ell", "CC BY-SA 4.0", "Rhodos,_Kallithea_Springs_02.jpg"),
+    "petaloudes.jpg": ("INDALOMANIA", "CC BY-SA 3.0", "Petaloudes_-_butterflies_-_panoramio.jpg"),
+    "walls.jpg": ("dronepicr", "CC BY 2.0", "City_walls_in_Rhodes_Old_Town,_Greece_(51699456245).jpg"),
+}
+MARKER = "312658"
+PROG = {"hotels": ("489655", "8645", "594"), "transfer": ("608671", "8919", "627"), "esim": ("608671", "8310", "541")}
+BOX_ICON = {"tours": "⛵", "hotels": "🏨", "flights": "✈️", "transfer": "🚐", "esim": "📱"}
+BOX_LABEL = {"tours": "Tours and day trips", "hotels": "Hotels", "flights": "Flights to Rhodes", "transfer": "Airport transfer", "esim": "Mobile data"}
+
+esc = lambda s: html.escape(str(s), quote=True)
+
+
+def tp(prog, url, sub):
+    trs, p, c = prog
+    return "https://tp.media/r?" + urlencode({"campaign_id": c, "marker": MARKER, "p": p, "sub_id": sub, "trs": trs, "u": url})
+
+
+def load_articles(folder):
+    out = []
+    if not os.path.isdir(folder):
+        return out
+    for fn in sorted(os.listdir(folder)):
+        if not fn.endswith(".md") or fn.upper() == "FORMAT.MD":
+            continue
+        raw = open(os.path.join(folder, fn), encoding="utf-8").read()
+        m = re.match(r"---\s*\n(.*?)\n---\s*\n(.*)", raw, re.S)
+        if not m:
+            continue
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip().strip('"')
+        meta["slug"] = fn[:-3]
+        meta["body"] = m.group(2)
+        out.append(meta)
+    return out
+
+
+def inline(text, link):
+    t = esc(text)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: link(m.group(1), html.unescape(m.group(2))), t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    return t
+
+
+def md_to_html(body, slug):
+    sub = "guide-" + slug
+    faq, toc = [], []
+
+    def href(url):
+        if url.startswith("/rhodes/guides/"):
+            return "../" + url[len("/rhodes/guides/"):], False
+        if url.startswith("/rhodes/"):
+            return "../../" + url[len("/rhodes/"):], False
+        return url, url.startswith("http")
+
+    def link(text, url):
+        h, ext = href(url)
+        return '<a href="%s"%s>%s</a>' % (esc(h), ' target="_blank" rel="noopener"' if ext else "", text)
+
+    def box(kind, arg, label):
+        if kind == "tours":
+            url = "https://www.getyourguide.com/s/?" + urlencode({"q": arg, "partner_id": "UFE9XFV", "cmp": sub})
+        elif kind == "hotels":
+            url = tp(PROG["hotels"], "https://www.expedia.com/Hotel-Search?" + urlencode({"destination": arg, "adults": "2"}), sub)
+        elif kind == "transfer":
+            url = tp(PROG["transfer"], "https://www.welcomepickups.com/", sub)
+        elif kind == "esim":
+            url = tp(PROG["esim"], "https://www.airalo.com/greece-esim", sub)
+        else:  # flights -> the planner's flight search (detects the reader's airport)
+            return ('<aside class="cta"><span class="ci">%s</span><div><small>%s</small><p>Search every airline from your nearest airport, for the month you want.</p></div>'
+                    '<a class="btn btn-bloom" href="../../#flights">%s</a></aside>' % (BOX_ICON[kind], BOX_LABEL[kind], esc(label or "Find flights to Rhodes")))
+        desc = {"tours": "Compare tours and reviews. Most have free cancellation up to 24 hours before.",
+                "hotels": "Compare hotels in %s with live prices for your dates." % arg.split(",")[0],
+                "transfer": "A fixed price and a driver waiting at arrivals with your name.",
+                "esim": "Data for Greece, installed before you fly. No roaming charges."}[kind]
+        return ('<aside class="cta"><span class="ci">%s</span><div><small>%s</small><p>%s</p></div>'
+                '<a class="btn btn-bloom" href="%s" target="_blank" rel="sponsored noopener">%s</a></aside>'
+                % (BOX_ICON[kind], BOX_LABEL[kind], esc(desc), esc(url), esc(label or "See options")))
+
+    out, para, lst, lst_tag = [], [], [], None
+    in_faq, cur_q = False, None
+
+    def flush():
+        nonlocal para, lst, lst_tag
+        if para:
+            text = " ".join(para)
+            out.append("<p>%s</p>" % inline(text, link))
+            if in_faq and cur_q is not None:
+                faq[-1][1].append(text)
+            para = []
+        if lst:
+            out.append("<%s>%s</%s>" % (lst_tag, "".join("<li>%s</li>" % inline(i, link) for i in lst), lst_tag))
+            if in_faq and cur_q is not None:
+                faq[-1][1].append(" ".join(lst))
+            lst, lst_tag = [], None
+
+    for line in body.splitlines():
+        s = line.rstrip()
+        mbox = re.match(r"^\[\[\s*(\w+)\s*(?::\s*([^|\]]*))?(?:\|\s*([^\]]*))?\]\]$", s.strip())
+        if not s.strip():
+            flush(); continue
+        if mbox and mbox.group(1) in BOX_ICON:
+            flush(); out.append(box(mbox.group(1), (mbox.group(2) or "").strip(), (mbox.group(3) or "").strip())); continue
+        if s.startswith("## "):
+            flush(); title = s[3:].strip()
+            in_faq = title.lower() in ("faq", "faqs", "frequently asked questions"); cur_q = None
+            anchor = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            toc.append((anchor, title))
+            out.append('<h2 id="%s">%s</h2>' % (anchor, inline(title, link))); continue
+        if s.startswith("### "):
+            flush(); q = s[4:].strip()
+            out.append("<h3>%s</h3>" % inline(q, link))
+            if in_faq:
+                cur_q = q; faq.append((q, []))
+            continue
+        if s.startswith("> "):
+            flush(); out.append('<div class="quick"><b>Quick answer</b><p>%s</p></div>' % inline(s[2:].strip(), link)); continue
+        m = re.match(r"^(?:- |\* )(.*)", s.strip())
+        n = re.match(r"^\d+\.\s+(.*)", s.strip())
+        if m or n:
+            if para:
+                flush()
+            tag = "ul" if m else "ol"
+            if lst and lst_tag != tag:
+                flush()
+            lst_tag = tag; lst.append((m or n).group(1)); continue
+        if lst:
+            flush()
+        para.append(s.strip())
+    flush()
+    return "\n".join(out), [(q, " ".join(a)) for q, a in faq], toc
+
+
+ARTICLE_CSS = """
+  .art-top { background: var(--aegean); color: #fff; padding: 44px 0 0; }
+  .crumbs { font-size: 14px; color: rgba(255,255,255,.75); margin-bottom: 14px; }
+  .crumbs a { color: #fff; }
+  .art-top h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 5.6vw, 60px); line-height: 1.05; margin: 0 0 14px; max-width: 20ch; text-wrap: balance; }
+  .art-top .lede { font-size: 18px; color: rgba(255,255,255,.88); max-width: 60ch; margin: 0 0 18px; }
+  .art-top .meta { font-size: 13.5px; color: rgba(255,255,255,.7); margin-bottom: 26px; }
+  .art-hero { width: 100%; max-height: 520px; object-fit: cover; display: block; }
+  .art-credit { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .prose { max-width: 720px; margin: 0 auto; padding: 32px 20px 0; font-size: 18px; line-height: 1.7; }
+  .prose h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.6vw, 34px); line-height: 1.15; margin: 44px 0 10px; scroll-margin-top: 70px; }
+  .prose h3 { font-size: 20px; margin: 28px 0 6px; }
+  .prose p { margin: 0 0 16px; }
+  .prose ul, .prose ol { padding-left: 22px; margin: 0 0 18px; }
+  [dir="rtl"] .prose ul, [dir="rtl"] .prose ol { padding-left: 0; padding-right: 22px; }
+  .prose li { margin: 6px 0; }
+  .prose a { color: var(--sea); }
+  .prose a.btn-bloom { color: var(--bloom-ink); text-decoration: none; }
+  .quick { background: var(--sea-tint); border-radius: 16px; padding: 16px 20px; margin: 6px 0 24px; }
+  .quick b { display: block; font-size: 13.5px; color: var(--sea); margin-bottom: 4px; }
+  .quick p { margin: 0; font-size: 17px; }
+  .toc { background: var(--surface); border-radius: 16px; padding: 16px 20px; margin: 0 0 26px; box-shadow: inset 0 0 0 1px var(--line); font-size: 15.5px; }
+  .toc b { display: block; margin-bottom: 6px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .cta { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: var(--surface); border-radius: 18px; padding: 16px 18px; margin: 24px 0; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .cta .ci { font-size: 28px; }
+  .cta small { color: var(--muted); font-weight: 700; font-size: 13px; }
+  .cta p { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
+  .cta .btn { white-space: nowrap; font-size: 15px; padding: 11px 18px; }
+  @media (max-width: 640px) { .cta { grid-template-columns: auto 1fr; } .cta .btn { grid-column: 1 / -1; justify-content: center; } .prose { font-size: 17px; } }
+  .related { max-width: 1160px; margin: 64px auto 0; padding: 0 20px; }
+  .related h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0 0 16px; }
+  .guide-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .guide-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+  .guide-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .guide-card div { padding: 14px 16px 18px; }
+  .guide-card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+  .guide-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .guide-card:hover h3 { color: var(--sea); }
+"""
+
+
+def guide_cards(articles, link_prefix, img_root, exclude=None, limit=None):
+    items = [a for a in articles if a["slug"] != exclude][:limit]
+    return '<div class="guide-cards">%s</div>' % "".join(
+        '<a class="guide-card" href="%s%s/"><img src="%simg/%s" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></a>'
+        % (link_prefix, a["slug"], img_root, esc(a.get("image", "lindos.jpg")), esc(a.get("image_alt", "")), esc(a["title"]), esc(a["description"])) for a in items)
+
+
+def page_shell(css, title, desc, canonical, head_extra, body, root):
+    return """<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%s</title>
+<meta name="description" content="%s">
+<meta name="theme-color" content="#0B2A4A">
+<link rel="canonical" href="%s">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:url" content="%s">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="%simg/favicon-64.png">
+<link rel="apple-touch-icon" href="%simg/apple-touch-icon.png">
+%s
+<style>%s%s</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="%s"><img src="%simg/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
+    <nav aria-label="Sections"><a href="%s">Trip planner</a><a href="%sguides/">Guides</a><a href="%s#flights">Flights</a><a href="%s#do">Things to do</a></nav>
+    <a class="fb" href="%s" target="_blank" rel="noopener" aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook">%s</a>
+  </div>
+</header>
+%s
+<footer>
+  <div class="wrap">
+    <img src="%simg/logo-160.webp" width="88" height="88" alt="Rhodes Travellers logo" style="border-radius:50%%;margin-bottom:14px">
+    <h2>Rhodes Travellers</h2>
+    <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in the group.</p>
+    <p><a class="fb-btn" href="%s" target="_blank" rel="noopener">%sJoin the group on Facebook</a></p>
+    <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel.</p>
+  </div>
+</footer>
+</body>
+</html>
+""" % (esc(title), esc(desc), canonical, esc(title), esc(desc), canonical, root, root, head_extra, css, ARTICLE_CSS,
+       root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG)
+
+
+def build_articles(articles, css, site, rh_dir):
+    """Writes site/rhodes/guides/<slug>/index.html and site/rhodes/guides/index.html."""
+    base = site + "/rhodes/guides/"
+    for a in articles:
+        body_html, faq, toc = md_to_html(a["body"], a["slug"])
+        url = base + a["slug"] + "/"
+        img = a.get("image", "lindos.jpg")
+        cred = PHOTO_CREDITS.get(img)
+        credit = ('<p class="art-credit wrap">Photo: <a href="https://commons.wikimedia.org/wiki/File:%s" target="_blank" rel="noopener">%s</a>, %s, via Wikimedia Commons</p>'
+                  % (esc(cred[2]), esc(cred[0]), esc(cred[1]))) if cred else ""
+        toc_items = [t for t in toc if t[1].lower() not in ("faq", "faqs")]
+        toc_html = ('<nav class="toc" aria-label="In this guide"><b>In this guide</b><ol>%s</ol></nav>'
+                    % "".join('<li><a href="#%s">%s</a></li>' % (esc(i), esc(t)) for i, t in toc_items)) if len(toc_items) >= 3 else ""
+        # put the table of contents after the quick answer (or first paragraph)
+        cut = body_html.find("</div>", body_html.find('<div class="quick">')) + 6 if '<div class="quick">' in body_html else body_html.find("</p>") + 4
+        body_html = body_html[:cut] + toc_html + body_html[cut:]
+        graph = [
+            {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/rhodes/img/" + img,
+             "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": "en", "mainEntityOfPage": url,
+             "author": {"@type": "Organization", "name": "Rhodes Travellers", "url": site + "/rhodes/"},
+             "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "logo": {"@type": "ImageObject", "url": site + "/rhodes/img/apple-touch-icon.png"}, "sameAs": [GROUP_URL]},
+             "about": {"@type": "TouristDestination", "name": "Rhodes", "containedInPlace": {"@type": "Country", "name": "Greece"}}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Rhodes trip planner", "item": site + "/rhodes/"},
+                {"@type": "ListItem", "position": 2, "name": "Guides", "item": base},
+                {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]
+        if faq:
+            graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]})
+        head = ('<meta property="og:image" content="%s/rhodes/img/%s">\n<script type="application/ld+json">%s</script>'
+                % (site, esc(img), json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")))
+        body = """<main>
+<div class="art-top"><div class="wrap">
+  <div class="crumbs"><a href="../../">Rhodes trip planner</a> › <a href="../">Guides</a></div>
+  <h1>%s</h1>
+  <p class="lede">%s</p>
+  <div class="meta">By the Rhodes Travellers community · Updated %s</div>
+</div>
+<img class="art-hero" src="../../img/%s" alt="%s" width="1280" height="720"></div>
+%s
+<article class="prose">
+%s
+</article>
+<section class="related"><h2>More Rhodes guides</h2>%s</section>
+</main>""" % (esc(a["title"]), esc(a["description"]), esc(a.get("updated", "")), esc(img), esc(a.get("image_alt", "")), credit, body_html,
+              guide_cards(articles, "../", "../../", exclude=a["slug"], limit=3))
+        out = os.path.join(rh_dir, "guides", a["slug"])
+        os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell(css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body, "../../"))
+
+    # guides index
+    title = "Rhodes travel guides"
+    desc = "Practical guides to Rhodes, Greece: where to stay, the best beaches, Lindos, Symi, the Old Town, travelling with kids and when to go."
+    lst = {"@context": "https://schema.org", "@type": "ItemList", "name": title,
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": base + a["slug"] + "/", "name": a["title"]} for i, a in enumerate(articles)]}
+    body = """<main>
+<div class="art-top" style="padding-bottom:36px"><div class="wrap">
+  <div class="crumbs"><a href="../">Rhodes trip planner</a></div>
+  <h1>Rhodes travel guides</h1>
+  <p class="lede">Straight answers to the questions asked every day in the Rhodes Travellers group.</p>
+</div></div>
+<section class="related" style="margin-top:36px">%s</section>
+</main>""" % guide_cards(articles, "", "../")
+    gdir = os.path.join(rh_dir, "guides")
+    os.makedirs(gdir, exist_ok=True)
+    shell = page_shell(css, title + " | Rhodes Travellers", desc, base, '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body, "../")
+    open(os.path.join(gdir, "index.html"), "w", encoding="utf-8").write(shell)
+    return [base] + [base + a["slug"] + "/" for a in articles]

@@ -152,11 +152,11 @@
   },
   {
    "title": "Spring is coming",
-   "text": "Wildflowers and mild walking weather. Most resorts reopen at the end of the month, and Easter here is a big, beautiful celebration."
+   "text": "Wildflowers and mild walking weather. Most resorts reopen at the end of the month."
   },
   {
    "title": "Warm days, cool sea",
-   "text": "Great for sightseeing and hiking. Boat trips start running during the month; the sea is still bracing for swimming."
+   "text": "Great for sightseeing and hiking. Boat trips start running during the month; the sea is still bracing for swimming. Greek Easter usually falls in April and is a big, beautiful celebration."
   },
   {
    "title": "One of the best months",
@@ -494,5 +494,8 @@
   "Butterflies resting on a tree trunk in the Valley of the Butterflies",
   "The restored Kallithea Springs rotunda by the sea",
   ""
- ]
+ ],
+ "guides_nav": "Guides",
+ "guides_title": "Rhodes travel guides",
+ "guides_sub": "Straight answers to the questions asked every day in the group."
 }

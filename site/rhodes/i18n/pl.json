@@ -152,11 +152,11 @@
   },
   {
    "title": "Idzie wiosna",
-   "text": "Polne kwiaty i łagodna pogoda na spacery. Większość kurortów otwiera się pod koniec miesiąca, a Wielkanoc to tu wielkie, piękne święto."
+   "text": "Polne kwiaty i łagodna pogoda na spacery. Większość kurortów otwiera się pod koniec miesiąca."
   },
   {
    "title": "Ciepłe dni, chłodne morze",
-   "text": "Świetny czas na zwiedzanie i wędrówki. W ciągu miesiąca ruszają rejsy, ale morze wciąż jest rześkie do kąpieli."
+   "text": "Świetny czas na zwiedzanie i wędrówki. W ciągu miesiąca ruszają rejsy, ale morze wciąż jest rześkie do kąpieli. Prawosławna Wielkanoc wypada zwykle w kwietniu i jest tu wielkim, pięknym świętem."
   },
   {
    "title": "Jeden z najlepszych miesięcy",
@@ -494,5 +494,8 @@
   "Motyle odpoczywające na pniu drzewa w Dolinie Motyli",
   "Odrestaurowana rotunda Źródeł Kallithea nad morzem",
   ""
- ]
+ ],
+ "guides_nav": "Poradniki",
+ "guides_title": "Poradniki o Rodos",
+ "guides_sub": "Konkretne odpowiedzi na pytania zadawane codziennie w grupie. Poradniki są po angielsku."
 }

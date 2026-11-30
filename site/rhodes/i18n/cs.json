@@ -152,11 +152,11 @@
   },
   {
    "title": "Přichází jaro",
-   "text": "Divoké květiny a příjemné počasí na procházky. Většina letovisek se znovu otevírá koncem měsíce a Velikonoce jsou tu velkou, krásnou oslavou."
+   "text": "Divoké květiny a příjemné počasí na procházky. Většina letovisek se znovu otevírá koncem měsíce."
   },
   {
    "title": "Teplé dny, chladné moře",
-   "text": "Skvělé na poznávání a turistiku. Během měsíce se rozjíždějí výlety lodí, moře je ale na koupání ještě pořádně osvěžující."
+   "text": "Skvělé na poznávání a turistiku. Během měsíce se rozjíždějí výlety lodí, moře je ale na koupání ještě pořádně osvěžující. Řecké Velikonoce připadají obvykle na duben a jsou tu velkou, krásnou oslavou."
   },
   {
    "title": "Jeden z nejlepších měsíců",
@@ -494,5 +494,8 @@
   "Motýli odpočívající na kmeni stromu v Údolí motýlů",
   "Zrekonstruovaná rotunda Pramenů Kallithea u moře",
   ""
- ]
+ ],
+ "guides_nav": "Průvodce",
+ "guides_title": "Cestovní průvodce po Rhodu",
+ "guides_sub": "Jasné odpovědi na otázky, které ve skupině padají každý den. Průvodce jsou v angličtině."
 }

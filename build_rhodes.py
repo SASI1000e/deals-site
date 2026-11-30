@@ -12,6 +12,7 @@ The site address comes from config.json ("site_url"), so moving to your own doma
 means changing one line there.
 """
 import html, json, os, re
+import rhodes_articles as RA
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -79,6 +80,8 @@ def build():
     site = cfg.get("site_url", "https://sasi1000e.github.io/deals-site").rstrip("/")
     tpl = open(os.path.join(ROOT_DIR, "templates", "rhodes.html"), encoding="utf-8").read()
     en = json.load(open(os.path.join(I18N, "en.json"), encoding="utf-8"))
+    articles = RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles"))
+    css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
 
     alternates = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
     alternates += '\n<link rel="alternate" hreflang="x-default" href="%s">' % page_url(site, "en")
@@ -135,6 +138,15 @@ def build():
         faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(f["q"]), esc(f["a"])) for f in get("faq"))
         h = h.replace('<div class="faq" id="faq-list"></div>', '<div class="faq" id="faq-list">%s</div>' % faq_html)
 
+        # guides section + nav link
+        if articles:
+            sec = ('  <section class="section wrap" id="guides">\n    <div class="section-head"><div><h2>%s</h2><p>%s</p></div></div>\n    %s\n  </section>'
+                   % (esc(get("guides_title")), esc(get("guides_sub")), RA.guide_cards(articles, root + "guides/", root)))
+            h = h.replace("  <!-- GUIDES -->", sec + "\n<style>" + RA.ARTICLE_CSS + "</style>", 1)
+            h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', '<a href="%sguides/">%s</a>' % (root, esc(get("guides_nav"))), 1)
+        else:
+            h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', "", 1)
+
         # language links in the footer (crawlable, and useful for people)
         lang_links = " · ".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
             esc(root + ("" if c == "en" else c + "/")) or "./", HREFLANG.get(c, c), c, ' aria-current="true"' if c == lang else "", esc(n)) for c, n in LANGS)
@@ -165,11 +177,14 @@ def build():
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
             fh.write(h)
 
+    guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
+
     # sitemap with language alternates
     urls = []
     alt = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
     for c, _ in LANGS:
         urls.append("  <url>\n    <loc>%s</loc>%s\n    <changefreq>weekly</changefreq>\n  </url>" % (page_url(site, c), alt))
+    urls += ["  <url>\n    <loc>%s</loc>\n    <changefreq>monthly</changefreq>\n  </url>" % u for u in guide_urls]
     urls.append("  <url>\n    <loc>%s/</loc>\n    <changefreq>hourly</changefreq>\n  </url>" % site)
     with open(os.path.join(SITE_DIR, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -193,6 +208,8 @@ def build():
           "- Where to stay: " + "; ".join("%s (%s)" % (a["n"], a["fit"].split(": ", 1)[-1]) for a in en["areas"]) + ".",
           "- Airport transfers and eSIM for Greece.", "", "## FAQ", ""]
     L += ["- **%s** %s" % (f["q"], f["a"]) for f in en["faq"]]
+    if articles:
+        L += ["", "## Guides (English)", ""] + ["- [%s](%s): %s" % (a["title"], site + "/rhodes/guides/" + a["slug"] + "/", a["description"]) for a in articles]
     L += ["", "## Community", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, ""]
     with open(os.path.join(SITE_DIR, "llms.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))

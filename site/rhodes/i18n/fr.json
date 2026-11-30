@@ -152,11 +152,11 @@
   },
   {
    "title": "Le printemps arrive",
-   "text": "Fleurs sauvages et temps doux pour marcher. La plupart des stations rouvrent en fin de mois, et Pâques est ici une grande et belle fête."
+   "text": "Fleurs sauvages et temps doux pour marcher. La plupart des stations rouvrent en fin de mois."
   },
   {
    "title": "Journées chaudes, mer fraîche",
-   "text": "Idéal pour les visites et la randonnée. Les sorties en bateau reprennent au cours du mois ; la mer reste vivifiante pour se baigner."
+   "text": "Idéal pour les visites et la randonnée. Les sorties en bateau reprennent au cours du mois ; la mer reste vivifiante pour se baigner. La Pâque orthodoxe tombe généralement en avril et donne lieu à une grande et belle fête."
   },
   {
    "title": "L'un des meilleurs mois",
@@ -494,5 +494,8 @@
   "Papillons posés sur un tronc d'arbre dans la vallée des Papillons",
   "La rotonde restaurée des thermes de Kallithea en bord de mer",
   ""
- ]
+ ],
+ "guides_nav": "Guides",
+ "guides_title": "Guides de voyage sur Rhodes",
+ "guides_sub": "Des réponses claires aux questions posées chaque jour dans le groupe. Les guides sont en anglais."
 }

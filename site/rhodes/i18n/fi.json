@@ -152,11 +152,11 @@
   },
   {
    "title": "Kevät tulee",
-   "text": "Luonnonkukkia ja leppoisaa kävelysäätä. Useimmat lomakohteet avautuvat uudelleen kuun lopussa, ja pääsiäinen on täällä suuri ja kaunis juhla."
+   "text": "Luonnonkukkia ja leppoisaa kävelysäätä. Useimmat lomakohteet avautuvat uudelleen kuun lopussa."
   },
   {
    "title": "Lämpimiä päiviä, viileä meri",
-   "text": "Loistavaa aikaa nähtävyyksille ja vaellukselle. Veneretket alkavat kuun aikana, mutta meri on vielä virkistävän viileä uida."
+   "text": "Loistavaa aikaa nähtävyyksille ja vaellukselle. Veneretket alkavat kuun aikana, mutta meri on vielä virkistävän viileä uida. Kreikkalainen pääsiäinen osuu yleensä huhtikuuhun, ja se on suuri ja kaunis juhla."
   },
   {
    "title": "Yksi parhaista kuukausista",
@@ -494,5 +494,8 @@
   "Perhosia lepäämässä puunrungolla Perhoslaaksossa",
   "Kallithean lähteiden kunnostettu rotunda meren rannalla",
   ""
- ]
+ ],
+ "guides_nav": "Oppaat",
+ "guides_title": "Rodoksen matkaoppaat",
+ "guides_sub": "Selkeät vastaukset kysymyksiin, joita ryhmässä kysytään joka päivä. Oppaat ovat englanniksi."
 }

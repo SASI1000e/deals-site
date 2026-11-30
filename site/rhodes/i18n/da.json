@@ -152,11 +152,11 @@
   },
   {
    "title": "Foråret er på vej",
-   "text": "Vilde blomster og mildt vandrevejr. De fleste feriesteder åbner igen sidst på måneden, og påsken er her en stor og smuk fest."
+   "text": "Vilde blomster og mildt vandrevejr. De fleste feriesteder åbner igen sidst på måneden."
   },
   {
    "title": "Varme dage, køligt hav",
-   "text": "Perfekt til sightseeing og vandreture. Bådturene starter i løbet af måneden; havet er stadig friskt at bade i."
+   "text": "Perfekt til sightseeing og vandreture. Bådturene starter i løbet af måneden; havet er stadig friskt at bade i. Den græske påske falder som regel i april og er en stor og smuk fest."
   },
   {
    "title": "En af de bedste måneder",
@@ -494,5 +494,8 @@
   "Sommerfugle, der hviler på en træstamme i Sommerfugledalen",
   "Den restaurerede rotunde i Kallithea Springs ved havet",
   ""
- ]
+ ],
+ "guides_nav": "Guides",
+ "guides_title": "Rejseguides om Rhodos",
+ "guides_sub": "Klare svar på de spørgsmål, der stilles hver dag i gruppen. Guiderne er på engelsk."
 }

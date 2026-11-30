@@ -152,11 +152,11 @@
   },
   {
    "title": "Våren er på vei",
-   "text": "Ville blomster og mildt turvær. De fleste feriestedene åpner igjen i slutten av måneden, og påsken her er en stor og vakker feiring."
+   "text": "Ville blomster og mildt turvær. De fleste feriestedene åpner igjen i slutten av måneden."
   },
   {
    "title": "Varme dager, kjølig sjø",
-   "text": "Flott for sightseeing og fotturer. Båtturene starter i løpet av måneden, men sjøen er fortsatt frisk å bade i."
+   "text": "Flott for sightseeing og fotturer. Båtturene starter i løpet av måneden, men sjøen er fortsatt frisk å bade i. Den greske påsken faller som regel i april og er en stor og vakker feiring."
   },
   {
    "title": "En av de beste månedene",
@@ -494,5 +494,8 @@
   "Sommerfugler som hviler på en trestamme i Sommerfugldalen",
   "Den restaurerte rotunden ved Kallithea-kildene ved sjøen",
   ""
- ]
+ ],
+ "guides_nav": "Guider",
+ "guides_title": "Reiseguider om Rhodos",
+ "guides_sub": "Klare svar på spørsmålene som stilles hver dag i gruppen. Guidene er på engelsk."
 }

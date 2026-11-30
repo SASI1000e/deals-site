@@ -152,11 +152,11 @@
   },
   {
    "title": "Közeleg a tavasz",
-   "text": "Vadvirágok és kellemes, sétára csábító idő. A legtöbb üdülőhely a hónap végén nyit újra, a húsvét pedig itt nagy és gyönyörű ünnep."
+   "text": "Vadvirágok és kellemes, sétára csábító idő. A legtöbb üdülőhely a hónap végén nyit újra."
   },
   {
    "title": "Meleg napok, hűvös tenger",
-   "text": "Remek városnézéshez és túrázáshoz. A hónap folyamán elindulnak a hajókirándulások; a víz fürdéshez még elég hűs."
+   "text": "Remek városnézéshez és túrázáshoz. A hónap folyamán elindulnak a hajókirándulások; a víz fürdéshez még elég hűs. A görög húsvét általában áprilisra esik, és itt nagy, gyönyörű ünnep."
   },
   {
    "title": "Az egyik legjobb hónap",
@@ -494,5 +494,8 @@
   "Fatörzsön pihenő lepkék a Pillangók völgyében",
   "A Kallithea-forrás felújított rotundája a tengerparton",
   ""
- ]
+ ],
+ "guides_nav": "Útmutatók",
+ "guides_title": "Rodoszi útikalauzok",
+ "guides_sub": "Egyértelmű válaszok a csoportban naponta felmerülő kérdésekre. Az útmutatók angol nyelvűek."
 }
