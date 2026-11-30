@@ -501,5 +501,20 @@
  "work_title": "Mainosta tai ryhdy yhteistyökumppaniksi",
  "work_text": "Esittele hotellisi, retkesi, ravintolasi tai palvelusi yli 135 000 Rodoksen ystävälle Facebook-ryhmissämme ja tällä sivustolla. Tarjoamme sponsoroituja julkaisuja, nostoja ja pitkäaikaisia yhteistyökumppanuuksia.",
  "work_btn": "Lähetä sähköpostia",
- "carrental_nav": "Autonvuokraus"
+ "carrental_nav": "Autonvuokraus",
+ "easy_title": "Rodoksen loma ilman stressiä",
+ "easy_text": "Pariskunnat, perheet, ystävät, kaikenikäiset. Saariopas, jäsentemme vinkit ja luotettavat varauslinkit yhdessä paikassa, joten suunnittelu vie illan eikä viikkoa.",
+ "easy_why": "Miksi tärkeimmät kannattaa varata ennen lentoa",
+ "easy_r1t": "Kesällä kaikki täyttyy",
+ "easy_r1": "Veneretket, Lindoksen kierrokset ja suositut aktiviteetit myydään heinä- ja elokuussa usein loppuun, joskus päiviä etukäteen.",
+ "easy_r2t": "Suunnitelmat voivat vielä muuttua",
+ "easy_r2": "Monissa retkissä on maksuton peruutus 24 tuntiin asti. Tarkista ehdot jokaisesta tarjouksesta.",
+ "easy_r3t": "Mielenrauhaa lomalle",
+ "easy_r3": "Liput puhelimessa ja auto odottamassa lentokentällä: päiväsi kuuluvat merelle, ei jonoille ja puheluille.",
+ "easy_cta1": "Löydä tekemistä",
+ "easy_cta2": "Varaa auto",
+ "easy_p1": "Pariskunnat",
+ "easy_p2": "Perheet",
+ "easy_p3": "Ystävät",
+ "easy_p4": "Kaikenikäiset"
 }
