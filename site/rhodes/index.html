@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhodes Trip Planner</title>
+<meta name="description" content="Best things to do in Rhodes, where to stay, airport transfers and eSIM – hand-picked for the Rhodes Travellers community.">
+<meta property="og:title" content="Rhodes Trip Planner – things to do, where to stay">
+<meta property="og:description" content="Boat trips to Lindos & Symi, Old Town tours, the best areas to stay, airport transfers and data for your phone.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --ink: #14213d; --muted: #5d6778; --line: #e3dfd6;
+    --accent: #ff5a36; --accent-ink: #ffffff; --sea: #0b6fa4; --chip: #ece8df;
+    --shadow: 0 1px 2px rgba(20,33,61,.06), 0 6px 20px rgba(20,33,61,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1422; --surface: #161e30; --ink: #eef1f7; --muted: #9aa5b8;
+      --line: #263049; --chip: #1f2940; --sea: #6ec3f0;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Heebo", system-ui, sans-serif; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 40px 0 8px; }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .04em; font-size: 14px; text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 6vw, 50px); line-height: 1.05; margin: 6px 0 10px; font-weight: 800; }
+  .sub { color: var(--muted); margin: 0; max-width: 640px; font-size: 17px; }
+  nav.jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 8px; }
+  nav.jump a { text-decoration: none; background: var(--chip); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+
+  section { padding: 28px 0 8px; }
+  h2 { font-size: 26px; margin: 0 0 4px; font-weight: 800; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .card {
+    display: flex; flex-direction: column; gap: 6px; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--sea); }
+  .card .ico { font-size: 26px; line-height: 1; }
+  .card h3 { margin: 4px 0 0; font-size: 18px; font-weight: 700; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+  .card .go { color: var(--sea); font-weight: 700; font-size: 14px; margin-top: 6px; }
+
+  .dates {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 0 0 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+  }
+  .dates label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+  .dates input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+  .dates .hint { font-size: 13px; color: var(--muted); flex-basis: 100%; }
+
+  .big { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .big .card { flex-direction: row; align-items: center; gap: 14px; }
+  .big .card .ico { font-size: 34px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 12px; margin-top: 4px; }
+
+  footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; border-top: 1px solid var(--line); margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Rhodes Travellers</div>
+    <h1>Plan your Rhodes trip</h1>
+    <p class="sub">The trips and tips our community asks about most: boat days to Lindos and Symi, the Old Town, where to stay, getting from the airport, and staying online.</p>
+    <nav class="jump" aria-label="Sections">
+      <a href="#do">⛵ Things to do</a>
+      <a href="#stay">🏨 Where to stay</a>
+      <a href="#arrive">🚐 Airport transfer</a>
+      <a href="#esim">📱 eSIM</a>
+    </nav>
+  </header>
+
+  <section id="do">
+    <h2>Top things to do in Rhodes</h2>
+    <p class="lead">Free cancellation on most tours. Prices and availability open on GetYourGuide.</p>
+    <div class="grid" id="do-grid"></div>
+    <p><a class="btn" data-gyg="Rhodes" href="#">See all Rhodes tours &amp; activities →</a></p>
+  </section>
+
+  <section id="stay">
+    <h2>Where to stay in Rhodes</h2>
+    <p class="lead">Each area has a different feel. Pick one to see hotels there.</p>
+    <div class="dates">
+      <label>Check-in <input type="date" id="checkin"></label>
+      <label>Check-out <input type="date" id="checkout"></label>
+      <span class="hint">Optional: add your dates and the hotel links will show prices for them.</span>
+    </div>
+    <div class="grid" id="stay-grid"></div>
+  </section>
+
+  <section id="arrive">
+    <h2>Getting from Rhodes airport</h2>
+    <p class="lead">Rhodes airport (RHO) is on the west coast. Pre-book a ride so a driver is waiting when you land.</p>
+    <div class="big" id="arrive-grid"></div>
+  </section>
+
+  <section id="esim">
+    <h2>Stay online in Greece</h2>
+    <p class="lead">Skip roaming fees: install an eSIM before you fly and you're connected the moment you land.</p>
+    <div class="big" id="esim-grid"></div>
+  </section>
+
+  <footer>
+    This page contains affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices and availability are set by each provider.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var MARKER = "312658";
+
+  // Which group the visitor came from: ?g=rhodes-travellers  (shows up in the partner reports)
+  var g = (new URLSearchParams(location.search).get("g") || "rhodes-page").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "rhodes-page";
+
+  function gyg(q) {
+    return "https://www.getyourguide.com/s/?" + new URLSearchParams({ q: q, partner_id: "UFE9XFV", cmp: g }).toString();
+  }
+  // Travelpayouts partner link (same format their Links API returns)
+  function tp(prog, url) {
+    return "https://tp.media/r?" + new URLSearchParams({
+      campaign_id: prog.campaign_id, marker: MARKER, p: prog.p, sub_id: g, trs: prog.trs, u: url
+    }).toString();
+  }
+  var EXPEDIA = { trs: "489655", p: "8645", campaign_id: "594" };
+  var WELCOME = { trs: "608671", p: "8919", campaign_id: "627" };
+  var KIWI    = { trs: "608671", p: "647",  campaign_id: "1" };
+  var AIRALO  = { trs: "608671", p: "8310", campaign_id: "541" };
+
+  var THINGS = [
+    ["⛵", "Boat trip to Lindos", "A day on the water down the east coast, with swim stops and time in Lindos village.", "Rhodes Lindos boat trip"],
+    ["🏝️", "Day trip to Symi", "The colourful harbour island everyone posts about. Ferry from Mandraki harbour.", "Symi day trip from Rhodes"],
+    ["🏰", "Rhodes Old Town tour", "Walk the medieval walls, the Street of the Knights and the Grand Master's Palace.", "Rhodes Old Town walking tour"],
+    ["🌅", "Sunset cruise", "Evening sail with drinks and the sun dropping into the sea.", "Rhodes sunset cruise"],
+    ["🚙", "Jeep safari", "Off-road through the island's villages, mountains and hidden beaches.", "Rhodes jeep safari"],
+    ["🦋", "Valley of the Butterflies", "Shady forest trail, best in summer. Often combined with other island stops.", "Rhodes Valley of the Butterflies"],
+    ["🤿", "Snorkeling & diving", "Clear water and easy dive sites, including beginner try-dives.", "Rhodes scuba diving snorkeling"],
+    ["🇹🇷", "Day trip to Marmaris", "Hop across to Turkey for the bazaar and seafront. Bring your passport.", "Marmaris day trip from Rhodes"],
+    ["🏛️", "Lindos Acropolis", "Climb to the clifftop temple above the white village and St Paul's Bay.", "Lindos Acropolis"]
+  ];
+
+  var AREAS = [
+    ["🏰", "Rhodes Town", "Old Town atmosphere, restaurants, nightlife and ferries to the islands.", "Rhodes Town, Rhodes, Greece"],
+    ["🏖️", "Faliraki", "Lively beach resort with long sandy beach, water park and bars.", "Faliraki, Rhodes, Greece"],
+    ["🤍", "Lindos", "Whitewashed village under the Acropolis. Romantic, busy by day, magical at night.", "Lindos, Rhodes, Greece"],
+    ["🌊", "Ixia & Ialyssos", "West coast, close to the airport and town. Big resorts and windsurfing.", "Ixia, Rhodes, Greece"],
+    ["🌴", "Kolymbia", "Quieter east-coast stretch with family resorts and calm beaches.", "Kolymbia, Rhodes, Greece"],
+    ["☀️", "Pefkos", "Small, laid-back and near Lindos, with tavernas on the beach.", "Pefkos, Rhodes, Greece"],
+    ["♨️", "Kallithea", "Rocky coves, the old springs and good snorkeling, a short ride from town.", "Kallithea, Rhodes, Greece"]
+  ];
+
+  function card(ico, title, text, href, go) {
+    var a = document.createElement("a");
+    a.className = "card"; a.href = href; a.target = "_blank"; a.rel = "sponsored noopener";
+    a.innerHTML = '<span class="ico"></span><h3></h3><p></p><span class="go"></span>';
+    a.children[0].textContent = ico; a.children[1].textContent = title;
+    a.children[2].textContent = text; a.children[3].textContent = go;
+    return a;
+  }
+
+  var doGrid = document.getElementById("do-grid");
+  THINGS.forEach(function (t) { doGrid.appendChild(card(t[0], t[1], t[2], gyg(t[3]), "See tours & prices →")); });
+  document.querySelectorAll("[data-gyg]").forEach(function (a) {
+    a.href = gyg(a.getAttribute("data-gyg")); a.target = "_blank"; a.rel = "sponsored noopener";
+  });
+
+  var stayGrid = document.getElementById("stay-grid");
+  var inEl = document.getElementById("checkin"), outEl = document.getElementById("checkout");
+  function hotelUrl(dest) {
+    var q = { destination: dest, adults: "2" };
+    if (inEl.value && outEl.value && outEl.value > inEl.value) { q.startDate = inEl.value; q.endDate = outEl.value; }
+    return tp(EXPEDIA, "https://www.expedia.com/Hotel-Search?" + new URLSearchParams(q).toString());
+  }
+  var stayCards = AREAS.map(function (r) {
+    var c = card(r[0], r[1], r[2], hotelUrl(r[3]), "See hotels →");
+    stayGrid.appendChild(c); return [c, r[3]];
+  });
+  function refreshHotels() { stayCards.forEach(function (x) { x[0].href = hotelUrl(x[1]); }); }
+  var today = new Date().toISOString().slice(0, 10);
+  inEl.min = today; outEl.min = today;
+  inEl.addEventListener("change", function () { if (inEl.value) outEl.min = inEl.value; refreshHotels(); });
+  outEl.addEventListener("change", refreshHotels);
+
+  var arrive = document.getElementById("arrive-grid");
+  arrive.appendChild(card("🚐", "Welcome Pickups", "Fixed price, English-speaking driver waiting at arrivals with your name. Popular across Greece.", tp(WELCOME, "https://www.welcomepickups.com/"), "Book a pickup →"));
+  arrive.appendChild(card("🚕", "Kiwitaxi", "Private transfers from the airport to any hotel on the island, from small cars to minibuses.", tp(KIWI, "https://kiwitaxi.com/en"), "Compare transfers →"));
+
+  document.getElementById("esim-grid").appendChild(
+    card("📱", "Airalo – Greece eSIM", "Data packages for Greece from a few days to a month. Works on most recent phones.", tp(AIRALO, "https://www.airalo.com/greece-esim"), "See Greece plans →"));
+})();
+</script>
+</body>
+</html>
