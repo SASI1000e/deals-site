@@ -294,7 +294,21 @@
   .food { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 28px; }
   .dish { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .dish b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; }
-  .dish span { color: var(--muted); font-size: 15.5px; }
+  .dish > span { color: var(--muted); font-size: 15.5px; display: block; }
+  .dish-map { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--sea); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+  .dish-map:hover span { text-decoration: underline; }
+  .dish-map svg { flex-shrink: 0; }
+  .food-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 36px; align-items: center; }
+  .food-layout .food { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .food-map { background: var(--water-hi); border-radius: 22px; padding: 10px; }
+  .food-map svg { display: block; width: 100%; height: auto; direction: ltr; }
+  .food-map .fm-land { fill: var(--land); stroke: var(--land-line); stroke-width: 1; }
+  .food-map a text { font: 700 13px var(--text); fill: var(--ink); paint-order: stroke; stroke: var(--label-halo); stroke-width: 4px; stroke-linejoin: round; }
+  .food-map a:hover text { fill: var(--bloom); }
+  .food-map .fm-pin { fill: var(--bloom); stroke: #fff; stroke-width: 2; }
+  @media (max-width: 860px) { .food-layout { grid-template-columns: 1fr; } .food-map { order: -1; width: 100%; max-width: 250px; margin: 0 auto; } .food-layout .food { grid-template-columns: 1fr; } }
+  .food-car { margin: 18px 0 0; color: var(--muted); font-size: 15.5px; }
+  .food-car a { color: var(--sea); font-weight: 700; }
 
   /* itineraries */
   .tabs { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; box-shadow: inset 0 0 0 1px var(--line); }
@@ -675,13 +689,19 @@
 
   <section class="section wrap" id="food">
     <div class="section-head"><div><h2 data-i18n="s094">What to eat</h2><p data-i18n="s095">Beyond gyros and Greek salad, look out for these on menus.</p></div></div>
+    <div class="food-layout">
+      <div>
     <div class="food">
-      <div class="dish"><b data-i18n="s096">Pitaroudia</b><span data-i18n="s097">Crisp chickpea and tomato fritters, a Rhodes speciality.</span></div>
-      <div class="dish"><b data-i18n="s098">Melekouni</b><span data-i18n="s099">A sesame and honey bar, traditionally made for weddings.</span></div>
-      <div class="dish"><b data-i18n="s100">Fresh fish by the kilo</b><span data-i18n="s101">Priced by weight in harbour tavernas. Ask to see it before it's cooked.</span></div>
-      <div class="dish"><b data-i18n="s102">Souma</b><span data-i18n="s103">The local grape spirit. Strong, and usually offered after dinner.</span></div>
-      <div class="dish"><b data-i18n="s104">Wine from Embonas</b><span data-i18n="s105">The island's wine villages sit on the slopes of Mount Attavyros.</span></div>
-      <div class="dish"><b data-i18n="s106">Loukoumades</b><span data-i18n="s107">Small honey-soaked doughnuts, the classic dessert.</span></div>
+      <div class="dish"><b data-i18n="s096">Pitaroudia</b><span data-i18n="s097">Crisp chickpea and tomato fritters, a Rhodes speciality.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rhodes%20Old%20Town%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_old">Rhodes Old Town</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s098">Melekouni</b><span data-i18n="s099">A sesame and honey bar, traditionally made for weddings.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rhodes%20Old%20Town%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_old">Rhodes Old Town</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s100">Fresh fish by the kilo</b><span data-i18n="s101">Priced by weight in harbour tavernas. Ask to see it before it's cooked.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kamiros%20Skala%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_kam">Kamiros Skala harbour</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s102">Souma</b><span data-i18n="s103">The local grape spirit. Strong, and usually offered after dinner.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Siana%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_sia">Siana village</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s104">Wine from Embonas</b><span data-i18n="s105">The island's wine villages sit on the slopes of Mount Attavyros.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Embonas%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_emb">Embonas village</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s106">Loukoumades</b><span data-i18n="s107">Small honey-soaked doughnuts, the classic dessert.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rhodes%20Old%20Town%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_old">Rhodes Old Town</span> · <span data-k="food_dir">Directions</span></a></div>
+    </div>
+    <p class="food-car"><span data-k="food_car">Siana, Embonas and Kamiros Skala are on the west side of the island, about an hour from Rhodes Town and easiest to reach by car.</span> <a href="{ROOT}car-rental/" data-k="car_hero">Rent a car in Rhodes</a></p>
+      </div>
+      <div class="food-map" aria-hidden="true"><svg id="food-map" viewBox="18 252 298 368"></svg></div>
     </div>
   </section>
 
@@ -973,6 +993,24 @@
     var LON0 = 27.62, LAT1 = 36.90, KX = Math.cos(36.37 * Math.PI / 180) * 600, KY = 600;
     function proj(lon, lat) { return [(lon - LON0) * KX, (LAT1 - lat) * KY]; }
     var AIRPORT = [28.0862, 36.4054];
+    /* ---------- food map: where to taste ---------- */
+    (function () {
+      var fm = document.getElementById("food-map"); if (!fm) return;
+      var NS = "http://www.w3.org/2000/svg";
+      function n(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+      fm.appendChild(n("path", { d: SHAPES.rhodes, "class": "fm-land" }));
+      [["food_m.old", [28.2265, 36.4460], "Rhodes Old Town, Rhodes, Greece", "e"],
+       ["food_m.emb", [27.8560, 36.2275], "Embonas, Rhodes, Greece", "e"],
+       ["food_m.kam", [27.8280, 36.2690], "Kamiros Skala, Rhodes, Greece", "e"],
+       ["food_m.sia", [27.7560, 36.1600], "Siana, Rhodes, Greece", "e"]].forEach(function (p) {
+        var xy = proj(p[1][0], p[1][1]);
+        var a = n("a", { href: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p[2]), target: "_blank", rel: "noopener", tabindex: "-1" });
+        a.appendChild(n("circle", { cx: xy[0], cy: xy[1], r: 6, "class": "fm-pin" }));
+        var label = get(p[0]) || "";
+        var right = xy[0] < 200, t = n("text", { x: xy[0] + (right ? 10 : -10), y: xy[1] + 4, "text-anchor": right ? "start" : "end" });
+        t.textContent = label; a.appendChild(t); fm.appendChild(a);
+      });
+    })();
     function driveMin(ll) {
       var dx = (ll[0] - AIRPORT[0]) * 111.32 * Math.cos(36.37 * Math.PI / 180), dy = (ll[1] - AIRPORT[1]) * 110.57;
       var km = Math.sqrt(dx * dx + dy * dy); return Math.max(10, Math.round(km * 1.35 / 50 * 60 / 5) * 5);
