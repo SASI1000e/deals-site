@@ -85,7 +85,7 @@ def deals_block(prices):
     <p class="sub">The lowest prices other travellers found recently, by departure city. Prices and seats change quickly, so check the final price before you book.</p>
     <div class="fl-filters">
       <div class="fl-chips" role="group" aria-label="Trip type" id="fl-type"><button type="button" aria-pressed="true" data-v="0">Return</button><button type="button" aria-pressed="false" data-v="1">One way</button></div>
-      <div class="fl-chips" role="group" aria-label="Budget" id="fl-budget"><button type="button" aria-pressed="true" data-v="9999">Any price</button><button type="button" aria-pressed="false" data-v="100">Under €100</button><button type="button" aria-pressed="false" data-v="150">Under €150</button><button type="button" aria-pressed="false" data-v="200">Under €200</button></div>
+      <div class="fl-chips" role="group" aria-label="Budget" id="fl-budget"><button type="button" aria-pressed="true" data-v="99">Under €99</button><button type="button" aria-pressed="false" data-v="149">Under €149</button><button type="button" aria-pressed="false" data-v="199">Under €199</button><button type="button" aria-pressed="false" data-v="9999">Any price</button></div>
       <label class="fl-check"><input type="checkbox" id="fl-direct" checked> Direct flights only</label>
     </div>
     <div class="fl-list" id="fl-list">%s</div>
@@ -94,7 +94,7 @@ def deals_block(prices):
   </section>
 <script>
 (function () {
-  var type = 0, budget = 9999, items = [].slice.call(document.querySelectorAll("#fl-list .fl-item")), dir = document.getElementById("fl-direct");
+  var type = 0, budget = 99, items = [].slice.call(document.querySelectorAll("#fl-list .fl-item")), dir = document.getElementById("fl-direct");
   function apply() {
     var n = 0;
     items.forEach(function (a) { var ok = +a.dataset.ow === type && +a.dataset.p <= budget && (!dir.checked || a.dataset.d === "1"); a.hidden = !ok; if (ok) n++; });
