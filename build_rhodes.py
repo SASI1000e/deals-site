@@ -87,7 +87,7 @@ def build():
     tpl = open(os.path.join(ROOT_DIR, "templates", "rhodes.html"), encoding="utf-8").read()
     en = json.load(open(os.path.join(I18N, "en.json"), encoding="utf-8"))
     articles = RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles"))
-    FIRST = ["rhodes-all-inclusive-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "rhodes-boat-trips", "where-to-stay-in-rhodes"]
+    FIRST = ["rhodes-all-inclusive-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "rhodes-boat-trips", "rhodes-scenic-drives", "where-to-stay-in-rhodes"]
     articles.sort(key=lambda x: FIRST.index(x["slug"]) if x["slug"] in FIRST else len(FIRST))
     css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
 
