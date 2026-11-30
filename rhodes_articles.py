@@ -249,8 +249,8 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
 
 
 def build_articles(articles, css, site, rh_dir):
-    """Writes site/rhodes/guides/<slug>/index.html and site/rhodes/guides/index.html."""
-    base = site + "/rhodes/guides/"
+    """Writes site/guides/<slug>/index.html and site/guides/index.html."""
+    base = site + "/guides/"
     for a in articles:
         body_html, faq, toc = md_to_html(a["body"], a["slug"])
         url = base + a["slug"] + "/"
@@ -265,18 +265,18 @@ def build_articles(articles, css, site, rh_dir):
         cut = body_html.find("</div>", body_html.find('<div class="quick">')) + 6 if '<div class="quick">' in body_html else body_html.find("</p>") + 4
         body_html = body_html[:cut] + toc_html + body_html[cut:]
         graph = [
-            {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/rhodes/img/" + img,
+            {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/img/" + img,
              "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": "en", "mainEntityOfPage": url,
-             "author": {"@type": "Organization", "name": "Rhodes Travellers", "url": site + "/rhodes/"},
-             "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "logo": {"@type": "ImageObject", "url": site + "/rhodes/img/apple-touch-icon.png"}, "sameAs": [GROUP_URL]},
+             "author": {"@type": "Organization", "name": "Rhodes Travellers", "url": site + "/"},
+             "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "logo": {"@type": "ImageObject", "url": site + "/img/apple-touch-icon.png"}, "sameAs": [GROUP_URL]},
              "about": {"@type": "TouristDestination", "name": "Rhodes", "containedInPlace": {"@type": "Country", "name": "Greece"}}},
             {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Rhodes trip planner", "item": site + "/rhodes/"},
+                {"@type": "ListItem", "position": 1, "name": "Rhodes trip planner", "item": site + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Guides", "item": base},
                 {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]
         if faq:
             graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]})
-        head = ('<meta property="og:image" content="%s/rhodes/img/%s">\n<script type="application/ld+json">%s</script>'
+        head = ('<meta property="og:image" content="%s/img/%s">\n<script type="application/ld+json">%s</script>'
                 % (site, esc(img), json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")))
         body = """<main>
 <div class="art-top"><div class="wrap">

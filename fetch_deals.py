@@ -2,7 +2,7 @@
 """
 מושך מ-Travelpayouts (Aviasales Data API) את הטיסות הזולות מתל אביב,
 מסנן לטיסות ישירות הלוך-חזור עד המחיר הגבוה ביותר בקונפיג,
-ושומר את התוצאה ב-site/deals.js עבור עמוד האתר.
+ושומר את התוצאה ב-site/deals/deals.js עבור עמוד האתר.
 
 הרצה:
     python3 fetch_deals.py          # נתונים אמיתיים (צריך token בקובץ .env)
@@ -21,7 +21,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SITE_DIR = os.path.join(ROOT, "site")
+SITE_DIR = os.path.join(ROOT, "site", "deals")
 CACHE_DIR = os.path.join(ROOT, "cache")
 API = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 CITIES_URL = "https://api.travelpayouts.com/data/en/cities.json"

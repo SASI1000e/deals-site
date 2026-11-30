@@ -13,23 +13,26 @@ __pycache__/
 set_token.sh
 add_token_to_github.command
 
-# Rhodes guide pages built by build_rhodes.py
-site/rhodes/index.html
-site/rhodes/de/
-site/rhodes/fr/
-site/rhodes/it/
-site/rhodes/es/
-site/rhodes/nl/
-site/rhodes/sv/
-site/rhodes/no/
-site/rhodes/da/
-site/rhodes/fi/
-site/rhodes/pl/
-site/rhodes/cs/
-site/rhodes/hu/
-site/rhodes/el/
-site/rhodes/he/
+# Pages built by build_rhodes.py
+site/index.html
+site/de/
+site/fr/
+site/it/
+site/es/
+site/nl/
+site/sv/
+site/no/
+site/da/
+site/fi/
+site/pl/
+site/cs/
+site/hu/
+site/el/
+site/he/
+site/guides/
+site/rhodes/
 site/sitemap.xml
 site/robots.txt
 site/llms.txt
-site/rhodes/guides/
+site/deals/deals.js
+site/deals/deals.json

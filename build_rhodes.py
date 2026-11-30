@@ -3,9 +3,11 @@
 Builds the Rhodes guide as one ready-made HTML page per language, so Google, Bing
 and AI assistants can read the full content without running JavaScript.
 
-  templates/rhodes.html  +  site/rhodes/i18n/*.json
-      -> site/rhodes/index.html            (English)
-      -> site/rhodes/<lang>/index.html     (14 more languages)
+  templates/rhodes.html  +  site/i18n/*.json
+      -> site/index.html                   (English, the site's home page)
+      -> site/<lang>/index.html            (14 more languages)
+      -> site/guides/...                   (English articles)
+      -> site/rhodes/...                   (redirects from the old /rhodes/ addresses)
       -> site/sitemap.xml, site/robots.txt, site/llms.txt
 
 The site address comes from config.json ("site_url"), so moving to your own domain
@@ -17,8 +19,8 @@ from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 SITE_DIR = os.path.join(ROOT_DIR, "site")
-RH_DIR = os.path.join(SITE_DIR, "rhodes")
-I18N = os.path.join(RH_DIR, "i18n")
+RH_DIR = SITE_DIR  # the Rhodes guide is the site root
+I18N = os.path.join(SITE_DIR, "i18n")
 
 LANGS = [("en", "English"), ("de", "Deutsch"), ("fr", "Français"), ("it", "Italiano"), ("es", "Español"),
          ("nl", "Nederlands"), ("sv", "Svenska"), ("no", "Norsk"), ("da", "Dansk"), ("fi", "Suomi"),
@@ -72,7 +74,7 @@ def links_for(lang):
 
 
 def page_url(site, lang):
-    return site + "/rhodes/" + ("" if lang == "en" else lang + "/")
+    return site + "/" + ("" if lang == "en" else lang + "/")
 
 
 def build():
@@ -104,7 +106,7 @@ def build():
         h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(desc), h, count=1)
         h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % esc(title), h, count=1)
         h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % esc(desc), h, count=1)
-        h = h.replace("https://sasi1000e.github.io/deals-site/rhodes/img/", site + "/rhodes/img/")
+        h = h.replace("https://sasi1000e.github.io/deals-site/rhodes/img/", site + "/img/")
 
         # static text, alt text, aria labels
         h = re.sub(r'(<(\w+)\b[^>]*\sdata-i18n="(\w+)"[^>]*>)([^<]*)(</\2>)',
@@ -156,9 +158,9 @@ def build():
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": lang,
              "isPartOf": {"@type": "WebSite", "name": "Rhodes Travellers", "url": page_url(site, "en")},
-             "primaryImageOfPage": site + "/rhodes/img/lindos.jpg",
+             "primaryImageOfPage": site + "/img/lindos.jpg",
              "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "url": page_url(site, "en"),
-                           "logo": site + "/rhodes/img/apple-touch-icon.png", "sameAs": [GROUP_URL]},
+                           "logo": site + "/img/apple-touch-icon.png", "sameAs": [GROUP_URL]},
              "about": {"@type": "TouristDestination", "name": "Rhodes", "alternateName": ["Rodos", "Ρόδος"],
                        "geo": {"@type": "GeoCoordinates", "latitude": 36.17, "longitude": 27.92},
                        "containedInPlace": {"@type": "Country", "name": "Greece"},
@@ -179,13 +181,32 @@ def build():
 
     guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
 
+    # old /rhodes/... addresses -> new ones (keeps ?g=... group links working)
+    def redirect(path, target_rel):
+        d = os.path.join(SITE_DIR, "rhodes", path)
+        up = "../" * (1 + (len(path.split("/")) if path else 0))
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write('<!doctype html><html><head><meta charset="utf-8"><title>Rhodes Travellers</title>'
+                     '<link rel="canonical" href="%s/%s"><meta name="robots" content="noindex">'
+                     '<meta http-equiv="refresh" content="0; url=%s">'
+                     '<script>location.replace("%s" + location.search + location.hash)</script></head>'
+                     '<body><a href="%s">Rhodes Travellers</a></body></html>' % (site, target_rel.lstrip("./"), up + target_rel,
+                                                                                 up + target_rel, up + target_rel))
+    redirect("", "")
+    for c, _ in LANGS[1:]:
+        redirect(c, c + "/")
+    redirect("guides", "guides/")
+    for a in articles:
+        redirect("guides/" + a["slug"], "guides/" + a["slug"] + "/")
+
     # sitemap with language alternates
     urls = []
     alt = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
     for c, _ in LANGS:
         urls.append("  <url>\n    <loc>%s</loc>%s\n    <changefreq>weekly</changefreq>\n  </url>" % (page_url(site, c), alt))
     urls += ["  <url>\n    <loc>%s</loc>\n    <changefreq>monthly</changefreq>\n  </url>" % u for u in guide_urls]
-    urls.append("  <url>\n    <loc>%s/</loc>\n    <changefreq>hourly</changefreq>\n  </url>" % site)
+    urls.append("  <url>\n    <loc>%s/deals/</loc>\n    <changefreq>hourly</changefreq>\n  </url>" % site)
     with open(os.path.join(SITE_DIR, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                  'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s\n</urlset>\n' % "\n".join(urls))
@@ -199,7 +220,7 @@ def build():
          "> " + en["meta_desc"] + " Made by the Rhodes Travellers community on Facebook (127,000+ members). Free to use; some booking links are affiliate links.", "",
          "## Pages", ""]
     L += ["- [%s (%s)](%s)" % (json.load(open(os.path.join(I18N, c + ".json"), encoding="utf-8"))["meta_title"], n, page_url(site, c)) for c, n in LANGS]
-    L += ["- [Cheap direct flights from Tel Aviv (Hebrew)](%s/)" % site, "", "## What the guide covers", ""]
+    L += ["- [Cheap direct flights from Tel Aviv (Hebrew)](%s/deals/)" % site, "", "## What the guide covers", ""]
     L += ["- When to go: month-by-month weather, sea temperature and which trips run.",
           "- Flights to Rhodes from 38 cities in the UK, Europe, Israel and the US.",
           "- Things to do: " + "; ".join(t["t"] for t in en["tours"]) + ".",
@@ -209,7 +230,7 @@ def build():
           "- Airport transfers and eSIM for Greece.", "", "## FAQ", ""]
     L += ["- **%s** %s" % (f["q"], f["a"]) for f in en["faq"]]
     if articles:
-        L += ["", "## Guides (English)", ""] + ["- [%s](%s): %s" % (a["title"], site + "/rhodes/guides/" + a["slug"] + "/", a["description"]) for a in articles]
+        L += ["", "## Guides (English)", ""] + ["- [%s](%s): %s" % (a["title"], site + "/guides/" + a["slug"] + "/", a["description"]) for a in articles]
     L += ["", "## Community", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, ""]
     with open(os.path.join(SITE_DIR, "llms.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
