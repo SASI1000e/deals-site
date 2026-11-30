@@ -14,13 +14,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/lindos.jpg" fetchpriority="high">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
   :root {
     --bg: #F5F7F8; --surface: #FFFFFF; --ink: #13202F; --muted: #556372; --line: #DCE3E8;
     --aegean: #0B2A4A; --sea: #1B6C9E; --sea-tint: #E3EFF6;
     --stone: #9A6F33; --stone-tint: #F1E7D8;
     --bloom: #B8326A; --bloom-ink: #FFFFFF;
-    --land: #E9DCC6; --land-line: #C9B08A; --water: #CFE3EF; --pin: #0B2A4A;
+    --land: #EFE3CC; --land-hi: #E2CFAB; --land-line: #BFA275; --land-far: #DCD6CA; --water: #BFDBEC; --water-hi: #D8EBF5; --shallow: #E6F4F8; --label-halo: #F6EEDD; --pin: #0B2A4A;
     --radius: 14px;
     --display: "Marcellus", "Times New Roman", serif;
     --text: "Figtree", system-ui, sans-serif;
@@ -29,7 +31,7 @@
     :root {
       --bg: #0A1624; --surface: #102236; --ink: #E9EEF3; --muted: #9DB0C2; --line: #1F3550;
       --sea: #6FB6E0; --sea-tint: #12304A; --stone: #D4A866; --stone-tint: #2A2418;
-      --bloom: #E0558E; --land: #2B3A4C; --land-line: #45607D; --water: #0E2740; --pin: #E9EEF3;
+      --bloom: #E0558E; --land: #33445A; --land-hi: #3D506A; --land-line: #5A7594; --land-far: #1C2D42; --water: #0A2038; --water-hi: #12304F; --shallow: #1A4466; --label-halo: #33445A; --pin: #E9EEF3;
     }
   }
   * { box-sizing: border-box; }
@@ -45,7 +47,9 @@
   /* ---------- header ---------- */
   .bar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--aegean) 94%, transparent); backdrop-filter: blur(8px); color: #fff; }
   .bar .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
-  .brand { font-family: var(--display); font-size: 21px; text-decoration: none; white-space: nowrap; }
+  .brand { font-family: var(--display); font-size: 21px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
+  .brand { flex-shrink: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; }
   .bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
   .bar nav::-webkit-scrollbar { display: none; }
   .bar nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: 999px; white-space: nowrap; color: rgba(255,255,255,.82); }
@@ -63,6 +67,8 @@
   .hero h1, .hero p, .hero .ctas { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
   .hero p { animation-delay: .12s; } .hero .ctas { animation-delay: .22s; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .emblem { position: absolute; z-index: 3; right: max(20px, calc((100vw - 1160px) / 2 + 20px)); top: clamp(40px, 7vh, 80px); width: clamp(120px, 14vw, 176px); height: auto; border-radius: 50%; box-shadow: 0 12px 40px rgba(5,20,40,.35); animation: rise .9s .3s cubic-bezier(.2,.7,.2,1) both; }
+  @media (max-width: 900px) { .emblem { display: none; } }
   .credit-hero { position: absolute; z-index: 2; right: 12px; bottom: 96px; font-size: 11px; color: rgba(255,255,255,.7); }
 
   .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer; font-family: inherit; }
@@ -131,28 +137,72 @@
   .tour[hidden] { display: none; }
   .all-link { margin-top: 28px; }
 
-  /* guide: map */
-  .island { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 40px; align-items: start; }
-  .map { position: sticky; top: 76px; background: var(--water); border-radius: 22px; padding: 14px; }
-  .map svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .map .land { fill: var(--land); stroke: var(--land-line); stroke-width: 1.5; }
-  .map .pin { cursor: pointer; }
-  .map .pin circle { fill: var(--surface); stroke: var(--pin); stroke-width: 2.5; transition: r .15s; }
-  .map .pin.stay circle { fill: var(--pin); stroke: var(--surface); }
-  .map .pin text { font: 600 10.5px var(--text); fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 3px; }
-  .map .pin.on circle { fill: var(--bloom); stroke: var(--surface); r: 8; }
-  .map .pin:focus-visible { outline: none; }
-  .map .pin:focus-visible circle { stroke: var(--bloom); stroke-width: 4; }
-  .map .sea-label { font: italic 13px var(--display); fill: var(--sea); letter-spacing: .08em; }
-  .map-key { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
-  .map-key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid var(--pin); margin-right: 6px; vertical-align: -1px; }
-  .map-key .k-stay i { background: var(--pin); }
-  .place-card { margin-top: 12px; background: var(--surface); border-radius: var(--radius); padding: 14px 16px; min-height: 92px; }
-  .place-card h3 { margin: 0 0 2px; font-size: 18px; }
-  .place-card p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
-  .place-card .links { display: flex; gap: 14px; font-size: 15px; font-weight: 600; }
-  .place-card .links a { color: var(--sea); }
+  /* flights */
+  .fly { background: var(--aegean); color: #fff; border-radius: 22px; padding: 28px; display: grid; gap: 18px; position: relative; overflow: hidden; }
+  .fly::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.18); pointer-events: none; }
+  .fly-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+  .fly label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.75); }
+  .fly select { font: 500 17px var(--text); color: var(--ink); background: #fff; border: 0; border-radius: 12px; padding: 12px 14px; width: 100%; }
+  .fly .nights { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fly .nights button { font: 600 14px/1 var(--text); color: #fff; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3); padding: 10px 13px; border-radius: 999px; cursor: pointer; }
+  .fly .nights button[aria-pressed="true"] { background: #fff; color: var(--aegean); border-color: #fff; }
+  .fly-go { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .fly-go .btn { font-size: 17px; padding: 15px 26px; }
+  .fly-note { font-size: 13.5px; color: rgba(255,255,255,.72); margin: 0; }
+  .fly-near { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13.5px; color: rgba(255,255,255,.72); }
+  .fly-near a { color: #fff; text-decoration: none; background: rgba(255,255,255,.1); padding: 6px 11px; border-radius: 999px; font-weight: 600; }
+  .fly-near a:hover { background: rgba(255,255,255,.2); }
+  @media (max-width: 640px) { .fly { padding: 20px 16px; } .fly-row { grid-template-columns: 1fr; } .fly-go .btn { width: 100%; justify-content: center; } }
 
+  /* guide: map */
+  .island { display: grid; grid-template-columns: minmax(300px, 440px) 1fr; gap: 40px; align-items: start; }
+  .map { position: sticky; top: 72px; }
+  .layers { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .layers button { font: 600 13.5px/1 var(--text); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); padding: 8px 11px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .layers button i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .layers button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .map-frame { position: relative; border-radius: 22px; overflow: hidden; background: radial-gradient(130% 80% at 62% 62%, var(--water-hi), var(--water) 70%); touch-action: manipulation; }
+  .map-frame svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 230px); margin: 0 auto; cursor: grab; }
+  .map-frame svg.dragging { cursor: grabbing; }
+  .m-tr { fill: var(--land-far); }
+  .m-shallow { fill: none; stroke: var(--shallow); stroke-width: 9; stroke-linejoin: round; opacity: .9; }
+  .m-land { fill: url(#landfill); stroke: var(--land-line); stroke-width: .8; stroke-linejoin: round; }
+  .m-sea { font: italic 400 15px var(--display); fill: var(--sea); opacity: .75; letter-spacing: .12em; }
+  .m-country { font: italic 400 13px var(--display); fill: var(--muted); letter-spacing: .1em; }
+  .m-peak { font: 600 8.5px var(--text); fill: var(--muted); }
+  .route { fill: none; stroke: var(--bloom); stroke-width: 1.6; stroke-dasharray: 4 4; stroke-linecap: round; opacity: .35; transition: opacity .3s; }
+  .show-routes .route { opacity: 1; animation: sail 1.4s linear infinite; }
+  @keyframes sail { to { stroke-dashoffset: -16; } }
+  .pin { cursor: pointer; transition: opacity .25s; }
+  .pin .halo { fill: var(--c); opacity: 0; transition: opacity .2s; }
+  .pin .dot { fill: var(--c); stroke: var(--surface); stroke-width: 2.4; }
+  .pin .ico { font-size: 8px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .pin .lbl { font: 600 10.5px var(--text); fill: var(--ink); paint-order: stroke; stroke: var(--label-halo); stroke-width: 3.2px; stroke-linejoin: round; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .pin.major .lbl, .zoomed .pin .lbl, .filtered .pin .lbl { opacity: 1; }
+  .pin:hover .halo, .pin:focus-visible .halo { opacity: .25; }
+  .pin:hover .lbl, .pin:focus-visible .lbl { opacity: 1; }
+  .pin.on .halo { opacity: .3; animation: pulse 1.8s ease-out infinite; }
+  .pin.on .lbl { opacity: 1; font-weight: 700; }
+  @keyframes pulse { from { r: 10; opacity: .45; } to { r: 22; opacity: 0; } }
+  .pin.dim { opacity: .18; pointer-events: none; }
+  .pin.dim .lbl { opacity: 0 !important; }
+  .zoomed .m-sea, .zoomed .m-country { opacity: .35; }
+  .pin:focus-visible { outline: none; }
+  .map-ctl { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+  .map-ctl button { width: 36px; height: 36px; border-radius: 10px; border: 0; background: var(--surface); color: var(--ink); font: 600 18px/1 var(--text); cursor: pointer; box-shadow: 0 2px 8px rgba(8,28,50,.18); }
+  .map-ctl button.reset { width: auto; padding: 0 10px; font-size: 12.5px; }
+  .map-hint { position: absolute; left: 12px; top: 10px; font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 4px 8px; border-radius: 8px; }
+  .place-card { margin-top: 12px; background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(8,28,50,.08); }
+  .place-card img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+  .place-card .pc { padding: 14px 16px 16px; }
+  .place-card .tag { font-size: 12.5px; font-weight: 700; color: var(--c, var(--sea)); }
+  .place-card h3 { margin: 2px 0 4px; font-size: 20px; }
+  .place-card p { margin: 0; font-size: 15px; color: var(--muted); }
+  .place-card .dist { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .place-card .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .place-card .acts a { font-size: 14.5px; padding: 10px 16px; }
+  .btn-soft { background: var(--sea-tint); color: var(--ink); }
+  .btn-soft:hover { background: var(--line); }
   .regions { display: grid; gap: 34px; }
   .region h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0 0 6px; }
   .region p { margin: 0 0 10px; max-width: 62ch; }
@@ -240,7 +290,7 @@
     .tour, .tour.feature { grid-column: span 6; grid-row: auto; }
     .tour.feature .ph { min-height: 0; aspect-ratio: 4 / 3; flex: none; }
     .tour.feature h3 { font-size: 26px; }
-    .island { grid-template-columns: 300px 1fr; gap: 28px; }
+    .island { grid-template-columns: 320px 1fr; gap: 28px; }
     .practical { grid-template-columns: 1fr 1fr; }
     .tip:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
     .tip:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
@@ -250,7 +300,9 @@
     body { font-size: 16.5px; }
     .wrap { padding: 0 16px; }
     .hero img { height: 300px; object-position: 18% 80%; margin-top: -10px; }
-    .credit-hero { bottom: 72px; }
+    .emblem { position: absolute; z-index: 3; right: max(20px, calc((100vw - 1160px) / 2 + 20px)); top: clamp(40px, 7vh, 80px); width: clamp(120px, 14vw, 176px); height: auto; border-radius: 50%; box-shadow: 0 12px 40px rgba(5,20,40,.35); animation: rise .9s .3s cubic-bezier(.2,.7,.2,1) both; }
+  @media (max-width: 900px) { .emblem { display: none; } }
+  .credit-hero { bottom: 72px; }
     .planner { margin-top: -64px; }
     .planner-card { padding: 18px 16px 20px; border-radius: 18px; }
     .months { grid-template-columns: repeat(12, 52px); margin: 0 -16px; padding: 0 16px 2px; }
@@ -259,14 +311,16 @@
     .section { padding-top: 68px; }
     .tour, .tour.feature { grid-column: 1 / -1; }
     .island { grid-template-columns: 1fr; }
-    .map { position: relative; top: 0; max-width: 440px; }
+    .map { position: relative; top: 0; }
+    .map-frame svg { max-height: none; }
     .practical { grid-template-columns: 1fr; }
     .tip:nth-child(even) { padding-left: 0; border-left: 0; }
     .beaches { grid-template-columns: 1fr; }
     .day { grid-template-columns: 1fr; gap: 2px; }
     .tabs { display: flex; }
     .tabs button { flex: 1; padding: 11px 8px; }
-    .bar .brand { font-size: 18px; }
+    .bar .brand span { display: none; }
+    .bar .wrap { gap: 10px; }
   }
   @media (min-width: 641px) { .dock { display: none !important; } footer { padding-bottom: 56px; } }
 </style>
@@ -275,9 +329,10 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top">Rhodes Travellers</a>
+    <a class="brand" href="#top"><img src="img/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
     <nav aria-label="Sections">
       <a href="#when">When to go</a>
+      <a href="#flights">Flights</a>
       <a href="#do">Things to do</a>
       <a href="#guide">Island guide</a>
       <a href="#plans">Itineraries</a>
@@ -300,6 +355,7 @@
       </div>
     </div>
     <img src="img/lindos.jpg" width="1280" height="721" alt="The Acropolis of Lindos on its cliff above the white village, seen from a boat on deep blue water" fetchpriority="high">
+    <img class="emblem" src="img/logo-512.webp" width="176" height="176" alt="Rhodes Travellers emblem">
     <span class="credit-hero">Lindos from the sea. Photo: Ввласенко, CC BY-SA 3.0</span>
   </section>
 
@@ -323,6 +379,35 @@
       </div>
     </div>
   </div>
+
+  <!-- FLIGHTS -->
+  <section class="section wrap" id="flights">
+    <div class="section-head">
+      <div>
+        <h2>Flights to Rhodes</h2>
+        <p>Pick your airport and dates, and we'll search hundreds of airlines at once, including low-cost carriers and smart connections.</p>
+      </div>
+    </div>
+    <div class="fly">
+      <div class="fly-row">
+        <label>Flying from <select id="f-from" aria-describedby="f-note"></select></label>
+        <label>When <select id="f-month"></select></label>
+      </div>
+      <div>
+        <label style="margin-bottom:6px">How long</label>
+        <div class="nights" id="f-nights" role="group" aria-label="Trip length">
+          <button type="button" aria-pressed="false" data-n="3-5">3 to 5 nights</button>
+          <button type="button" aria-pressed="true" data-n="7-10">7 to 10 nights</button>
+          <button type="button" aria-pressed="false" data-n="11-14">11 to 14 nights</button>
+        </div>
+      </div>
+      <div class="fly-go">
+        <a class="btn btn-bloom" id="f-go" href="#" target="_blank" rel="sponsored noopener">Search flights</a>
+        <p class="fly-note" id="f-note"></p>
+      </div>
+      <div class="fly-near" id="f-near"></div>
+    </div>
+  </section>
 
   <!-- THINGS TO DO -->
   <section class="section wrap" id="do">
@@ -353,17 +438,23 @@
     </div>
     <div class="island">
       <div class="map">
-        <svg viewBox="0 0 340 420" role="img" aria-label="Map of Rhodes with main towns, beaches and sights">
-          <text class="sea-label" x="24" y="40">Aegean</text>
-          <text class="sea-label" x="168" y="404">Mediterranean</text>
-          <path class="land" d="M238,14 C242,14 246,27 249,34 C252,41 254,51 254,58 C254,65 252,72 250,78 C248,84 244,90 242,96 C240,102 239,109 237,116 C235,123 233,130 231,136 C229,142 228,145 226,152 C224,159 219,169 216,178 C213,187 210,199 207,208 C204,217 200,224 197,230 C194,236 191,237 186,246 C181,255 175,269 168,282 C161,295 154,313 146,326 C138,339 126,350 118,362 C110,374 102,396 96,400 C90,404 85,395 80,388 C75,381 70,367 66,356 C62,345 58,332 57,322 C56,312 58,306 60,296 C62,286 67,274 72,262 C77,250 83,237 88,226 C93,215 96,208 102,198 C108,188 116,177 124,168 C132,159 141,151 150,142 C159,133 168,121 176,112 C184,103 191,94 196,86 C201,78 204,70 208,62 C212,54 217,44 222,36 C227,28 234,14 238,14Z"/>
-          <g id="pins"></g>
-        </svg>
-        <div class="map-key"><span class="k-stay"><i></i>Places to stay</span><span><i></i>Sights and beaches</span></div>
-        <div class="place-card" id="place" aria-live="polite">
-          <h3>Rhodes Town</h3>
-          <p>Tap any point on the map.</p>
+        <div class="layers" id="layers" role="group" aria-label="Show on the map">
+          <button type="button" aria-pressed="true" data-l="all">Everything</button>
+          <button type="button" aria-pressed="false" data-l="beach"><i style="background:var(--sea)"></i>Beaches</button>
+          <button type="button" aria-pressed="false" data-l="sight"><i style="background:var(--stone)"></i>Sights</button>
+          <button type="button" aria-pressed="false" data-l="stay"><i style="background:var(--pin)"></i>Places to stay</button>
+          <button type="button" aria-pressed="false" data-l="trip"><i style="background:var(--bloom)"></i>Boat trips</button>
         </div>
+        <div class="map-frame">
+          <svg id="map-svg" viewBox="0 0 386.5 636" role="group" aria-label="Map of Rhodes, Symi and the Turkish coast. Select a place to see what's there."></svg>
+          <div class="map-ctl">
+            <button type="button" id="z-in" aria-label="Zoom in">+</button>
+            <button type="button" id="z-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="reset" id="z-reset">Whole island</button>
+          </div>
+          <span class="map-hint" id="map-hint">Tap a pin. Drag to move.</span>
+        </div>
+        <div class="place-card" id="place" aria-live="polite"></div>
       </div>
 
       <div class="regions">
@@ -475,6 +566,7 @@
 
 <footer>
   <div class="wrap">
+    <img src="img/logo-160.webp" width="88" height="88" alt="Rhodes Travellers logo" style="border-radius:50%;margin-bottom:14px">
     <h2>Rhodes Travellers</h2>
     <p>A community of more than 127,000 people who love Rhodes. Join the conversation, ask questions and share your photos in <a href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener" style="color:#fff">the group on Facebook</a>.</p>
     <p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
@@ -542,6 +634,7 @@
     var sb = mBox.children[i]; mBox.scrollLeft = sb.offsetLeft - mBox.clientWidth / 2 + sb.offsetWidth / 2;
     if (save) store("rhodes-month", String(i));
     renderTours();
+    if (typeof syncFlightMonth === "function" && fMonth) syncFlightMonth(i);
   }
 
   /* ---------- things to do ---------- */
@@ -589,49 +682,162 @@
   });
   document.querySelectorAll("[data-gyg]").forEach(function (a) { a.href = gyg(a.dataset.gyg); ext(a); });
 
-  /* ---------- map ---------- */
-  var PLACES = {
-    town:       { x: 236, y: 28,  n: "Rhodes Town", stay: true, d: "The medieval Old Town, Mandraki harbour, restaurants and nightlife. Boats to Symi leave from here.", tours: "Rhodes Old Town", hotels: "Rhodes Town, Rhodes, Greece", lx: -76, ly: 4 },
-    ixia:       { x: 205, y: 64,  n: "Ixia and Ialyssos", stay: true, d: "Big resorts close to the airport and town. Windy in summer, perfect for windsurfing.", hotels: "Ixia, Rhodes, Greece", tours: "Ialyssos Filerimos", lx: -96, ly: 4 },
-    kallithea:  { x: 250, y: 70,  n: "Kallithea Springs", d: "A restored 1920s spa building by the sea, with rocky coves for swimming and snorkelling.", tours: "Kallithea Springs Rhodes", lx: 10, ly: 4 },
-    faliraki:   { x: 241, y: 96,  n: "Faliraki", stay: true, d: "Long sandy beach, water park and lively bars. Busy and fun.", hotels: "Faliraki, Rhodes, Greece", tours: "Faliraki", lx: 10, ly: 4 },
-    aq:         { x: 238, y: 110, n: "Anthony Quinn Bay", d: "A small cove with famously clear water, named after the actor who filmed The Guns of Navarone nearby.", tours: "Anthony Quinn Bay", lx: 10, ly: 6 },
-    kolymbia:   { x: 231, y: 134, n: "Kolymbia", stay: true, d: "A quiet stretch of family resorts and calm water.", hotels: "Kolymbia, Rhodes, Greece", lx: 10, ly: 4 },
-    tsambika:   { x: 226, y: 154, n: "Tsambika", d: "A long, sandy beach under a hilltop monastery. Shallow and good for kids.", tours: "Tsambika", lx: 10, ly: 4 },
-    lindos:     { x: 206, y: 210, n: "Lindos", stay: true, d: "The white village and clifftop acropolis. Magical in the early morning and evening.", hotels: "Lindos, Rhodes, Greece", tours: "Lindos", lx: 10, ly: 4 },
-    pefkos:     { x: 195, y: 232, n: "Pefkos", stay: true, d: "Small and laid-back, with beach tavernas, ten minutes from Lindos.", hotels: "Pefkos, Rhodes, Greece", lx: 10, ly: 6 },
-    prasonisi:  { x: 94,  y: 396, n: "Prasonisi", d: "Where two seas meet. Kitesurfing, windsurfing and wild views at the southern tip.", tours: "Prasonisi Rhodes", lx: 10, ly: -6 },
-    monolithos: { x: 66,  y: 296, n: "Monolithos", d: "A castle on top of a huge rock, with one of the best sunsets on the island.", tours: "Monolithos Rhodes", lx: 10, ly: 4 },
-    kamiros:    { x: 104, y: 196, n: "Ancient Kamiros", d: "The ruins of a Hellenistic city on a hillside facing the sea.", tours: "Kamiros Rhodes", lx: 10, ly: 4 },
-    petaloudes: { x: 156, y: 146, n: "Valley of the Butterflies", d: "Forest trail with streams and, in summer, thousands of tiger moths.", tours: "Rhodes Valley of the Butterflies", lx: -8, ly: -12, anchor: "end" }
+  /* ---------- map (real coastline: OpenStreetMap / Natural Earth) ---------- */
+  var SHAPES = {"w":386.5,"h":636.0,"rhodes":"M30.7,448.4 30.9,449.8 32.1,450.4 32,452 34.2,453.7 35,453 36.6,453.9 37.5,452.6 40.6,452.6 41.5,450.9 42.2,451 41.6,453.7 42.3,456.5 43.7,457.1 44.9,456.4 44.2,458.2 45.3,458.1 45.2,460 46.6,461 46.3,464.2 44.8,466.3 43,466.5 42,467.9 44.2,470.1 43.7,472.1 48.4,472.4 50.7,473.4 51.1,474.7 52.6,474 53.6,475.5 56.4,476.4 56.5,477.8 57.1,477 62.9,476.6 66.1,480.4 67.6,485.4 68.2,500 67,509.2 68.1,511.9 65.3,531.9 61.5,544.5 53.7,565.4 51.4,570.5 48.8,572.3 49,573.8 47.4,575.5 48.1,576.7 49.5,576.3 51.5,577.9 52.1,579.9 51.6,581 54.3,585.3 55.9,586.4 54.7,589.5 55.2,590.6 58.4,592.7 63.1,594.2 63.6,596.8 65.4,597.2 65,597.7 67.4,597.7 68.1,600.5 69.4,601.7 69.3,603.5 71.6,603.5 73,604.8 73.3,608.1 76.2,606.8 78.2,607.5 79.8,606.6 81.8,608 83.1,606 84.3,606.7 86.2,605.8 86.6,604.2 89.5,602.6 90,600.8 92.8,599.9 92.8,598.5 94.6,598.2 95.2,599.3 95.6,598.1 94.7,596.8 95.1,595.7 101,590.6 106,589.8 107.5,592.4 109,592.2 107.1,590.3 108.8,586.9 113.5,582.8 117.1,583.8 117.3,580.8 119.1,580.7 118.4,580 119.8,578.6 119.6,576.9 123.5,570.7 128.3,564.8 131.5,564.6 131.9,561.6 146,534 155.5,518.7 161.2,512.9 166,510.8 168.6,511.8 168.7,510.4 170.4,510.1 170.6,508.8 173.6,505.8 181.9,501.8 181.6,500 183.4,500.3 184.5,498.7 185.7,499.4 185.7,498.5 188.6,498 190.8,495.1 201.4,493.4 206.9,495 206.8,496.7 208.3,497.2 209.7,499.5 208.1,500.8 208.2,501.7 210.8,500.8 212.2,502.9 214.3,503.6 215.7,501.7 217.6,503.8 223.4,505.8 224,507.6 225.7,507.4 224.9,503.8 219.6,495.9 222.3,491.9 224.2,491.6 225.2,490.4 227.3,491.5 227.4,488.7 226.7,487.8 225.9,488.4 225.9,487.5 228.6,483.4 226.6,482.9 225.9,483.7 224.8,482 225.9,481.2 226,479.8 228.3,481.4 229.3,479.5 230.3,480.2 231.8,477.5 227,478.2 226.6,476.9 223.4,475.5 220.5,476.1 218.9,477.7 216.4,475.5 215.8,473.7 216.8,472.6 217.4,465.7 220.1,454.3 227.4,441.2 228.9,441.2 230,439.6 231.2,441 232.5,440.6 232.3,439 233.2,437.7 231.4,437.1 231.1,435 231.6,433.8 233.5,433.2 234.1,431 235.9,431.7 236.4,430.6 239.4,430.2 241.4,427.9 243.5,427.3 246,429.2 246.3,428.3 248,428.3 249.6,429.3 251.1,424.9 250.1,420.4 252.8,419.7 252.4,417.9 251.2,417.5 251.3,415.4 252.4,413.7 251.9,413.5 252.6,413.8 252.1,412.7 253.1,410.1 255.3,409.6 254.2,408.8 255.7,406.4 254.4,405.9 254.8,403.9 257.3,400.5 259.6,400.2 260.4,401.3 261.1,398.3 262.3,396.7 261.7,394.4 264.1,390.7 265.9,390.8 265.3,390.3 266.2,389.9 266.8,391.4 268.1,390.8 268.6,387.7 265,387.2 263.9,383.1 267.8,371.7 276.8,354.8 280.2,353.2 282.6,350 282.4,348.9 283.5,348.8 283,347.6 283.9,347.3 284.3,348.4 286.2,347.8 286.7,346.3 285.5,347.3 284.8,346.4 287.9,343.5 287.8,342.7 285.8,342.2 286,341 284.2,339.9 284.3,339.3 284.8,339.2 284.7,338.9 283.5,338.5 282.7,337 282.5,334.6 283.7,330.5 291.5,318.3 293.2,316.6 296.3,317.1 295.6,315.6 298.2,315 298.4,314 299.8,313.2 298.6,312.9 300.1,309.3 301.3,309.5 303.2,307.9 299.9,304.6 297.2,303.7 297.5,302 295.7,301.1 296.4,299.5 294.9,299.3 293.9,297.9 294.2,296.4 295.5,296.1 294.4,295.3 294.4,293.7 295.5,293.3 295.2,292.6 296.7,289.8 296.6,288.1 296.5,289.9 295.6,290.1 296.2,288.4 295.3,287.7 296.3,286.8 296.5,283.6 297.4,282.2 298.8,282.5 300,280.3 299.9,277.5 299.8,280.4 299.3,281 298.8,279.9 299.4,279.9 298.7,279.9 298.7,279 299.5,279 298.7,278.6 299.5,278.4 298.8,276.7 299,271.4 298.1,270.8 298.9,271.4 298.8,273.2 298,273.4 297.6,275.4 296.3,275 295.7,271.4 295.7,273.3 294.5,273.9 294.2,272.5 293.7,272.9 293.9,272.3 294.6,272.2 293.8,271.7 293.9,269.2 293,269.3 293.7,269.6 293.2,271.6 292.4,269.7 292.4,268.4 293.4,268.1 291.5,267.6 289.9,265.1 289.2,267.5 284.2,273.7 279.2,283 274.2,287.4 268.6,288.2 258.4,285.6 239.9,288.8 231.7,293.1 226.4,294.4 209.5,301.2 200.9,307.4 196.5,309.7 193.5,310.2 188.1,315 175.1,319.6 171.9,321.9 172.2,320.8 168.7,325 163.9,328.4 158.8,329.4 157,330.9 154.2,330.6 149.3,333.5 142.7,334.3 139.9,337.3 134.1,340.1 129.5,344.7 124.8,346.4 121.7,353.4 115.6,362.7 107,371.6 104.5,371.9 99.9,376.6 98.9,376.7 98.8,375.9 95.7,376.6 93.2,375.3 91.8,377.5 89.6,377.7 90,381.2 88.7,382.3 88.5,385.2 84.9,387.1 84,393.1 81.8,394.6 81.5,399.4 82.3,401.4 80.6,405.3 82,407.4 81.6,408.4 78.7,414.2 77.7,414.5 77.4,417.7 75.5,419.3 71.2,427.2 70.3,427.7 67.6,426.6 66,428.5 64.9,427.4 57.3,435.2 58,437.2 55.9,436.9 55.6,438.8 52.9,437.9 50,440.3 48.2,440.2 46.6,441.4 38.6,442.2 35,445.1 31.4,446.1 31.6,448.1 30.7,448.4Z","symi":"M70.2,177.8 70.4,178.5 71.7,177.7 74.4,178.2 74.6,179.7 73.7,180.2 73.7,183 72.6,184.2 73.1,185.6 71.8,186.7 72.1,187.7 76.1,186.3 76.5,185.4 77.3,186 77,187.8 78.7,187.8 79.8,189.1 82.8,188.5 85,189.1 85,189.9 86.3,189.4 87.4,186 89.1,185.8 90.1,187.7 91.9,185.9 93.8,186.6 94.1,188.8 93.3,190.3 94,191.6 87.9,193.8 89.3,196.6 87.7,197.8 85.6,196.6 84.5,197.4 85,200.6 87.1,201.2 88.1,199.5 90.7,199.7 93,197.5 93.8,201 95,200.2 95,197.3 99.2,196.2 99.5,198.1 102.3,200.3 103.8,200.1 103.7,200.8 105,201.4 107.1,201.1 108.9,202.6 109.6,202 111.6,205.7 109.2,206.4 107.5,208.4 108.1,209 110.3,207.9 109.9,210.1 108.5,211.2 107.3,210.8 107.6,209.5 106.5,209 102.7,209.9 103.2,213.5 100.6,215.5 101,216.3 104.3,215.3 105.1,217.4 112.6,217.6 113.4,215.5 118.9,213.7 116.6,212.6 119.2,211.1 124.3,210.9 120.5,207.9 124.3,208 124.5,206.3 119.3,203.5 120.1,202.9 119.9,202 116.8,199.8 118.9,199.1 122.4,199.7 121.6,198.9 125.2,196.5 124.6,196.4 124.5,193.7 116.9,192.5 115.6,191.2 115.9,189.7 123.4,188.2 124.4,187.3 124,186.1 124.9,185.6 125,183.9 121.3,181.6 121.7,180.5 125.6,179.9 125,176.8 126.1,176.1 125,173.1 125,169.6 122.7,169.3 120.3,171.2 117.8,170.9 115.2,172.6 113.8,171.1 115.3,169.7 119.2,169.5 121.3,168 122.1,166.2 120.9,165.7 122.1,161.1 118.1,162.2 116.1,164.1 111.9,164.5 106.7,170.1 104.6,170.7 104.1,170.3 105.9,169.1 104.9,168 106.1,167.5 104.2,165.6 99.4,166.2 98.5,167.2 94.5,166.4 94.6,165.1 97.3,163 97.6,159.3 103.6,157.5 105.2,155.2 105,153.7 104.1,153.5 99.3,154.5 95.5,156.2 94.3,158.2 92.8,158.3 93.9,160.1 93.5,161.3 89.6,161.1 87.3,162.9 87.3,161.6 83.7,164.1 82.8,166.1 86.6,166.4 86,167.5 86.8,168.3 85.1,169.9 85.9,172.2 82.8,172.5 83.2,174.3 79.3,174 79.2,177 80,177.8 79.3,178.8 77.8,178.7 77.5,176.6 74.8,177.6 75.2,175.3 73.8,173.1 71.7,174.5 71.1,177.6 70.2,177.8Z","turkey":"M425.1,-30 425.1,300 425.1,61 424.1,60.9 418.8,59 425.1,55 425.1,50.4 414.5,50.4 407.7,48.7 403.9,42.9 402.3,30.3 405.6,30.5 407.8,30 408.9,28 408.3,24.4 407.1,22.8 405.9,21.7 405.3,19.8 404.2,13.5 402,9.8 399.8,10.2 398.7,15.7 394.3,21.2 384.7,24.2 370.7,25.8 365.6,27.3 365.9,31 369,35.2 372.3,38.4 375.3,38.8 379.3,37.5 383.9,37.7 388.8,42.5 383.7,51.2 380,60.1 374.9,66.3 365.7,66.7 340.6,53.9 335.7,50.4 332.8,50.4 334.7,59.8 335.7,63 323,63.8 318,62.1 315.9,56.9 318.1,51.5 323.2,48.9 335.7,46.6 335.7,42.5 329.8,38.6 323,32.5 315.5,28.8 307.8,32.3 301.1,42.1 297.9,52.1 299.3,60.7 306,66.7 303.8,79.9 323,94.5 326.2,108.1 320.3,104 312.7,101.5 305.9,103.3 302.7,112.6 299.5,110.7 296.4,108.1 296.3,111 295.6,112.9 294.5,114.4 292.5,116.3 294.9,117.2 295.5,117.3 296.4,120.4 271.5,129.2 262,136.4 253.3,149.4 246.7,162.6 237.5,177.5 226.2,186.6 213.4,182.2 211.5,186 210.2,188.1 208,189.2 203.8,190.4 204.8,192.3 205.9,196.5 206.8,198.6 200.9,201.1 196.1,201.8 192.4,199.8 190.3,194.5 185.4,202.9 179.2,204.1 172.8,200.6 167.2,194.5 168.1,192.6 169.5,188.2 170.5,186.3 167.9,184.4 166.5,182.6 163.9,178.5 200.2,178.5 209.7,174.2 215.2,168.3 220,161.2 226.9,153.5 220.3,145.3 211,154.2 206.8,157.3 206.8,153.5 211.5,148.3 213.2,141.2 211.6,134 206.8,128.9 201.9,125.6 200.7,127.5 200.2,134.9 197.9,137.8 192.7,137.2 187.1,134.9 183.7,132.7 179.5,134.5 174,134.5 169.2,132.1 167.2,126.7 169.7,124.5 187,120.4 183.7,116.3 193.9,117 196.9,116.3 199.2,114.5 202.1,111.6 204.1,108.9 203.8,108.1 222.1,106.8 226.9,104 225.1,113.6 232.2,114.2 239.8,108.7 240.1,99.9 235.5,96.5 225.9,95.5 223.3,91.7 224.2,87.8 227.9,84.4 233.5,79.4 236.7,74.9 238.4,79.1 240.4,81.7 246.7,87.6 244.1,77.2 243.4,64.9 240.8,59.6 235.1,58.2 229.5,59.1 225.3,62 217,74.9 206.4,82 202.6,81.3 200.2,74.9 193.1,82.1 174.3,87.7 167.2,91.7 163.9,91.7 161.4,84.2 156.9,86.2 150.9,92.1 143.8,95.8 141.3,87.5 137.9,88.3 134.2,92.8 130.6,95.8 127.1,93.7 124.1,89.5 121,88.4 117.4,95.8 114.1,95.8 108.1,90.6 99.6,85.5 90.1,83.5 81.1,87.6 81.1,83.5 75.4,86.4 69.8,86.1 63.6,84.5 56.1,83.5 48,86.2 37.9,99.5 31,104 31,108.1 32.3,113.3 25.7,132.2 24.7,145.3 8.7,137.2 -0.1,134.1 -8.2,132.7 -16.8,133.8 -24,135.7 -29.1,135.2 -31.6,128.9 -33.8,129.7 -33.8,82.9 -30.6,82.4 -13.3,83.5 -4.1,80.8 -1.5,74.3 -1,66.2 1.6,59 12.3,56.1 34.4,69.4 41.3,66.7 48.9,71 55.7,70.6 61.9,69.4 67.6,71.2 80,59.3 86.5,56 128.7,54.7 133.9,52.6 137,56.5 144.8,60.2 154.6,62.6 163.9,63 180.8,61 188.7,63.4 196.9,71.2 198.5,65 201.4,61.6 210.4,54.9 207.3,47.6 202.7,44 196,42.7 187,42.5 190.3,38.4 194.8,40.1 195.5,36.5 192.6,30.8 187,25.8 189.2,25.4 190.6,24.6 192,23.4 193.9,22.1 197.4,23.9 201.1,22.4 205.3,19.6 210.4,17.6 210.4,13.9 200.7,4 196.9,-1.5 193.9,-7 200.2,-2.5 203.8,-7 200.9,-8.8 199.6,-10.6 198.6,-12.8 196.9,-15.6 200.9,-15.3 209.3,-15.9 213.4,-15.6 213.4,-19.3 203.8,-19.3 203.8,-23.3 215.2,-23.6 219.8,-22.4 223.3,-19.3 226.4,-22 228.8,-22.7 231,-21.7 233.5,-19.3 236.7,-19.3 241.6,-22.6 252.2,-17.2 256.9,-19.3 259.6,-19.3 260.5,-14.8 263.4,-7 264.8,-10.1 265,-11.3 264.3,-12.5 263.4,-15.6 265,-18.1 264.8,-20.1 262.9,-21.7 259.6,-23.3 259.6,-27.5 264,-28.2 267.9,-27.6 270.9,-26 273.1,-23.3 277,-30Z M242.8,180.8 244.1,179.5 245.8,180.5 244.7,181.8 242.8,180.8Z"};
+  var LON0 = 27.62, LAT1 = 36.90, KX = Math.cos(36.37 * Math.PI / 180) * 600, KY = 600;
+  function proj(lon, lat) { return [(lon - LON0) * KX, (LAT1 - lat) * KY]; }
+  var AIRPORT = [28.0862, 36.4054];
+  function driveMin(ll) {
+    var dx = (ll[0] - AIRPORT[0]) * 111.32 * Math.cos(36.37 * Math.PI / 180), dy = (ll[1] - AIRPORT[1]) * 110.57;
+    var km = Math.sqrt(dx * dx + dy * dy); return Math.max(10, Math.round(km * 1.35 / 50 * 60 / 5) * 5);
+  }
+  var CAT = {
+    stay:   { c: "var(--pin)",   name: "Place to stay" },
+    beach:  { c: "var(--sea)",   name: "Beach" },
+    sight:  { c: "var(--stone)", name: "Sight" },
+    trip:   { c: "var(--bloom)", name: "Boat trip" },
+    arrive: { c: "var(--muted)", name: "Airport" }
   };
-  var pinsG = document.getElementById("pins"), NS = "http://www.w3.org/2000/svg";
-  Object.keys(PLACES).forEach(function (k) {
-    var p = PLACES[k];
-    var gEl = document.createElementNS(NS, "g");
-    gEl.setAttribute("class", "pin" + (p.stay ? " stay" : "")); gEl.setAttribute("tabindex", "0"); gEl.setAttribute("role", "button");
-    gEl.setAttribute("aria-label", p.n); gEl.dataset.k = k;
-    var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("r", 6);
-    var t = document.createElementNS(NS, "text"); t.setAttribute("x", p.x + p.lx); t.setAttribute("y", p.y + p.ly); t.textContent = p.n;
-    if (p.lx < 0 && !p.anchor) t.setAttribute("text-anchor", "start");
-    if (p.anchor) t.setAttribute("text-anchor", p.anchor);
-    gEl.appendChild(c); gEl.appendChild(t); pinsG.appendChild(gEl);
-    gEl.addEventListener("click", function () { showPlace(k); });
-    gEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showPlace(k); } });
+  var PLACES = {
+    town:        { ll: [28.2265, 36.4460], n: "Rhodes Town", cats: ["stay", "sight", "trip"], major: true, img: "knights.jpg", d: "The walled medieval Old Town, Mandraki harbour, restaurants and nightlife. Day boats to Lindos and Symi leave from here.", tours: "Rhodes Old Town", hotels: "Rhodes Town, Rhodes, Greece" },
+    airport:     { ll: AIRPORT, n: "Rhodes airport (RHO)", cats: ["arrive"], side: "l", d: "Diagoras airport, on the north-west coast. Pre-book a pickup and your driver waits at arrivals with your name.", transfer: true },
+    ixia:        { ll: [28.1880, 36.4180], n: "Ixia and Ialyssos", cats: ["stay"], side: "l", d: "Big resorts between the airport and town. The summer wind makes it a windsurfing base.", hotels: "Ixia, Rhodes, Greece" },
+    filerimos:   { ll: [28.1402, 36.3925], n: "Filerimos", cats: ["sight"], side: "l", d: "A hilltop monastery with peacocks, a long cross-lined path and wide views over the west coast.", tours: "Filerimos Rhodes" },
+    kallithea:   { ll: [28.2390, 36.3810], n: "Kallithea Springs", cats: ["beach", "sight"], img: "kallithea.jpg", d: "A restored 1920s spa by the sea, with rocky coves for swimming and snorkelling.", tours: "Kallithea Springs Rhodes" },
+    faliraki:    { ll: [28.2050, 36.3430], n: "Faliraki", cats: ["stay", "beach"], major: true, d: "A long sandy beach, a water park and lively bars. Busy and fun.", hotels: "Faliraki, Rhodes, Greece", tours: "Faliraki" },
+    aq:          { ll: [28.2140, 36.3170], n: "Anthony Quinn Bay", cats: ["beach"], img: "aqbay.jpg", d: "A small cove with famously clear water, named after the actor who filmed The Guns of Navarone nearby.", tours: "Anthony Quinn Bay" },
+    petaloudes:  { ll: [28.0640, 36.3370], n: "Valley of the Butterflies", cats: ["sight"], side: "l", img: "petaloudes.jpg", d: "A shaded forest trail with streams. In summer, thousands of Jersey tiger moths rest on the trees.", tours: "Rhodes Valley of the Butterflies" },
+    kamiros:     { ll: [27.9220, 36.3360], n: "Ancient Kamiros", cats: ["sight"], side: "l", d: "The ruins of a Hellenistic city on a hillside facing the sea.", tours: "Kamiros Rhodes" },
+    sevensprings:{ ll: [28.1110, 36.2486], n: "Seven Springs", cats: ["sight"], side: "l", d: "A green, shady valley where you can wade through a narrow water tunnel to a lake.", tours: "Seven Springs Rhodes" },
+    kolymbia:    { ll: [28.1580, 36.2480], n: "Kolymbia", cats: ["stay"], d: "A quiet stretch of family resorts and calm water.", hotels: "Kolymbia, Rhodes, Greece" },
+    tsambika:    { ll: [28.1440, 36.2310], n: "Tsambika", cats: ["beach"], img: "tsambika.jpg", d: "A long sandy beach under a hilltop monastery. Shallow and good for kids.", tours: "Tsambika" },
+    lindos:      { ll: [28.0880, 36.0918], n: "Lindos", cats: ["stay", "sight", "trip"], major: true, img: "acropolis.jpg", d: "The white village under the clifftop Acropolis, with St Paul's Bay below. Magical early and late in the day.", tours: "Lindos", hotels: "Lindos, Rhodes, Greece" },
+    pefkos:      { ll: [28.0640, 36.0690], n: "Pefkos", cats: ["stay", "beach"], d: "Small and laid-back, with beach tavernas, ten minutes from Lindos.", hotels: "Pefkos, Rhodes, Greece" },
+    monolithos:  { ll: [27.7230, 36.1330], n: "Monolithos", cats: ["sight"], d: "A castle on top of a huge rock, and one of the best sunsets on the island.", tours: "Monolithos Rhodes" },
+    prasonisi:   { ll: [27.7700, 35.8840], n: "Prasonisi", cats: ["beach"], major: true, img: "prasonisi.jpg", d: "Where two seas meet. Kitesurfing, windsurfing and wild views at the southern tip.", tours: "Prasonisi Rhodes" },
+    symi:        { ll: [27.8370, 36.6150], n: "Symi", cats: ["trip"], major: true, side: "l", img: "symi.jpg", d: "The pastel harbour island, about an hour by boat from Mandraki. The most popular day trip from Rhodes.", tours: "Symi day trip from Rhodes", cta: "Book a Symi day trip" },
+    marmaris:    { ll: [28.2740, 36.8530], n: "Marmaris, Turkey", cats: ["trip"], major: true, side: "l", d: "A fast ferry across to Turkey for the bazaar and seafront. Bring your passport and check the entry rules for your nationality.", tours: "Marmaris day trip from Rhodes", cta: "See Marmaris trips" }
+  };
+  var ROUTES = [
+    { to: "symi",     pts: [[28.2265, 36.4520], [28.15, 36.53], [27.98, 36.585], [27.845, 36.608]] },
+    { to: "lindos",   pts: [[28.2300, 36.4500], [28.262, 36.40], [28.252, 36.31], [28.20, 36.22], [28.135, 36.12], [28.095, 36.088]] },
+    { to: "marmaris", pts: [[28.2300, 36.4530], [28.30, 36.58], [28.31, 36.74], [28.28, 36.845]] }
+  ];
+  var svg = document.getElementById("map-svg"), NS = "http://www.w3.org/2000/svg";
+  function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+  var defs = mk("defs", {}, svg);
+  var lg = mk("radialGradient", { id: "landfill", cx: "45%", cy: "52%", r: "60%" }, defs);
+  mk("stop", { offset: "0", "stop-color": "var(--land-hi)" }, lg); mk("stop", { offset: "1", "stop-color": "var(--land)" }, lg);
+  var blur = mk("filter", { id: "soft", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs); mk("feGaussianBlur", { stdDeviation: "3" }, blur);
+  var world = mk("g", {}, svg);
+  mk("path", { d: SHAPES.turkey, class: "m-tr" }, world);
+  [SHAPES.rhodes, SHAPES.symi].forEach(function (d) { mk("path", { d: d, class: "m-shallow", filter: "url(#soft)" }, world); });
+  [SHAPES.rhodes, SHAPES.symi].forEach(function (d) { mk("path", { d: d, class: "m-land" }, world); });
+  var t;
+  t = mk("text", { x: 18, y: 300, class: "m-sea" }, world); t.textContent = "Aegean Sea";
+  t = mk("text", { x: 210, y: 600, class: "m-sea" }, world); t.textContent = "Mediterranean";
+  t = mk("text", { x: 300, y: 92, class: "m-country" }, world); t.textContent = "Turkey";
+  var pk = proj(27.858, 36.2093); mk("path", { d: "M" + (pk[0] - 5) + "," + (pk[1] + 3) + " l5,-8 l5,8z", fill: "var(--land-line)" }, world);
+  t = mk("text", { x: pk[0] + 8, y: pk[1] + 2, class: "m-peak" }, world); t.textContent = "Mt Attavyros 1,216 m";
+  var routeG = mk("g", {}, world);
+  ROUTES.forEach(function (r) {
+    var d = r.pts.map(function (ll, i) { var q = proj(ll[0], ll[1]); return (i ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+    var rp = mk("path", { d: d, class: "route" }, routeG); rp.dataset.to = r.to;
   });
+  var pinG = mk("g", {}, world), pinEls = {};
+  Object.keys(PLACES).forEach(function (k) {
+    var p = PLACES[k], q = proj(p.ll[0], p.ll[1]); p.xy = q;
+    var gEl = mk("g", { class: "pin" + (p.major ? " major" : ""), tabindex: "0", role: "button", "aria-label": p.n, style: "--c:" + CAT[p.cats[0]].c }, pinG);
+    gEl.dataset.k = k;
+    mk("circle", { class: "halo", r: 14 }, gEl);
+    mk("circle", { class: "dot", r: 6.5 }, gEl);
+    var lb = mk("text", { class: "lbl", x: p.side === "l" ? -11 : 11, y: 3.6, "text-anchor": p.side === "l" ? "end" : "start" }, gEl); lb.textContent = p.n;
+    gEl.addEventListener("click", function (e) { if (dragMoved) return; select(k, true); });
+    gEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(k, true); } });
+    pinEls[k] = gEl;
+  });
+
+  // viewBox camera
+  var FULL = { x: 0, y: 0, w: SHAPES.w, h: SHAPES.h }, cam = { x: 0, y: 0, w: FULL.w, h: FULL.h };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function clampCam(c) {
+    c.w = Math.max(70, Math.min(FULL.w, c.w)); c.h = c.w * FULL.h / FULL.w;
+    c.x = Math.max(0, Math.min(FULL.w - c.w, c.x)); c.y = Math.max(0, Math.min(FULL.h - c.h, c.y)); return c;
+  }
+  function apply() {
+    svg.setAttribute("viewBox", cam.x.toFixed(2) + " " + cam.y.toFixed(2) + " " + cam.w.toFixed(2) + " " + cam.h.toFixed(2));
+    var k = cam.w / FULL.w;
+    Object.keys(pinEls).forEach(function (key) { var q = PLACES[key].xy; pinEls[key].setAttribute("transform", "translate(" + q[0].toFixed(1) + " " + q[1].toFixed(1) + ") scale(" + k.toFixed(3) + ")"); });
+    routeG.style.strokeWidth = ""; [].forEach.call(routeG.children, function (r) { r.style.strokeWidth = (1.6 * k).toFixed(2); r.style.strokeDasharray = (4 * k).toFixed(2) + " " + (4 * k).toFixed(2); });
+    svg.classList.toggle("zoomed", k < 0.62);
+  }
+  var anim = null;
+  function flyTo(target) {
+    target = clampCam(target);
+    if (anim) cancelAnimationFrame(anim);
+    if (reduce) { cam = target; apply(); return; }
+    var from = { x: cam.x, y: cam.y, w: cam.w }, t0 = performance.now(), D = 650;
+    (function step(now) {
+      var u = Math.min(1, (now - t0) / D), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      cam.x = from.x + (target.x - from.x) * e; cam.y = from.y + (target.y - from.y) * e; cam.w = from.w + (target.w - from.w) * e; cam.h = cam.w * FULL.h / FULL.w;
+      apply(); if (u < 1) anim = requestAnimationFrame(step);
+    })(t0);
+  }
+  function zoomAround(cx, cy, w) { var h = w * FULL.h / FULL.w; flyTo({ x: cx - w / 2, y: cy - h / 2, w: w }); }
+  document.getElementById("z-in").addEventListener("click", function () { zoomAround(cam.x + cam.w / 2, cam.y + cam.h / 2, cam.w / 1.6); });
+  document.getElementById("z-out").addEventListener("click", function () { zoomAround(cam.x + cam.w / 2, cam.y + cam.h / 2, cam.w * 1.6); });
+  document.getElementById("z-reset").addEventListener("click", function () { flyTo({ x: 0, y: 0, w: FULL.w }); });
+
+  // drag to pan
+  var drag = null, dragMoved = false;
+  svg.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; dragMoved = false; });
+  window.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var r = svg.getBoundingClientRect(), s = cam.w / r.width, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) { dragMoved = true; svg.classList.add("dragging"); }
+    if (dragMoved && cam.w < FULL.w - 1) { cam.x = drag.cx - dx * s; cam.y = drag.cy - dy * s; clampCam(cam); apply(); }
+  });
+  window.addEventListener("pointerup", function () { drag = null; svg.classList.remove("dragging"); setTimeout(function () { dragMoved = false; }, 0); });
+
+  // layers
+  var layer = "all";
+  document.getElementById("layers").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    layer = b.dataset.l;
+    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+    Object.keys(pinEls).forEach(function (k) { pinEls[k].classList.toggle("dim", layer !== "all" && PLACES[k].cats.indexOf(layer) < 0); });
+    svg.classList.toggle("filtered", layer !== "all");
+    svg.classList.toggle("show-routes", layer === "trip");
+    if (layer === "trip") flyTo({ x: 0, y: 0, w: FULL.w });
+  });
+
+  // place card
   var hotelLinks = [];
+  function select(k, fly) {
+    var p = PLACES[k], box = document.getElementById("place"), cat = CAT[p.cats[0]];
+    Object.keys(pinEls).forEach(function (n) { pinEls[n].classList.toggle("on", n === k); });
+    svg.classList.toggle("show-routes", layer === "trip" || p.cats.indexOf("trip") >= 0);
+    box.textContent = ""; box.style.setProperty("--c", cat.c);
+    if (p.img) { var im = el("img"); im.src = "img/" + p.img; im.alt = ""; box.appendChild(im); }
+    var pc = el("div", "pc");
+    pc.appendChild(el("span", "tag", p.cats.map(function (c) { return CAT[c].name; }).join(", ")));
+    pc.appendChild(el("h3", null, p.n));
+    pc.appendChild(el("p", null, p.d));
+    if (k !== "airport" && k !== "symi" && k !== "marmaris") pc.appendChild(el("div", "dist", "About " + driveMin(p.ll) + " min drive from the airport"));
+    var acts = el("div", "acts");
+    function btn(text, href, cls) { var a = ext(el("a", "btn " + cls, text)); a.href = href; acts.appendChild(a); return a; }
+    if (p.transfer) { btn("Book an airport pickup", tp(WELCOME, "https://www.welcomepickups.com/"), "btn-bloom"); btn("Compare transfers", tp(KIWI, "https://kiwitaxi.com/en"), "btn-soft"); }
+    if (p.tours) btn(p.cta || "See tours here", gyg(p.tours), "btn-bloom");
+    if (p.hotels) { var h = btn("Hotels here", hotelUrl(p.hotels), "btn-soft"); h.dataset.dest = p.hotels; }
+    pc.appendChild(acts); box.appendChild(pc);
+    if (fly) zoomAround(p.xy[0], p.xy[1], Math.min(cam.w, 150));
+  }
   function showPlace(k, scroll) {
-    var p = PLACES[k], box = document.getElementById("place");
-    box.textContent = "";
-    box.appendChild(el("h3", null, p.n)); box.appendChild(el("p", null, p.d));
-    var l = el("div", "links");
-    if (p.tours) { var a = ext(el("a", null, "Tours here")); a.href = gyg(p.tours); l.appendChild(a); }
-    if (p.hotels) { var h = ext(el("a", null, "Hotels here")); h.dataset.dest = p.hotels; h.href = hotelUrl(p.hotels); l.appendChild(h); }
-    box.appendChild(l);
-    [].forEach.call(pinsG.children, function (n) { n.classList.toggle("on", n.dataset.k === k); });
-    if (scroll && window.matchMedia("(max-width: 900px)").matches) document.querySelector(".map").scrollIntoView({ block: "start" });
+    select(k, true);
+    if (scroll && window.matchMedia("(max-width: 640px)").matches) document.querySelector(".map").scrollIntoView({ block: "start" });
   }
   document.querySelectorAll("[data-pin]").forEach(function (b) { b.addEventListener("click", function () { showPlace(b.dataset.pin, true); }); });
+  apply();
 
   /* ---------- itineraries ---------- */
   var DAYS = [
@@ -757,7 +963,7 @@
         links.forEach(function (l) { l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + en.target.id)); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["when", "do", "guide", "plans", "stay", "faq"].forEach(function (id) { io.observe(document.getElementById(id)); });
+    ["when", "flights", "do", "guide", "plans", "stay", "faq"].forEach(function (id) { io.observe(document.getElementById(id)); });
     var dock = document.getElementById("dock");
     var dio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -770,10 +976,84 @@
     dio.observe(document.querySelector(".hero")); dio.observe(document.getElementById("do"));
   }
 
+  /* ---------- flights (Kiwi.com via Travelpayouts) ---------- */
+  var KIWI_FLY = { trs: "608671", p: "4136", campaign_id: "111" };
+  var ORIGINS = {
+    "United Kingdom": [["london-united-kingdom","London"],["manchester-united-kingdom","Manchester"],["birmingham-united-kingdom","Birmingham"],["bristol-united-kingdom","Bristol"],["nottingham-united-kingdom","East Midlands (Nottingham)"],["leeds-united-kingdom","Leeds Bradford"],["newcastle-upon-tyne-united-kingdom","Newcastle"],["liverpool-united-kingdom","Liverpool"],["edinburgh-united-kingdom","Edinburgh"],["glasgow-united-kingdom","Glasgow"],["belfast-united-kingdom","Belfast"]],
+    "Ireland": [["dublin-ireland","Dublin"]],
+    "Germany": [["berlin-germany","Berlin"],["frankfurt-germany","Frankfurt"],["munich-germany","Munich"],["dusseldorf-germany","Düsseldorf"],["hamburg-germany","Hamburg"],["cologne-germany","Cologne"],["stuttgart-germany","Stuttgart"]],
+    "Netherlands": [["amsterdam-netherlands","Amsterdam"]],
+    "France": [["paris-france","Paris"]],
+    "Italy": [["rome-italy","Rome"],["milan-italy","Milan"]],
+    "Spain": [["madrid-spain","Madrid"]],
+    "Austria": [["vienna-austria","Vienna"]],
+    "Switzerland": [["zurich-switzerland","Zürich"]],
+    "Scandinavia": [["stockholm-sweden","Stockholm"],["oslo-norway","Oslo"],["copenhagen-denmark","Copenhagen"],["helsinki-finland","Helsinki"]],
+    "Central Europe": [["warsaw-poland","Warsaw"],["prague-czechia","Prague"],["budapest-hungary","Budapest"]],
+    "Greece": [["athens-greece","Athens"]],
+    "Israel": [["tel-aviv-israel","Tel Aviv"]],
+    "United States": [["new-york-city-new-york-united-states","New York"]]
+  };
+  var TZ = { "Europe/London": "United Kingdom", "Europe/Belfast": "United Kingdom", "Europe/Dublin": "Ireland", "Europe/Berlin": "Germany", "Europe/Busingen": "Germany", "Europe/Amsterdam": "Netherlands", "Europe/Paris": "France", "Europe/Rome": "Italy", "Europe/Madrid": "Spain", "Europe/Vienna": "Austria", "Europe/Zurich": "Switzerland", "Europe/Stockholm": "Scandinavia", "Europe/Oslo": "Scandinavia", "Europe/Copenhagen": "Scandinavia", "Europe/Helsinki": "Scandinavia", "Europe/Warsaw": "Central Europe", "Europe/Prague": "Central Europe", "Europe/Budapest": "Central Europe", "Europe/Athens": "Greece", "Asia/Jerusalem": "Israel", "Asia/Tel_Aviv": "Israel", "America/New_York": "United States" };
+  var fFrom = document.getElementById("f-from"), fMonth = document.getElementById("f-month"), fGo = document.getElementById("f-go"), fNote = document.getElementById("f-note"), nights = "7-10";
+  var NAME = {};
+  Object.keys(ORIGINS).forEach(function (c) {
+    var og = el("optgroup"); og.label = c;
+    ORIGINS[c].forEach(function (o) { var op = el("option", null, o[1]); op.value = o[0]; NAME[o[0]] = o[1]; og.appendChild(op); });
+    fFrom.appendChild(og);
+  });
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var region = TZ[tz] || (/^en-GB/i.test(navigator.language || "") ? "United Kingdom" : null);
+  var savedFrom = store("rhodes-from");
+  fFrom.value = (savedFrom && NAME[savedFrom]) ? savedFrom : (region ? ORIGINS[region][0][0] : "london-united-kingdom");
+  var guessed = !savedFrom && !!region;
+  var now = new Date(), firstY = now.getFullYear(), firstM = now.getMonth() + 1;
+  var anyOpt = el("option", null, "Any time (cheapest dates)"); anyOpt.value = "anytime"; fMonth.appendChild(anyOpt);
+  for (var i = 0; i < 12; i++) {
+    var dt = new Date(firstY, firstM - 1 + i, 1), op = el("option", null, MONTHS_LONG[dt.getMonth()] + " " + dt.getFullYear());
+    op.value = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0"); op.dataset.m = dt.getMonth(); fMonth.appendChild(op);
+  }
+  function monthRange(v) {
+    if (v === "anytime") return "anytime";
+    var y = +v.slice(0, 4), m = +v.slice(5, 7), last = new Date(y, m, 0).getDate();
+    return v + "-01_" + v + "-" + String(last).padStart(2, "0");
+  }
+  function updateFlights() {
+    var slug = fFrom.value, url = "https://www.kiwi.com/en/search/results/" + slug + "/rhodes-greece/" + monthRange(fMonth.value) + "/" + nights;
+    fGo.href = tp(KIWI_FLY, url);
+    var when = fMonth.value === "anytime" ? "" : " in " + fMonth.options[fMonth.selectedIndex].text.split(" ")[0];
+    fGo.textContent = "Search flights from " + NAME[slug] + when;
+    fNote.textContent = guessed ? "We picked " + NAME[slug] + " from your time zone. Change it above if you fly from somewhere else." : "Prices shown in your currency on the next page. Direct flights run mainly April to October.";
+    var near = document.getElementById("f-near"); near.textContent = "";
+    var grp = null; Object.keys(ORIGINS).forEach(function (c) { ORIGINS[c].forEach(function (o) { if (o[0] === slug) grp = c; }); });
+    var others = (ORIGINS[grp] || []).filter(function (o) { return o[0] !== slug; }).slice(0, 8);
+    if (others.length) {
+      near.appendChild(el("span", null, "Also from:"));
+      others.forEach(function (o) {
+        var a = ext(el("a", null, o[1])); a.href = tp(KIWI_FLY, "https://www.kiwi.com/en/search/results/" + o[0] + "/rhodes-greece/" + monthRange(fMonth.value) + "/" + nights); near.appendChild(a);
+      });
+    }
+  }
+  function syncFlightMonth(m) {
+    var y = now.getMonth() <= m ? now.getFullYear() : now.getFullYear() + 1;
+    var v = y + "-" + String(m + 1).padStart(2, "0");
+    if ([].some.call(fMonth.options, function (o) { return o.value === v; })) fMonth.value = v;
+    updateFlights();
+  }
+  fFrom.addEventListener("change", function () { guessed = false; store("rhodes-from", fFrom.value); updateFlights(); });
+  fMonth.addEventListener("change", updateFlights);
+  document.getElementById("f-nights").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; nights = b.dataset.n;
+    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+    updateFlights();
+  });
+  fMonth.value = "anytime";
+  updateFlights();
+
   /* ---------- start ---------- */
   var saved = store("rhodes-month");
   if (saved !== null && saved !== "" && !isNaN(+saved) && +saved >= 0 && +saved < 12) setMonth(+saved, false); else renderTours();
-  showPlace("town");
+  select("lindos", false);
 })();
 </script>
 </body>
