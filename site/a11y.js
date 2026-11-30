@@ -38,7 +38,7 @@
     "html.a11y-links a{text-decoration:underline !important;text-underline-offset:3px}html.a11y-links a:not(.btn):not(.card):not(.tour):not(.area):not(.service):not(.guide-card){outline:1px dashed currentColor;outline-offset:2px}" +
     "html.a11y-font body, html.a11y-font body *{font-family:Arial,Helvetica,sans-serif !important;letter-spacing:.01em;word-spacing:.06em}" +
     "html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}" +
-    ".rt-a11y-btn{position:fixed;z-index:60;left:16px;bottom:24px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0B2A4A;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(8,28,50,.35)}" +
+    ".rt-a11y-btn{position:fixed;z-index:60;left:16px;bottom:24px;width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#1565D8;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #1565D8,0 8px 24px rgba(0,0,0,.45)}.rt-a11y-btn:hover{background:#0F4FB0}" +
     ".rt-a11y-btn:focus-visible{outline:3px solid #E0558E;outline-offset:2px}" +
     ".rt-a11y-panel{position:fixed;z-index:61;left:16px;bottom:88px;width:min(320px,calc(100vw - 32px));background:#fff;color:#13202F;border-radius:18px;box-shadow:0 18px 50px rgba(8,28,50,.3);padding:16px;font:15px/1.4 system-ui,Arial,sans-serif;direction:inherit}" +
     ".rt-a11y-panel[hidden]{display:none}" +
@@ -50,7 +50,7 @@
     ".rt-a11y-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}" +
     ".rt-a11y-foot a{color:#0B5C8E;font-weight:600}" +
     ".rt-a11y-foot button{font:600 14px system-ui,Arial,sans-serif;background:none;border:0;color:#13202F;text-decoration:underline;cursor:pointer;padding:6px}" +
-    "@media (max-width:640px){.rt-a11y-btn{bottom:84px;width:46px;height:46px}.rt-a11y-panel{bottom:140px}}";
+    "@media (max-width:640px){.rt-a11y-btn{bottom:84px;width:50px;height:50px}.rt-a11y-panel{bottom:140px}}";
   document.head.appendChild(css);
 
   var panel = null;
@@ -58,7 +58,7 @@
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "rt-a11y-btn"; btn.setAttribute("aria-label", L[0]); btn.title = L[0];
     btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "rt-a11y-panel");
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path fill="currentColor" d="M20 8.5c0 .6-.4 1-1 1.1l-4.6.6V13l1.9 7.4a1 1 0 0 1-1.9.6L12.6 15h-1.2l-1.8 6a1 1 0 0 1-1.9-.6L9.6 13v-2.8L5 9.6a1 1 0 1 1 .2-2l6.8.8 6.8-.8c.6-.1 1.2.4 1.2.9z"/></svg>';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path fill="currentColor" d="M20 8.5c0 .6-.4 1-1 1.1l-4.6.6V13l1.9 7.4a1 1 0 0 1-1.9.6L12.6 15h-1.2l-1.8 6a1 1 0 0 1-1.9-.6L9.6 13v-2.8L5 9.6a1 1 0 1 1 .2-2l6.8.8 6.8-.8c.6-.1 1.2.4 1.2.9z"/></svg>';
     panel = document.createElement("div");
     panel.id = "rt-a11y-panel"; panel.className = "rt-a11y-panel"; panel.hidden = true;
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", L[1]);
