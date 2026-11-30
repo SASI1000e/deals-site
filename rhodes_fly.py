@@ -81,7 +81,7 @@ CSS = """
   .fly-wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vh, 56px) 20px 40px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; min-height: calc(100vh - 56px); }
   .fly-pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #0B2A4A; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(11,42,74,.10); }
   .fly-pill b { color: var(--bloom); }
-  .fly-copy h1 { font: 800 clamp(46px, 7vw, 88px)/0.95 var(--text); letter-spacing: -.035em; margin: 16px 0 12px; background: linear-gradient(100deg, #0B2A4A 10%, #1B6C9E 55%, #B8326A 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fly-copy h1 { font: 800 clamp(46px, 7vw, 88px)/1.08 var(--text); letter-spacing: -.035em; margin: 14px 0 8px; padding-bottom: .1em; background: linear-gradient(100deg, #0B2A4A 10%, #1B6C9E 55%, #B8326A 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .fly-copy .sub { font-size: clamp(17px, 1.8vw, 20px); color: #33465C; margin: 0 0 20px; max-width: 34ch; }
   .fly-from { display: inline-flex; align-items: center; gap: 10px; background: #fff; border-radius: 999px; padding: 6px 6px 6px 16px; margin-bottom: 18px; font-weight: 700; color: #0B2A4A; box-shadow: 0 6px 18px rgba(11,42,74,.10); }
   .fly-from select { font: 700 16px var(--text); color: #fff; background: #0B2A4A; border: 0; border-radius: 999px; padding: 9px 14px; }
