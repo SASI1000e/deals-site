@@ -155,7 +155,7 @@ def partner_link(cfg, p, ctx):
 def partner_links(cfg, ctx):
     out = []
     for p in cfg.get("partner_links", []):
-        if not p.get("url"):
+        if not p.get("url") or p.get("disabled"):
             continue
         if p.get("key") == "esim" and ctx.get("country") == "RU":
             continue  # Airalo לא מוכר חבילה לרוסיה
@@ -401,7 +401,7 @@ def main():
         if "PUT_" in str(cfg.get("marker", "")):
             print("  ! שימו לב: לא הוגדר marker בקובץ config.json – הקישורים לא יזכו אתכם בעמלה.")
         for p in cfg.get("partner_links", []):
-            if not (p.get("trs") and p.get("p") and p.get("campaign_id")):
+            if not p.get("disabled") and "partner_id=" not in p.get("url", "") and not (p.get("trs") and p.get("p") and p.get("campaign_id")):
                 print("  ! קישורי '%s' עדיין בלי פרטי שותף (trs/p/campaign_id) – אין עליהם עמלה." % p.get("label", p.get("key")))
 
 

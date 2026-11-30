@@ -2,18 +2,20 @@
   "origin": "TLV",
   "currency": "usd",
   "months_ahead": 6,
-  "tiers": [99, 149, 199],
+  "tiers": [
+    99,
+    149,
+    199
+  ],
   "direct_only": true,
   "min_nights": 2,
   "max_nights": 14,
   "marker": "312658",
-
   "flights_program": {
     "trs": "608671",
     "p": "4114",
     "campaign_id": "100"
   },
-
   "partner_links": [
     {
       "key": "hotels",
@@ -27,11 +29,18 @@
     {
       "key": "activities",
       "label": "🎟️ אטרקציות",
+      "post_label": "אטרקציות וסיורים ב{city_he}",
+      "url": "https://www.getyourguide.com/s/?q={city_en}&date_from={checkin}&date_to={checkout}&partner_id=UFE9XFV&cmp=deals-site"
+    },
+    {
+      "key": "activities_tiqets",
+      "label": "🎟️ אטרקציות",
       "post_label": "אטרקציות וסיורים",
       "url": "https://www.tiqets.com/en/search?q={city_en}",
       "trs": "608671",
       "p": "2074",
-      "campaign_id": "89"
+      "campaign_id": "89",
+      "disabled": true
     },
     {
       "key": "esim",
