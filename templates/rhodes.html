@@ -10,9 +10,10 @@
 <meta property="og:title" content="Rhodes Trip Planner: the island guide from Rhodes Travellers">
 <meta property="og:description" content="When to go, what to do, where to stay and itineraries for 3, 5 and 7 days on Rhodes.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://sasi1000e.github.io/deals-site/rhodes/img/lindos.jpg">
+<meta property="og:image" content="https://sasi1000e.github.io/deals-site/rhodes/img/hero-lindos-1600.jpg">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="preload" as="image" href="img/lindos.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-lindos-m.jpg" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-lindos-1600.jpg" imagesrcset="img/hero-lindos-1600.jpg 1600w, img/hero-lindos.jpg 2400w" imagesizes="100vw" media="(min-width: 641px)" fetchpriority="high">
 <link rel="icon" type="image/png" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
@@ -93,9 +94,10 @@
   [dir="rtl"] .fly::after { right: auto; left: -60px; }
   .map-frame svg { direction: ltr; }
   /* ---------- hero ---------- */
+  .hero picture { display: contents; }
   .hero { position: relative; color: #fff; background: #335A85; overflow: hidden; }
   .hero-copy { position: relative; z-index: 2; padding: clamp(48px, 8vh, 88px) 0 0; }
-  .hero img { width: 100%; height: clamp(300px, 46vw, 580px); object-fit: cover; object-position: 30% 78%; margin-top: -40px;
+  .hero img { width: 100%; height: clamp(300px, 46vw, 580px); object-fit: cover; object-position: 50% 18%; margin-top: -40px;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%); mask-image: linear-gradient(180deg, transparent 0, #000 26%); }
   .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 7.6vw, 96px); line-height: .98; letter-spacing: -.01em; margin: 0; max-width: 12ch; text-wrap: balance; }
   .hero p { font-size: clamp(17px, 2vw, 20px); max-width: 40ch; margin: 18px 0 26px; color: rgba(255,255,255,.9); }
@@ -411,7 +413,7 @@
   @media (max-width: 640px) {
     body { font-size: 16.5px; }
     .wrap { padding: 0 16px; }
-    .hero img { height: 300px; object-position: 18% 80%; margin-top: -10px; }
+    .hero img { height: 300px; object-position: 55% 55%; margin-top: -10px; }
     .credit-hero { bottom: 72px; }
     .planner-card { padding: 18px 16px 20px; border-radius: 18px; }
     .months { grid-template-columns: repeat(12, 52px); margin: 0 -16px; padding: 0 16px 2px; }
@@ -474,8 +476,8 @@
         </div>
       </div>
     </div>
-    <img src="img/lindos.jpg" width="1280" height="721" alt="The Acropolis of Lindos on its cliff above the white village, seen from a boat on deep blue water" data-i18n-alt="a01" fetchpriority="high">
-    <span class="credit-hero"><span data-i18n="s012">Lindos from the sea.</span> Photo: Ввласенко, CC BY-SA 3.0</span>
+    <picture><source media="(max-width: 640px)" srcset="img/hero-lindos-m.jpg"><img src="img/hero-lindos-1600.jpg" srcset="img/hero-lindos-1600.jpg 1600w, img/hero-lindos.jpg 2400w" sizes="100vw" width="2400" height="1091" alt="Aerial view of the Acropolis of Lindos above the white village and the turquoise bay with boats" data-i18n-alt="a01" fetchpriority="high"></picture>
+    <span class="credit-hero"><span data-i18n="s012">Lindos Bay from above.</span> Photo: Giles Laurent, CC BY-SA 4.0</span>
   </section>
 
   <!-- THINGS TO DO -->
@@ -1134,7 +1136,7 @@
 
     /* ---------- photo credits ---------- */
     var CREDITS = [
-      ["lindos", "Ввласенко", "CC BY-SA 3.0", "Lindos._View_of_the_Acropolis_and_town_from_the_north-east._Rhodes,_Greece.jpg"],
+      ["lindos", "Giles Laurent", "CC BY-SA 4.0", "1003_Acropolis_of_Lindos_in_Rhodes_Photo_by_Giles_Laurent.jpg"],
       ["acropolis", "Bernard Gagnon", "CC BY-SA 3.0", "Acropolis_of_Lindos_02.jpg"],
       ["symi", "Jebulon", "CC0", "Symi_houses_Greece.jpg"],
       ["knights", "Julian Lupyan", "CC0", "Street_of_the_Knights,_Medieval_City_of_Rhodes,_Greece.jpg"],

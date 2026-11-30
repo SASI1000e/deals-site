@@ -123,6 +123,7 @@ def build():
         h = h.replace("{ROOT}", root)
         # asset paths for language sub-folders
         if root:
+            h = re.sub(r'((?:srcset|imagesrcset)="[^"]*")', lambda m: re.sub(r'(?<![./\w])img/', '../img/', m.group(1)), h)
             h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/').replace('href="fonts/', 'href="../fonts/')
 
         # pre-rendered sections (the script re-draws them with live data)
@@ -164,7 +165,7 @@ def build():
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": lang,
              "isPartOf": {"@type": "WebSite", "name": "Rhodes Travellers", "url": page_url(site, "en")},
-             "primaryImageOfPage": site + "/img/lindos.jpg",
+             "primaryImageOfPage": site + "/img/hero-lindos-1600.jpg",
              "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "url": page_url(site, "en"),
                            "logo": site + "/img/apple-touch-icon.png", "sameAs": [GROUP_URL]},
              "about": {"@type": "TouristDestination", "name": "Rhodes", "alternateName": ["Rodos", "Ρόδος"],
