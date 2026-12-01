@@ -129,7 +129,7 @@ BODY = """<main id="main" class="pt">
     var want = [].filter.call(f.querySelectorAll("[name=want]"), function (c) { return c.checked; }).map(function (c) { return c.value; });
     var lines = ["Business: " + v("biz"), "Type: " + v("type"), "Area: " + (v("area") || "-"), "Contact: " + v("name"), "Email: " + v("email"),
                  "Phone / WhatsApp: " + (v("phone") || "-"), "Website / social: " + (v("link") || "-"), "Interested in: " + (want.join(", ") || "-"), "", v("msg"), "", "(sent from the form on rhodestravelers.com/partner/)"];
-    location.href = "mailto:%(mail)s?subject=" + encodeURIComponent("Partnership enquiry - " + v("biz")) + "&body=" + encodeURIComponent(lines.join("\n"));
+    location.href = "mailto:%(mail)s?subject=" + encodeURIComponent("Partnership enquiry - " + v("biz")) + "&body=" + encodeURIComponent(lines.join("\\n"));
   });
   document.getElementById("pt-copy").addEventListener("click", function () {
     var b = this; try { navigator.clipboard.writeText("%(mail)s").then(function () { b.textContent = "Copied"; }); } catch (e) {}
