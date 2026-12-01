@@ -97,6 +97,8 @@ def build():
         lst = [a for a in RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles", l)) if a["slug"] in order]
         if lst:
             articles_loc[l] = sorted(lst, key=lambda x: order.index(x["slug"]))
+    RA.CAR_LANGS.clear()
+    RA.CAR_LANGS.update(l for l in RC.CAR_LANGS if os.path.exists(os.path.join(ROOT_DIR, "templates", "myway_i18n", l + ".json")))
     RA.LANG_SLUGS.clear()
     RA.LANG_SLUGS.update({l: {a["slug"] for a in v} for l, v in articles_loc.items()})
     css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
@@ -171,6 +173,8 @@ def build():
                       RA.guide_cards(articles_loc[lang], "guides/", root) if lang in articles_loc else RA.guide_cards(articles, root + "guides/", root)))
             h = h.replace("  <!-- GUIDES -->", sec + "\n<style>" + RA.ARTICLE_CSS + "</style>", 1)
             h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', '<a href="%sguides/">%s</a>' % ("" if lang in articles_loc else root, esc(get("guides_nav"))), 1)
+            if lang in RA.CAR_LANGS:   # and at its own car rental page
+                h = h.replace('href="../car-rental/"', 'href="car-rental/"')
             if lang in articles_loc:   # point this language's home page at its own translated guides
                 for slug in RA.LANG_SLUGS[lang]:
                     h = h.replace('href="../guides/%s/"' % slug, 'href="guides/%s/"' % slug)

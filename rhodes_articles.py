@@ -100,6 +100,7 @@ LOC = {"he": HE, "de": DE}
 FAQ_TITLES = ("faq", "faqs", "frequently asked questions", "שאלות נפוצות", "häufige fragen")
 # pages that exist only in English (links from Hebrew guides go to the English page)
 EN_ONLY = ("car-rental/", "flights/", "about/", "privacy/", "terms/", "partner/", "media/")
+CAR_LANGS = set()   # languages that have their own /<lang>/car-rental/ page (set by build_rhodes.py)
 
 
 def tp(prog, url, sub):
@@ -154,7 +155,7 @@ def md_to_html(body, slug, lang="en"):
             return "../" + rest, False
         if url.startswith("/rhodes/"):
             rest = url[len("/rhodes/"):]
-            if he and rest.startswith(EN_ONLY):
+            if he and rest.startswith(EN_ONLY) and not (rest.startswith("car-rental/") and lang in CAR_LANGS):
                 return "../../../" + rest, False
             return "../../" + rest, False
         return url, url.startswith("http")
@@ -526,7 +527,7 @@ def car_box_for(lang):
         .replace("<small>Car rental with our partner</small>", "<small>%s</small>" % c[1])
         .replace("<h2>See Rhodes at your own pace</h2>", "<h2>%s</h2>" % c[2])
         .replace("<p>Lindos, Tsambika, Prasonisi and the mountain villages are far easier by car. MY WAY Rent a Car delivers free to Rhodes Airport or your hotel, many cars need no deposit, and you book on WhatsApp with a real person.</p>", "<p>%s</p>" % c[3])
-        .replace('href="../../car-rental/"', 'href="../../../car-rental/"')
+        .replace('href="../../car-rental/"', 'href="../../car-rental/"' if lang in CAR_LANGS else 'href="../../../car-rental/"')
         .replace("</svg>See the cars</a>", "</svg>%s</a>" % c[4])
         .replace(">Plan a road trip: 5 scenic drives in Rhodes</a>", ">%s</a>" % c[5])
         .replace('src="../../media/', 'src="../../../media/'))
@@ -543,7 +544,7 @@ def page_shell_loc(lang, css, title, desc, canonical, head_extra, body):
     nav_en = ('<nav aria-label="Sections"><a href="{r}">Trip planner</a><a href="{r}guides/">Guides</a><a href="{r}flights/">Flights</a>'
               '<a href="{r}fly/">Getaways</a><a href="{r}car-rental/">Car rental</a><a href="{r}#do">Things to do</a></nav>').format(r=r)
     nav_l = ('<nav aria-label="{a}"><a href="{r}{l}/">{n[0]}</a><a href="{r}{l}/guides/">{n[1]}</a><a href="{r}flights/">{n[2]}</a>'
-             '<a href="{r}{l}/fly/">{n[3]}</a><a href="{r}car-rental/">{n[4]}</a><a href="{r}{l}/#do">{n[5]}</a></nav>').format(r=r, l=lang, n=[esc(x) for x in n], a=esc(L["nav_aria"]))
+             '<a href="{r}{l}/fly/">{n[3]}</a><a href="{r}{c}car-rental/">{n[4]}</a><a href="{r}{l}/#do">{n[5]}</a></nav>').format(r=r, l=lang, n=[esc(x) for x in n], a=esc(L["nav_aria"]), c=(lang + "/") if lang in CAR_LANGS else "")
     legal_en = ('<p class="legal-links"><a href="{r}about/">About</a> · <a href="{r}privacy/">Privacy</a> · <a href="{r}terms/">Terms</a> · '
                 '<a href="{r}accessibility/">Accessibility</a> · <a href="{r}partner/">Advertise with us</a></p>').format(r=r)
     legal_l = ('<p class="legal-links"><a href="{r}about/">{g[0]}</a> · <a href="{r}privacy/">{g[1]}</a> · <a href="{r}terms/">{g[2]}</a> · '

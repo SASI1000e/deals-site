@@ -4,6 +4,7 @@ Only paths and links are adjusted so it works inside rhodestravelers.com:
 assets -> ../media/rental/, pages that exist only on the MY WAY site are dropped or pointed
 to the matching Rhodes Travellers page, and the Rhodes Travellers analytics beacon is added.
 """
+import json
 import os
 import re
 
@@ -96,8 +97,89 @@ def build_cars(css, site, site_dir, templates_dir):
     h = h.replace("</footer>", "</footer>\n" + RT_FOOT, 1)
     h = h.replace("</body>", BEACON + "\n</body>", 1)
 
+    langs = [l for l in CAR_LANGS if os.path.exists(os.path.join(templates_dir, "myway_i18n", l + ".json"))]
+    alts = '<link rel="alternate" hreflang="en" href="%s">\n' % url + "".join(
+        '<link rel="alternate" hreflang="%s" href="%s/%s/car-rental/">\n' % (l, site.rstrip("/"), l) for l in langs) + \
+        '<link rel="alternate" hreflang="x-default" href="%s">\n' % url
     out = os.path.join(site_dir, "car-rental")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(h)
-    return [url]
+        f.write(h.replace("</head>", alts + "</head>", 1) if langs else h)
+    urls = [url]
+    for l in langs:
+        tr = json.load(open(os.path.join(templates_dir, "myway_i18n", l + ".json"), encoding="utf-8"))
+        lurl = "%s/%s/car-rental/" % (site.rstrip("/"), l)
+        hl = localize(h, l, tr, url, lurl).replace("</head>", alts + "</head>", 1)
+        d = os.path.join(site_dir, l, "car-rental")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(hl)
+        urls.append(lurl)
+    return urls
+
+
+# ---------------- translated car rental pages: /<lang>/car-rental/ ----------------
+CAR_LANGS = ("he", "de")
+FOOT_TXT = {"he": "השכרת הרכב ב-Rhodes Travellers מסופקת על ידי השותף שלנו MY WAY Rent a Car.",
+            "de": "Die Autovermietung auf Rhodes Travellers bietet unser Partner MY WAY Rent a Car an."}
+LANGNOTE = {"he": " (Customer language: Hebrew)", "de": " (Customer language: German)"}
+
+
+def localize(h, lang, tr, en_url, url):
+    """The English car page (one folder deep) -> /<lang>/car-rental/ (two folders deep), translated with tr."""
+    import html as _h
+    from rhodes_articles import LOC
+    L = LOC[lang]
+    tr = {k: v for k, v in tr.items() if v}
+    h = h.replace('"../', '"../../').replace("'../", "'../../").replace("(../", "(../../").replace(" ../", " ../../")
+    h = h.replace('<html lang="en" dir="ltr">', '<html lang="%s" dir="%s">' % (lang, L["dir"]), 1)
+    h = h.replace('<link rel="canonical" href="%s">' % en_url, '<link rel="canonical" href="%s">' % url)
+    h = h.replace('<meta property="og:url" content="%s">' % en_url, '<meta property="og:url" content="%s">' % url)
+
+    # Rhodes Travellers bar and footer
+    n = L["nav"]
+    nav_en = '<a href="../../">Trip planner</a><a href="../../guides/">Guides</a><a href="../../flights/">Flights</a><a href="../../fly/">Getaways</a><a href="./" aria-current="page">Car rental</a><a href="../../#do">Things to do</a>'
+    nav_l = ('<a href="../">%s</a><a href="../guides/">%s</a><a href="../../flights/">%s</a><a href="../fly/">%s</a><a href="./" aria-current="page">%s</a><a href="../#do">%s</a>'
+             % tuple(_h.escape(x) for x in n))
+    assert nav_en in h
+    h = h.replace(nav_en, nav_l, 1)
+    h = h.replace('<a class="rt-brand" href="../../" aria-label="Rhodes Travellers home">', '<a class="rt-brand" href="../" aria-label="%s">' % _h.escape(L["brand_aria"]), 1)
+    h = h.replace('aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook"', 'aria-label="%s" title="%s"' % (_h.escape(L["fb"]), _h.escape(L["fb"])))
+    g = L["legal"]
+    foot_en = ('Car rental on Rhodes Travellers is provided by our partner MY WAY Rent a Car. &nbsp;\n<a href="../../">Rhodes Travellers</a> · <a href="../../about/">About</a> · '
+               '<a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../accessibility/">Accessibility</a>')
+    assert foot_en in h
+    h = h.replace(foot_en, '%s &nbsp;\n<a href="../">Rhodes Travellers</a> · <a href="../../about/">%s</a> · <a href="../../privacy/">%s</a> · <a href="../../terms/">%s</a> · <a href="../../%saccessibility/">%s</a>'
+                  % (_h.escape(FOOT_TXT[lang]), g[0], g[1], g[2], (lang + "/") if L["own_a11y"] else "", g[3]), 1)
+
+    def t(x):
+        k = _h.unescape(x.strip())
+        return tr.get(k)
+
+    # text nodes and attributes, outside <script>/<style>
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", h, flags=re.S)
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        seg = re.sub(r">([^<>]+)<", lambda m: (">" + m.group(1).replace(m.group(1).strip(), _h.escape(t(m.group(1)), quote=False)) + "<") if t(m.group(1)) else m.group(0), seg)
+        seg = re.sub(r'\b(alt|aria-label|placeholder|title|data-label)="([^"]+)"', lambda m: '%s="%s"' % (m.group(1), _h.escape(t(m.group(2)))) if t(m.group(2)) else m.group(0), seg)
+        seg = re.sub(r'(<meta (?:name="description"|property="og:(?:title|description)"|name="twitter:(?:title|description)") content=")([^"]+)(")',
+                     lambda m: m.group(1) + _h.escape(t(m.group(2))) + m.group(3) if t(m.group(2)) else m.group(0), seg)
+        parts[i] = seg
+    # <title> sits outside scripts too, handled above; car data (JSON) and the small UI dictionary inside the scripts
+    for i in range(1, len(parts), 2):
+        seg = parts[i]
+        if 'id="carData"' in seg:
+            mm = re.match(r"(<script[^>]*>)(.*)(</script>)", seg, re.S)
+            data = json.loads(mm.group(2))
+            for d in data:
+                d["alt"] = tr.get(d["alt"], d["alt"])
+                d["html"] = re.sub(r">([^<>]+)<", lambda m: (">" + _h.escape(t(m.group(1)), quote=False) + "<") if t(m.group(1)) else m.group(0), d["html"])
+            seg = mm.group(1) + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + mm.group(3)
+        if "I18N={" in seg:
+            mm = re.search(r"I18N=(\{.*?\})", seg)
+            ui = json.loads(mm.group(1))
+            ui = {k: (LANGNOTE[lang] if k == "langnote" else tr.get(v, v)) for k, v in ui.items()}
+            seg = seg.replace(mm.group(1), json.dumps(ui, ensure_ascii=False), 1)
+        parts[i] = seg
+    return "".join(parts)
+
