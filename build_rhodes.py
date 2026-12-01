@@ -131,6 +131,9 @@ def build():
             h = re.sub(r'((?:srcset|imagesrcset)="[^"]*")', lambda m: re.sub(r'(?<![./\w])img/', '../img/', m.group(1)), h)
             h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/').replace('href="fonts/', 'href="../fonts/')
 
+        # GetYourGuide links in the HTML itself (crawlers and no-JS visitors see the real destination)
+        h = re.sub(r'data-gyg="([^"]+)" href="#"', lambda m: 'data-gyg="%s" href="%s" target="_blank" rel="sponsored noopener"' % (m.group(1), esc(gyg(html.unescape(m.group(1))))), h)
+
         # pre-rendered sections (the script re-draws them with live data)
         tours_html = []
         for i, (img, q, feature) in enumerate(TOURS):
