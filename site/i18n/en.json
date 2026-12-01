@@ -569,5 +569,6 @@
  "fr_note": "Prices found in flight searches in the last 7 days (updated {t}), not live fares. Check the final price before you book.",
  "hg_d": "Luxury hotels",
  "fr_age": "Price found",
- "fr_chg": "Prices change often, especially on low-cost airlines, and the price on the booking site may be different. You'll see the final price there before you pay."
+ "fr_chg": "Prices change often, especially on low-cost airlines, and the price on the booking site may be different. You'll see the final price there before you pay.",
+ "fr_pkg": "Flight + hotel"
 }

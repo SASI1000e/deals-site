@@ -569,5 +569,6 @@
  "fr_note": "Az árak az elmúlt 7 nap járatkereséseiből származnak (frissítve: {t}), nem élő árak. Foglalás előtt ellenőrizd a végső árat.",
  "hg_d": "Luxusszállodák",
  "fr_age": "Ár megtalálva",
- "fr_chg": "A repülőjegyárak gyakran változnak, főleg a fapadosoknál, és a foglalási oldalon más lehet az ár. A végső árat ott látod fizetés előtt."
+ "fr_chg": "A repülőjegyárak gyakran változnak, főleg a fapadosoknál, és a foglalási oldalon más lehet az ár. A végső árat ott látod fizetés előtt.",
+ "fr_pkg": "Repülő + szálloda"
 }

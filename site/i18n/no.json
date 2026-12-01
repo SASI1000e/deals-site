@@ -569,5 +569,6 @@
  "fr_note": "Priser fra flysøk de siste 7 dagene (oppdatert {t}), ikke sanntidspriser. Sjekk sluttprisen før du bestiller.",
  "hg_d": "Luksushoteller",
  "fr_age": "Pris funnet",
- "fr_chg": "Flypriser endrer seg ofte, særlig hos lavprisselskaper, og prisen på bestillingssiden kan være en annen. Sluttprisen ser du der før du betaler."
+ "fr_chg": "Flypriser endrer seg ofte, særlig hos lavprisselskaper, og prisen på bestillingssiden kan være en annen. Sluttprisen ser du der før du betaler.",
+ "fr_pkg": "Fly + hotell"
 }

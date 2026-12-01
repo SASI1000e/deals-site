@@ -569,5 +569,6 @@
  "fr_note": "Preise aus Flugsuchen der letzten 7 Tage (aktualisiert {t}), keine Live-Preise. Prüfe den Endpreis vor der Buchung.",
  "hg_d": "Luxushotels",
  "fr_age": "Preis gefunden",
- "fr_chg": "Flugpreise ändern sich oft, vor allem bei Billigairlines, und der Preis auf der Buchungsseite kann abweichen. Den Endpreis siehst du dort vor dem Bezahlen."
+ "fr_chg": "Flugpreise ändern sich oft, vor allem bei Billigairlines, und der Preis auf der Buchungsseite kann abweichen. Den Endpreis siehst du dort vor dem Bezahlen.",
+ "fr_pkg": "Flug + Hotel"
 }

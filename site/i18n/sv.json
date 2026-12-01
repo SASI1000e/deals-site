@@ -569,5 +569,6 @@
  "fr_note": "Priser från flygsökningar de senaste 7 dagarna (uppdaterat {t}), inte livepriser. Kontrollera slutpriset innan du bokar.",
  "hg_d": "Lyxhotell",
  "fr_age": "Pris hittat",
- "fr_chg": "Flygpriser ändras ofta, särskilt hos lågprisbolag, och priset på bokningssidan kan vara ett annat. Slutpriset ser du där innan du betalar."
+ "fr_chg": "Flygpriser ändras ofta, särskilt hos lågprisbolag, och priset på bokningssidan kan vara ett annat. Slutpriset ser du där innan du betalar.",
+ "fr_pkg": "Flyg + hotell"
 }

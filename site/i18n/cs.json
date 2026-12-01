@@ -569,5 +569,6 @@
  "fr_note": "Ceny z vyhledávání letů za posledních 7 dní (aktualizováno {t}), ne aktuální ceny. Před rezervací zkontrolujte konečnou cenu.",
  "hg_d": "Luxusní hotely",
  "fr_age": "Cena nalezena",
- "fr_chg": "Ceny letenek se často mění, hlavně u nízkonákladových aerolinek, a cena na rezervační stránce se může lišit. Konečnou cenu uvidíte tam před zaplacením."
+ "fr_chg": "Ceny letenek se často mění, hlavně u nízkonákladových aerolinek, a cena na rezervační stránce se může lišit. Konečnou cenu uvidíte tam před zaplacením.",
+ "fr_pkg": "Let + hotel"
 }

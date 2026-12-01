@@ -229,6 +229,10 @@
   .f-card .pr { font: 800 24px var(--text); color: var(--bloom); }
   .f-card .dt { font-weight: 700; font-size: 15.5px; }
   .f-card .meta { font-size: 13.5px; color: #556372; }
+  .f-wrap { display: grid; gap: 6px; align-content: start; }
+  .f-pkg { display: block; text-align: center; text-decoration: none; background: rgba(255,255,255,.14); color: #fff; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 8px 10px; }
+  .f-pkg::before { content: "✈ + 🏨 "; }
+  .f-pkg:hover { background: rgba(255,255,255,.24); }
   .f-card .age { font-size: 12.5px; color: #556372; }
   .f-chg { margin: 0; background: rgba(255,255,255,.12); border-radius: 12px; padding: 10px 14px; color: #fff; font-size: 14.5px; }
   .f-chg[hidden] { display: none; }
@@ -1395,7 +1399,7 @@
     function dshort(d) { try { return new Date(d + "T12:00:00").toLocaleDateString(INTL, { day: "numeric", month: "short" }); } catch (e) { return d; } }
     function aviaUrl(link) { return tp({ campaign_id: "100", p: "4114", trs: "608671" }, "https://www.aviasales.com" + link + (link.indexOf("?") > -1 ? "&" : "?") + "currency=eur"); }
     function card(x) {
-      var n = Math.round((new Date(x[1]) - new Date(x[0])) / 864e5), a = ext(el("a", "f-card"));
+      var n = Math.round((new Date(x[1]) - new Date(x[0])) / 864e5), w = el("div", "f-wrap"), a = ext(el("a", "f-card"));
       a.href = aviaUrl(x[4]);
       a.appendChild(el("span", "pr", "\u20AC" + x[2]));
       a.appendChild(el("span", "dt", dshort(x[0]) + " \u2013 " + dshort(x[1])));
@@ -1406,7 +1410,11 @@
         try { a.appendChild(el("span", "age", get("fr_age") + ": " + new Intl.RelativeTimeFormat(INTL, { numeric: "auto" }).format(-Math.max(0, Math.round((now0 - then) / 864e5)), "day"))); } catch (e) {}
       }
       a.appendChild(el("span", "see", get("fr_see")));
-      return a;
+      // Expedia flight + hotel package to Rhodes, same dates
+      var pk = ext(el("a", "f-pkg", get("fr_pkg")));
+      pk.href = tp(EXPEDIA, "https://" + expDom + "/go/package/search/FlightHotel/" + x[0] + "/" + x[1] + "?" + new URLSearchParams({ FromAirport: IATA[fFrom.value], Destination: "Rhodes, Greece", NumAdult: "2", NumRoom: "1" }));
+      w.appendChild(a); w.appendChild(pk);
+      return w;
     }
     function showFlights() {
       if (!fData) return;

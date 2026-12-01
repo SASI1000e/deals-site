@@ -569,5 +569,6 @@
  "fr_note": "Prix trouvés lors de recherches de vols des 7 derniers jours (mis à jour {t}), pas en temps réel. Vérifiez le prix final avant de réserver.",
  "hg_d": "Hôtels de luxe",
  "fr_age": "Prix trouvé",
- "fr_chg": "Les prix des vols changent souvent, surtout chez les low-cost, et le prix sur le site de réservation peut être différent. Le prix final s'affiche avant le paiement."
+ "fr_chg": "Les prix des vols changent souvent, surtout chez les low-cost, et le prix sur le site de réservation peut être différent. Le prix final s'affiche avant le paiement.",
+ "fr_pkg": "Vol + hôtel"
 }

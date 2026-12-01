@@ -87,6 +87,9 @@ Y = {
 }
 for _l, _v in Y.items():
     T[_l].update(pp=_v[0], bag=_v[1])
+PKG = {"en": "Flight + hotel", "he": "טיסה + מלון", "de": "Flug + Hotel", "fr": "Vol + hôtel", "it": "Volo + hotel", "es": "Vuelo + hotel", "nl": "Vlucht + hotel", "sv": "Flyg + hotell", "no": "Fly + hotell", "da": "Fly + hotel", "fi": "Lento + hotelli", "pl": "Lot + hotel", "cs": "Let + hotel", "hu": "Repülő + szálloda", "el": "Πτήση + ξενοδοχείο"}
+for _l, _v in PKG.items():
+    T[_l]["pkg"] = _v
 PRICE_AGE = {
  "en": [
   "Price found",
@@ -232,7 +235,11 @@ CSS = """
   .fly-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
   .fly-item { display: flex; flex-direction: column; background: var(--surface); border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 10px 28px rgba(11,42,74,.10); transition: transform .2s ease, box-shadow .2s ease; }
   .fly-main { display: grid; flex: 1; text-decoration: none; color: inherit; }
-  .fly-hotel { display: block; margin: 0 16px 16px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 999px; text-align: center; text-decoration: none; color: var(--aegean); font-weight: 800; font-size: 14.5px; }
+  .fly-more { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 16px 16px; }
+  .fly-pkg { display: block; padding: 9px 12px; border-radius: 999px; text-align: center; text-decoration: none; background: #0B2A4A; color: #fff; font-weight: 800; font-size: 14.5px; }
+  .fly-pkg::before { content: "✈ + 🏨 "; }
+  .fly-pkg:hover { background: #1B6C9E; }
+  .fly-hotel { display: block; margin: 0; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 999px; text-align: center; text-decoration: none; color: var(--aegean); font-weight: 800; font-size: 14.5px; }
   .fly-hotel::before { content: "🏨 "; }
   .fly-hotel:hover { border-color: var(--sea); background: var(--sea-tint); }
   .fly-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
@@ -264,7 +271,7 @@ CSS = """
   @media (max-width: 600px) {
     .fly-types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .fly-types button { aspect-ratio: 16 / 10; } .fly-copy h1 { margin-top: 10px; } .fly-copy .sub { margin-bottom: 14px; } .fly-from { margin-bottom: 12px; }
     .fly-go { font-size: 20px; padding: 18px 22px; }
-    .fly-list { grid-template-columns: 1fr 1fr; gap: 10px; } .fly-item b { font-size: 16px; } .fly-item .p { font-size: 17px; padding: 4px 10px; } .fly-item .bd { padding: 10px 12px 12px; } .fly-hotel { margin: 0 10px 12px; font-size: 13px; padding: 8px 6px; } .fly-art { max-width: 180px; } .fly-art svg { display: none; } .fly-row { margin-bottom: 12px; gap: 8px; }
+    .fly-list { grid-template-columns: 1fr 1fr; gap: 10px; } .fly-item b { font-size: 16px; } .fly-item .p { font-size: 17px; padding: 4px 10px; } .fly-item .bd { padding: 10px 12px 12px; } .fly-more { margin: 0 10px 12px; gap: 6px; } .fly-hotel, .fly-pkg { font-size: 13px; padding: 8px 6px; } .fly-art { max-width: 180px; } .fly-art svg { display: none; } .fly-row { margin-bottom: 12px; gap: 8px; }
   }
 """
 
@@ -363,9 +370,15 @@ def page(lang, origins, root):
   function day(d) { return new Date(d + "T12:00:00"); }
   // out on Thu, Fri or Sat, back on Sat, Sun or Mon, at most 4 nights
   function weekend(x) { var a = day(x.d), b = day(x.r), n = Math.round((b - a) / 864e5); return [4, 5, 6].indexOf(a.getDay()) > -1 && [6, 0, 1].indexOf(b.getDay()) > -1 && n >= 1 && n <= 4; }
+  // "City, Country" so Expedia finds the right place (plain "Rhodes" can open Rhodes in France)
+  function place(x) { var c = ""; try { c = x.cc ? new Intl.DisplayNames(["en"], { type: "region" }).of(x.cc) : ""; } catch (e) {} return x.city + (c ? ", " + c : ""); }
+  function expedia(u, tag) { return "https://tp.media/r?" + new URLSearchParams({ campaign_id: "594", marker: "312658", p: "8645", sub_id: C.sub + "-" + tag, trs: "489655", u: u }); }
   function hotel(x) {
-    var u = "https://" + C.exp + "/Hotel-Search?" + new URLSearchParams({ destination: x.city, startDate: x.d, endDate: x.r, adults: "2" });
-    return "https://tp.media/r?" + new URLSearchParams({ campaign_id: "594", marker: "312658", p: "8645", sub_id: C.sub + "-hotel", trs: "489655", u: u });
+    return expedia("https://" + C.exp + "/Hotel-Search?" + new URLSearchParams({ destination: place(x), startDate: x.d, endDate: x.r, adults: "2" }), "hotel");
+  }
+  // Expedia flight + hotel package search, same dates, from the visitor's city
+  function pkg(x) {
+    return expedia("https://" + C.exp + "/go/package/search/FlightHotel/" + x.d + "/" + x.r + "?" + new URLSearchParams({ FromAirport: sel.value, Destination: place(x), NumAdult: "2", NumRoom: "1" }), "pkg");
   }
   function show() {
     var o = data.origins[sel.value]; if (!o) return;
@@ -386,7 +399,10 @@ def page(lang, origins, root):
       bd.appendChild(el("b", null, x.city)); bd.appendChild(el("small", null, fmt(x.d) + " – " + fmt(x.r))); bd.appendChild(el("small", "pp", t.pp)); var ag = found(x.l); if (ag) bd.appendChild(el("small", "age", ag));
       if (x.direct) bd.appendChild(el("span", "tag", t.direct));
       bd.appendChild(el("span", "go2", t.book)); a.appendChild(bd); card.appendChild(a);
-      var h = el("a", "fly-hotel", t.hotel.replace("{city}", x.city)); h.href = hotel(x); h.target = "_blank"; h.rel = "sponsored noopener"; card.appendChild(h);
+      var row = el("span", "fly-more");
+      var h = el("a", "fly-hotel", t.hotel.replace("{city}", x.city)); h.href = hotel(x); h.target = "_blank"; h.rel = "sponsored noopener"; row.appendChild(h);
+      var pk = el("a", "fly-pkg", t.pkg); pk.href = pkg(x); pk.target = "_blank"; pk.rel = "sponsored noopener"; row.appendChild(pk);
+      card.appendChild(row);
       list.appendChild(card);
     });
     document.getElementById("fly-note").textContent = t.note.replace("{t}", data.updated) + " " + t.bag;
