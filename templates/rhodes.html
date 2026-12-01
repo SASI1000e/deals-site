@@ -61,7 +61,7 @@
     .more > button { padding: 6px 10px; }
     .more .more-i { display: inline; } .more .more-c { display: none; }
     .more .more-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .more-menu { position: fixed; top: 62px; inset-inline: 12px; min-width: 0; }
+    .more .more-menu { position: fixed; top: 62px; inset-inline: 12px; min-width: 0; }
   }
   .more > button { font: 500 15px var(--text); color: rgba(255,255,255,.9); background: none; border: 0; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   .more > button:hover, .more > button[aria-expanded="true"] { color: #fff; background: rgba(255,255,255,.12); }
@@ -941,7 +941,7 @@
         a.href = gyg(x.q);
         a.hidden = filter !== "all" && x.cat.split(" ").indexOf(filter) < 0;
         var ph = el("div", "ph");
-        if (x.img) { var im = el("img"); im.src = ROOT + "img/" + x.img; im.alt = get("tour_alts")[i] || ""; im.loading = "lazy"; ph.appendChild(im); }
+        if (x.img) { var im = el("img"); im.src = ROOT + "img/" + x.img.replace(/\.jpg$/, "-800.webp"); im.onerror = function () { this.onerror = null; this.src = ROOT + "img/" + x.img; }; im.alt = get("tour_alts")[i] || ""; im.loading = "lazy"; ph.appendChild(im); }
         var ok = inSeason(x.season, current);
         var stext = ok ? seasonText(x.season) : f(get("season_off"), { month: ML[current] });
         if (x.img) ph.appendChild(el("span", "season" + (ok ? "" : " off"), stext));
@@ -1107,7 +1107,7 @@
       Object.keys(pinEls).forEach(function (n) { pinEls[n].classList.toggle("on", n === k); });
       svg.classList.toggle("show-routes", layer === "trip" || p.cats.indexOf("trip") >= 0);
       box.textContent = ""; box.style.setProperty("--c", CAT[p.cats[0]]);
-      if (p.img) { var im = el("img"); im.src = ROOT + "img/" + p.img; im.alt = ""; box.appendChild(im); }
+      if (p.img) { var im = el("img"); im.src = ROOT + "img/" + p.img.replace(/\.jpg$/, "-800.webp"); im.onerror = function () { this.onerror = null; this.src = ROOT + "img/" + p.img; }; im.alt = ""; box.appendChild(im); }
       var pc = el("div", "pc");
       pc.appendChild(el("span", "tag", p.cats.map(function (c) { return get("cat_" + c); }).join(", ")));
       pc.appendChild(el("h3", null, p.txt.n));

@@ -254,6 +254,8 @@ def build():
     L += ["", "## Community and contact", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, "- Advertising and business partnerships: info@rhodestravelers.com", ""]
     with open(os.path.join(SITE_DIR, "llms.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
+    import rhodes_img
+    rhodes_img.optimize(SITE_DIR)
     print("Rhodes pages built: %d languages, sitemap.xml, robots.txt, llms.txt (%s)" % (len(LANGS), site))
 
 

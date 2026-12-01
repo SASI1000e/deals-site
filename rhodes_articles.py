@@ -269,7 +269,14 @@ def guide_cards(articles, link_prefix, img_root, exclude=None, limit=None):
         % (link_prefix, a["slug"], img_root, esc(a.get("image", "lindos.jpg")), esc(a.get("image_alt", "")), esc(a["title"]), esc(a["description"])) for a in items)
 
 
+NAV_JS = '<script>\n/* top menu: keep it on one row; links that don\'t fit go into "More" */\n(function () {\n  var MORE = { en: "More", he: "עוד", de: "Mehr", fr: "Plus", it: "Altro", es: "Más", nl: "Meer", sv: "Mer", no: "Mer", da: "Mere", fi: "Lisää", pl: "Więcej", cs: "Více", hu: "Több", el: "Περισσότερα" };\n  var nav = document.querySelector(".bar nav"), wrap = document.querySelector(".more"), btn = wrap.querySelector("button"), menu = document.getElementById("more-menu");\n  wrap.querySelector(".more-t").textContent = MORE[(document.documentElement.lang || "en").slice(0, 2)] || MORE.en;\n  var all = [].slice.call(nav.querySelectorAll("a"));\n  function fit() {\n    all.forEach(function (a) { nav.appendChild(a); });\n    wrap.hidden = true;\n    if (window.innerWidth <= 640) { wrap.hidden = false; all.forEach(function (a) { menu.appendChild(a); }); wrap.classList.toggle("has-current", false); return; }\n    if (nav.scrollWidth <= nav.clientWidth + 1) return;\n    wrap.hidden = false;\n    for (var i = all.length - 1; i >= 0 && nav.scrollWidth > nav.clientWidth + 1; i--) menu.insertBefore(all[i], menu.firstChild);\n    wrap.classList.toggle("has-current", !!menu.querySelector(\'[aria-current="true"]\'));\n  }\n  function open(v) { menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); }\n  btn.addEventListener("click", function () { open(menu.hidden); if (!menu.hidden) { var f = menu.querySelector("a"); f && f.focus(); } });\n  menu.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });\n  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) open(false); });\n  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); } });\n  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { open(false); fit(); }, 100); });\n  fit(); window.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);\n})();\n</script>'
+
+
 def page_shell(css, title, desc, canonical, head_extra, body, root):
+    return _shell(css, title, desc, canonical, head_extra, body, root).replace("</body>", NAV_JS + "\n</body>", 1)
+
+
+def _shell(css, title, desc, canonical, head_extra, body, root):
     return """<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -297,6 +304,7 @@ def page_shell(css, title, desc, canonical, head_extra, body, root):
   <div class="wrap">
     <a class="brand" href="%s" aria-label="Rhodes Travellers home"><img src="%simg/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
     <nav aria-label="Sections"><a href="%s">Trip planner</a><a href="%sguides/">Guides</a><a href="%sflights/">Flights</a><a href="%sfly/">Getaways</a><a href="%scar-rental/">Car rental</a><a href="%s#do">Things to do</a></nav>
+    <div class="more" hidden><button type="button" aria-expanded="false" aria-controls="more-menu"><span class="more-i" aria-hidden="true">☰</span><span class="more-t">More</span><span class="more-c" aria-hidden="true"> ▾</span></button><div class="more-menu" id="more-menu" hidden></div></div>
     <a class="fb" href="%s" target="_blank" rel="noopener" aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook">%s</a>
   </div>
 </header>
