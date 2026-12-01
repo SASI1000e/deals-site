@@ -14,7 +14,7 @@ import fetch_deals as FD
 
 OUT = os.path.join(FD.CACHE_DIR, "fly_deals.json")
 DAYS = 10
-MAX_PRICE = 99          # the goal: return flights up to $99
+MAX_PRICE = 199         # visitors can choose up to $99 (default), $149 or $199
 
 # Departure cities (Travelpayouts city codes)
 ORIGINS = ["TLV", "LON", "MAN", "DUB", "PAR", "BER", "FRA", "MUC", "HAM", "AMS", "BRU", "MAD", "BCN", "LIS",
@@ -65,7 +65,7 @@ def main():
         offers = sorted(best.values(), key=lambda x: x["p"])
         keep = [x for x in offers if x["p"] <= MAX_PRICE]
         oc = cities.get(o, {})
-        out[o] = {"name": oc.get("name") or o, "cc": oc.get("country_code") or "", "offers": keep[:40]}
+        out[o] = {"name": oc.get("name") or o, "cc": oc.get("country_code") or "", "offers": keep[:60]}
     data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "from": start.isoformat(),
             "to": end.isoformat(), "max": MAX_PRICE, "origins": out}
     os.makedirs(FD.CACHE_DIR, exist_ok=True)

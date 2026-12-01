@@ -13,6 +13,8 @@
 "page": "https://commons.wikimedia.org/wiki/File:Arrecife,_en_Lanzarote_(Las_Palmas,_Espa%C3%B1a).jpg",
 "title": "Arrecife"
 },
+"AER": {},
+"AES": {},
 "AGA": {
 "by": "Abdeaitali",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/South_view_sea_side_from_Kasbah_of_Agadir_Oufella_%28cropped%29.jpg/960px-South_view_sea_side_from_Kasbah_of_Agadir_Oufella_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -27,6 +29,7 @@
 "page": "https://commons.wikimedia.org/wiki/File:Da_Gibralfaro_(cropped)2.jpg",
 "title": "Málaga"
 },
+"AHO": {},
 "ALC": {
 "by": "Bfoto.ru",
 "img": "https://upload.wikimedia.org/wikipedia/commons/8/85/Alicante%2C_Spain.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -40,6 +43,13 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:La_baie_d%27Alger_(cropped).jpg",
 "title": "Algiers"
+},
+"ALY": {
+"by": "TheEgyptian",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/San_Stefano_Grand_Plaza.JPG/960px-San_Stefano_Grand_Plaza.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:San_Stefano_Grand_Plaza.JPG",
+"title": "Alexandria"
 },
 "AMS": {
 "by": "Andrés Barrios",
@@ -82,6 +92,13 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
 "title": "Antalya"
+},
+"BAK": {
+"by": "Presidential Press and Information Office",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Baku_city_at_night.jpg/960px-Baku_city_at_night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Baku_city_at_night.jpg",
+"title": "Baku"
 },
 "BCN": {
 "by": "M McBey",
@@ -131,6 +148,13 @@
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Praca_do_Papa,_Belo_Horizonte_(cropped)2.jpg",
 "title": "Belo Horizonte"
+},
+"BIO": {
+"by": "Tommie Hansen, Ardfern, Tomas Fano, 0Igor González Martín, J",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Collage_de_Bilbao%2C_Pa%C3%ADs_Vasco%2C_Espa%C3%B1a.png/960px-Collage_de_Bilbao%2C_Pa%C3%ADs_Vasco%2C_Espa%C3%B1a.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Collage_de_Bilbao,_Pa%C3%ADs_Vasco,_Espa%C3%B1a.png",
+"title": "Bilbao"
 },
 "BJV": {
 "by": "The 3B's",
@@ -188,12 +212,33 @@
 "page": "https://commons.wikimedia.org/wiki/File:View_from_Gell%C3%A9rt_Hill_to_the_Danube,_Hungary_-_Budapest_(28493220635).jpg",
 "title": "Budapest"
 },
+"BUH": {
+"by": "Madalin Pentelie",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Bucharest_University_Square_%28cropped%29.jpg/960px-Bucharest_University_Square_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Bucharest_University_Square_(cropped).jpg",
+"title": "Bucharest"
+},
 "CAG": {
 "by": "Nilo1926",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cagliari_collage.png/960px-Cagliari_collage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Cagliari_collage.png",
 "title": "Cagliari"
+},
+"CAI": {
+"by": "Wael El Sisi",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cairo_From_Tower_%28cropped%29.jpg/960px-Cairo_From_Tower_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Cairo_From_Tower_(cropped).jpg",
+"title": "Cairo"
+},
+"CDT": {
+"by": "MikeSalu2",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Vista_de_Castell%C3%B3.png/960px-Vista_de_Castell%C3%B3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Vista_de_Castell%C3%B3.png",
+"title": "Castellón de la Plana"
 },
 "CEI": {
 "by": "Chainwit.",
@@ -202,12 +247,34 @@
 "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Clock_Tower.jpg",
 "title": "Chiang Rai"
 },
+"CFU": {},
+"CGN": {
+"by": "Martin Falbisoner",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Kranh%C3%A4user_Cologne%2C_April_2018_-01.jpg/960px-Kranh%C3%A4user_Cologne%2C_April_2018_-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Kranh%C3%A4user_Cologne,_April_2018_-01.jpg",
+"title": "Cologne"
+},
+"CHQ": {
+"by": "dronepicr",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Aerial_view_of_the_Old_Venetian_Harbour_in_Chania%2C_Greece.jpg/960px-Aerial_view_of_the_Old_Venetian_Harbour_in_Chania%2C_Greece.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Old_Venetian_Harbour_in_Chania,_Greece.jpg",
+"title": "Chania"
+},
 "CLJ": {
 "by": "Robert Puțeanu",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Biserica_romano-catolic%C4%83_%22Sf%C3%A2ntul_Mihail%22.jpg/960px-Biserica_romano-catolic%C4%83_%22Sf%C3%A2ntul_Mihail%22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY-SA 3.0 ro",
 "page": "https://commons.wikimedia.org/wiki/File:Biserica_romano-catolic%C4%83_%22Sf%C3%A2ntul_Mihail%22.jpg",
 "title": "Cluj-Napoca"
+},
+"CMN": {
+"by": "Chah.salah",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Casa_finance_city_6_%28cropped%29.jpg/960px-Casa_finance_city_6_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Casa_finance_city_6_(cropped).jpg",
+"title": "Casablanca"
 },
 "CNX": {
 "by": "Nawit science",
@@ -251,12 +318,26 @@
 "page": "https://commons.wikimedia.org/wiki/File:Dehradun_view_from_maggi_point.jpg",
 "title": "Dehradun"
 },
+"DJE": {
+"by": "NASA Earth Observatory images by Lauren Dauphin, using Lands",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Djerba_Island.jpeg/960px-Djerba_Island.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Djerba_Island.jpeg",
+"title": "Djerba"
+},
 "DLM": {
 "by": "Maria Jonker",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Iztuzu_strand.JPG/960px-Iztuzu_strand.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Iztuzu_strand.JPG",
 "title": "Dalaman"
+},
+"DTM": {
+"by": "Lucas Kaufmann",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Platz_der_Deutschen_Einheit.jpg/960px-Platz_der_Deutschen_Einheit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Platz_der_Deutschen_Einheit.jpg",
+"title": "Dortmund"
 },
 "DUB": {
 "by": "瑞丽江的河水",
@@ -279,6 +360,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Basel_-_M%C3%BCnsterpfalz1.jpg",
 "title": "Basel"
 },
+"EBL": {
+"by": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Shar_Park%2C_Hawler%2C_Erbil_Governorate%2C_Iraq.jpg/960px-Shar_Park%2C_Hawler%2C_Erbil_Governorate%2C_Iraq.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Shar_Park,_Hawler,_Erbil_Governorate,_Iraq.jpg",
+"title": "Erbil"
+},
 "ECN": {},
 "EDI": {
 "by": "Andrew Colin",
@@ -286,6 +374,13 @@
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Skyline_of_Edinburgh.jpg",
 "title": "Edinburgh"
+},
+"EIN": {
+"by": "Rosemoon",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Lichttoren_Eindhoven_1_-_Cropped.jpg/960px-Lichttoren_Eindhoven_1_-_Cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Lichttoren_Eindhoven_1_-_Cropped.jpg",
+"title": "Eindhoven"
 },
 "ESU": {
 "by": "Holger Uwe Schmitt",
@@ -309,6 +404,7 @@
 "page": "https://commons.wikimedia.org/wiki/File:2021_12_12_arne_mueseler_08_17_0576.jpg",
 "title": "Faro, Portugal"
 },
+"FDE": {},
 "FEZ": {
 "by": "This Photo was taken by Timothy A. Gonsalves.  Feel free to ",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg/960px-Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -336,6 +432,13 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Funchal,_Jardins_da_Quinta_Vigia_(lookout).jpg",
 "title": "Funchal"
+},
+"FRA": {
+"by": "Dr. Thomas Liptak",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Frankfurt_am_Main%2C_Central_business_district_%282024%29.jpg/960px-Frankfurt_am_Main%2C_Central_business_district_%282024%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Frankfurt_am_Main,_Central_business_district_(2024).jpg",
+"title": "Frankfurt"
 },
 "FUE": {
 "by": "Gerd Fahrenhorst",
@@ -372,12 +475,26 @@
 "page": "https://commons.wikimedia.org/wiki/File:Glasgow_-_aerial_-_2025-04-17_14.jpg",
 "title": "Glasgow"
 },
+"GOA": {
+"by": "Julian Lupyan",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Piazza_de_Ferrari%2C_Genoa.jpg/960px-Piazza_de_Ferrari%2C_Genoa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Piazza_de_Ferrari,_Genoa.jpg",
+"title": "Genoa"
+},
 "GOT": {
 "by": "Bengt Nyman from Vaxholm, Sweden",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg/960px-G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg_2503_stitch_(28573994096).jpg",
 "title": "Gothenburg"
+},
+"GRO": {
+"by": "Patronat de Turisme Costa Brava Pirineu de Girona",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Girona_des_de_l_aire_edited.jpg/960px-Girona_des_de_l_aire_edited.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Girona_des_de_l_aire_edited.jpg",
+"title": "Girona"
 },
 "GVA": {
 "by": "fr:Utilisateur:Stéphane_Pecorini",
@@ -399,6 +516,13 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:AntepKale2_(cropped).jpg",
 "title": "Gaziantep"
+},
+"HAM": {
+"by": "Dietmar Rabich",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg/960px-Hamburg%2C_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Hamburg,_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg",
+"title": "Hamburg"
 },
 "HAU": {
 "by": "Ryan Hodnett",
@@ -435,6 +559,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Phuket_Aerial.jpg",
 "title": "Phuket province"
 },
+"HRG": {
+"by": "Marc Ryckaert",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Hurghada_Hotels_R03.jpg/960px-Hurghada_Hotels_R03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Hurghada_Hotels_R03.jpg",
+"title": "Hurghada"
+},
 "IBZ": {
 "by": "Forbfruit at German Wikipedia",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/ForbysIbizaTown_03.jpg/960px-ForbysIbizaTown_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -470,6 +601,8 @@
 "page": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
 "title": "Jaipur"
 },
+"JMK": {},
+"JTR": {},
 "KBV": {
 "by": "kallerna",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Wat_Tham_Sua_18.jpg/960px-Wat_Tham_Sua_18.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -527,6 +660,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Konyaaltincarsi.jpg",
 "title": "Konya"
 },
+"KZN": {
+"by": "Vitaly Ilyin",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C%D1%86%D0%B5%D0%B22.jpg/960px-%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C%D1%86%D0%B5%D0%B22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C%D1%86%D0%B5%D0%B22.jpg",
+"title": "Kazan"
+},
 "LBA": {
 "by": "Lad 2011",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Leeds_CBD_at_night.jpg/960px-Leeds_CBD_at_night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -547,6 +687,20 @@
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg",
 "title": "Lisbon"
+},
+"LJU": {
+"by": "Andrew Milligan Sumo",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ljubljana_Old_Town%2C_Slovenia_%28Old_Camera%29_%2833286165680%29.jpg/960px-Ljubljana_Old_Town%2C_Slovenia_%28Old_Camera%29_%2833286165680%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ljubljana_Old_Town,_Slovenia_(Old_Camera)_(33286165680).jpg",
+"title": "Ljubljana"
+},
+"LLA": {
+"by": "Andreas Harnemo",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Lulea-city-festival-water.jpg/960px-Lulea-city-festival-water.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Lulea-city-festival-water.jpg",
+"title": "Luleå"
 },
 "LON": {
 "by": "Ilya Grigorik",
@@ -569,6 +723,20 @@
 "page": "https://commons.wikimedia.org/wiki/File:Pier_Head,_Liverpool_-_geograph.org.uk_-_3059094.jpg",
 "title": "Liverpool"
 },
+"LUX": {
+"by": "Benh LIEU SONG",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Luxembourg_City_Night_Wikimedia_Commons.jpg/960px-Luxembourg_City_Night_Wikimedia_Commons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Luxembourg_City_Night_Wikimedia_Commons.jpg",
+"title": "Luxembourg City"
+},
+"LUZ": {
+"by": "Unknown author",
+"img": "https://upload.wikimedia.org/wikipedia/commons/3/32/Swid3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Swid3.jpg",
+"title": "Świdnik"
+},
 "LYS": {
 "by": "Aldg692VX",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lyon-part-dieu-2023.jpg/960px-Lyon-part-dieu-2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -590,12 +758,27 @@
 "page": "https://commons.wikimedia.org/wiki/File:Tower_Blocks_over_Knott_Mill,_geograph_6866152_by_David_Dixon.jpg",
 "title": "Manchester"
 },
+"MCX": {
+"by": "Suleymannabiev",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%A2%D0%B0%D1%80%D0%BA%D0%B8-%D0%A2%D0%B0%D1%83.jpg/960px-%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%A2%D0%B0%D1%80%D0%BA%D0%B8-%D0%A2%D0%B0%D1%83.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%A2%D0%B0%D1%80%D0%BA%D0%B8-%D0%A2%D0%B0%D1%83.jpg",
+"title": "Makhachkala"
+},
+"MHQ": {},
 "MIL": {
 "by": "Jiuguang Wang",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/960px-Milan_Cathedral_from_Piazza_del_Duomo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",
 "title": "Milan"
+},
+"MIR": {
+"by": "Gorik Francois",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/View_of_Monastir_from_the_ribat_tower.jpg/960px-View_of_Monastir_from_the_ribat_tower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:View_of_Monastir_from_the_ribat_tower.jpg",
+"title": "Monastir, Tunisia"
 },
 "MLA": {
 "by": "Mandyy88",
@@ -617,6 +800,20 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Notre_Dame_de_la_Garde.jpg",
 "title": "Marseille"
+},
+"MRV": {
+"by": "SJabberwocky",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%9C%D0%B8%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%92%D0%BE%D0%B4%D1%8B.jpg/960px-%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%9C%D0%B8%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%92%D0%BE%D0%B4%D1%8B.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%9C%D0%B8%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%92%D0%BE%D0%B4%D1%8B.jpg",
+"title": "Mineralnye Vody"
+},
+"MUC": {
+"by": "Martin Falbisoner",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG/960px-Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG",
+"title": "Munich"
 },
 "NAP": {
 "by": "Richard Nevell",
@@ -646,6 +843,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Nador-Morocco-10.jpg",
 "title": "Nador"
 },
+"NQT": {
+"by": "John Sutton",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Nottingham_Council_House_on_Coronation_Day_-_geograph.org.uk_-_7477109.jpg/960px-Nottingham_Council_House_on_Coronation_Day_-_geograph.org.uk_-_7477109.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Nottingham_Council_House_on_Coronation_Day_-_geograph.org.uk_-_7477109.jpg",
+"title": "Nottingham"
+},
 "NST": {
 "by": "Seksan Phonsuwan",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Nai_Mueang%2C_Mueang_Nakhon_Si_Thammarat_District%2C_Nakhon_Si_Thammarat_80000%2C_Thailand_-_panoramio.jpg/960px-Nai_Mueang%2C_Mueang_Nakhon_Si_Thammarat_District%2C_Nakhon_Si_Thammarat_80000%2C_Thailand_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -667,6 +871,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Okinawa_Island-ISS042.jpg",
 "title": "Okinawa Island"
 },
+"OLB": {
+"by": "Japs 88",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Aerial_view_of_Olbia.jpg/960px-Aerial_view_of_Olbia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Olbia.jpg",
+"title": "Olbia"
+},
 "OPO": {
 "by": "Diego Delso",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG/960px-Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -674,12 +885,33 @@
 "page": "https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_13.JPG",
 "title": "Porto"
 },
+"ORN": {
+"by": "R hakka",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/31-4_Chapelle_de_Santa-Cruz_%287%29.jpg/960px-31-4_Chapelle_de_Santa-Cruz_%287%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:31-4_Chapelle_de_Santa-Cruz_(7).jpg",
+"title": "Oran"
+},
 "OSA": {
 "by": "663highland",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/960px-Osaka_Castle_03bs3200.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY 2.5",
 "page": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
 "title": "Osaka"
+},
+"OSL": {
+"by": "Orjanarvola",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Nationaltheatret_evening.jpg/960px-Nationaltheatret_evening.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Nationaltheatret_evening.jpg",
+"title": "Oslo"
+},
+"OUD": {
+"by": "TheNegativeOne47",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/A_Church_next_a_to_a_Mosque.jpg/960px-A_Church_next_a_to_a_Mosque.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:A_Church_next_a_to_a_Mosque.jpg",
+"title": "Oujda"
 },
 "OVD": {
 "by": "Simon Burchell",
@@ -694,6 +926,13 @@
 "lic": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg",
 "title": "Paris"
+},
+"PDL": {
+"by": "Diego Delso",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ayuntamiento%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_126-128_HDR.jpg/960px-Ayuntamiento%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_126-128_HDR.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Ponta_Delgada,_isla_de_San_Miguel,_Azores,_Portugal,_2020-07-29,_DD_126-128_HDR.jpg",
+"title": "Ponta Delgada"
 },
 "PFO": {
 "by": "Dmitry Panov",
@@ -758,6 +997,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Collage_Puerto_Vallarta.jpg",
 "title": "Puerto Vallarta"
 },
+"QSR": {
+"by": "Cabalist12",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Panorama_of_salerno_from_arechi.jpg/960px-Panorama_of_salerno_from_arechi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Panorama_of_salerno_from_arechi.jpg",
+"title": "Salerno"
+},
 "RAK": {
 "by": "YoTuT from United States",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Marrakech%2C_Morocco_%285421595453%29_%285%29.jpg/960px-Marrakech%2C_Morocco_%285421595453%29_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -772,12 +1018,33 @@
 "page": "https://commons.wikimedia.org/wiki/File:%22Eine_beeindruckende_Festung%22._09.jpg",
 "title": "Rabat"
 },
+"REK": {
+"by": "Olga Ernst",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg/960px-Reykjav%C3%ADk%2C_view_from_Hallgr%C3%ADmskirkja_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk,_view_from_Hallgr%C3%ADmskirkja_(2).jpg",
+"title": "Reykjavík"
+},
+"RHO": {
+"by": "Bernard Gagnon",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Medieval_City_of_Rhodes_03.jpg/960px-Medieval_City_of_Rhodes_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Medieval_City_of_Rhodes_03.jpg",
+"title": "Rhodes (city)"
+},
 "RIX": {
 "by": "Jorge Franganillo from Barcelona, Spain",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Riga_%2833844464828%29.jpg/960px-Riga_%2833844464828%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Riga_(33844464828).jpg",
 "title": "Riga"
+},
+"RMF": {
+"by": "Andrew A. Shenouda from Riyadh, Saudi Arabia",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Carnelia_Beach%2C_Marsa_Alam_%282232052889%29.jpg/960px-Carnelia_Beach%2C_Marsa_Alam_%282232052889%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Carnelia_Beach,_Marsa_Alam_(2232052889).jpg",
+"title": "Marsa Alam"
 },
 "RMO": {
 "by": "Rodion Gavriloi",
@@ -792,6 +1059,13 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
 "title": "Rome"
+},
+"RVN": {
+"by": "Jari Kolehmainen, Flickr user lindstormORG, Idobi, Andriyche",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Rovaniemi_Montage.jpg/960px-Rovaniemi_Montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Rovaniemi_Montage.jpg",
+"title": "Rovaniemi"
 },
 "SCV": {
 "by": "Rosenborg BK Fan",
@@ -814,12 +1088,26 @@
 "page": "https://commons.wikimedia.org/wiki/File:Zeppelin-ride-020100925-195_(5029394846).jpg",
 "title": "San Francisco"
 },
+"SID": {
+"by": "Bjørn Christian Tørrissen",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Aerial-Sal-Reis-Cape-Verde-2012.JPG/960px-Aerial-Sal-Reis-Cape-Verde-2012.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Aerial-Sal-Reis-Cape-Verde-2012.JPG",
+"title": "Sal Rei"
+},
 "SJJ": {
 "by": "Julian Nyča",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Sarajevo_City_Panorama.JPG/960px-Sarajevo_City_Panorama.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Sarajevo_City_Panorama.JPG",
 "title": "Sarajevo"
+},
+"SKG": {
+"by": "Berthold Werner",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tessaloniki_BW_2017-10-05_18-22-47.jpg/960px-Tessaloniki_BW_2017-10-05_18-22-47.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tessaloniki_BW_2017-10-05_18-22-47.jpg",
+"title": "Thessaloniki"
 },
 "SKP": {
 "by": "kallerna",
@@ -856,6 +1144,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Munkbroleden_with_Kornhamstorg_at_Gamla_Stan,_Stockholm,_Sweden_01.jpg",
 "title": "Stockholm"
 },
+"STR": {
+"by": "Julian Herzog (Website)",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Neues_Schloss_Schlossplatzspringbrunnen_Schlossplatz_Stuttgart_2015_01.jpg/960px-Neues_Schloss_Schlossplatzspringbrunnen_Schlossplatz_Stuttgart_2015_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Neues_Schloss_Schlossplatzspringbrunnen_Schlossplatz_Stuttgart_2015_01.jpg",
+"title": "Stuttgart"
+},
 "SUF": {
 "by": "Lametino at Italian Wikipedia",
 "img": "https://upload.wikimedia.org/wikipedia/commons/b/b2/PanoramaLamezia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -877,6 +1172,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Strasbourg_Cathedral.jpg",
 "title": "Strasbourg"
 },
+"SZF": {
+"by": "Cobija",
+"img": "https://upload.wikimedia.org/wikipedia/commons/1/12/Samsun_kolaj_%282018%2C_2%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Samsun_kolaj_(2018,_2).png",
+"title": "Samsun"
+},
 "SZY": {},
 "TAK": {
 "by": "Dokudami",
@@ -884,6 +1186,13 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Hanazyukai20220729_7a.jpg",
 "title": "Takamatsu"
+},
+"TBS": {
+"by": "Alexey Komarov",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg/960px-View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+"title": "Tbilisi"
 },
 "TCI": {
 "by": "European Space Agency",
@@ -920,6 +1229,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Raekoja_plats_at_night.jpg",
 "title": "Tallinn"
 },
+"TLS": {
+"by": "Frédéric Neupont",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Toulouse_-_vue_du_Vieux_Toulouse_depuis_St_Sernin_06.jpg/960px-Toulouse_-_vue_du_Vieux_Toulouse_depuis_St_Sernin_06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Toulouse_-_vue_du_Vieux_Toulouse_depuis_St_Sernin_06.jpg",
+"title": "Toulouse"
+},
 "TNG": {
 "by": "Ifni95",
 "img": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Tanger_cor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -941,6 +1257,13 @@
 "page": "https://commons.wikimedia.org/wiki/File:Trapani_from_erice.jpg",
 "title": "Trapani"
 },
+"TRD": {
+"by": "Trondheim Havn from Trondheim, Norway",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Trondheim_overview_01.jpg/960px-Trondheim_overview_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Trondheim_overview_01.jpg",
+"title": "Trondheim"
+},
 "TRN": {
 "by": "Zairon",
 "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Torino_Piazza_Castello_11.jpg/960px-Torino_Piazza_Castello_11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -954,6 +1277,14 @@
 "lic": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Trieste_(28766391880).jpg",
 "title": "Trieste"
+},
+"TTU": {},
+"TUN": {
+"by": "Dacoslett",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/TunisAveHabibBourguiba.jpg/960px-TunisAveHabibBourguiba.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:TunisAveHabibBourguiba.jpg",
+"title": "Tunis"
 },
 "TZL": {
 "by": "Deanza7",
@@ -1024,6 +1355,13 @@
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Malvarrosa_Beach,_Valencia,_Spain_(29812271043).jpg",
 "title": "Valencia"
+},
+"VNO": {
+"by": "BigHead",
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Vilnius_old_town_by_Augustas_Didzgalvis.jpg/960px-Vilnius_old_town_by_Augustas_Didzgalvis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+"title": "Vilnius"
 },
 "WAW": {
 "by": "Emptywords",
