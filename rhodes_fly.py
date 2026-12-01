@@ -14,12 +14,15 @@ LANGS = ["en", "de", "fr", "it", "es", "nl", "sv", "no", "da", "fi", "pl", "cs",
 
 # Destination types by Travelpayouts city code. "any" = every destination.
 TYPES = {
-    "beach": "ACE AGP ALC AYT BJV DLM FAO FNC FUE IBZ PMI MAH LCA PFO RHO HER CHQ CFU KGS JTR JMK ZTH EFL SPU DBV TIV PUY ZAD "
-             "OLB CAG CTA PMO BRI MLA TFS TFN LPA SSH HRG ETM CUN PVR ACA HKT KBV USM DPS LGK OKA BOJ VAR GZP MIA FLL SJU PUJ "
-             "MBJ NAS HNL OGG KOA NCE AYT ECN SID BVC RAK AGA MLE ZNZ GOI CMB",
-    "city": "LON PAR BCN ROM MIL BER AMS PRG BUD VIE LIS MAD IST KRK WAW ATH DUB EDI CPH BRU MUC FRA HAM ZRH GVA OPO SVQ VLC "
-            "FLR VCE NAP TRN BLQ STO OSL HEL RIX TLL VNO BUH SOF BEG TBS BTS LJU ZAG GDN WRO MAN BHX GLA NYC BOS CHI WAS SFO "
-            "LAX LAS MSY MIA YTO YMQ YVR MEX BKK TYO OSA SEL HKG SIN KUL TPE DXB AUH DOH TLV CPT RAK CAI AMM BEY BAH",
+    "beach": "ACE AGP ALC AYT BJV DLM FAO FNC FUE IBZ PMI MAH LCA PFO RHO HER CHQ CFU KGS JTR JMK ZTH EFL SPU DBV TIV PUY "
+             "ZAD OLB CAG CTA PMO BRI MLA TFS TFN LPA SSH HRG ETM CUN PVR ACA HKT KBV USM DPS LGK OKA BOJ VAR GZP MIA FLL "
+             "SJU PUJ MBJ NAS HNL OGG KOA NCE AYT ECN SID BVC AGA MLE ZNZ GOI CMB TCI DJE RMF NHA PQC DAD SJD PXM ZIH PEN "
+             "URT TDX FLN ESU BUS SUF TJQ RIO",
+    "city": "LON PAR BCN ROM MIL BER AMS PRG BUD VIE LIS MAD IST KRK WAW ATH DUB EDI CPH BRU MUC FRA HAM ZRH GVA OPO SVQ "
+            "VLC FLR VCE NAP TRN BLQ STO OSL HEL RIX TLL VNO BUH SOF BEG TBS BTS LJU ZAG GDN WRO MAN BHX GLA NYC BOS CHI "
+            "WAS SFO LAX LAS MSY MIA YTO YMQ YVR MEX BKK TYO OSA SEL HKG SIN KUL TPE DXB AUH DOH TLV CPT RAK CAI AMM BEY "
+            "BAH ATL BIO BOD CGN LYS MRS TLS GOT BAK EVN TIA SKP TGD SJJ PRN RMO SKG IZM ANK CMN FEZ RBA TNG TUN ALG KWI "
+            "CLJ KUN POZ PSA TRS DTM STR EAP LPL BFS MEL BNE DEN CLT BOM HYD JAI SGN CNX FUK NGO SPK KTM RIO GDL BGO TRD",
     "love": "PAR VCE ROM FLR PRG LIS BUD VIE JTR DBV SPU NCE AMS BCN OPO KRK SVQ NAP CHQ RHO JMK PFO MLA EDI RAK DPS HKT KBV "
             "MLE ZNZ SID CFU TIV",
 }
@@ -64,6 +67,26 @@ X = {
 }
 for _l, _v in X.items():
     T[_l].update(dict(zip(("fdirect", "fweekend", "hotel", "nofit"), _v)))
+# price label on each card, and the extra line under the results
+Y = {
+ "en": ("per person, return", "Low-cost fares usually include only a small bag, and prices can change quickly."),
+ "he": ("לאדם, הלוך-חזור", "בטיסות לואו-קוסט המחיר כולל בדרך כלל רק תיק קטן, והמחירים יכולים להשתנות מהר."),
+ "de": ("pro Person, hin und zurück", "Billigtarife enthalten meist nur ein kleines Gepäckstück, und die Preise können sich schnell ändern."),
+ "fr": ("par personne, aller-retour", "Les tarifs low-cost n'incluent souvent qu'un petit sac, et les prix peuvent vite changer."),
+ "it": ("a persona, andata e ritorno", "Le tariffe low cost di solito includono solo una borsa piccola, e i prezzi possono cambiare in fretta."),
+ "es": ("por persona, ida y vuelta", "Las tarifas low cost suelen incluir solo un bolso pequeño, y los precios pueden cambiar rápido."),
+ "nl": ("per persoon, retour", "Budgettarieven bevatten meestal alleen een kleine tas, en prijzen kunnen snel veranderen."),
+ "sv": ("per person, tur och retur", "Lågprisbiljetter ingår oftast bara en liten väska, och priserna kan ändras snabbt."),
+ "no": ("per person, tur-retur", "Lavprisbilletter inkluderer som regel bare en liten veske, og prisene kan endre seg raskt."),
+ "da": ("pr. person, retur", "Lavprisbilletter inkluderer som regel kun en lille taske, og priserne kan ændre sig hurtigt."),
+ "fi": ("hlö, meno-paluu", "Halpalentojen hintaan kuuluu yleensä vain pieni laukku, ja hinnat voivat muuttua nopeasti."),
+ "pl": ("za osobę, w obie strony", "Tanie bilety zwykle obejmują tylko mały bagaż, a ceny mogą szybko się zmieniać."),
+ "cs": ("za osobu, zpáteční", "Nízkonákladové letenky obvykle zahrnují jen malé zavazadlo a ceny se mohou rychle měnit."),
+ "hu": ("fejenként, retúr", "A fapados jegyek általában csak egy kis táskát tartalmaznak, és az árak gyorsan változhatnak."),
+ "el": ("ανά άτομο, με επιστροφή", "Τα low-cost εισιτήρια συνήθως περιλαμβάνουν μόνο μια μικρή τσάντα, και οι τιμές αλλάζουν γρήγορα."),
+}
+for _l, _v in Y.items():
+    T[_l].update(pp=_v[0], bag=_v[1])
 EXP_DOM = {"de": "www.expedia.de", "fr": "www.expedia.fr", "it": "www.expedia.it", "es": "www.expedia.es", "nl": "www.expedia.nl",
            "sv": "www.expedia.se", "no": "www.expedia.no", "da": "www.expedia.dk", "fi": "www.expedia.fi"}
 
@@ -162,6 +185,7 @@ CSS = """
   .fly-item .bd { display: grid; gap: 4px; padding: 14px 16px 16px; }
   .fly-item b { font: 800 20px var(--text); color: var(--ink); }
   .fly-item small { color: var(--muted); font-size: 14.5px; }
+  .fly-item small.pp { font-size: 12.5px; margin-top: -3px; }
   .fly-item .tag { justify-self: start; background: var(--sea-tint); color: var(--aegean); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 800; }
   .fly-item .go2 { color: var(--sea); font-weight: 800; font-size: 15px; margin-top: 4px; }
   .fly-note { font-size: 13.5px; color: var(--muted); margin: 18px 0 0; }
@@ -272,8 +296,8 @@ def page(lang, origins, root):
     var o = data.origins[sel.value]; if (!o) return;
     var city = sel.options[sel.selectedIndex].text;
     var offers = o.offers.filter(function (x) { return x.l && x.p <= budget && (type === "any" || (C.types[type] || []).indexOf(x.to) > -1); });
-    var any = offers.length;
-    offers = offers.filter(function (x) { return (!direct || x.direct) && (!wknd || weekend(x)); });
+    var any = offers.filter(function (x) { return !x.alt; }).length;
+    offers = offers.filter(function (x) { return (direct ? x.direct : !x.alt) && (!wknd || weekend(x)); });
     document.getElementById("fly-h").textContent = t.res.replace("{city}", city);
     document.getElementById("fly-msg").textContent = offers.length ? M(t.under) : any ? t.nofit : (type === "any" ? M(t.none).replace("{city}", city) : t.notype);
     list.textContent = "";
@@ -284,13 +308,13 @@ def page(lang, origins, root):
       if (x.img) ph.appendChild(el("span", "cr", "\u00A9 " + x.by + " · " + x.lic + " · Wikimedia"));
       a.appendChild(ph);
       var bd = el("span", "bd");
-      bd.appendChild(el("b", null, x.city)); bd.appendChild(el("small", null, fmt(x.d) + " – " + fmt(x.r)));
+      bd.appendChild(el("b", null, x.city)); bd.appendChild(el("small", null, fmt(x.d) + " – " + fmt(x.r))); bd.appendChild(el("small", "pp", t.pp));
       if (x.direct) bd.appendChild(el("span", "tag", t.direct));
       bd.appendChild(el("span", "go2", t.book)); a.appendChild(bd); card.appendChild(a);
       var h = el("a", "fly-hotel", t.hotel.replace("{city}", x.city)); h.href = hotel(x); h.target = "_blank"; h.rel = "sponsored noopener"; card.appendChild(h);
       list.appendChild(card);
     });
-    document.getElementById("fly-note").textContent = t.note.replace("{t}", data.updated);
+    document.getElementById("fly-note").textContent = t.note.replace("{t}", data.updated) + " " + t.bag;
     document.getElementById("fly-res").hidden = false;
   }
   document.getElementById("fly-go").addEventListener("click", function () {

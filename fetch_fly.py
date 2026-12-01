@@ -42,6 +42,12 @@ def age(link, today):
         return 99
 
 
+def shown_price(r):
+    """The price Aviasales expects to show for this ticket (expected_price in the link), else the API price."""
+    m = re.search(r"expected_price=(\d+)", r.get("link") or "")
+    return int(m.group(1)) if m else int(r["price"])
+
+
 def main():
     FD.load_env()
     token = os.environ.get("TRAVELPAYOUTS_TOKEN", "").strip()
@@ -62,24 +68,33 @@ def main():
             except Exception as e:
                 print("fetch_fly: %s %s failed: %s" % (o, m, e))
             time.sleep(0.3)
-        best = {}
+        best, best_direct = {}, {}   # cheapest per destination, and cheapest direct one
         for r in rows:
             d = (r.get("departure_at") or "")[:10]
+            b = (r.get("return_at") or "")[:10]
             if not (start.isoformat() <= d <= end.isoformat()) or not r.get("price") or not r.get("destination") or not r.get("link"):
+                continue
+            if not b or b <= d:   # at least one night away (no same-day returns)
                 continue
             k = r.get("destination")
             if k == o or age(r["link"], start) > MAX_AGE:
                 continue
-            if k not in best or r["price"] < best[k]["p"]:
-                c = cities.get(k, {})
-                best[k] = {"to": k, "city": c.get("name") or k, "cc": c.get("country_code") or "",
-                           "p": round(r["price"]), "d": d, "r": (r.get("return_at") or "")[:10],
-                           "direct": r.get("transfers") == 0 and r.get("return_transfers") == 0,
-                           "l": r.get("link") or ""}
+            direct = r.get("transfers") == 0 and r.get("return_transfers") == 0
+            c = cities.get(k, {})
+            x = {"to": k, "city": c.get("name") or k, "cc": c.get("country_code") or "",
+                 "p": shown_price(r), "d": d, "r": b, "direct": direct, "l": r.get("link") or ""}
+            if k not in best or r["price"] < best[k]["_p"]:
+                best[k] = dict(x, _p=r["price"])
+            if direct and (k not in best_direct or r["price"] < best_direct[k]["_p"]):
+                best_direct[k] = dict(x, _p=r["price"])
         offers = sorted(best.values(), key=lambda x: x["p"])
-        keep = [x for x in offers if x["p"] <= MAX_PRICE]
+        keep = [x for x in offers if x["p"] <= MAX_PRICE][:60]
+        # a direct flight for destinations whose cheapest option has stops (shown only with "Direct only")
+        names = {x["to"] for x in keep}
+        keep += [dict(v, alt=1) for k, v in best_direct.items() if k in names and not best[k]["direct"] and v["p"] <= MAX_PRICE]
+        keep = sorted(({kk: vv for kk, vv in x.items() if kk != "_p"} for x in keep), key=lambda x: x["p"])
         oc = cities.get(o, {})
-        out[o] = {"name": oc.get("name") or o, "cc": oc.get("country_code") or "", "offers": keep[:60]}
+        out[o] = {"name": oc.get("name") or o, "cc": oc.get("country_code") or "", "offers": keep}
     data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "from": start.isoformat(),
             "to": end.isoformat(), "max": MAX_PRICE, "origins": out}
     os.makedirs(FD.CACHE_DIR, exist_ok=True)
