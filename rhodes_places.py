@@ -251,32 +251,36 @@ CSS = """
   @media (min-width: 1040px) { main > .pl-biz { margin-left: auto; margin-right: auto; } }
   .pl-note { max-width: 1040px; margin: 18px auto 0; padding: 0 20px 90px; font-size: 13px; color: var(--pmuted, var(--muted)); }
   .pl-dock { display: none; }
-  /* cards (index + "more") */
-  .plc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .plc { display: grid; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
-  .plc:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(11,42,74,.14); }
+  /* cards (index + "more"), magazine style */
+  .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; }
+  .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0; }
+  @media (max-width: 960px) { .plc { flex-basis: calc((100% - 22px) / 2); } }
+  @media (max-width: 600px) { .plc { flex-basis: 100%; } }
   .plc[hidden] { display: none; }
-  .plc-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
-  .plc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .plc-b { display: grid; gap: 8px; padding: 12px 14px 14px; }
-  .plc-top { display: flex; align-items: center; gap: 10px; }
-  .plc-logo-wrap { display: grid; justify-items: center; gap: 3px; flex-shrink: 0; }
-  .plc-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); margin-top: -34px; background: #fff; }
-  .plc-logo-wrap .pl-tag { font-size: 9.5px; padding: 1px 6px; }
-  .plc-top b { display: block; font-size: 18px; }
-  .plc-top small { color: var(--muted); font-size: 13.5px; }
-  .plc-hl { display: flex; flex-wrap: wrap; gap: 5px; }
-  .plc-hl span { font-size: 12px; font-weight: 700; color: var(--aegean); background: var(--sea-tint); border-radius: 999px; padding: 2px 9px; }
-  .plc-meta { font-size: 13.5px; color: var(--muted); }
+  .plc-img { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #E6E1D8; }
+  .plc-img > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .plc:hover .plc-img > img:first-child { transform: scale(1.04); }
+  .plc-img .pl-tag { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(14,42,71,.85); }
+  .plc-img .plc-logo { position: absolute; bottom: 12px; inset-inline-start: 12px; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .plc-b { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; flex: 1; }
+  .plc-b b { font-family: var(--display); font-weight: 400; font-size: 27px; line-height: 1.1; color: #1E2630; }
+  .plc:hover .plc-b b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .plc-kind { font-size: 15px; color: #6A7280; }
+  .plc-hl { font-size: 14.5px; color: #3A4350; line-height: 1.5; }
+  .plc-meta { margin-top: auto; padding-top: 10px; border-top: 1px solid #E6E1D8; font-size: 14px; color: #6A7280; display: flex; justify-content: space-between; gap: 10px; }
+  .plc-meta i { font-style: normal; font-weight: 700; color: #1E2630; }
   /* index page */
-  .pli-top { background: var(--aegean); color: #fff; padding: 38px 0 30px; }
-  .pli-top .crumbs a { color: #fff; }
-  .pli-top h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 10px 0 8px; }
-  .pli-top p { color: rgba(255,255,255,.88); font-size: 18px; max-width: 60ch; margin: 0; }
-  .pli-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 18px; }
-  .pli-tabs button { border: 1.5px solid var(--line); background: var(--surface); color: var(--aegean); font: 700 15px var(--text); padding: 8px 16px; border-radius: 999px; cursor: pointer; }
-  .pli-tabs button[aria-pressed="true"] { background: var(--aegean); border-color: var(--aegean); color: #fff; }
-  .pli-tabs small { opacity: .7; font-weight: 600; }
+  .pli { background: #FBF9F5; color: #1E2630; }
+  .pli-top { max-width: 820px; margin: 0 auto; padding: clamp(36px, 6vw, 64px) 20px 8px; text-align: center; }
+  .pli-top .crumbs { font-size: 14px; color: #6A7280; }
+  .pli-top .crumbs a { color: #6A7280; }
+  .pli-top h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 7vw, 80px); line-height: 1; margin: 14px 0 14px; color: #1E2630; }
+  .pli-top p { font-family: var(--display); color: #3A4350; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; margin: 0 auto; max-width: 40ch; }
+  .pli-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 28px 0 34px; padding-bottom: 18px; border-bottom: 1px solid #E6E1D8; }
+  .pli-tabs button { border: 0; background: transparent; color: #3A4350; font: 600 16px var(--text); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .pli-tabs button:hover { background: #F0ECE4; }
+  .pli-tabs button[aria-pressed="true"] { background: #1E2630; color: #fff; }
+  .pli-tabs small { opacity: .6; font-weight: 600; }
   /* lightbox */
   .lb { position: fixed; inset: 0; z-index: 200; background: rgba(5,15,28,.94); display: grid; place-items: center; }
   .lb[hidden] { display: none; }
@@ -341,12 +345,13 @@ def area(p, lang):
 
 def card(p, lang, href, img):
     u = UI[lang]
-    hl = "".join("<span>%s</span>" % esc(ex(lang, "hl", k)) for k in p.get("hl", [])[:3])
-    return ('<a class="plc" href="%s" data-cat="%s"><span class="plc-img"><img src="%splaces/%s-1-s.webp" alt="" loading="lazy" width="640" height="400"></span>'
-            '<span class="plc-b"><span class="plc-top"><span class="plc-logo-wrap"><img class="plc-logo" src="%splaces/%s-logo.webp" alt="" width="46" height="46"><span class="pl-tag">%s</span></span>'
-            '<span><b>%s</b><small>%s · %s</small></span></span><span class="plc-hl">%s</span><span class="plc-meta">🕒 <bdi dir="ltr">%s</bdi></span></span></a>'
-            % (esc(href), p["cat"], img, p["slug"], img, p["slug"], esc(u["partner"]), esc(p["name"]), esc(u["kind"][p["kind"]]), esc(area(p, lang)), hl,
-               esc(p["hours"].replace("-", "–"))))
+    hl = " · ".join(esc(ex(lang, "hl", k)) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:3])
+    return ('<a class="plc" href="%s" data-cat="%s"><span class="plc-img"><img src="%splaces/%s-1-s.webp" alt="" loading="lazy" width="640" height="480">'
+            '<span class="pl-tag">%s</span><img class="plc-logo" src="%splaces/%s-logo.webp" alt="" width="52" height="52"></span>'
+            '<span class="plc-b"><b>%s</b><span class="plc-kind">%s · %s</span><span class="plc-hl">%s</span>'
+            '<span class="plc-meta"><span>🕒 <bdi dir="ltr">%s</bdi></span><i aria-hidden="true">%s</i></span></span></a>'
+            % (esc(href), p["cat"], img, p["slug"], esc(u["partner"]), img, p["slug"], esc(p["name"]), esc(u["kind"][p["kind"]]), esc(area(p, lang)), hl,
+               esc(p["hours"].replace("-", "–")), "←" if lang == "he" else "→"))
 
 
 def videos(p, lang, img):
@@ -509,12 +514,12 @@ def index_body(lang, root, img):
     tabs = '<button type="button" aria-pressed="true" data-c="all">%s <small>%d</small></button>' % (esc(ex(lang, "cats", "all")), len(PLACES))
     tabs += "".join('<button type="button" aria-pressed="false" data-c="%s">%s <small>%d</small></button>' % (c, esc(ex(lang, "cats", c)), sum(p["cat"] == c for p in PLACES)) for c in cats)
     grid = "".join(card(p, lang, "%s/" % p["slug"], img) for p in PLACES)
-    return """<main id="main">
-<div class="pli-top"><div class="wrap">
+    return """<main id="main" class="pli">
+<header class="pli-top">
   <div class="crumbs"><a href="%s">%s</a></div>
   <h1>%s</h1>
   <p>%s</p>
-</div></div>
+</header>
 <div class="wrap" style="padding-bottom:40px">
   <div class="pli-tabs" role="group" aria-label="%s">%s</div>
   <div class="plc-grid" id="plc">%s</div>
