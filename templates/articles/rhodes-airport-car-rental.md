@@ -2,7 +2,7 @@
 title: Car Rental at Rhodes Airport: How It Works and What to Check
 description: Renting a car at Rhodes Airport (RHO): desks vs. meet-and-greet, documents, deposits, insurance, fuel and driving times to Lindos, Faliraki and Rhodes Town.
 image: airport-car-rental.jpg
-image_alt: A rental car team loading suitcases into a van in the Rhodes Airport car park
+image_alt: A white MY WAY rental convertible at Mandraki harbour in Rhodes Town, with St Nicholas Fort behind
 updated: 2026-12-01
 ---
 
