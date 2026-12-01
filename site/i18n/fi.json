@@ -557,5 +557,14 @@
  "qn_boats": "Veneretket",
  "qn_beaches": "Rannat",
  "qn_guides": "Matkaoppaat",
- "qn_car": "Toimitus lentokentälle tai hotellille"
+ "qn_car": "Toimitus lentokentälle tai hotellille",
+ "fr_res": "Löytämämme lennot: {city}",
+ "fr_other": "Muut päivät: {city}",
+ "fr_none": "Meillä ei ole tuoreita hintoja lähtökaupungista {city} näille päiville. Katso kaikki lennot ja hinnat Kiwi.comista.",
+ "fr_all": "Kaikki lennot Kiwi.comissa",
+ "fr_nights": "{n} yötä",
+ "fr_see": "Katso lento",
+ "fr_direct": "Suora",
+ "fr_stops": "Vaihdollinen",
+ "fr_note": "Hinnat ovat viimeisen 7 päivän lentohauista (päivitetty {t}), eivät reaaliaikaisia. Tarkista lopullinen hinta ennen varausta."
 }

@@ -557,5 +557,14 @@
  "qn_boats": "Rejsy",
  "qn_beaches": "Plaże",
  "qn_guides": "Przewodniki",
- "qn_car": "Dostawa na lotnisko lub do hotelu"
+ "qn_car": "Dostawa na lotnisko lub do hotelu",
+ "fr_res": "Znalezione loty z {city}",
+ "fr_other": "Inne terminy z {city}",
+ "fr_none": "Nie mamy aktualnych cen z {city} na te terminy. Zobacz wszystkie loty i ceny na Kiwi.com.",
+ "fr_all": "Wszystkie loty na Kiwi.com",
+ "fr_nights": "Noce: {n}",
+ "fr_see": "Zobacz lot",
+ "fr_direct": "Bezpośredni",
+ "fr_stops": "Z przesiadką",
+ "fr_note": "Ceny z wyszukiwań lotów z ostatnich 7 dni (aktualizacja {t}), nie na żywo. Sprawdź cenę końcową przed rezerwacją."
 }

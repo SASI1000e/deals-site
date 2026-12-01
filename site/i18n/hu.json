@@ -557,5 +557,14 @@
  "qn_boats": "Hajókirándulások",
  "qn_beaches": "Strandok",
  "qn_guides": "Útikalauzok",
- "qn_car": "Kiszállítás a repülőtérre vagy a szállodába"
+ "qn_car": "Kiszállítás a repülőtérre vagy a szállodába",
+ "fr_res": "Talált járatok innen: {city}",
+ "fr_other": "Más időpontok innen: {city}",
+ "fr_none": "Ezekre az időpontokra nincs friss árunk innen: {city}. Az összes járatot és árat a Kiwi.com-on találod.",
+ "fr_all": "Összes járat a Kiwi.com-on",
+ "fr_nights": "{n} éjszaka",
+ "fr_see": "Járat megtekintése",
+ "fr_direct": "Közvetlen",
+ "fr_stops": "Átszállással",
+ "fr_note": "Az árak az elmúlt 7 nap járatkereséseiből származnak (frissítve: {t}), nem élő árak. Foglalás előtt ellenőrizd a végső árat."
 }

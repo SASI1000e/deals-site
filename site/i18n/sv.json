@@ -557,5 +557,14 @@
  "qn_boats": "Båtturer",
  "qn_beaches": "Stränder",
  "qn_guides": "Reseguider",
- "qn_car": "Levereras till flygplatsen eller hotellet"
+ "qn_car": "Levereras till flygplatsen eller hotellet",
+ "fr_res": "Flyg vi hittat från {city}",
+ "fr_other": "Andra datum från {city}",
+ "fr_none": "Vi har inga aktuella priser från {city} för de här datumen. Se alla flyg och priser på Kiwi.com.",
+ "fr_all": "Se alla flyg på Kiwi.com",
+ "fr_nights": "{n} nätter",
+ "fr_see": "Se flyget",
+ "fr_direct": "Direkt",
+ "fr_stops": "Med byte",
+ "fr_note": "Priser från flygsökningar de senaste 7 dagarna (uppdaterat {t}), inte livepriser. Kontrollera slutpriset innan du bokar."
 }

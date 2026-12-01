@@ -557,5 +557,14 @@
  "qn_boats": "Boottochten",
  "qn_beaches": "Stranden",
  "qn_guides": "Reisgidsen",
- "qn_car": "Bezorgd op het vliegveld of bij je hotel"
+ "qn_car": "Bezorgd op het vliegveld of bij je hotel",
+ "fr_res": "Gevonden vluchten vanaf {city}",
+ "fr_other": "Andere data vanaf {city}",
+ "fr_none": "We hebben geen recente prijzen vanaf {city} voor deze data. Bekijk alle vluchten en prijzen op Kiwi.com.",
+ "fr_all": "Alle vluchten op Kiwi.com",
+ "fr_nights": "{n} nachten",
+ "fr_see": "Bekijk vlucht",
+ "fr_direct": "Direct",
+ "fr_stops": "Met overstap",
+ "fr_note": "Prijzen uit vluchtzoekopdrachten van de afgelopen 7 dagen (bijgewerkt {t}), geen live prijzen. Controleer de eindprijs voor je boekt."
 }

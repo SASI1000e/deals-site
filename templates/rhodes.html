@@ -219,6 +219,20 @@
   .fly-near { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13.5px; color: rgba(255,255,255,.72); }
   .fly-near a { color: #fff; text-decoration: none; background: rgba(255,255,255,.1); padding: 6px 11px; border-radius: 999px; font-weight: 600; }
   .fly-near a:hover { background: rgba(255,255,255,.2); }
+  .f-res { border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; display: grid; gap: 12px; }
+  .f-res[hidden], .f-res-msg[hidden], .f-res h3[hidden] { display: none; }
+  .f-res h3 { margin: 0; font: 700 20px/1.25 var(--text); color: #fff; }
+  .f-res-msg { margin: 0; color: rgba(255,255,255,.85); }
+  .f-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .f-card { display: grid; gap: 4px; background: #fff; color: var(--aegean); text-decoration: none; border-radius: 14px; padding: 14px 16px; }
+  .f-card:hover { box-shadow: 0 0 0 3px var(--bloom); }
+  .f-card .pr { font: 800 24px var(--text); color: var(--bloom); }
+  .f-card .dt { font-weight: 700; font-size: 15.5px; }
+  .f-card .meta { font-size: 13.5px; color: #556372; }
+  .f-card .see { font-weight: 800; font-size: 14.5px; color: #1B6C9E; margin-top: 2px; }
+  .f-all { justify-self: start; background: #fff; color: var(--aegean); }
+  .f-all.big { background: var(--bloom); color: #fff; }
+  @media (max-width: 640px) { .f-cards { grid-template-columns: 1fr 1fr; } .f-card { padding: 12px; } .f-card .pr { font-size: 20px; } .f-all { justify-self: stretch; justify-content: center; text-align: center; } }
   @media (max-width: 640px) { .fly { padding: 20px 16px; } .fly-row { grid-template-columns: 1fr; } .fly-go .btn { width: 100%; justify-content: center; } }
 
   /* guide: map */
@@ -652,6 +666,13 @@
         <label class="f-direct"><input type="checkbox" id="f-direct" checked> <span data-k="fly_direct">Direct flights only</span></label>
         <a class="btn btn-bloom" id="f-go" href="#" target="_blank" rel="sponsored noopener" data-i18n="s029">Search flights</a>
         <p class="fly-note" id="f-note"></p>
+      </div>
+      <div class="f-res" id="f-res" hidden aria-live="polite">
+        <h3 id="f-res-h"></h3>
+        <p class="f-res-msg" id="f-res-msg" hidden></p>
+        <div class="f-cards" id="f-cards"></div>
+        <a class="btn f-all" id="f-all" href="#" target="_blank" rel="sponsored noopener"></a>
+        <p class="fly-note" id="f-res-note"></p>
       </div>
       <div class="fly-near" id="f-near"></div>
     </div>
@@ -1312,6 +1333,11 @@
       ["IL", [["tel-aviv_il","Tel Aviv"]]],
       ["US", [["new-york-city_ny_us","New York"]]]
     ];
+    // Kiwi place id -> city code in rhodes-flights.json
+    var IATA = { london_gb: "LON", manchester_gb: "MAN", birmingham_gb: "BHX", bristol_gb: "BRS", nottingham_gb: "EMA", leeds_gb: "LBA", "newcastle-upon-tyne_gb": "NCL", liverpool_gb: "LPL", edinburgh_gb: "EDI", glasgow_gb: "GLA", belfast_gb: "BFS",
+      dublin_ie: "DUB", berlin_de: "BER", frankfurt_de: "FRA", munich_de: "MUC", dusseldorf_de: "DUS", hamburg_de: "HAM", cologne_de: "CGN", stuttgart_de: "STR", vienna_at: "VIE", zurich_ch: "ZRH",
+      amsterdam_nl: "AMS", brussels_be: "BRU", paris_fr: "PAR", rome_it: "ROM", milan_it: "MIL", madrid_es: "MAD", stockholm_se: "STO", oslo_no: "OSL", copenhagen_dk: "CPH", helsinki_fi: "HEL",
+      warsaw_pl: "WAW", prague_cz: "PRG", budapest_hu: "BUD", athens_gr: "ATH", "tel-aviv_il": "TLV", "new-york-city_ny_us": "NYC" };
     var TZC = { "Europe/London": "GB", "Europe/Belfast": "GB", "Europe/Dublin": "IE", "Europe/Berlin": "DE", "Europe/Busingen": "DE", "Europe/Vienna": "AT", "Europe/Zurich": "CH", "Europe/Amsterdam": "NL", "Europe/Brussels": "BE", "Europe/Paris": "FR", "Europe/Rome": "IT", "Europe/Madrid": "ES", "Europe/Stockholm": "SE", "Europe/Oslo": "NO", "Europe/Copenhagen": "DK", "Europe/Helsinki": "FI", "Europe/Warsaw": "PL", "Europe/Prague": "CZ", "Europe/Budapest": "HU", "Europe/Athens": "GR", "Asia/Jerusalem": "IL", "Asia/Tel_Aviv": "IL", "America/New_York": "US" };
     var LANGC = { en: "GB", de: "DE", fr: "FR", it: "IT", es: "ES", nl: "NL", sv: "SE", no: "NO", da: "DK", fi: "FI", pl: "PL", cs: "CZ", hu: "HU", el: "GR", he: "IL" };
     var regionName = function (c) { try { return new Intl.DisplayNames([INTL], { type: "region" }).of(c); } catch (e) { return c; } };
@@ -1345,6 +1371,7 @@
       fGo.href = kiwiUrl(id);
       fGo.textContent = fMonth.value === "anytime" ? f(get("fly_go"), { city: NAME[id] }) : f(get("fly_go_month"), { city: NAME[id], month: ML[+fMonth.value.slice(5, 7) - 1] });
       fNote.textContent = guessed ? f(get("fly_guess"), { city: NAME[id] }) : get("fly_note");
+      if (typeof showFlights === "function" && fData) showFlights();
       var near = document.getElementById("f-near"); near.textContent = "";
       var others = [];
       ORIGINS.forEach(function (grp) { if (grp[0] === GROUP[id]) grp[1].forEach(function (o) { if (o[0] !== id) others.push(o); }); });
@@ -1359,6 +1386,39 @@
       if ([].some.call(fMonth.options, function (o) { return o.value === v; })) fMonth.value = v;
       updateFlights();
     }
+    var fData = null, fRes = document.getElementById("f-res");
+    function dshort(d) { try { return new Date(d + "T12:00:00").toLocaleDateString(INTL, { day: "numeric", month: "short" }); } catch (e) { return d; } }
+    function aviaUrl(link) { return tp({ campaign_id: "100", p: "4114", trs: "608671" }, "https://www.aviasales.com" + link + (link.indexOf("?") > -1 ? "&" : "?") + "currency=eur"); }
+    function card(x) {
+      var n = Math.round((new Date(x[1]) - new Date(x[0])) / 864e5), a = ext(el("a", "f-card"));
+      a.href = aviaUrl(x[4]);
+      a.appendChild(el("span", "pr", "\u20AC" + x[2]));
+      a.appendChild(el("span", "dt", dshort(x[0]) + " \u2013 " + dshort(x[1])));
+      a.appendChild(el("span", "meta", f(get("fr_nights"), { n: n }) + " \u00B7 " + get(x[3] ? "fr_direct" : "fr_stops")));
+      a.appendChild(el("span", "see", get("fr_see")));
+      return a;
+    }
+    function showFlights() {
+      if (!fData) return;
+      var id = fFrom.value, rows = (fData.origins[IATA[id]] || []).filter(function (x) { return !fDirect.checked || x[3]; });
+      var lim = nights.split("-").map(Number), m = fMonth.value;
+      var hit = rows.filter(function (x) { var n = Math.round((new Date(x[1]) - new Date(x[0])) / 864e5); return n >= lim[0] && n <= lim[1] && (m === "anytime" || x[0].slice(0, 7) === m); });
+      var list = hit.length ? hit : rows, box = document.getElementById("f-cards"), msg = document.getElementById("f-res-msg"), all = document.getElementById("f-all");
+      var h = document.getElementById("f-res-h"); h.hidden = !list.length;
+      h.textContent = f(get(hit.length ? "fr_res" : "fr_other"), { city: NAME[id] });
+      msg.hidden = !!hit.length; msg.textContent = f(get("fr_none"), { city: NAME[id] });
+      box.textContent = ""; list.slice(0, 6).forEach(function (x) { box.appendChild(card(x)); });
+      all.href = kiwiUrl(id); all.textContent = get("fr_all"); all.className = "btn f-all" + (list.length ? "" : " big");
+      document.getElementById("f-res-note").textContent = list.length ? f(get("fr_note"), { t: fData.updated }) : "";
+      fRes.hidden = false;
+    }
+    fGo.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (fData) { showFlights(); fRes.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+      fetch(ROOT + "rhodes-flights.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        fData = d; showFlights(); fRes.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }).catch(function () { window.open(fGo.href, "_blank", "noopener"); });
+    });
     fFrom.addEventListener("change", function () { guessed = false; store("rhodes-from2", fFrom.value); updateFlights(); });
     fMonth.addEventListener("change", updateFlights);
     fDirect.addEventListener("change", updateFlights);

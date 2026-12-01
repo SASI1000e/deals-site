@@ -557,5 +557,14 @@
  "qn_boats": "Výlety lodí",
  "qn_beaches": "Pláže",
  "qn_guides": "Průvodci",
- "qn_car": "Přistavení na letiště nebo k hotelu"
+ "qn_car": "Přistavení na letiště nebo k hotelu",
+ "fr_res": "Nalezené lety z {city}",
+ "fr_other": "Jiné termíny z {city}",
+ "fr_none": "Pro tyto termíny nemáme aktuální ceny z {city}. Všechny lety a ceny najdete na Kiwi.com.",
+ "fr_all": "Všechny lety na Kiwi.com",
+ "fr_nights": "Nocí: {n}",
+ "fr_see": "Zobrazit let",
+ "fr_direct": "Přímý",
+ "fr_stops": "S přestupem",
+ "fr_note": "Ceny z vyhledávání letů za posledních 7 dní (aktualizováno {t}), ne aktuální ceny. Před rezervací zkontrolujte konečnou cenu."
 }

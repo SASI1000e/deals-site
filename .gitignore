@@ -45,3 +45,4 @@ site/fly/
 site/*/fly/
 site/flights/
 site/partner/
+site/rhodes-flights.json

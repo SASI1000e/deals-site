@@ -557,5 +557,14 @@
  "qn_boats": "Gite in barca",
  "qn_beaches": "Spiagge",
  "qn_guides": "Guide di viaggio",
- "qn_car": "Consegna in aeroporto o in hotel"
+ "qn_car": "Consegna in aeroporto o in hotel",
+ "fr_res": "Voli trovati da {city}",
+ "fr_other": "Altre date da {city}",
+ "fr_none": "Non abbiamo prezzi recenti da {city} per queste date. Vedi tutti i voli e i prezzi su Kiwi.com.",
+ "fr_all": "Vedi tutti i voli su Kiwi.com",
+ "fr_nights": "{n} notti",
+ "fr_see": "Vedi il volo",
+ "fr_direct": "Diretto",
+ "fr_stops": "Con scalo",
+ "fr_note": "Prezzi trovati in ricerche di voli degli ultimi 7 giorni (aggiornati {t}), non in tempo reale. Controlla il prezzo finale prima di prenotare."
 }

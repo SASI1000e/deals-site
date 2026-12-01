@@ -557,5 +557,14 @@
  "qn_boats": "Excursiones en barco",
  "qn_beaches": "Playas",
  "qn_guides": "Guías de viaje",
- "qn_car": "Entrega en el aeropuerto o en tu hotel"
+ "qn_car": "Entrega en el aeropuerto o en tu hotel",
+ "fr_res": "Vuelos encontrados desde {city}",
+ "fr_other": "Otras fechas desde {city}",
+ "fr_none": "No tenemos precios recientes desde {city} para estas fechas. Mira todos los vuelos y precios en Kiwi.com.",
+ "fr_all": "Ver todos los vuelos en Kiwi.com",
+ "fr_nights": "{n} noches",
+ "fr_see": "Ver vuelo",
+ "fr_direct": "Directo",
+ "fr_stops": "Con escalas",
+ "fr_note": "Precios encontrados en búsquedas de vuelos de los últimos 7 días (actualizado {t}), no en tiempo real. Comprueba el precio final antes de reservar."
 }

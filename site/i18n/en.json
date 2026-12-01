@@ -557,5 +557,14 @@
  "qn_boats": "Boat trips",
  "qn_beaches": "Beaches",
  "qn_guides": "Travel guides",
- "qn_car": "Delivered to the airport or your hotel"
+ "qn_car": "Delivered to the airport or your hotel",
+ "fr_res": "Flights from {city} we found",
+ "fr_other": "Other dates from {city}",
+ "fr_none": "We don't have recent prices from {city} for these dates. See every flight and price on Kiwi.com.",
+ "fr_all": "See all flights on Kiwi.com",
+ "fr_nights": "{n} nights",
+ "fr_see": "See flight",
+ "fr_direct": "Direct",
+ "fr_stops": "With stops",
+ "fr_note": "Prices found in flight searches in the last 7 days (updated {t}), not live fares. Check the final price before you book."
 }

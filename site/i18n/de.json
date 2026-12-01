@@ -557,5 +557,14 @@
  "qn_boats": "Bootstouren",
  "qn_beaches": "Strände",
  "qn_guides": "Reiseführer",
- "qn_car": "Lieferung zum Flughafen oder Hotel"
+ "qn_car": "Lieferung zum Flughafen oder Hotel",
+ "fr_res": "Gefundene Flüge ab {city}",
+ "fr_other": "Andere Termine ab {city}",
+ "fr_none": "Für diese Termine haben wir keine aktuellen Preise ab {city}. Alle Flüge und Preise findest du auf Kiwi.com.",
+ "fr_all": "Alle Flüge auf Kiwi.com",
+ "fr_nights": "{n} Nächte",
+ "fr_see": "Zum Flug",
+ "fr_direct": "Direkt",
+ "fr_stops": "Mit Umstieg",
+ "fr_note": "Preise aus Flugsuchen der letzten 7 Tage (aktualisiert {t}), keine Live-Preise. Prüfe den Endpreis vor der Buchung."
 }

@@ -13,7 +13,7 @@ and AI assistants can read the full content without running JavaScript.
 The site address comes from config.json ("site_url"), so moving to your own domain
 means changing one line there.
 """
-import html, json, os, re
+import html, json, os, re, shutil
 import rhodes_articles as RA
 import rhodes_legal as RL
 import rhodes_cars as RC
@@ -200,6 +200,10 @@ def build():
     guide_urls += RP.build_partner(css, site, SITE_DIR)
     guide_urls += RF.build_flights(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
     guide_urls += RY.build_fly(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
+    # flight cards for the home page search (loaded only when the visitor presses Search)
+    _opt = os.path.join(ROOT_DIR, "cache", "rhodes_options.json")
+    if os.path.exists(_opt):
+        shutil.copyfile(_opt, os.path.join(SITE_DIR, "rhodes-flights.json"))
 
     # old /rhodes/... addresses -> new ones (keeps ?g=... group links working)
     def redirect(path, target_rel):

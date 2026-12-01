@@ -8,10 +8,11 @@ Only origins in the site's audience countries are kept; the page hides the block
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import fetch_deals as FD
 
@@ -65,6 +66,53 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
     print("fetch_flights: %d prices from %d origins" % (len(out["rows"]), len({r["origin"] for r in out["rows"]})))
+    fetch_options(token)
+
+
+# Return-flight options shown as cards in the home page flight search (one query per departure city there)
+OPT_OUT = os.path.join(FD.CACHE_DIR, "rhodes_options.json")
+OPT_ORIGINS = ["LON", "MAN", "BHX", "BRS", "EMA", "LBA", "NCL", "LPL", "EDI", "GLA", "BFS", "DUB", "BER", "FRA", "MUC", "DUS",
+               "HAM", "CGN", "STR", "VIE", "ZRH", "AMS", "BRU", "PAR", "ROM", "MIL", "MAD", "STO", "OSL", "CPH", "HEL", "WAW",
+               "PRG", "BUD", "ATH", "TLV", "NYC"]
+OPT_MAX_AGE = 7   # days since the price was found in a search
+
+
+def _age(link, today):
+    m = re.search(r"search_date=(\d{2})(\d{2})(\d{4})", link or "")
+    if not m:
+        return 99
+    try:
+        return (today - date(int(m.group(3)), int(m.group(2)), int(m.group(1)))).days
+    except ValueError:
+        return 99
+
+
+def fetch_options(token):
+    today, out = datetime.now(timezone.utc).date(), {}
+    for o in OPT_ORIGINS:
+        params = {"origin": o, "destination": "RHO", "one_way": "false", "currency": "eur", "sorting": "price",
+                  "unique": "false", "limit": 1000, "page": 1}
+        try:
+            rows = FD.http_json(FD.API + "?" + urllib.parse.urlencode(params), token).get("data") or []
+        except Exception as e:
+            print("fetch_flights: options %s failed: %s" % (o, e))
+            continue
+        best = {}
+        for r in rows:
+            d, b = (r.get("departure_at") or "")[:10], (r.get("return_at") or "")[:10]
+            if not (d and b and r.get("price") and r.get("link")) or _age(r["link"], today) > OPT_MAX_AGE:
+                continue
+            if d < today.isoformat():
+                continue
+            k = (d, b)
+            if k not in best or r["price"] < best[k][2]:
+                best[k] = [d, b, round(r["price"]), int(r.get("transfers") == 0 and r.get("return_transfers") == 0), r["link"]]
+        if best:
+            out[o] = sorted(best.values(), key=lambda x: x[2])
+        time.sleep(0.3)
+    with open(OPT_OUT, "w", encoding="utf-8") as f:
+        json.dump({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "origins": out}, f, ensure_ascii=False, separators=(",", ":"))
+    print("fetch_flights: %d card options from %d cities" % (sum(len(v) for v in out.values()), len(out)))
 
 
 if __name__ == "__main__":

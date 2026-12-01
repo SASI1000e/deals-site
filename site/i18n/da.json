@@ -557,5 +557,14 @@
  "qn_boats": "Bådture",
  "qn_beaches": "Strande",
  "qn_guides": "Rejseguider",
- "qn_car": "Leveres i lufthavnen eller på hotellet"
+ "qn_car": "Leveres i lufthavnen eller på hotellet",
+ "fr_res": "Fly vi har fundet fra {city}",
+ "fr_other": "Andre datoer fra {city}",
+ "fr_none": "Vi har ingen nye priser fra {city} for disse datoer. Se alle fly og priser på Kiwi.com.",
+ "fr_all": "Se alle fly på Kiwi.com",
+ "fr_nights": "{n} nætter",
+ "fr_see": "Se flyet",
+ "fr_direct": "Direkte",
+ "fr_stops": "Med skift",
+ "fr_note": "Priser fra flysøgninger de seneste 7 dage (opdateret {t}), ikke livepriser. Tjek slutprisen før du booker."
 }
