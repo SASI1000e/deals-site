@@ -65,7 +65,7 @@ PLACES = [
         "address": "Leof. Iraklidon 185, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 093344",
         "hours": "10:00-23:30", "schema_hours": "Mo-Su 10:00-23:30",
         "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "photos": 5,
-        "videos": ["ig:DcyyzhSMWJe"],
+        "videos": ["ig:DbjFI6lsOZ5", "ig:DZc6iPSsCqf", "ig:DZaOaNqs6py", "ig:DZaLO-bsr50"],
         "text": {
             "en": ("Greek, Italian and Mexican restaurant in Ialyssos", "Da Romeo is a restaurant on Iraklidon Avenue in Ialyssos, on the west coast near Ixia, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options, a full bar and live music.", "Open every day from 10:00 to 23:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
             "he": ("מסעדה יוונית, איטלקית ומקסיקנית באיאליסוס", "Da Romeo היא מסעדה בשדרות איראקלידון באיאליסוס, בחוף המערבי ליד איקסיה, עם מנות יווניות, איטלקיות ומקסיקניות בתפריט אחד, וגם גריל ומנות ים-תיכוניות. יש אפשרויות טבעוניות וללא גלוטן, בר מלא ומוזיקה חיה.", "פתוחה כל יום מ-10:00 עד 23:30, מארוחת בוקר ובראנץ' ועד ארוחת ערב ואוכל לשעות הלילה. המסעדה נגישה לכיסאות גלגלים ומקבלת כרטיסי אשראי."),
