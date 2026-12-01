@@ -2,7 +2,7 @@
 title: Mietwagen am Flughafen Rhodos: So funktioniert's und darauf achtest du
 description: Mietwagen am Flughafen Rhodos (RHO): Schalter oder Meet & Greet, Dokumente, Kaution, Versicherung, Tank, Fahrzeiten nach Lindos, Faliraki, Rhodos-Stadt.
 image: airport-car-rental.jpg
-image_alt: Ein weiÃes Mietwagen-Cabrio von MY WAY am Mandraki-Hafen in Rhodos-Stadt, dahinter die Festung Agios Nikolaos
+image_alt: Ein weißes Mietwagen-Cabrio von MY WAY am Mandraki-Hafen in Rhodos-Stadt, dahinter die Festung Agios Nikolaos
 updated: 2026-12-01
 ---
 
