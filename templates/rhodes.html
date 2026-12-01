@@ -445,29 +445,26 @@
   .pl-card b { font-size: 19px; }
   .pl-card small { color: var(--muted); font-size: 14px; }
   .pl-card .pl-tag, .pl-tag { justify-self: start; display: inline-block; background: #FFE08A; color: #4A3500; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; }
-  /* Rhodes today */
-  .today { margin-top: 22px; }
+  /* Rhodes today: one compact strip */
+  .today { margin-top: 18px; }
   .today[hidden] { display: none; }
-  .today h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); margin: 0 0 12px; }
-  .td-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; }
-  .td-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-  .td-now { display: flex; align-items: center; gap: 14px; }
-  .td-now .ic { font-size: 40px; line-height: 1; }
-  .td-now b { font-size: 38px; line-height: 1; }
-  .td-meta { color: var(--muted); font-size: 14.5px; margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .td-bar { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; font-size: 14.5px; }
+  .today h2 { font: 700 15px var(--text); margin: 0; color: var(--sea); white-space: nowrap; }
+  .td-wx { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .td-now { display: inline-flex; align-items: center; gap: 6px; }
+  .td-now .ic { font-size: 22px; line-height: 1; }
+  .td-now b { font-size: 20px; }
+  .td-meta { color: var(--muted); display: inline-flex; gap: 10px; flex-wrap: wrap; }
   .td-meta .arr { display: inline-block; }
-  .td-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; text-align: center; font-size: 14px; }
-  .td-days div { background: var(--bg); border-radius: 10px; padding: 6px 4px; }
-  .td-days small { display: block; color: var(--muted); }
-  .td-sea h3 { margin: 0 0 8px; font-size: 16px; }
-  .td-sea ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .td-sea li { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; align-items: center; }
-  .td-sea li span.lv { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
-  .lv.calm { background: #E6F4EA; color: #1E6B34; } .lv.small { background: var(--sea-tint); color: var(--aegean); } .lv.wavy { background: #FFF1E0; color: #8A4B08; }
-  .td-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .td-links a { font-size: 14px; font-weight: 700; color: var(--sea); }
-  .td-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
-  @media (max-width: 760px) { .td-grid { grid-template-columns: 1fr; } }
+  .td-days { display: inline-flex; gap: 10px; color: var(--muted); }
+  .td-days span { white-space: nowrap; }
+  .td-sea { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-inline-start: auto; }
+  .td-sea .lab { font-weight: 700; }
+  .td-sea .sp { white-space: nowrap; background: var(--bg); border-radius: 999px; padding: 3px 10px; }
+  .td-sea .sp i { font-style: normal; font-weight: 700; }
+  .td-sea .sp.calm i { color: #1E6B34; } .td-sea .sp.small i { color: var(--sea); } .td-sea .sp.wavy i { color: #8A4B08; }
+  .td-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  @media (max-width: 760px) { .td-bar { gap: 8px 14px; } .td-sea { margin-inline-start: 0; } .td-days { display: none; } }
   /* desktop: each section fits one screen */
   @media (min-width: 1000px) and (min-height: 640px) {
     html { scroll-snap-type: y proximity; }
@@ -640,10 +637,10 @@
   </nav>
 
   <section class="wrap today" id="today" hidden aria-labelledby="td-h">
-    <h2 id="td-h">Rhodes today</h2>
-    <div class="td-grid">
-      <div class="td-card td-wx" id="td-wx"></div>
-      <div class="td-card td-sea" id="td-sea"></div>
+    <div class="td-bar">
+      <h2 id="td-h">Rhodes today</h2>
+      <div class="td-wx" id="td-wx"></div>
+      <div class="td-sea" id="td-sea"></div>
     </div>
     <p class="td-note" id="td-note"></p>
   </section>
@@ -1499,29 +1496,26 @@
       var names = get("td_spots") || {}, enNames = EN.td_spots || {};
       document.getElementById("td-h").textContent = get("td_title");
       var wx = document.getElementById("td-wx"); wx.textContent = "";
-      var now = el("div", "td-now"); now.appendChild(el("span", "ic", icon(D.now.code))); now.appendChild(el("b", null, D.now.t + "°C")); wx.appendChild(now);
-      var meta = el("div", "td-meta");
+      var now = el("span", "td-now"); now.appendChild(el("span", "ic", icon(D.now.code))); now.appendChild(el("b", null, D.now.t + "°C")); wx.appendChild(now);
+      var meta = el("span", "td-meta");
       var wnd = el("span"); var arr = el("span", "arr", "↓"); arr.style.transform = "rotate(" + D.now.dir + "deg)"; arr.setAttribute("aria-hidden", "true");
-      wnd.appendChild(document.createTextNode(get("td_wind") + " ")); wnd.appendChild(arr); wnd.appendChild(document.createTextNode(" " + D.now.wind + " km/h (" + get("td_gust") + " " + D.now.gust + ")"));
+      wnd.appendChild(document.createTextNode(get("td_wind") + " ")); wnd.appendChild(arr); wnd.appendChild(document.createTextNode(" " + D.now.wind + " km/h"));
       meta.appendChild(wnd); if (D.sea != null) meta.appendChild(el("span", null, get("td_sea") + " " + D.sea + "°C")); wx.appendChild(meta);
-      var days = el("div", "td-days");
-      D.days.forEach(function (d) {
-        var c = el("div"), lab = d.d; try { lab = new Date(d.d + "T12:00:00").toLocaleDateString(INTL, { weekday: "short" }); } catch (e) {}
-        c.appendChild(el("small", null, lab)); c.appendChild(el("span", null, icon(d.code) + " " + d.max + "° / " + d.min + "°")); days.appendChild(c);
+      var days = el("span", "td-days");
+      D.days.slice(1).forEach(function (d) {
+        var lab = d.d; try { lab = new Date(d.d + "T12:00:00").toLocaleDateString(INTL, { weekday: "short" }); } catch (e) {}
+        days.appendChild(el("span", null, lab + " " + icon(d.code) + " " + d.max + "°/" + d.min + "°"));
       });
       wx.appendChild(days);
+      // the 3 calmest stretches of coast right now
       var sea = document.getElementById("td-sea"); sea.textContent = "";
-      sea.appendChild(el("h3", null, get("td_beach")));
-      var ol = el("ol");
-      D.spots.forEach(function (s) {
-        var li = el("li"), lv = s.w < 0.3 ? "calm" : s.w < 0.8 ? "small" : "wavy";
-        li.appendChild(el("span", null, names[s.k] || enNames[s.k] || s.k));
-        li.appendChild(el("span", "lv " + lv, get(lv === "calm" ? "td_calm" : lv === "small" ? "td_small" : "td_wavy") + " · " + s.w + " m"));
-        ol.appendChild(li);
+      sea.appendChild(el("span", "lab", get("td_beach") + ":"));
+      D.spots.slice(0, 3).forEach(function (s) {
+        var lv = s.w < 0.3 ? "calm" : s.w < 0.8 ? "small" : "wavy", sp = el("span", "sp " + lv);
+        sp.appendChild(document.createTextNode((names[s.k] || enNames[s.k] || s.k) + " "));
+        sp.appendChild(el("i", null, s.w + " m")); sp.title = get(lv === "calm" ? "td_calm" : lv === "small" ? "td_small" : "td_wavy");
+        sea.appendChild(sp);
       });
-      sea.appendChild(ol);
-      var links = el("div", "td-links"), a1 = el("a", null, get("td_boat")), a2 = el("a", null, get("td_map"));
-      a1.href = "#do"; a2.href = "#guide"; links.appendChild(a1); links.appendChild(a2); sea.appendChild(links);
       var nt = document.getElementById("td-note"); nt.textContent = get("td_note") + " ";
       var src = ext(el("a", null, get("td_src"))); src.rel = "noopener"; src.href = "https://open-meteo.com/"; nt.appendChild(src);
       box.hidden = false;
