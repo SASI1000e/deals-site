@@ -46,5 +46,10 @@
   "sushi": "Sushi",
   "late": "Öppet till 01:00",
   "full_bar": "Fullständig bar"
+ },
+ "biz": {
+  "q": "Har du ett företag på Rhodos?",
+  "t": "Synas här och i våra Facebookgrupper Rhodes Travellers (över 127 000 medlemmar).",
+  "b": "Annonsera hos oss"
  }
 }

@@ -209,6 +209,12 @@ CSS = """
   .pl-follow a { font-size: 13.5px; font-weight: 700; color: var(--aegean); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; text-decoration: none; }
   .pl-follow a:hover { border-color: var(--sea); }
   .pl-more { max-width: 1160px; margin: 10px auto 0; padding: 0 20px; }
+  .pl-biz { max-width: 1120px; margin: 36px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 20px 24px; border-radius: 18px; background: var(--sea-tint); box-shadow: inset 0 0 0 1px var(--line); }
+  .pl-biz b { display: block; font: 700 20px var(--display); color: var(--aegean); }
+  .pl-biz span { color: var(--ink); font-size: 15.5px; }
+  .wrap .pl-biz { margin-left: 0; margin-right: 0; }
+  main > .pl-biz { margin-left: 20px; margin-right: 20px; }
+  @media (min-width: 1160px) { main > .pl-biz { margin-left: auto; margin-right: auto; } }
   .pl-note { max-width: 1160px; margin: 18px auto 0; padding: 0 20px 90px; font-size: 13px; color: var(--muted); }
   .pl-dock { display: none; }
   /* cards (index + "more") */
@@ -383,12 +389,13 @@ def body(p, lang, root, img, idx):
   </div></aside>
 </div>
 <section class="pl-more"><h2>%(s_more)s</h2><div class="plc-grid">%(more)s</div></section>
+%(biz)s
 <p class="pl-note">%(note)s</p>
 <div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="%(s_photos)s"><img src="" alt="">
   <button type="button" class="lb-x" aria-label="%(s_close)s">✕</button><button type="button" class="lb-p" aria-label="%(s_prev)s">%(ap)s</button><button type="button" class="lb-n" aria-label="%(s_next)s">%(an)s</button></div>
 </main>""" % {
-        "img": img, "slug": p["slug"], "idx": idx, "root": root, "ab": arrow_back, "ap": arrow_prev, "an": arrow_next, "back": esc(BACK.get(lang, "Back")),
+        "img": img, "biz": biz_cta(lang, root), "slug": p["slug"], "idx": idx, "root": root, "ab": arrow_back, "ap": arrow_prev, "an": arrow_next, "back": esc(BACK.get(lang, "Back")),
         "home": esc(u["home"]), "places": esc(u["places"]), "partner": esc(u["partner"]), "name": esc(p["name"]), "kind": esc(u["kind"][p["kind"]]),
         "area": esc(area(p, lang)), "hours": hours, "hl": hl, "s_about": esc(ex(lang, "sec", "about")), "d1": esc(d1), "d2": esc(d2),
         "s_photos": esc(ex(lang, "sec", "photos")), "gal": gal, "videos": videos(p, lang, img), "s_loc": esc(ex(lang, "sec", "location")),
@@ -396,6 +403,12 @@ def body(p, lang, root, img, idx):
         "l_hours": esc(u["hours"]), "l_phone": esc(u["phone"]), "l_addr": esc(u["address"]), "tel": esc(tel), "phone": esc(p["phone"]),
         "call": esc(u["call"]), "maps": esc(maps(p)), "dir": esc(u["dir"]), "follow": follow(p, lang), "s_more": esc(ex(lang, "sec", "more")), "more": more,
         "note": esc(u["note"]), "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
+
+
+def biz_cta(lang, root):
+    """Invite Rhodes businesses to get in touch about advertising (links to the English /partner/ form)."""
+    return ('<aside class="pl-biz"><div><b>%s</b><span>%s</span></div><a class="btn btn-bloom" href="%spartner/#contact">%s</a></aside>'
+            % (esc(ex(lang, "biz", "q")), esc(ex(lang, "biz", "t")), root, esc(ex(lang, "biz", "b"))))
 
 
 def index_body(lang, root, img):
@@ -413,6 +426,7 @@ def index_body(lang, root, img):
 <div class="wrap" style="padding-bottom:40px">
   <div class="pli-tabs" role="group" aria-label="%s">%s</div>
   <div class="plc-grid" id="plc">%s</div>
+  %s
   <p class="pl-small">%s</p>
 </div>
 <script>
@@ -426,7 +440,7 @@ def index_body(lang, root, img):
   var h = location.hash.slice(1); if (h && tabs.querySelector('[data-c="' + h + '"]')) pick(h);
 })();
 </script>
-</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), esc(u["places"]), tabs, grid, esc(u["note"]))
+</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), esc(u["places"]), tabs, grid, biz_cta(lang, root), esc(u["note"]))
 
 
 def schema(p, url, lang, site):

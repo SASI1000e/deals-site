@@ -46,5 +46,10 @@
   "sushi": "Sushi",
   "late": "Avoinna klo 01:00 asti",
   "full_bar": "Täyden palvelun baari"
+ },
+ "biz": {
+  "q": "Onko sinulla yritys Rodoksella?",
+  "t": "Näy täällä ja Rhodes Travellers -Facebook-ryhmissämme (yli 127 000 jäsentä).",
+  "b": "Mainosta meillä"
  }
 }

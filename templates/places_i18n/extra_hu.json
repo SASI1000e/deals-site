@@ -46,5 +46,10 @@
   "sushi": "Sushi",
   "late": "Nyitva 01:00-ig",
   "full_bar": "Teljes bárkínálat"
+ },
+ "biz": {
+  "q": "Van vállalkozása Rodoszon?",
+  "t": "Jelenjen meg itt és Rhodes Travellers Facebook-csoportjainkban (több mint 127 000 tag).",
+  "b": "Hirdessen nálunk"
  }
 }

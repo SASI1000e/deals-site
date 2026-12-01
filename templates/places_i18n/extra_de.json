@@ -46,5 +46,10 @@
   "sushi": "Sushi",
   "late": "Bis 01:00 geöffnet",
   "full_bar": "Volle Bar"
+ },
+ "biz": {
+  "q": "Sie haben ein Geschäft auf Rhodos?",
+  "t": "Werden Sie hier und in unseren Facebook-Gruppen Rhodes Travellers (über 127.000 Mitglieder) vorgestellt.",
+  "b": "Werben Sie bei uns"
  }
 }

@@ -173,8 +173,8 @@ def build():
             '<a class="pl-card" href="%s%s/" rel="sponsored"><img src="%simg/places/%s-1.webp" alt="" loading="lazy" width="800" height="600"><span class="pl-c"><span class="pl-tag">%s</span><b>%s</b><small>%s · %s</small><small><bdi dir="ltr">%s</bdi></small></span></a>'
             % (pl_prefix, pl["slug"], root, pl["slug"], esc(get("pl_partner")), esc(pl["name"]), esc(get({"restaurant": "pl_rest", "bar": "pl_bar", "beach": "pl_beach", "multi": "pl_multi", "asian": "pl_asian"}[pl["kind"]])), esc(RPL.AREA[pl["area"]].get(lang, RPL.AREA[pl["area"]]["en"])),
                esc(pl["hours"].replace("-", "–"))) for pl in RPL.PLACES)
-        h = h.replace("  <!-- PARTNERS -->", '  <section class="section wrap" id="partners">\n    <div class="section-head"><div><h2>%s</h2><p>%s</p></div><a class="btn btn-line" href="places/">%s →</a></div>\n    <div class="pl-cards">%s</div>\n  </section>'
-                      % (esc(get("pl_title")), esc(get("pl_sub")), esc(RPL.ex(lang, "sec", "more")), pl_cards), 1)
+        h = h.replace("  <!-- PARTNERS -->", '  <section class="section wrap" id="partners">\n    <div class="section-head"><div><h2>%s</h2><p>%s</p></div><a class="btn btn-line" href="places/">%s →</a></div>\n    <div class="pl-cards">%s</div>\n    %s\n  </section>'
+                      % (esc(get("pl_title")), esc(get("pl_sub")), esc(RPL.ex(lang, "sec", "more")), pl_cards, RPL.biz_cta(lang, root).replace('class="pl-biz"', 'class="pl-biz pl-biz-home"')), 1)
         h = h.replace('<a href="places/" data-places-nav="1">Recommended</a>', '<a href="places/">%s</a>' % esc(RPL.ex(lang, "nav")), 1)
 
         # guides section + nav link
