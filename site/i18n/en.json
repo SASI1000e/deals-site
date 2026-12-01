@@ -570,5 +570,27 @@
  "hg_d": "Luxury hotels",
  "fr_age": "Price found",
  "fr_chg": "Prices change often, especially on low-cost airlines, and the price on the booking site may be different. You'll see the final price there before you pay.",
- "fr_pkg": "Flight + hotel"
+ "fr_pkg": "Flight + hotel",
+ "td_title": "Rhodes today",
+ "td_sea": "Sea",
+ "td_wind": "Wind",
+ "td_gust": "gusts",
+ "td_beach": "Calmest sea right now",
+ "td_calm": "Calm",
+ "td_small": "Small waves",
+ "td_wavy": "Wavy",
+ "td_note": "Wave heights from a sea forecast model, updated every hour. Always check the beach flags and lifeguards.",
+ "td_src": "Weather data: Open-Meteo.com",
+ "td_boat": "Boat trips",
+ "td_map": "Island map",
+ "td_spots": {
+  "ixia": "Ixia & Ialyssos",
+  "faliraki": "Kallithea & Faliraki",
+  "aq": "Anthony Quinn Bay & Ladiko",
+  "tsambika": "Tsambika & Kolymbia",
+  "lindos": "Lindos",
+  "kiotari": "Lardos & Kiotari",
+  "kamiros": "Kamiros & the west coast",
+  "prasonisi": "Prasonisi"
+ }
 }

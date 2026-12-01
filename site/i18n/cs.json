@@ -570,5 +570,20 @@
  "hg_d": "Luxusní hotely",
  "fr_age": "Cena nalezena",
  "fr_chg": "Ceny letenek se často mění, hlavně u nízkonákladových aerolinek, a cena na rezervační stránce se může lišit. Konečnou cenu uvidíte tam před zaplacením.",
- "fr_pkg": "Let + hotel"
+ "fr_pkg": "Let + hotel",
+ "td_title": "Rhodos dnes",
+ "td_sea": "Moře",
+ "td_wind": "Vítr",
+ "td_gust": "nárazy",
+ "td_beach": "Nejklidnější moře právě teď",
+ "td_calm": "Klid",
+ "td_small": "Malé vlny",
+ "td_wavy": "Vlny",
+ "td_note": "Výška vln z modelu předpovědi moře, aktualizace každou hodinu. Vždy dbejte na vlajky a plavčíky.",
+ "td_src": "Data o počasí: Open-Meteo.com",
+ "td_boat": "Výlety lodí",
+ "td_map": "Mapa ostrova",
+ "td_spots": {
+  "kamiros": "Kamiros a západní pobřeží"
+ }
 }

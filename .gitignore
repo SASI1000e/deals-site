@@ -46,3 +46,4 @@ site/*/fly/
 site/flights/
 site/partner/
 site/rhodes-flights.json
+site/rhodes-today.json

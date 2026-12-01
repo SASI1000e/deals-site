@@ -570,5 +570,20 @@
  "hg_d": "Hoteles de lujo",
  "fr_age": "Precio encontrado",
  "fr_chg": "Los precios de los vuelos cambian a menudo, sobre todo en las low cost, y el precio en la web de reserva puede ser distinto. Verás el precio final allí antes de pagar.",
- "fr_pkg": "Vuelo + hotel"
+ "fr_pkg": "Vuelo + hotel",
+ "td_title": "Rodas hoy",
+ "td_sea": "Mar",
+ "td_wind": "Viento",
+ "td_gust": "rachas",
+ "td_beach": "Mar más tranquilo ahora",
+ "td_calm": "En calma",
+ "td_small": "Olas pequeñas",
+ "td_wavy": "Con oleaje",
+ "td_note": "Altura de las olas según un modelo de previsión marina, actualizada cada hora. Respeta siempre las banderas y a los socorristas.",
+ "td_src": "Datos del tiempo: Open-Meteo.com",
+ "td_boat": "Excursiones en barco",
+ "td_map": "Mapa de la isla",
+ "td_spots": {
+  "kamiros": "Kamiros y costa oeste"
+ }
 }

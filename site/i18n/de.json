@@ -570,5 +570,27 @@
  "hg_d": "Luxushotels",
  "fr_age": "Preis gefunden",
  "fr_chg": "Flugpreise ändern sich oft, vor allem bei Billigairlines, und der Preis auf der Buchungsseite kann abweichen. Den Endpreis siehst du dort vor dem Bezahlen.",
- "fr_pkg": "Flug + Hotel"
+ "fr_pkg": "Flug + Hotel",
+ "td_title": "Rhodos heute",
+ "td_sea": "Meer",
+ "td_wind": "Wind",
+ "td_gust": "Böen",
+ "td_beach": "Ruhigstes Meer gerade",
+ "td_calm": "Ruhig",
+ "td_small": "Kleine Wellen",
+ "td_wavy": "Wellig",
+ "td_note": "Wellenhöhen aus einem Seewetter-Modell, stündlich aktualisiert. Achte immer auf die Flaggen und Rettungsschwimmer am Strand.",
+ "td_src": "Wetterdaten: Open-Meteo.com",
+ "td_boat": "Bootstouren",
+ "td_map": "Inselkarte",
+ "td_spots": {
+  "ixia": "Ixia & Ialyssos",
+  "faliraki": "Kallithea & Faliraki",
+  "aq": "Anthony-Quinn-Bucht & Ladiko",
+  "tsambika": "Tsambika & Kolymbia",
+  "lindos": "Lindos",
+  "kiotari": "Lardos & Kiotari",
+  "kamiros": "Kamiros & Westküste",
+  "prasonisi": "Prasonisi"
+ }
 }

@@ -42,6 +42,8 @@ jobs:
         env:
           FLY_IMG_MAX: "40"
         run: python fetch_fly_images.py
+      - name: Weather and sea conditions for "Rhodes today" (Open-Meteo)
+        run: python fetch_today.py
       - name: Build Rhodes guide pages (all languages)
         run: python build_rhodes.py
       - uses: actions/upload-pages-artifact@v3

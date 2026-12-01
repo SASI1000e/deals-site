@@ -570,5 +570,20 @@
  "hg_d": "Luksusowe hotele",
  "fr_age": "Cena znaleziona",
  "fr_chg": "Ceny lotów często się zmieniają, zwłaszcza w tanich liniach, a cena na stronie rezerwacji może być inna. Ostateczną cenę zobaczysz tam przed zapłatą.",
- "fr_pkg": "Lot + hotel"
+ "fr_pkg": "Lot + hotel",
+ "td_title": "Rodos dziś",
+ "td_sea": "Morze",
+ "td_wind": "Wiatr",
+ "td_gust": "porywy",
+ "td_beach": "Najspokojniejsze morze teraz",
+ "td_calm": "Spokojnie",
+ "td_small": "Małe fale",
+ "td_wavy": "Fale",
+ "td_note": "Wysokość fal z modelu prognozy morskiej, aktualizowana co godzinę. Zawsze zwracaj uwagę na flagi i ratowników.",
+ "td_src": "Dane pogodowe: Open-Meteo.com",
+ "td_boat": "Rejsy",
+ "td_map": "Mapa wyspy",
+ "td_spots": {
+  "kamiros": "Kamiros i zachodnie wybrzeże"
+ }
 }

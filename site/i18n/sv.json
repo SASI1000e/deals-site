@@ -570,5 +570,20 @@
  "hg_d": "Lyxhotell",
  "fr_age": "Pris hittat",
  "fr_chg": "Flygpriser ändras ofta, särskilt hos lågprisbolag, och priset på bokningssidan kan vara ett annat. Slutpriset ser du där innan du betalar.",
- "fr_pkg": "Flyg + hotell"
+ "fr_pkg": "Flyg + hotell",
+ "td_title": "Rhodos i dag",
+ "td_sea": "Hav",
+ "td_wind": "Vind",
+ "td_gust": "byar",
+ "td_beach": "Lugnast hav just nu",
+ "td_calm": "Lugnt",
+ "td_small": "Små vågor",
+ "td_wavy": "Vågigt",
+ "td_note": "Våghöjd från en havsprognosmodell, uppdateras varje timme. Följ alltid flaggor och livräddare på stranden.",
+ "td_src": "Väderdata: Open-Meteo.com",
+ "td_boat": "Båtturer",
+ "td_map": "Karta över ön",
+ "td_spots": {
+  "kamiros": "Kamiros & västkusten"
+ }
 }

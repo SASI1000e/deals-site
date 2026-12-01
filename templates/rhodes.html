@@ -435,6 +435,29 @@
     .qn-car b { font-size: 18px; }
     .qn-car small { font-size: 13px; }
   }
+  /* Rhodes today */
+  .today { margin-top: 22px; }
+  .today[hidden] { display: none; }
+  .today h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); margin: 0 0 12px; }
+  .td-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; }
+  .td-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .td-now { display: flex; align-items: center; gap: 14px; }
+  .td-now .ic { font-size: 40px; line-height: 1; }
+  .td-now b { font-size: 38px; line-height: 1; }
+  .td-meta { color: var(--muted); font-size: 14.5px; margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .td-meta .arr { display: inline-block; }
+  .td-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; text-align: center; font-size: 14px; }
+  .td-days div { background: var(--bg); border-radius: 10px; padding: 6px 4px; }
+  .td-days small { display: block; color: var(--muted); }
+  .td-sea h3 { margin: 0 0 8px; font-size: 16px; }
+  .td-sea ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .td-sea li { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; align-items: center; }
+  .td-sea li span.lv { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .lv.calm { background: #E6F4EA; color: #1E6B34; } .lv.small { background: var(--sea-tint); color: var(--aegean); } .lv.wavy { background: #FFF1E0; color: #8A4B08; }
+  .td-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .td-links a { font-size: 14px; font-weight: 700; color: var(--sea); }
+  .td-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 760px) { .td-grid { grid-template-columns: 1fr; } }
   /* desktop: each section fits one screen */
   @media (min-width: 1000px) and (min-height: 640px) {
     html { scroll-snap-type: y proximity; }
@@ -605,6 +628,15 @@
       <a class="qn-t" href="{ROOT}guides/"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span data-k="qn_guides">Travel guides</span></a>
     </div>
   </nav>
+
+  <section class="wrap today" id="today" hidden aria-labelledby="td-h">
+    <h2 id="td-h">Rhodes today</h2>
+    <div class="td-grid">
+      <div class="td-card td-wx" id="td-wx"></div>
+      <div class="td-card td-sea" id="td-sea"></div>
+    </div>
+    <p class="td-note" id="td-note"></p>
+  </section>
 
   <!-- THINGS TO DO -->
   <!-- EASY TRIP / BOOK AHEAD -->
@@ -1448,6 +1480,41 @@
     });
     fMonth.value = "anytime";
     updateFlights();
+
+    /* ---------- Rhodes today (weather, sea, calmest coast; data from our own hourly JSON) ---------- */
+    fetch(ROOT + "rhodes-today.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (D) {
+      var box = document.getElementById("today"); if (!D || !D.now || !D.spots || !D.spots.length) return;
+      function icon(c) { return c === 0 ? "☀️" : c <= 2 ? "🌤️" : c === 3 ? "☁️" : c <= 48 ? "🌫️" : c <= 67 ? "🌧️" : c <= 77 ? "🌨️" : c <= 82 ? "🌦️" : "⛈️"; }
+      var names = get("td_spots") || {}, enNames = EN.td_spots || {};
+      document.getElementById("td-h").textContent = get("td_title");
+      var wx = document.getElementById("td-wx"); wx.textContent = "";
+      var now = el("div", "td-now"); now.appendChild(el("span", "ic", icon(D.now.code))); now.appendChild(el("b", null, D.now.t + "°C")); wx.appendChild(now);
+      var meta = el("div", "td-meta");
+      var wnd = el("span"); var arr = el("span", "arr", "↓"); arr.style.transform = "rotate(" + D.now.dir + "deg)"; arr.setAttribute("aria-hidden", "true");
+      wnd.appendChild(document.createTextNode(get("td_wind") + " ")); wnd.appendChild(arr); wnd.appendChild(document.createTextNode(" " + D.now.wind + " km/h (" + get("td_gust") + " " + D.now.gust + ")"));
+      meta.appendChild(wnd); if (D.sea != null) meta.appendChild(el("span", null, get("td_sea") + " " + D.sea + "°C")); wx.appendChild(meta);
+      var days = el("div", "td-days");
+      D.days.forEach(function (d) {
+        var c = el("div"), lab = d.d; try { lab = new Date(d.d + "T12:00:00").toLocaleDateString(INTL, { weekday: "short" }); } catch (e) {}
+        c.appendChild(el("small", null, lab)); c.appendChild(el("span", null, icon(d.code) + " " + d.max + "° / " + d.min + "°")); days.appendChild(c);
+      });
+      wx.appendChild(days);
+      var sea = document.getElementById("td-sea"); sea.textContent = "";
+      sea.appendChild(el("h3", null, get("td_beach")));
+      var ol = el("ol");
+      D.spots.forEach(function (s) {
+        var li = el("li"), lv = s.w < 0.3 ? "calm" : s.w < 0.8 ? "small" : "wavy";
+        li.appendChild(el("span", null, names[s.k] || enNames[s.k] || s.k));
+        li.appendChild(el("span", "lv " + lv, get(lv === "calm" ? "td_calm" : lv === "small" ? "td_small" : "td_wavy") + " · " + s.w + " m"));
+        ol.appendChild(li);
+      });
+      sea.appendChild(ol);
+      var links = el("div", "td-links"), a1 = el("a", null, get("td_boat")), a2 = el("a", null, get("td_map"));
+      a1.href = "#do"; a2.href = "#guide"; links.appendChild(a1); links.appendChild(a2); sea.appendChild(links);
+      var nt = document.getElementById("td-note"); nt.textContent = get("td_note") + " ";
+      var src = ext(el("a", null, get("td_src"))); src.rel = "noopener"; src.href = "https://open-meteo.com/"; nt.appendChild(src);
+      box.hidden = false;
+    }).catch(function () {});
 
     /* ---------- nav highlight + mobile dock ---------- */
     var links = document.querySelectorAll(".bar nav a, .more-menu a");

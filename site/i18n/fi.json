@@ -570,5 +570,20 @@
  "hg_d": "Luksushotellit",
  "fr_age": "Hinta löydetty",
  "fr_chg": "Lentojen hinnat muuttuvat usein, varsinkin halpalentoyhtiöillä, ja varaussivun hinta voi olla eri. Lopullisen hinnan näet siellä ennen maksua.",
- "fr_pkg": "Lento + hotelli"
+ "fr_pkg": "Lento + hotelli",
+ "td_title": "Rodos tänään",
+ "td_sea": "Meri",
+ "td_wind": "Tuuli",
+ "td_gust": "puuskat",
+ "td_beach": "Rauhallisin meri juuri nyt",
+ "td_calm": "Tyyni",
+ "td_small": "Pieniä aaltoja",
+ "td_wavy": "Aaltoileva",
+ "td_note": "Aallonkorkeus meriennustemallista, päivittyy tunnin välein. Noudata aina rannan lippuja ja hengenpelastajia.",
+ "td_src": "Säätiedot: Open-Meteo.com",
+ "td_boat": "Veneretket",
+ "td_map": "Saaren kartta",
+ "td_spots": {
+  "kamiros": "Kamiros & länsirannikko"
+ }
 }

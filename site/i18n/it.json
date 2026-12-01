@@ -570,5 +570,20 @@
  "hg_d": "Hotel di lusso",
  "fr_age": "Prezzo trovato",
  "fr_chg": "I prezzi dei voli cambiano spesso, soprattutto con le low cost, e il prezzo sul sito di prenotazione può essere diverso. Il prezzo finale lo vedi lì prima di pagare.",
- "fr_pkg": "Volo + hotel"
+ "fr_pkg": "Volo + hotel",
+ "td_title": "Rodi oggi",
+ "td_sea": "Mare",
+ "td_wind": "Vento",
+ "td_gust": "raffiche",
+ "td_beach": "Mare più calmo adesso",
+ "td_calm": "Calmo",
+ "td_small": "Onde piccole",
+ "td_wavy": "Mosso",
+ "td_note": "Altezza delle onde da un modello di previsione marina, aggiornata ogni ora. Controlla sempre bandiere e bagnini in spiaggia.",
+ "td_src": "Dati meteo: Open-Meteo.com",
+ "td_boat": "Gite in barca",
+ "td_map": "Mappa dell'isola",
+ "td_spots": {
+  "kamiros": "Kamiros & costa ovest"
+ }
 }

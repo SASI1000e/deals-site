@@ -221,6 +221,9 @@ def build():
     guide_urls += RF.build_flights(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
     guide_urls += RY.build_fly(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
     # flight cards for the home page search (loaded only when the visitor presses Search)
+    _today = os.path.join(ROOT_DIR, "cache", "rhodes_today.json")   # "Rhodes today" block on the home page
+    if os.path.exists(_today):
+        shutil.copyfile(_today, os.path.join(SITE_DIR, "rhodes-today.json"))
     _opt = os.path.join(ROOT_DIR, "cache", "rhodes_options.json")
     if os.path.exists(_opt):
         shutil.copyfile(_opt, os.path.join(SITE_DIR, "rhodes-flights.json"))

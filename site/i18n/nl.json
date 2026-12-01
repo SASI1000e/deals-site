@@ -570,5 +570,20 @@
  "hg_d": "Luxehotels",
  "fr_age": "Prijs gevonden",
  "fr_chg": "Vliegprijzen veranderen vaak, vooral bij budgetmaatschappijen, en de prijs op de boekingssite kan afwijken. De eindprijs zie je daar voordat je betaalt.",
- "fr_pkg": "Vlucht + hotel"
+ "fr_pkg": "Vlucht + hotel",
+ "td_title": "Rhodos vandaag",
+ "td_sea": "Zee",
+ "td_wind": "Wind",
+ "td_gust": "windstoten",
+ "td_beach": "Rustigste zee op dit moment",
+ "td_calm": "Rustig",
+ "td_small": "Kleine golven",
+ "td_wavy": "Golvend",
+ "td_note": "Golfhoogte volgens een zeeweermodel, elk uur bijgewerkt. Let altijd op de vlaggen en strandwachten.",
+ "td_src": "Weergegevens: Open-Meteo.com",
+ "td_boat": "Boottochten",
+ "td_map": "Eilandkaart",
+ "td_spots": {
+  "kamiros": "Kamiros & westkust"
+ }
 }

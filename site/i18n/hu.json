@@ -570,5 +570,20 @@
  "hg_d": "Luxusszállodák",
  "fr_age": "Ár megtalálva",
  "fr_chg": "A repülőjegyárak gyakran változnak, főleg a fapadosoknál, és a foglalási oldalon más lehet az ár. A végső árat ott látod fizetés előtt.",
- "fr_pkg": "Repülő + szálloda"
+ "fr_pkg": "Repülő + szálloda",
+ "td_title": "Rodosz ma",
+ "td_sea": "Tenger",
+ "td_wind": "Szél",
+ "td_gust": "széllökés",
+ "td_beach": "Most a legnyugodtabb tenger",
+ "td_calm": "Nyugodt",
+ "td_small": "Kis hullámok",
+ "td_wavy": "Hullámos",
+ "td_note": "Hullámmagasság tengeri előrejelző modell alapján, óránként frissül. Mindig figyeld a strand zászlóit és a vízimentőket.",
+ "td_src": "Időjárási adatok: Open-Meteo.com",
+ "td_boat": "Hajókirándulások",
+ "td_map": "A sziget térképe",
+ "td_spots": {
+  "kamiros": "Kamirosz és a nyugati part"
+ }
 }

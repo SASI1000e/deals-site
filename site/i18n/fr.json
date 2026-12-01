@@ -570,5 +570,20 @@
  "hg_d": "Hôtels de luxe",
  "fr_age": "Prix trouvé",
  "fr_chg": "Les prix des vols changent souvent, surtout chez les low-cost, et le prix sur le site de réservation peut être différent. Le prix final s'affiche avant le paiement.",
- "fr_pkg": "Vol + hôtel"
+ "fr_pkg": "Vol + hôtel",
+ "td_title": "Rhodes aujourd'hui",
+ "td_sea": "Mer",
+ "td_wind": "Vent",
+ "td_gust": "rafales",
+ "td_beach": "Mer la plus calme en ce moment",
+ "td_calm": "Calme",
+ "td_small": "Petites vagues",
+ "td_wavy": "Agitée",
+ "td_note": "Hauteur des vagues d'après un modèle de prévision marine, mise à jour chaque heure. Respectez toujours les drapeaux et les sauveteurs.",
+ "td_src": "Données météo : Open-Meteo.com",
+ "td_boat": "Excursions en bateau",
+ "td_map": "Carte de l'île",
+ "td_spots": {
+  "kamiros": "Kamiros & côte ouest"
+ }
 }
