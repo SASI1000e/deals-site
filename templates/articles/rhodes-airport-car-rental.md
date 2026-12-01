@@ -63,7 +63,7 @@ If you're staying in Rhodes Town and mainly want the Old Town and the town beach
 
 ## Our partner: MY WAY Rent a Car
 
-MY WAY is the local rental company run by the team behind the Rhodes Travellers groups. Here's how airport pickup works with them:
+MY WAY is a trusted local rental company on Rhodes that advertises with us. Here's how airport pickup works with them:
 
 1. When you land, your driver messages you on WhatsApp and meets you in the airport car park.
 2. A three-minute drive takes you to the office next to the airport, in Kremasti.

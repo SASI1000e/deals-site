@@ -63,7 +63,7 @@ Wenn du in Rhodos-Stadt wohnst und vor allem die Altstadt und die Stadtstrände 
 
 ## Unser Partner: MY WAY Rent a Car
 
-MY WAY ist der lokale Autovermieter des Teams hinter den Rhodes-Travellers-Gruppen. So läuft die Abholung am Flughafen bei ihnen ab:
+MY WAY ist ein zuverlässiger lokaler Autovermieter auf Rhodos, der bei uns wirbt. So läuft die Abholung am Flughafen bei ihnen ab:
 
 1. Nach der Landung schreibt dir dein Fahrer auf WhatsApp und trifft dich auf dem Flughafenparkplatz.
 2. In drei Minuten Fahrt bist du im Büro neben dem Flughafen, in Kremasti.
