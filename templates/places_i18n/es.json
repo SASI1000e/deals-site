@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Español",
+  "skip": "Saltar al contenido principal",
+  "brand_aria": "Rhodes Travellers – página de inicio",
+  "nav_aria": "Secciones",
+  "nav": [
+   "Planifica tu viaje",
+   "Guías",
+   "Vuelos",
+   "Escapadas",
+   "Alquiler de coches",
+   "Qué hacer"
+  ],
+  "legal": [
+   "Quiénes somos",
+   "Privacidad",
+   "Condiciones de uso",
+   "Accesibilidad",
+   "Publicidad"
+  ],
+  "fb": "Rhodes Travellers en Facebook",
+  "logo_alt": "Logotipo de Rhodes Travellers",
+  "group": "El grupo Rhodes Travellers tiene más de 127.000 miembros enamorados de Rodas. Únete a la conversación, haz preguntas y comparte tus fotos. Junto con nuestro segundo grupo, WE LOVE – Rhodes, somos más de 135.000 personas.",
+  "join": "Únete al grupo en Facebook",
+  "advertise": "Anúnciate o colabora con nosotros (hoteles, excursiones, restaurantes, servicios): ",
+  "affiliate": "Algunos enlaces de esta página son enlaces de afiliado. Si reservas a través de ellos, podemos recibir una pequeña comisión sin ningún coste adicional para ti. Nos ayuda a mantener el grupo. Los precios, la disponibilidad y las condiciones de cancelación los fija cada proveedor; consulta siempre la información más reciente antes de viajar."
+ },
+ "ui": {
+  "area": "Ialisos",
+  "partner": "Colaborador",
+  "hours": "Horario",
+  "daily": "Todos los días",
+  "phone": "Teléfono",
+  "address": "Dirección",
+  "call": "Llamar",
+  "dir": "Cómo llegar",
+  "web": "Sitio web",
+  "home": "Planifica tu viaje a Rodas",
+  "places": "Recomendados en Rodas",
+  "note": "Colaborador: un negocio que trabaja con Rhodes Travellers. El horario puede cambiar, sobre todo fuera de la temporada de verano, así que llama antes de ir.",
+  "videos": "Vídeos",
+  "play": "Reproducir vídeo",
+  "tt": "TikTok",
+  "vnote": "Los vídeos se reproducen desde TikTok al pulsar play.",
+  "kind": {
+   "restaurant": "Restaurante griego",
+   "bar": "Bar de rock en directo",
+   "beach": "Chiringuito y restaurante de playa",
+   "multi": "Griego, italiano y mexicano",
+   "asian": "Chino y sushi"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "Un restaurante griego en Ialisos",
+   "text1": "El Greco es un restaurante griego en la calle Ialisou, en Ialisos, en la costa noroeste, a pocos minutos en coche de la ciudad de Rodas y del aeropuerto. La cocina prepara platos griegos tradicionales con recetas familiares e ingredientes locales frescos.",
+   "text2": "Abierto todos los días de 10:00 a 23:30, así que sirve para un desayuno tardío, una comida sin prisas o la cena.",
+   "alts": [
+    "Una mesa llena de platos griegos en El Greco",
+    "Parrillada de carne con pan de pita y ensalada",
+    "Un plato de mezze griego",
+    "La terraza de El Greco",
+    "Pan de pita, salsas y entrantes griegos"
+   ]
+  },
+  "rock-island": {
+   "title": "Bar de rock en directo en Ialisos",
+   "text1": "Rock Island es un bar de rock en la avenida Iraklidon, la carretera principal que atraviesa Ialisos e Ixia. Cada noche toca una banda en directo, desde clásicos de los años 60 y 70 hasta rock actual, y puedes pedir tus canciones favoritas. La entrada es gratuita y las bebidas, bien frías.",
+   "text2": "Abierto todas las noches de 18:00 a 01:30. Para conseguir mesa, llama antes.",
+   "alts": [
+    "Música en directo en el escenario de Rock Island",
+    "La banda de Rock Island",
+    "Rock Island desde la calle por la noche",
+    "Un cóctel en la barra de Rock Island"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Chiringuito y restaurante en la playa de Ixia",
+   "text1": "IXIA Beach es un chiringuito y restaurante a pie de arena en Ixia, en la costa noroeste, cerca de la ciudad de Rodas. Alquila una tumbona y una sombrilla, y pide una ensalada griega, una hamburguesa, un café o un cóctel con vistas al mar.",
+   "text2": "Abierto de 09:00 a 18:30. Los días de apertura dependen de la temporada, así que fuera del verano llama antes.",
+   "alts": [
+    "Tumbonas y sombrillas de paja en la playa de Ixia",
+    "Hamburguesas, patatas fritas y bebidas en la playa",
+    "Una hamburguesa con vistas al mar",
+    "Un café junto al mar",
+    "Un Aperol Spritz en la playa"
+   ]
+  },
+  "da-romeo": {
+   "title": "Restaurante griego, italiano y mexicano en Ialisos",
+   "text1": "Da Romeo es un restaurante en la avenida Iraklidon, en Ialisos, en la costa oeste cerca de Ixia, con platos griegos, italianos y mexicanos en una misma carta, además de carnes a la parrilla y platos mediterráneos. Hay opciones veganas y sin gluten, barra completa y música en directo.",
+   "text2": "Abierto todos los días de 10:00 a 23:30, desde el desayuno y el brunch hasta la cena y algo de picar a última hora. El restaurante es accesible en silla de ruedas y acepta tarjetas de crédito.",
+   "alts": [
+    "Una mesa de platos griegos e italianos en Da Romeo",
+    "Espaguetis con tomate y albahaca",
+    "Tagliatelle con setas",
+    "Un postre en Da Romeo",
+    "Da Romeo desde la calle al anochecer"
+   ]
+  },
+  "golden-fish": {
+   "title": "Restaurante chino y de sushi en Ixia",
+   "text1": "Golden Fish es un restaurante chino en Ixia, en la costa noroeste, cerca de la ciudad de Rodas, con una amplia carta de sushi además de la cocina china. Las bandejas de sushi están pensadas para compartir en familia o con amigos, y la noche termina con los cócteles de la casa.",
+   "text2": "Abierto todos los días de 17:00 a 01:00. Para reservar mesa, llama antes.",
+   "alts": [
+    "Sushi y cócteles en la barra de Golden Fish",
+    "Un rollo de sushi con salmón",
+    "Un plato chino en plancha chisporroteante",
+    "Cócteles en Golden Fish",
+    "Una bandeja de sushi y sashimi"
+   ]
+  }
+ }
+}

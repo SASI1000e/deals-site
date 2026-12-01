@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "English",
+  "skip": "Skip to main content",
+  "brand_aria": "Rhodes Travellers – home page",
+  "nav_aria": "Sections",
+  "nav": [
+   "Trip planner",
+   "Guides",
+   "Flights",
+   "Getaways",
+   "Car rental",
+   "Things to do"
+  ],
+  "legal": [
+   "About",
+   "Privacy",
+   "Terms of use",
+   "Accessibility",
+   "Advertise with us"
+  ],
+  "fb": "Rhodes Travellers on Facebook",
+  "logo_alt": "Rhodes Travellers logo",
+  "group": "The Rhodes Travellers group has more than 127,000 members who love Rhodes. Join the conversation, ask questions and share your photos. Together with our second group, WE LOVE – Rhodes, more than 135,000 people.",
+  "join": "Join the group on Facebook",
+  "advertise": "Advertise or partner with us (hotels, tours, restaurants, services): ",
+  "affiliate": "Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel."
+ },
+ "ui": {
+  "area": "Ialyssos",
+  "partner": "Partner",
+  "hours": "Opening hours",
+  "daily": "Every day",
+  "phone": "Phone",
+  "address": "Address",
+  "call": "Call",
+  "dir": "Directions",
+  "web": "Website",
+  "home": "Rhodes trip planner",
+  "places": "Recommended in Rhodes",
+  "note": "Partner: a business that works with Rhodes Travellers. Opening hours can change, especially outside the summer season, so call ahead.",
+  "videos": "Videos",
+  "play": "Play video",
+  "tt": "TikTok",
+  "vnote": "Videos play from TikTok when you press play.",
+  "kind": {
+   "restaurant": "Greek restaurant",
+   "bar": "Live rock bar",
+   "beach": "Beach bar & restaurant",
+   "multi": "Greek, Italian & Mexican",
+   "asian": "Chinese & sushi"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "A Greek restaurant in Ialyssos",
+   "text1": "El Greco is a Greek restaurant on Ialisou Street in Ialyssos, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.",
+   "text2": "Open every day from 10:00 to 23:30, so it works for a late breakfast, a long lunch or dinner.",
+   "alts": [
+    "A table full of Greek dishes at El Greco",
+    "Grilled meat platter with pitta and salad",
+    "A Greek mezze plate",
+    "The terrace of El Greco",
+    "Pitta, dips and Greek starters"
+   ]
+  },
+  "rock-island": {
+   "title": "Live rock bar in Ialyssos",
+   "text1": "Rock Island is a rock bar on Iraklidon Avenue, the main road through Ialyssos and Ixia. A live band plays every night, from 60s and 70s classics to modern rock, and you can ask for your favourite songs. Entry is free and the drinks are cold.",
+   "text2": "Open every evening from 18:00 to 01:30. To get a table, call ahead.",
+   "alts": [
+    "Live music on stage at Rock Island",
+    "The Rock Island band",
+    "Rock Island from the street at night",
+    "A cocktail at the Rock Island bar"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Beach bar and restaurant on Ixia beach",
+   "text1": "IXIA Beach is a beach bar and restaurant right on the sand at Ixia, on the north-west coast close to Rhodes Town. Rent a sunbed and umbrella, and order a Greek salad, a burger, coffee or a cocktail with a view of the sea.",
+   "text2": "Open from 09:00 to 18:30. Opening days depend on the season, so call ahead outside the summer.",
+   "alts": [
+    "Sunbeds and straw umbrellas on Ixia beach",
+    "Burgers, fries and drinks on the beach",
+    "A burger with a sea view",
+    "Coffee by the sea",
+    "An Aperol spritz on the beach"
+   ]
+  },
+  "da-romeo": {
+   "title": "Greek, Italian and Mexican restaurant in Ialyssos",
+   "text1": "Da Romeo is a restaurant on Iraklidon Avenue in Ialyssos, on the west coast near Ixia, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options, a full bar and live music.",
+   "text2": "Open every day from 10:00 to 23:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards.",
+   "alts": [
+    "A table of Greek and Italian dishes at Da Romeo",
+    "Spaghetti with tomato and basil",
+    "Tagliatelle with mushrooms",
+    "A dessert at Da Romeo",
+    "Da Romeo from the street in the evening"
+   ]
+  },
+  "golden-fish": {
+   "title": "Chinese and sushi restaurant in Ixia",
+   "text1": "Golden Fish is a Chinese restaurant in Ixia, on the north-west coast close to Rhodes Town, with a big choice of sushi alongside the Chinese kitchen. Sushi platters are made for sharing with family and friends, and the evening ends with the house cocktails.",
+   "text2": "Open every day from 17:00 to 01:00. To book a table, call ahead.",
+   "alts": [
+    "Sushi and cocktails on the bar at Golden Fish",
+    "A sushi roll with salmon",
+    "A Chinese dish on a sizzling plate",
+    "Cocktails at Golden Fish",
+    "A sushi and sashimi platter"
+   ]
+  }
+ }
+}

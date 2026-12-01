@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Čeština",
+  "skip": "Přejít na hlavní obsah",
+  "brand_aria": "Rhodes Travellers – domovská stránka",
+  "nav_aria": "Sekce",
+  "nav": [
+   "Plánovač cesty",
+   "Průvodce",
+   "Letenky",
+   "Pobyty",
+   "Půjčovna aut",
+   "Zážitky"
+  ],
+  "legal": [
+   "O nás",
+   "Ochrana soukromí",
+   "Podmínky použití",
+   "Přístupnost",
+   "Inzerujte u nás"
+  ],
+  "fb": "Rhodes Travellers na Facebooku",
+  "logo_alt": "Logo Rhodes Travellers",
+  "group": "Skupina Rhodes Travellers má přes 127 000 členů, kteří milují Rhodos. Zapojte se do diskuse, ptejte se a sdílejte své fotky. Spolu s naší druhou skupinou WE LOVE – Rhodes je nás přes 135 000.",
+  "join": "Přidejte se ke skupině na Facebooku",
+  "advertise": "Inzerce nebo spolupráce s námi (hotely, výlety, restaurace, služby): ",
+  "affiliate": "Některé odkazy na této stránce jsou affiliate odkazy. Pokud přes ně rezervujete, můžeme získat malou provizi, a to bez jakýchkoli dalších nákladů pro vás. Pomáhá to udržet skupinu v chodu. Ceny, dostupnost a storno podmínky stanovuje každý poskytovatel; před cestou si vždy ověřte aktuální informace."
+ },
+ "ui": {
+  "area": "Ialyssos",
+  "partner": "Partner",
+  "hours": "Otevírací doba",
+  "daily": "Denně",
+  "phone": "Telefon",
+  "address": "Adresa",
+  "call": "Zavolat",
+  "dir": "Trasa",
+  "web": "Web",
+  "home": "Plánovač cesty na Rhodos",
+  "places": "Doporučujeme na Rhodu",
+  "note": "Partner: podnik, který spolupracuje s Rhodes Travellers. Otevírací doba se může měnit, zejména mimo letní sezónu, proto předem zavolejte.",
+  "videos": "Videa",
+  "play": "Přehrát video",
+  "tt": "TikTok",
+  "vnote": "Videa se přehrávají z TikToku po stisknutí tlačítka přehrát.",
+  "kind": {
+   "restaurant": "Řecká restaurace",
+   "bar": "Rockový bar s živou hudbou",
+   "beach": "Plážový bar a restaurace",
+   "multi": "Řecká, italská a mexická kuchyně",
+   "asian": "Čínská kuchyně a sushi"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "Řecká restaurace v Ialyssu",
+   "text1": "El Greco je řecká restaurace na Ialisou Street v Ialyssu na severozápadním pobřeží, kousek autem od města Rhodos a letiště. Kuchyně vaří tradiční řecká jídla podle rodinných receptů z čerstvých místních surovin.",
+   "text2": "Otevřeno denně od 10:00 do 23:30, takže se hodí na pozdní snídani, dlouhý oběd i večeři.",
+   "alts": [
+    "Stůl plný řeckých jídel v El Greco",
+    "Talíř grilovaného masa s pitou a salátem",
+    "Řecký talíř meze",
+    "Terasa El Greco",
+    "Pita, dipy a řecké předkrmy"
+   ]
+  },
+  "rock-island": {
+   "title": "Rockový bar s živou hudbou v Ialyssu",
+   "text1": "Rock Island je rockový bar na Iraklidon Avenue, hlavní silnici přes Ialyssos a Ixii. Každý večer hraje živá kapela, od klasiky 60. a 70. let po moderní rock, a můžete si říct o své oblíbené písničky. Vstup je zdarma a pití vychlazené.",
+   "text2": "Otevřeno každý večer od 18:00 do 01:30. Chcete-li stůl, předem zavolejte.",
+   "alts": [
+    "Živá hudba na pódiu v Rock Islandu",
+    "Kapela Rock Islandu",
+    "Rock Island z ulice v noci",
+    "Koktejl na baru v Rock Islandu"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Plážový bar a restaurace na pláži v Ixii",
+   "text1": "IXIA Beach je plážový bar a restaurace přímo na písku v Ixii na severozápadním pobřeží, nedaleko města Rhodos. Půjčte si lehátko a slunečník a objednejte si řecký salát, burger, kávu nebo koktejl s výhledem na moře.",
+   "text2": "Otevřeno od 09:00 do 18:30. Provozní dny závisí na sezóně, proto mimo léto předem zavolejte.",
+   "alts": [
+    "Lehátka a slaměné slunečníky na pláži v Ixii",
+    "Burgery, hranolky a drinky na pláži",
+    "Burger s výhledem na moře",
+    "Káva u moře",
+    "Aperol Spritz na pláži"
+   ]
+  },
+  "da-romeo": {
+   "title": "Řecká, italská a mexická restaurace v Ialyssu",
+   "text1": "Da Romeo je restaurace na Iraklidon Avenue v Ialyssu na západním pobřeží nedaleko Ixie, s řeckými, italskými a mexickými jídly na jednom à la carte menu a k tomu grilovanými a středomořskými pokrmy. Nabízí veganské a bezlepkové možnosti, plně vybavený bar a živou hudbu.",
+   "text2": "Otevřeno denně od 10:00 do 23:30, od snídaně a brunche po večeři a jídlo pozdě v noci. Restaurace je bezbariérová a přijímá kreditní karty.",
+   "alts": [
+    "Stůl s řeckými a italskými jídly v Da Romeo",
+    "Špagety s rajčaty a bazalkou",
+    "Tagliatelle s houbami",
+    "Dezert v Da Romeo",
+    "Da Romeo z ulice večer"
+   ]
+  },
+  "golden-fish": {
+   "title": "Čínská restaurace a sushi v Ixii",
+   "text1": "Golden Fish je čínská restaurace v Ixii na severozápadním pobřeží nedaleko města Rhodos, která vedle čínské kuchyně nabízí velký výběr sushi. Sushi plata jsou určená ke sdílení s rodinou a přáteli a večer zakončí koktejly podniku.",
+   "text2": "Otevřeno denně od 17:00 do 01:00. Chcete-li si rezervovat stůl, předem zavolejte.",
+   "alts": [
+    "Sushi a koktejly na baru v Golden Fish",
+    "Sushi rolka s lososem",
+    "Čínské jídlo na rozpálené plotně",
+    "Koktejly v Golden Fish",
+    "Plato sushi a sashimi"
+   ]
+  }
+ }
+}

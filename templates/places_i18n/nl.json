@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Nederlands",
+  "skip": "Naar de hoofdinhoud",
+  "brand_aria": "Rhodes Travellers – startpagina",
+  "nav_aria": "Rubrieken",
+  "nav": [
+   "Reisplanner",
+   "Gidsen",
+   "Vluchten",
+   "Vakanties",
+   "Autohuur",
+   "Wat te doen"
+  ],
+  "legal": [
+   "Over ons",
+   "Privacy",
+   "Gebruiksvoorwaarden",
+   "Toegankelijkheid",
+   "Adverteren"
+  ],
+  "fb": "Rhodes Travellers op Facebook",
+  "logo_alt": "Logo van Rhodes Travellers",
+  "group": "De Rhodes Travellers-groep heeft meer dan 127.000 leden die van Rhodos houden. Praat mee, stel je vragen en deel je foto’s. Samen met onze tweede groep, WE LOVE – Rhodes, zijn we met meer dan 135.000 mensen.",
+  "join": "Word lid van de groep op Facebook",
+  "advertise": "Adverteren of samenwerken (hotels, excursies, restaurants, diensten): ",
+  "affiliate": "Sommige links op deze pagina zijn affiliatelinks. Als je via die links boekt, ontvangen wij mogelijk een kleine commissie, zonder extra kosten voor jou. Zo houden we de groep draaiende. Prijzen, beschikbaarheid en annuleringsvoorwaarden worden door elke aanbieder zelf bepaald; controleer altijd de actuele gegevens voordat je vertrekt."
+ },
+ "ui": {
+  "area": "Ialyssos",
+  "partner": "Partner",
+  "hours": "Openingstijden",
+  "daily": "Elke dag",
+  "phone": "Telefoon",
+  "address": "Adres",
+  "call": "Bellen",
+  "dir": "Route",
+  "web": "Website",
+  "home": "Reisplanner Rhodos",
+  "places": "Aanraders op Rhodos",
+  "note": "Partner: een bedrijf dat samenwerkt met Rhodes Travellers. Openingstijden kunnen veranderen, vooral buiten het zomerseizoen, dus bel even van tevoren.",
+  "videos": "Video’s",
+  "play": "Video afspelen",
+  "tt": "TikTok",
+  "vnote": "Video’s worden afgespeeld via TikTok wanneer je op afspelen drukt.",
+  "kind": {
+   "restaurant": "Grieks restaurant",
+   "bar": "Rockbar met livemuziek",
+   "beach": "Strandbar & restaurant",
+   "multi": "Grieks, Italiaans & Mexicaans",
+   "asian": "Chinees & sushi"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "Een Grieks restaurant in Ialyssos",
+   "text1": "El Greco is een Grieks restaurant aan de Ialisou-straat in Ialyssos, aan de noordwestkust, op korte rijafstand van Rhodos-stad en de luchthaven. De keuken bereidt traditionele Griekse gerechten volgens familierecepten, met verse lokale ingrediënten.",
+   "text2": "Elke dag open van 10:00 tot 23:30, dus ideaal voor een laat ontbijt, een uitgebreide lunch of het diner.",
+   "alts": [
+    "Een tafel vol Griekse gerechten bij El Greco",
+    "Grillschotel met pita en salade",
+    "Een bord Griekse mezze",
+    "Het terras van El Greco",
+    "Pita, dips en Griekse voorgerechten"
+   ]
+  },
+  "rock-island": {
+   "title": "Rockbar met livemuziek in Ialyssos",
+   "text1": "Rock Island is een rockbar aan de Iraklidon-laan, de hoofdweg door Ialyssos en Ixia. Elke avond speelt er een liveband, van klassiekers uit de jaren 60 en 70 tot moderne rock, en je kunt je favoriete nummers aanvragen. De toegang is gratis en de drankjes zijn ijskoud.",
+   "text2": "Elke avond open van 18:00 tot 01:30. Bel van tevoren als je zeker wilt zijn van een tafel.",
+   "alts": [
+    "Livemuziek op het podium van Rock Island",
+    "De band van Rock Island",
+    "Rock Island vanaf de straat ’s avonds",
+    "Een cocktail aan de bar van Rock Island"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Strandbar en restaurant aan het strand van Ixia",
+   "text1": "IXIA Beach is een strandbar en restaurant direct op het zand in Ixia, aan de noordwestkust vlak bij Rhodos-stad. Huur een ligbed en parasol en bestel een Griekse salade, een burger, koffie of een cocktail met uitzicht op zee.",
+   "text2": "Open van 09:00 tot 18:30. De openingsdagen hangen af van het seizoen, dus bel buiten de zomer even van tevoren.",
+   "alts": [
+    "Ligbedden en rieten parasols op het strand van Ixia",
+    "Burgers, friet en drankjes op het strand",
+    "Een burger met uitzicht op zee",
+    "Koffie aan zee",
+    "Een Aperol spritz op het strand"
+   ]
+  },
+  "da-romeo": {
+   "title": "Grieks, Italiaans en Mexicaans restaurant in Ialyssos",
+   "text1": "Da Romeo is een restaurant aan de Iraklidon-laan in Ialyssos, aan de westkust bij Ixia, met Griekse, Italiaanse en Mexicaanse gerechten op één à-la-cartekaart, plus grillgerechten en mediterrane schotels. Er zijn veganistische en glutenvrije opties, een volledige bar en livemuziek.",
+   "text2": "Elke dag open van 10:00 tot 23:30, van ontbijt en brunch tot diner en een late hap. Het restaurant is rolstoeltoegankelijk en je kunt er met creditcard betalen.",
+   "alts": [
+    "Een tafel met Griekse en Italiaanse gerechten bij Da Romeo",
+    "Spaghetti met tomaat en basilicum",
+    "Tagliatelle met paddenstoelen",
+    "Een dessert bij Da Romeo",
+    "Da Romeo vanaf de straat ’s avonds"
+   ]
+  },
+  "golden-fish": {
+   "title": "Chinees en sushirestaurant in Ixia",
+   "text1": "Golden Fish is een Chinees restaurant in Ixia, aan de noordwestkust vlak bij Rhodos-stad, met naast de Chinese keuken een ruime keuze aan sushi. De sushiplateaus zijn bedoeld om te delen met familie en vrienden, en de avond sluit je af met de huiscocktails.",
+   "text2": "Elke dag open van 17:00 tot 01:00. Bel van tevoren om een tafel te reserveren.",
+   "alts": [
+    "Sushi en cocktails op de bar van Golden Fish",
+    "Een sushirol met zalm",
+    "Een Chinees gerecht op een sissende plaat",
+    "Cocktails bij Golden Fish",
+    "Een plateau met sushi en sashimi"
+   ]
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Magyar",
+  "skip": "Ugrás a fő tartalomra",
+  "brand_aria": "Rhodes Travellers – kezdőlap",
+  "nav_aria": "Rovatok",
+  "nav": [
+   "Útitervező",
+   "Útikalauzok",
+   "Repülőjegyek",
+   "Utazások",
+   "Autóbérlés",
+   "Programok"
+  ],
+  "legal": [
+   "Rólunk",
+   "Adatvédelem",
+   "Felhasználási feltételek",
+   "Akadálymentesség",
+   "Hirdess nálunk"
+  ],
+  "fb": "Rhodes Travellers a Facebookon",
+  "logo_alt": "Rhodes Travellers logó",
+  "group": "A Rhodes Travellers csoportnak több mint 127 000 tagja van, akik szeretik Rodoszt. Kapcsolódj be a beszélgetésbe, tegyél fel kérdéseket, és oszd meg a fotóidat. Második csoportunkkal, a WE LOVE – Rhodes csoporttal együtt több mint 135 000-en vagyunk.",
+  "join": "Csatlakozz a csoporthoz a Facebookon",
+  "advertise": "Hirdess nálunk, vagy legyél a partnerünk (szállodák, túrák, éttermek, szolgáltatások): ",
+  "affiliate": "Az oldalon található linkek egy része partnerlink. Ha ezeken keresztül foglalsz, kis jutalékot kaphatunk, neked ez semmilyen többletköltséggel nem jár. Ezzel segítesz fenntartani a csoportot. Az árakat, az elérhetőséget és a lemondási feltételeket az egyes szolgáltatók határozzák meg; utazás előtt mindig ellenőrizd a legfrissebb részleteket."
+ },
+ "ui": {
+  "area": "Ialyssos",
+  "partner": "Partner",
+  "hours": "Nyitvatartás",
+  "daily": "Minden nap",
+  "phone": "Telefon",
+  "address": "Cím",
+  "call": "Hívás",
+  "dir": "Útvonal",
+  "web": "Weboldal",
+  "home": "Rodoszi útitervező",
+  "places": "Ajánlott helyek Rodoszon",
+  "note": "Partner: a Rhodes Travellersszel együttműködő vállalkozás. A nyitvatartás változhat, különösen a nyári szezonon kívül, ezért telefonálj előre.",
+  "videos": "Videók",
+  "play": "Videó lejátszása",
+  "tt": "TikTok",
+  "vnote": "A videók a TikTokról indulnak, amikor megnyomod a lejátszás gombot.",
+  "kind": {
+   "restaurant": "Görög étterem",
+   "bar": "Rockbár élőzenével",
+   "beach": "Strandbár és étterem",
+   "multi": "Görög, olasz és mexikói",
+   "asian": "Kínai és sushi"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "Görög étterem Ialyssosban",
+   "text1": "Az El Greco görög étterem az Ialisou Streeten, Ialyssosban, az északnyugati parton, rövid autóútra Rodosz városától és a repülőtértől. A konyha hagyományos görög ételeket főz családi receptek alapján, friss helyi alapanyagokból.",
+   "text2": "Minden nap 10:00 és 23:30 között tart nyitva, így késői reggelire, hosszú ebédre vagy vacsorára is jó választás.",
+   "alts": [
+    "Görög ételekkel megrakott asztal az El Grecóban",
+    "Grillezett hústál pitával és salátával",
+    "Görög mezetál",
+    "Az El Greco terasza",
+    "Pita, mártogatósok és görög előételek"
+   ]
+  },
+  "rock-island": {
+   "title": "Rockbár élőzenével Ialyssosban",
+   "text1": "A Rock Island rockbár az Iraklidon Avenue-n, az Ialyssoson és Ixián átvezető főúton. Minden este élő zenekar játszik a 60-as és 70-es évek klasszikusaitól a modern rockig, és kérheted a kedvenc dalaidat is. A belépés ingyenes, az italok hidegek.",
+   "text2": "Minden este 18:00 és 01:30 között tart nyitva. Ha asztalt szeretnél, telefonálj előre.",
+   "alts": [
+    "Élőzene a Rock Island színpadán",
+    "A Rock Island zenekara",
+    "A Rock Island az utcáról éjszaka",
+    "Koktél a Rock Island bárjában"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Strandbár és étterem az ixiai strandon",
+   "text1": "Az IXIA Beach strandbár és étterem közvetlenül a homokon Ixiában, az északnyugati parton, közel Rodosz városához. Bérelj napozóágyat és napernyőt, és rendelj görög salátát, hamburgert, kávét vagy koktélt tengerre néző kilátással.",
+   "text2": "Nyitva 09:00 és 18:30 között. A nyitvatartási napok a szezontól függnek, ezért nyáron kívül telefonálj előre.",
+   "alts": [
+    "Napozóágyak és szalmaernyők az ixiai strandon",
+    "Hamburgerek, sült krumpli és italok a strandon",
+    "Hamburger tengeri kilátással",
+    "Kávé a tenger mellett",
+    "Aperol Spritz a strandon"
+   ]
+  },
+  "da-romeo": {
+   "title": "Görög, olasz és mexikói étterem Ialyssosban",
+   "text1": "A Da Romeo étterem az Iraklidon Avenue-n, Ialyssosban, a nyugati parton, Ixia közelében. Egyetlen à la carte étlapon kínál görög, olasz és mexikói ételeket, valamint grillételeket és mediterrán fogásokat. Vannak vegán és gluténmentes lehetőségek, teljes kínálatú bár és élőzene.",
+   "text2": "Minden nap 10:00 és 23:30 között tart nyitva, a reggelitől és a villásreggelitől a vacsoráig és a késő esti falatokig. Az étterem kerekesszékkel is megközelíthető, és elfogad hitelkártyát.",
+   "alts": [
+    "Görög és olasz ételek egy asztalon a Da Romeóban",
+    "Spagetti paradicsommal és bazsalikommal",
+    "Tagliatelle gombával",
+    "Desszert a Da Romeóban",
+    "A Da Romeo az utcáról este"
+   ]
+  },
+  "golden-fish": {
+   "title": "Kínai és sushiétterem Ixiában",
+   "text1": "A Golden Fish kínai étterem Ixiában, az északnyugati parton, közel Rodosz városához, ahol a kínai konyha mellett nagy sushiválaszték is van. A sushitálakat a családdal és a barátokkal való közös falatozásra készítik, az estét pedig a ház koktéljai zárják.",
+   "text2": "Minden nap 17:00 és 01:00 között tart nyitva. Asztalfoglaláshoz telefonálj előre.",
+   "alts": [
+    "Sushi és koktélok a Golden Fish bárpultján",
+    "Lazacos sushitekercs",
+    "Kínai étel sistergő tálon",
+    "Koktélok a Golden Fishben",
+    "Sushi- és sashimitál"
+   ]
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Suomi",
+  "skip": "Siirry pääsisältöön",
+  "brand_aria": "Rhodes Travellers – etusivu",
+  "nav_aria": "Osiot",
+  "nav": [
+   "Matkasuunnittelija",
+   "Oppaat",
+   "Lennot",
+   "Lomamatkat",
+   "Autonvuokraus",
+   "Tekemistä"
+  ],
+  "legal": [
+   "Tietoa meistä",
+   "Tietosuoja",
+   "Käyttöehdot",
+   "Saavutettavuus",
+   "Mainosta meillä"
+  ],
+  "fb": "Rhodes Travellers Facebookissa",
+  "logo_alt": "Rhodes Travellers -logo",
+  "group": "Rhodes Travellers -ryhmässä on yli 127 000 jäsentä, jotka rakastavat Rodosta. Liity keskusteluun, kysy kysymyksiä ja jaa kuviasi. Yhdessä toisen ryhmämme, WE LOVE – Rhodes, kanssa meitä on yli 135 000.",
+  "join": "Liity ryhmään Facebookissa",
+  "advertise": "Mainosta meillä tai ryhdy kumppaniksemme (hotellit, retket, ravintolat, palvelut): ",
+  "affiliate": "Osa tämän sivun linkeistä on kumppanilinkkejä. Jos varaat niiden kautta, saatamme saada pienen palkkion ilman lisäkustannuksia sinulle. Se auttaa pitämään ryhmän toiminnassa. Hinnat, saatavuuden ja peruutusehdot määrittää kukin palveluntarjoaja; tarkista aina ajantasaiset tiedot ennen matkaa."
+ },
+ "ui": {
+  "area": "Ialyssos",
+  "partner": "Kumppani",
+  "hours": "Aukioloajat",
+  "daily": "Joka päivä",
+  "phone": "Puhelin",
+  "address": "Osoite",
+  "call": "Soita",
+  "dir": "Reittiohjeet",
+  "web": "Verkkosivusto",
+  "home": "Rodoksen matkasuunnittelija",
+  "places": "Suosittelemme Rodoksella",
+  "note": "Kumppani: yritys, joka tekee yhteistyötä Rhodes Travellersin kanssa. Aukioloajat voivat muuttua etenkin kesäkauden ulkopuolella, joten soita etukäteen.",
+  "videos": "Videot",
+  "play": "Toista video",
+  "tt": "TikTok",
+  "vnote": "Videot toistetaan TikTokista, kun painat toistopainiketta.",
+  "kind": {
+   "restaurant": "Kreikkalainen ravintola",
+   "bar": "Rock-baari, livemusiikkia",
+   "beach": "Rantabaari ja -ravintola",
+   "multi": "Kreikkalaista, italialaista ja meksikolaista",
+   "asian": "Kiinalaista ja sushia"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "Kreikkalainen ravintola Ialyssoksessa",
+   "text1": "El Greco on kreikkalainen ravintola Ialisou Street -kadulla Ialyssoksessa, luoteisrannikolla lyhyen ajomatkan päässä Rodoksen kaupungista ja lentokentältä. Keittiö valmistaa perinteisiä kreikkalaisia ruokia suvun resepteillä ja tuoreista paikallisista raaka-aineista.",
+   "text2": "Avoinna joka päivä klo 10:00–23:30, joten se sopii myöhäiseen aamiaiseen, pitkään lounaaseen tai illalliseen.",
+   "alts": [
+    "Pöydällinen kreikkalaisia ruokia El Grecossa",
+    "Grillilihavati pitaleivän ja salaatin kera",
+    "Kreikkalainen mezelautanen",
+    "El Grecon terassi",
+    "Pitaleipää, dippejä ja kreikkalaisia alkuruokia"
+   ]
+  },
+  "rock-island": {
+   "title": "Rock-baari ja livemusiikkia Ialyssoksessa",
+   "text1": "Rock Island on rock-baari Iraklidon Avenue -kadulla, joka on Ialyssoksen ja Ixian läpi kulkeva pääväylä. Livebändi soittaa joka ilta 60- ja 70-luvun klassikoista moderniin rockiin, ja voit toivoa suosikkikappaleitasi. Sisäänpääsy on ilmainen ja juomat kylmiä.",
+   "text2": "Avoinna joka ilta klo 18:00–01:30. Jos haluat pöydän, soita etukäteen.",
+   "alts": [
+    "Livemusiikkia Rock Islandin lavalla",
+    "Rock Islandin bändi",
+    "Rock Island kadulta nähtynä yöllä",
+    "Cocktail Rock Islandin baarissa"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Rantabaari ja -ravintola Ixian rannalla",
+   "text1": "IXIA Beach on rantabaari ja -ravintola suoraan Ixian hiekalla, luoteisrannikolla lähellä Rodoksen kaupunkia. Vuokraa aurinkotuoli ja varjo ja tilaa kreikkalainen salaatti, burgeri, kahvi tai cocktail merinäköalalla.",
+   "text2": "Avoinna klo 09:00–18:30. Aukiolopäivät riippuvat kaudesta, joten soita etukäteen kesän ulkopuolella.",
+   "alts": [
+    "Aurinkotuoleja ja olkivarjoja Ixian rannalla",
+    "Burgereita, ranskalaisia ja juomia rannalla",
+    "Burgeri merinäköalalla",
+    "Kahvia meren äärellä",
+    "Aperol Spritz rannalla"
+   ]
+  },
+  "da-romeo": {
+   "title": "Kreikkalainen, italialainen ja meksikolainen ravintola Ialyssoksessa",
+   "text1": "Da Romeo on ravintola Iraklidon Avenue -kadulla Ialyssoksessa, länsirannikolla lähellä Ixiaa. Samalta à la carte -listalta löytyy kreikkalaisia, italialaisia ja meksikolaisia ruokia sekä grilliruokia ja välimerellisiä annoksia. Tarjolla on vegaanisia ja gluteenittomia vaihtoehtoja, täysi baari ja livemusiikkia.",
+   "text2": "Avoinna joka päivä klo 10:00–23:30 aamiaisesta ja brunssista illalliseen ja myöhäiseen iltapalaan. Ravintolaan pääsee pyörätuolilla, ja siellä voi maksaa luottokortilla.",
+   "alts": [
+    "Pöydällinen kreikkalaisia ja italialaisia ruokia Da Romeossa",
+    "Spagettia tomaatin ja basilikan kera",
+    "Tagliatellea sienten kera",
+    "Jälkiruoka Da Romeossa",
+    "Da Romeo kadulta nähtynä illalla"
+   ]
+  },
+  "golden-fish": {
+   "title": "Kiinalainen ravintola ja sushia Ixiassa",
+   "text1": "Golden Fish on kiinalainen ravintola Ixiassa, luoteisrannikolla lähellä Rodoksen kaupunkia, ja kiinalaisen keittiön rinnalla on laaja valikoima sushia. Sushivadit on tehty jaettaviksi perheen ja ystävien kesken, ja ilta päättyy talon cocktaileihin.",
+   "text2": "Avoinna joka päivä klo 17:00–01:00. Soita etukäteen, jos haluat varata pöydän.",
+   "alts": [
+    "Sushia ja cocktaileja Golden Fishin baaritiskillä",
+    "Sushirulla lohella",
+    "Kiinalainen ruoka tulikuumalla pannulla",
+    "Cocktaileja Golden Fishissä",
+    "Sushi- ja sashimivati"
+   ]
+  }
+ }
+}

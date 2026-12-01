@@ -60,6 +60,7 @@ PLACES = [
         "address": "Leof. Iraklidon 185, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 093344",
         "hours": "10:00-23:30", "schema_hours": "Mo-Su 10:00-23:30",
         "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "photos": 5,
+        "videos": ["ig:DcyyzhSMWJe"],
         "alts": ["A table of Greek and Italian dishes at Da Romeo", "Spaghetti with tomato and basil", "Tagliatelle with mushrooms", "A dessert at Da Romeo", "Da Romeo from the street in the evening"],
         "text": {
             "en": ("Greek, Italian and Mexican restaurant in Ialyssos", "Da Romeo is a restaurant on Iraklidon Avenue in Ialyssos, on the west coast near Ixia, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options, a full bar and live music.", "Open every day from 10:00 to 23:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
@@ -97,6 +98,32 @@ UI = {
            "videos": "Videos", "play": "Video abspielen", "tt": "TikTok", "vnote": "Die Videos werden erst beim Abspielen von TikTok geladen.", "kind": {"restaurant": "Griechisches Restaurant", "bar": "Rockbar mit Livemusik", "beach": "Strandbar & Restaurant", "multi": "Griechisch, italienisch & mexikanisch", "asian": "Chinesisch & Sushi"}, "insta": "Instagram"},
 }
 
+# ---- other languages: templates/places_i18n/<lang>.json (page frame, labels and partner texts) ----
+_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "places_i18n")
+if os.path.isdir(_DIR):
+    for _fn in sorted(os.listdir(_DIR)):
+        _l = _fn[:-5]
+        if not _fn.endswith(".json") or _l in UI or _l == "en":
+            continue
+        _d = json.load(open(os.path.join(_DIR, _fn), encoding="utf-8"))
+        UI[_l] = _d["ui"]
+        for _p in PLACES:
+            _t = _d["places"].get(_p["slug"])
+            if _t:
+                _p["text"][_l] = (_t["title"], _t["text1"], _t["text2"])
+                _p.setdefault("alts_l", {})[_l] = _t["alts"]
+        _s = _d["shell"]
+        _nav = list(_s["nav"])
+        try:   # keep the menu names the rest of the site already uses
+            import rhodes_fly as _RY
+            _nav[3] = _RY.T[_l]["nav"]
+        except Exception:
+            pass
+        _extra = {"el": ('<link rel="stylesheet" href="{r}fonts/fonts-el.css">',
+                         ':root { --display: "Noto Serif Display", serif; --text: "Noto Sans", system-ui, sans-serif; }')}.get(_l, ("", ""))
+        RA.LOC.setdefault(_l, dict(_s, nav=tuple(_nav), legal=tuple(_s["legal"]), dir="ltr", own_a11y=False, head_extra=_extra[0], style=_extra[1]))
+
+
 CSS = """
   .pl-hero { position: relative; min-height: clamp(320px, 52vh, 520px); display: flex; align-items: flex-end; color: #fff; background: #0B2A4A center / cover no-repeat; }
   .pl-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,28,50,.15) 30%, rgba(8,28,50,.88)); }
@@ -127,6 +154,7 @@ CSS = """
   .pl-vid:hover span { background: #fff; }
   .pl-vid:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
   .pl-vframe { background: #000; }
+  .pl-vframe.ig { aspect-ratio: auto; height: 640px; background: #fff; border: 1px solid var(--line); }
   .pl-vnote { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
   .pl-note { max-width: 1100px; margin: 16px auto 0; padding: 0 20px; font-size: 13.5px; color: var(--muted); }
   @media (max-width: 800px) { .pl-main { grid-template-columns: 1fr; } .pl-side { position: static; } .pl-logo { width: 64px; height: 64px; } }
@@ -156,7 +184,7 @@ def maps(p):
 
 def body(p, lang, root, img):
     u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
-    gal = "".join('<img src="%splaces/%s-%d.webp" alt="%s" loading="lazy" width="800" height="600">' % (img, p["slug"], i, esc(p["alts"][i]))
+    gal = "".join('<img src="%splaces/%s-%d.webp" alt="%s" loading="lazy" width="800" height="600">' % (img, p["slug"], i, esc(p.get("alts_l", {}).get(lang, p["alts"])[i]))
                   for i in range(1, p["photos"]))
     tel = p["phone"].replace(" ", "")
     return """<main id="main">
@@ -195,6 +223,7 @@ def videos(p, lang, img):
     if not p.get("videos"):
         return ""
     u = UI[lang]
+    ig = all(v.startswith("ig:") for v in p["videos"])
     items = "".join(
         '<button type="button" class="pl-vid" data-id="%s" style="background-image:url(\'%splaces/%s-%d.webp\')" aria-label="%s %d"><span aria-hidden="true">▶</span></button>'
         % (v, img, p["slug"], (i % (p["photos"] - 1)) + 1, esc(u["play"]), i + 1) for i, v in enumerate(p["videos"]))
@@ -203,12 +232,15 @@ def videos(p, lang, img):
 document.querySelectorAll(".pl-vid").forEach(function (b) {
   b.addEventListener("click", function () {
     var f = document.createElement("iframe");
-    f.src = "https://www.tiktok.com/player/v1/" + b.dataset.id + "?music_info=1&description=1";
+    var id = b.dataset.id;
+    f.src = id.indexOf("ig:") === 0 ? "https://www.instagram.com/reel/" + id.slice(3) + "/embed/" : "https://www.tiktok.com/player/v1/" + id + "?music_info=1&description=1";
+    if (id.indexOf("ig:") === 0) f.className = "pl-vframe ig";
     f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label");
-    f.className = "pl-vframe"; b.replaceWith(f);
+    if (!f.className) f.className = "pl-vframe"; b.replaceWith(f);
   });
 });
-</script>""" % (esc(u["videos"]), items, esc(u["vnote"]), esc(p["tiktok"]), esc(u["tt"]))
+</script>""" % (esc(u["videos"]), items, esc(u["vnote"].replace(u["tt"], u["insta"]) if ig else u["vnote"]),
+                 esc(p["instagram"] if ig else p["tiktok"]), esc(u["insta"] if ig else u["tt"]))
 
 
 def schema(p, url, lang):

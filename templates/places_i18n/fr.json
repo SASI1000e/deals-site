@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Français",
+  "skip": "Aller au contenu principal",
+  "brand_aria": "Rhodes Travellers – page d’accueil",
+  "nav_aria": "Rubriques",
+  "nav": [
+   "Préparer son voyage",
+   "Guides",
+   "Vols",
+   "Séjours",
+   "Location de voitures",
+   "Activités"
+  ],
+  "legal": [
+   "À propos",
+   "Confidentialité",
+   "Conditions d’utilisation",
+   "Accessibilité",
+   "Faire de la publicité"
+  ],
+  "fb": "Rhodes Travellers sur Facebook",
+  "logo_alt": "Logo de Rhodes Travellers",
+  "group": "Le groupe Rhodes Travellers compte plus de 127 000 membres passionnés de Rhodes. Participez à la conversation, posez vos questions et partagez vos photos. Avec notre deuxième groupe, WE LOVE – Rhodes, nous sommes plus de 135 000.",
+  "join": "Rejoindre le groupe sur Facebook",
+  "advertise": "Publicité ou partenariat (hôtels, excursions, restaurants, services) : ",
+  "affiliate": "Certains liens de cette page sont des liens d’affiliation. Si vous réservez par leur intermédiaire, nous pouvons percevoir une petite commission, sans frais supplémentaires pour vous. Cela aide à faire vivre le groupe. Les prix, les disponibilités et les conditions d’annulation sont fixés par chaque prestataire ; vérifiez toujours les dernières informations avant de partir."
+ },
+ "ui": {
+  "area": "Ialyssos",
+  "partner": "Partenaire",
+  "hours": "Horaires d’ouverture",
+  "daily": "Tous les jours",
+  "phone": "Téléphone",
+  "address": "Adresse",
+  "call": "Appeler",
+  "dir": "Itinéraire",
+  "web": "Site web",
+  "home": "Préparer son voyage à Rhodes",
+  "places": "Nos recommandations à Rhodes",
+  "note": "Partenaire : un établissement qui travaille avec Rhodes Travellers. Les horaires d’ouverture peuvent changer, surtout en dehors de la saison estivale ; appelez avant de vous déplacer.",
+  "videos": "Vidéos",
+  "play": "Lire la vidéo",
+  "tt": "TikTok",
+  "vnote": "Les vidéos sont lues depuis TikTok lorsque vous appuyez sur lecture.",
+  "kind": {
+   "restaurant": "Restaurant grec",
+   "bar": "Bar rock avec concerts",
+   "beach": "Bar-restaurant de plage",
+   "multi": "Grec, italien et mexicain",
+   "asian": "Chinois et sushis"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "Un restaurant grec à Ialyssos",
+   "text1": "El Greco est un restaurant grec situé rue Ialisou à Ialyssos, sur la côte nord-ouest, à quelques minutes en voiture de la ville de Rhodes et de l’aéroport. La cuisine prépare des plats grecs traditionnels selon des recettes de famille, avec des produits locaux frais.",
+   "text2": "Ouvert tous les jours de 10:00 à 23:30 : idéal pour un brunch, un long déjeuner ou un dîner.",
+   "alts": [
+    "Une table couverte de plats grecs chez El Greco",
+    "Assiette de grillades avec pita et salade",
+    "Une assiette de mezze grecs",
+    "La terrasse d’El Greco",
+    "Pita, sauces et entrées grecques"
+   ]
+  },
+  "rock-island": {
+   "title": "Bar rock avec concerts à Ialyssos",
+   "text1": "Rock Island est un bar rock situé sur l’avenue Iraklidon, l’axe principal qui traverse Ialyssos et Ixia. Un groupe joue en live tous les soirs, des classiques des années 60 et 70 au rock actuel, et vous pouvez demander vos chansons préférées. L’entrée est gratuite et les boissons sont bien fraîches.",
+   "text2": "Ouvert tous les soirs de 18:00 à 01:30. Pour avoir une table, appelez à l’avance.",
+   "alts": [
+    "Concert sur la scène du Rock Island",
+    "Le groupe du Rock Island",
+    "Le Rock Island vu de la rue, de nuit",
+    "Un cocktail au bar du Rock Island"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Bar-restaurant sur la plage d’Ixia",
+   "text1": "IXIA Beach est un bar-restaurant installé directement sur le sable à Ixia, sur la côte nord-ouest, tout près de la ville de Rhodes. Louez un transat et un parasol, et commandez une salade grecque, un burger, un café ou un cocktail face à la mer.",
+   "text2": "Ouvert de 09:00 à 18:30. Les jours d’ouverture dépendent de la saison ; en dehors de l’été, appelez avant de venir.",
+   "alts": [
+    "Transats et parasols en paille sur la plage d’Ixia",
+    "Burgers, frites et boissons sur la plage",
+    "Un burger avec vue sur la mer",
+    "Un café au bord de la mer",
+    "Un Aperol Spritz sur la plage"
+   ]
+  },
+  "da-romeo": {
+   "title": "Restaurant grec, italien et mexicain à Ialyssos",
+   "text1": "Da Romeo est un restaurant situé sur l’avenue Iraklidon à Ialyssos, sur la côte ouest près d’Ixia. Sa carte réunit des plats grecs, italiens et mexicains, ainsi que des grillades et des assiettes méditerranéennes. Vous y trouverez des options véganes et sans gluten, un bar complet et de la musique live.",
+   "text2": "Ouvert tous les jours de 10:00 à 23:30, du petit-déjeuner et du brunch jusqu’au dîner et aux petites faims de fin de soirée. Le restaurant est accessible en fauteuil roulant et accepte les cartes bancaires.",
+   "alts": [
+    "Une table de plats grecs et italiens chez Da Romeo",
+    "Spaghetti à la tomate et au basilic",
+    "Tagliatelles aux champignons",
+    "Un dessert chez Da Romeo",
+    "Da Romeo vu de la rue, le soir"
+   ]
+  },
+  "golden-fish": {
+   "title": "Restaurant chinois et sushis à Ixia",
+   "text1": "Golden Fish est un restaurant chinois à Ixia, sur la côte nord-ouest, tout près de la ville de Rhodes, qui propose aussi un grand choix de sushis en plus de la cuisine chinoise. Les plateaux de sushis sont faits pour être partagés en famille ou entre amis, et la soirée se termine avec les cocktails maison.",
+   "text2": "Ouvert tous les jours de 17:00 à 01:00. Pour réserver une table, appelez à l’avance.",
+   "alts": [
+    "Sushis et cocktails sur le bar du Golden Fish",
+    "Un maki au saumon",
+    "Un plat chinois servi sur une plaque grésillante",
+    "Des cocktails au Golden Fish",
+    "Un plateau de sushis et de sashimis"
+   ]
+  }
+ }
+}

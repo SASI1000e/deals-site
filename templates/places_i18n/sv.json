@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Svenska",
+  "skip": "Hoppa till huvudinnehållet",
+  "brand_aria": "Rhodes Travellers – startsida",
+  "nav_aria": "Avsnitt",
+  "nav": [
+   "Reseplanerare",
+   "Guider",
+   "Flyg",
+   "Resor",
+   "Hyrbil",
+   "Upplevelser"
+  ],
+  "legal": [
+   "Om oss",
+   "Integritet",
+   "Användarvillkor",
+   "Tillgänglighet",
+   "Annonsera hos oss"
+  ],
+  "fb": "Rhodes Travellers på Facebook",
+  "logo_alt": "Rhodes Travellers logotyp",
+  "group": "Gruppen Rhodes Travellers har över 127 000 medlemmar som älskar Rhodos. Var med i samtalet, ställ frågor och dela dina bilder. Tillsammans med vår andra grupp, WE LOVE – Rhodes, är vi över 135 000 personer.",
+  "join": "Gå med i gruppen på Facebook",
+  "advertise": "Annonsera eller samarbeta med oss (hotell, utflykter, restauranger, tjänster): ",
+  "affiliate": "Vissa länkar på den här sidan är affiliatelänkar. Om du bokar via dem kan vi få en liten provision, utan extra kostnad för dig. Det hjälper oss att driva gruppen. Priser, tillgänglighet och avbokningsvillkor bestäms av varje leverantör; kontrollera alltid den senaste informationen innan du reser."
+ },
+ "ui": {
+  "area": "Ialyssos",
+  "partner": "Partner",
+  "hours": "Öppettider",
+  "daily": "Alla dagar",
+  "phone": "Telefon",
+  "address": "Adress",
+  "call": "Ring",
+  "dir": "Vägbeskrivning",
+  "web": "Webbplats",
+  "home": "Reseplanerare för Rhodos",
+  "places": "Rekommenderat på Rhodos",
+  "note": "Partner: ett företag som samarbetar med Rhodes Travellers. Öppettiderna kan ändras, särskilt utanför sommarsäsongen, så ring gärna innan.",
+  "videos": "Videor",
+  "play": "Spela upp video",
+  "tt": "TikTok",
+  "vnote": "Videorna spelas upp från TikTok när du trycker på play.",
+  "kind": {
+   "restaurant": "Grekisk restaurang",
+   "bar": "Rockbar med livemusik",
+   "beach": "Strandbar & restaurang",
+   "multi": "Grekiskt, italienskt & mexikanskt",
+   "asian": "Kinesiskt & sushi"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "En grekisk restaurang i Ialyssos",
+   "text1": "El Greco är en grekisk restaurang på Ialisou-gatan i Ialyssos, på nordvästkusten en kort bilresa från Rhodos stad och flygplatsen. Köket lagar traditionella grekiska rätter efter familjerecept, med färska lokala råvaror.",
+   "text2": "Öppet alla dagar 10:00–23:30, så det passar för en sen frukost, en lång lunch eller middag.",
+   "alts": [
+    "Ett bord fullt av grekiska rätter på El Greco",
+    "Grilltallrik med pitabröd och sallad",
+    "En tallrik grekisk meze",
+    "Uteserveringen på El Greco",
+    "Pitabröd, dippsåser och grekiska förrätter"
+   ]
+  },
+  "rock-island": {
+   "title": "Rockbar med livemusik i Ialyssos",
+   "text1": "Rock Island är en rockbar på Iraklidon-avenyn, huvudvägen genom Ialyssos och Ixia. Ett liveband spelar varje kväll, från klassiker från 60- och 70-talet till modern rock, och du kan önska dina favoritlåtar. Fri entré och iskalla drinkar.",
+   "text2": "Öppet varje kväll 18:00–01:30. Ring i förväg om du vill ha ett bord.",
+   "alts": [
+    "Livemusik på scenen på Rock Island",
+    "Bandet på Rock Island",
+    "Rock Island från gatan på kvällen",
+    "En cocktail i baren på Rock Island"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Strandbar och restaurang på Ixia-stranden",
+   "text1": "IXIA Beach är en strandbar och restaurang direkt på sanden i Ixia, på nordvästkusten nära Rhodos stad. Hyr en solstol och ett parasoll och beställ en grekisk sallad, en hamburgare, kaffe eller en cocktail med havsutsikt.",
+   "text2": "Öppet 09:00–18:30. Vilka dagar det är öppet beror på säsongen, så ring innan utanför sommaren.",
+   "alts": [
+    "Solstolar och halmparasoller på Ixia-stranden",
+    "Hamburgare, pommes och drinkar på stranden",
+    "En hamburgare med havsutsikt",
+    "Kaffe vid havet",
+    "En Aperol spritz på stranden"
+   ]
+  },
+  "da-romeo": {
+   "title": "Grekisk, italiensk och mexikansk restaurang i Ialyssos",
+   "text1": "Da Romeo är en restaurang på Iraklidon-avenyn i Ialyssos, på västkusten nära Ixia, med grekiska, italienska och mexikanska rätter på samma à la carte-meny, plus grillrätter och medelhavstallrikar. Det finns veganska och glutenfria alternativ, fullständiga rättigheter och livemusik.",
+   "text2": "Öppet alla dagar 10:00–23:30, från frukost och brunch till middag och sen kvällsmat. Restaurangen är rullstolsanpassad och tar kreditkort.",
+   "alts": [
+    "Ett bord med grekiska och italienska rätter på Da Romeo",
+    "Spaghetti med tomat och basilika",
+    "Tagliatelle med svamp",
+    "En efterrätt på Da Romeo",
+    "Da Romeo från gatan på kvällen"
+   ]
+  },
+  "golden-fish": {
+   "title": "Kinesisk restaurang och sushi i Ixia",
+   "text1": "Golden Fish är en kinesisk restaurang i Ixia, på nordvästkusten nära Rhodos stad, med ett stort utbud av sushi vid sidan av det kinesiska köket. Sushitallrikarna är gjorda för att delas med familj och vänner, och kvällen avslutas med husets cocktails.",
+   "text2": "Öppet alla dagar 17:00–01:00. Ring i förväg för att boka bord.",
+   "alts": [
+    "Sushi och cocktails i baren på Golden Fish",
+    "En sushirulle med lax",
+    "En kinesisk rätt på fräsande järnplatta",
+    "Cocktails på Golden Fish",
+    "En tallrik med sushi och sashimi"
+   ]
+  }
+ }
+}

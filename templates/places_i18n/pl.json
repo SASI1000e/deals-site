@@ -1,0 +1,116 @@
+{
+ "shell": {
+  "name": "Polski",
+  "skip": "Przejdź do treści głównej",
+  "brand_aria": "Rhodes Travellers – strona główna",
+  "nav_aria": "Sekcje",
+  "nav": [
+   "Planer podróży",
+   "Przewodniki",
+   "Loty",
+   "Wyjazdy",
+   "Wynajem samochodów",
+   "Atrakcje"
+  ],
+  "legal": [
+   "O nas",
+   "Prywatność",
+   "Warunki korzystania",
+   "Dostępność",
+   "Reklama u nas"
+  ],
+  "fb": "Rhodes Travellers na Facebooku",
+  "logo_alt": "Logo Rhodes Travellers",
+  "group": "Grupa Rhodes Travellers liczy ponad 127 000 członków, którzy kochają Rodos. Zapraszamy do rozmowy, zadawania pytań i dzielenia się zdjęciami. Razem z naszą drugą grupą, WE LOVE – Rhodes, to ponad 135 000 osób.",
+  "join": "Dołącz do grupy na Facebooku",
+  "advertise": "Reklama lub współpraca z nami (hotele, wycieczki, restauracje, usługi): ",
+  "affiliate": "Niektóre linki na tej stronie to linki partnerskie. W przypadku rezerwacji za ich pośrednictwem możemy otrzymać niewielką prowizję, bez żadnych dodatkowych kosztów dla rezerwującego. To pomaga utrzymać działalność grupy. Ceny, dostępność i warunki anulowania ustala każdy usługodawca; przed podróżą zawsze warto sprawdzić aktualne informacje."
+ },
+ "ui": {
+  "area": "Ialisos",
+  "partner": "Partner",
+  "hours": "Godziny otwarcia",
+  "daily": "Codziennie",
+  "phone": "Telefon",
+  "address": "Adres",
+  "call": "Zadzwoń",
+  "dir": "Dojazd",
+  "web": "Strona internetowa",
+  "home": "Planer podróży na Rodos",
+  "places": "Polecane na Rodos",
+  "note": "Partner: firma współpracująca z Rhodes Travellers. Godziny otwarcia mogą się zmieniać, zwłaszcza poza sezonem letnim, dlatego warto wcześniej zadzwonić.",
+  "videos": "Filmy",
+  "play": "Odtwórz film",
+  "tt": "TikTok",
+  "vnote": "Filmy są odtwarzane z TikToka po naciśnięciu przycisku odtwarzania.",
+  "kind": {
+   "restaurant": "Restauracja grecka",
+   "bar": "Rockowy bar z muzyką na żywo",
+   "beach": "Bar i restauracja na plaży",
+   "multi": "Kuchnia grecka, włoska i meksykańska",
+   "asian": "Kuchnia chińska i sushi"
+  },
+  "insta": "Instagram"
+ },
+ "places": {
+  "el-greco": {
+   "title": "Grecka restauracja w Ialisos",
+   "text1": "El Greco to grecka restauracja przy Ialisou Street w Ialisos, na północno-zachodnim wybrzeżu, kawałek drogi samochodem od miasta Rodos i lotniska. Kuchnia przygotowuje tradycyjne greckie dania według rodzinnych przepisów, ze świeżych lokalnych składników.",
+   "text2": "Otwarta codziennie od 10:00 do 23:30, więc sprawdzi się na późne śniadanie, długi lunch albo kolację.",
+   "alts": [
+    "Stół pełen greckich dań w El Greco",
+    "Talerz grillowanego mięsa z pitą i sałatką",
+    "Grecki talerz meze",
+    "Taras El Greco",
+    "Pita, dipy i greckie przystawki"
+   ]
+  },
+  "rock-island": {
+   "title": "Rockowy bar z muzyką na żywo w Ialisos",
+   "text1": "Rock Island to rockowy bar przy Iraklidon Avenue, głównej drodze przez Ialisos i Ixię. Co wieczór gra zespół na żywo – od klasyków lat 60. i 70. po współczesny rock – i można poprosić o swoje ulubione utwory. Wstęp jest bezpłatny, a napoje zimne.",
+   "text2": "Otwarte codziennie wieczorem od 18:00 do 01:30. Aby dostać stolik, warto wcześniej zadzwonić.",
+   "alts": [
+    "Muzyka na żywo na scenie Rock Island",
+    "Zespół Rock Island",
+    "Rock Island od strony ulicy nocą",
+    "Koktajl w barze Rock Island"
+   ]
+  },
+  "ixia-beach": {
+   "title": "Bar i restauracja na plaży w Ixii",
+   "text1": "IXIA Beach to bar i restauracja tuż na piasku w Ixii, na północno-zachodnim wybrzeżu, blisko miasta Rodos. Można wypożyczyć leżak i parasol oraz zamówić sałatkę grecką, burgera, kawę lub koktajl z widokiem na morze.",
+   "text2": "Otwarte od 09:00 do 18:30. Dni otwarcia zależą od sezonu, więc poza latem warto wcześniej zadzwonić.",
+   "alts": [
+    "Leżaki i słomiane parasole na plaży w Ixii",
+    "Burgery, frytki i napoje na plaży",
+    "Burger z widokiem na morze",
+    "Kawa nad morzem",
+    "Aperol spritz na plaży"
+   ]
+  },
+  "da-romeo": {
+   "title": "Restauracja grecka, włoska i meksykańska w Ialisos",
+   "text1": "Da Romeo to restauracja przy Iraklidon Avenue w Ialisos, na zachodnim wybrzeżu w pobliżu Ixii, z daniami greckimi, włoskimi i meksykańskimi w jednym menu à la carte, a także z grillem i daniami śródziemnomorskimi. Są opcje wegańskie i bezglutenowe, pełny bar i muzyka na żywo.",
+   "text2": "Otwarta codziennie od 10:00 do 23:30 – od śniadania i brunchu po kolację i jedzenie późnym wieczorem. Restauracja jest dostępna dla osób na wózkach i przyjmuje karty kredytowe.",
+   "alts": [
+    "Stół z greckimi i włoskimi daniami w Da Romeo",
+    "Spaghetti z pomidorami i bazylią",
+    "Tagliatelle z grzybami",
+    "Deser w Da Romeo",
+    "Da Romeo od strony ulicy wieczorem"
+   ]
+  },
+  "golden-fish": {
+   "title": "Restauracja chińska i sushi w Ixii",
+   "text1": "Golden Fish to chińska restauracja w Ixii, na północno-zachodnim wybrzeżu blisko miasta Rodos, z dużym wyborem sushi obok kuchni chińskiej. Półmiski sushi są przygotowane do dzielenia się z rodziną i przyjaciółmi, a wieczór kończy się firmowymi koktajlami.",
+   "text2": "Otwarte codziennie od 17:00 do 01:00. Aby zarezerwować stolik, warto wcześniej zadzwonić.",
+   "alts": [
+    "Sushi i koktajle na barze w Golden Fish",
+    "Rolka sushi z łososiem",
+    "Chińskie danie na skwierczącym półmisku",
+    "Koktajle w Golden Fish",
+    "Półmisek sushi i sashimi"
+   ]
+  }
+ }
+}
