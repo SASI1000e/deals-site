@@ -16,7 +16,7 @@ Rhodes is made for a road trip. In a single day you can drive from medieval cast
 - **Main roads vs. mountain roads.** The main east-coast road to Lindos is in good condition. Mountain and village roads are narrower and winding, with sharp bends that sometimes have no guardrail, and you may meet animals on rural roads. A compact car is the easiest choice.
 - **Fuel.** Fill up before heading to the far south or the mountains, where petrol stations are fewer and some close in the evening.
 - **Stay on paved roads.** Many rental agreements don't cover damage on unpaved roads, tyres or the underside of the car. Check yours before you go off the tarmac.
-- **Parking.** Rhodes Town is the main place with paid parking; most villages and beaches have free parking. You can't drive into Rhodes Old Town or the centre of Lindos, so park outside and walk.
+- **Parking.** Rhodes Town is the main place with paid parking; most villages and beaches have free parking. You can't drive into Rhodes Old Town or the centre of Lindos, so park outside and walk. See [where to park](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 Need a car? Our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to Rhodes Airport or your hotel. Picking up at the airport? Read [what to check before you sign](/rhodes/guides/rhodes-airport-car-rental/).
 

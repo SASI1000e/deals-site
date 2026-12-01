@@ -87,6 +87,8 @@ You book on WhatsApp with a real person, who explains the insurance options befo
 - **Fill up before the far south** and the mountains, where petrol stations are fewer and some close in the evening.
 - **Mountain roads are narrow and winding.** A small car is easier to drive and park than a big one.
 
+More on road rules, fines and where to park in Rhodes Town and Lindos: [driving and parking in Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
+
 ## FAQ
 
 ### Do I need to book a car at Rhodes Airport in advance?
