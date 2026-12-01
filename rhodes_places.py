@@ -169,114 +169,116 @@ BACK = {"en": "Back", "he": "חזרה", "de": "Zurück", "fr": "Retour", "it": "
         "no": "Tilbake", "da": "Tilbage", "fi": "Takaisin", "pl": "Wróć", "cs": "Zpět", "hu": "Vissza", "el": "Πίσω"}
 
 CSS = """
-  /* ---- business page: a mini-site per partner ---- */
-  .pl { --night: #071A2E; --glass: rgba(255,255,255,.12); --glass-line: rgba(255,255,255,.22); }
-  .pl-hero { position: relative; min-height: 78vh; min-height: 78svh; display: flex; align-items: flex-end; color: #fff; background: var(--night); overflow: hidden; isolation: isolate; }
+  /* ---- business page: each partner in its own colours (THEMES) ---- */
+  .pl { --p-bg: #FFFFFF; --p-alt: #F6F8FB; --p-card: #FFFFFF; --p-ink: #1D2733; --p-muted: #5B6675; --p-line: rgba(0,0,0,.08); --p-acc: #1565D8; --p-acc-ink: #fff; --p-head: var(--display); --p-case: none; --p-track: 0;
+        background: var(--p-bg); color: var(--p-ink); }
+  .pl.dark { --p-line: rgba(255,255,255,.1); }
+  .pl-hero { position: relative; min-height: min(86vh, 820px); display: grid; place-items: center; text-align: center; color: #fff; background: #000; overflow: hidden; isolation: isolate; }
   .pl-slides { position: absolute; inset: 0; z-index: -2; }
-  .pl-slides i { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; animation: plFade 21s infinite, plDrift 21s infinite ease-in-out; }
-  .pl-slides i:nth-child(1) { animation-delay: -1.1s; }
-  .pl-slides i:nth-child(2) { animation-delay: 6s; } .pl-slides i:nth-child(3) { animation-delay: 13s; }
-  .pl-slides i:only-child { animation: plDrift 21s infinite alternate ease-in-out; opacity: 1; }
-  @keyframes plFade { 0% { opacity: 0; } 5% { opacity: 1; } 33% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; } }
-  @keyframes plDrift { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1.05); } }
-  .pl-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,26,46,.55) 0%, rgba(7,26,46,0) 26%, rgba(7,26,46,.15) 50%, rgba(7,26,46,.92) 100%), linear-gradient(90deg, rgba(7,26,46,.55), rgba(7,26,46,0) 60%); }
-  [dir="rtl"] .pl-hero::before { background: linear-gradient(180deg, rgba(7,26,46,.55) 0%, rgba(7,26,46,0) 26%, rgba(7,26,46,.15) 50%, rgba(7,26,46,.92) 100%), linear-gradient(270deg, rgba(7,26,46,.55), rgba(7,26,46,0) 60%); }
-  .pl-top { position: absolute; top: 0; inset-inline: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px max(20px, calc((100% - 1200px) / 2)); }
-  .pl-back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none; }
-  .pl-back:hover { background: rgba(255,255,255,.22); }
-  .pl-top .crumbs { font-size: 13.5px; color: rgba(255,255,255,.8); }
-  .pl-top .crumbs a { color: #fff; }
-  .pl-hero-in { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px clamp(72px, 10vh, 104px); }
-  .pl-id { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .pl-logo-wrap { display: grid; justify-items: center; gap: 6px; flex-shrink: 0; }
-  .pl-logo { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.9); background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .pl-slides i { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; animation: plFade 18s infinite; }
+  .pl-slides i:nth-child(1) { animation-delay: -1s; } .pl-slides i:nth-child(2) { animation-delay: 5s; } .pl-slides i:nth-child(3) { animation-delay: 11s; }
+  .pl-slides i:only-child { animation: none; opacity: 1; }
+  @keyframes plFade { 0% { opacity: 0; } 6% { opacity: 1; } 33% { opacity: 1; } 40% { opacity: 0; } 100% { opacity: 0; } }
+  .pl-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(0,0,0,.35), rgba(0,0,0,.6)); }
+  .pl-back { position: absolute; top: 18px; inset-inline-start: max(16px, calc((100% - 1180px) / 2)); display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+  .pl-back:hover { background: rgba(255,255,255,.28); }
+  .pl-hero-in { padding: 90px 20px 70px; max-width: 900px; }
+  .pl-logo-wrap { display: inline-grid; justify-items: center; gap: 8px; margin-bottom: 18px; }
+  .pl-logo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
   .pl-tag { display: inline-block; background: var(--aegean, #0E2A47); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; border-radius: 999px; padding: 2px 8px; }
-  .pl-hero .pl-tag { background: rgba(7,26,46,.75); border: 1px solid var(--glass-line); }
-  .pl-kind { color: rgba(255,255,255,.9); font-size: 17px; margin: 0; font-weight: 600; }
-  .pl-hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(48px, 9vw, 120px); line-height: .9; letter-spacing: -.02em; margin: 0 0 22px; text-wrap: balance; text-shadow: 0 6px 40px rgba(0,0,0,.35); }
-  .pl-lede { max-width: 46ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: rgba(255,255,255,.92); margin: 0 0 26px; }
-  .pl-cta { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pl-hchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
-  .pl-hchips li { padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 14.5px; font-weight: 600; }
-  .pl-cta a { text-decoration: none; justify-content: center; min-height: 50px; padding-inline: 22px; font-size: 16px; }
-  .pl-glassbtn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; font-weight: 700; }
-  .pl-glassbtn:hover { background: rgba(255,255,255,.24); }
-  /* sticky section bar */
-  .pl-bar { position: sticky; top: 56px; z-index: 40; background: rgba(255,255,255,.82); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); border-bottom: 1px solid var(--line); }
-  .pl-bar-in { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 6px; min-height: 58px; overflow-x: auto; scrollbar-width: none; }
-  .pl-bar-in::-webkit-scrollbar { display: none; }
-  .pl-bar b { font-family: var(--display); font-weight: 400; font-size: 21px; color: var(--aegean); margin-inline-end: 14px; white-space: nowrap; }
-  .pl-bar a { white-space: nowrap; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 999px; }
-  .pl-bar a:hover, .pl-bar a.on { background: var(--sea-tint); color: var(--aegean); }
-  .pl-bar .pl-bar-call { margin-inline-start: auto; background: var(--bloom); color: #fff; padding: 8px 16px; }
-  .pl-bar .pl-bar-call:hover { background: var(--bloom); filter: brightness(1.08); color: #fff; }
-  /* facts band */
-  .pl-facts { position: relative; z-index: 5; max-width: 1160px; margin: -44px auto 0; padding: 0 20px; color: var(--ink); }
-  .pl-facts-in { background: var(--surface); border-radius: 22px; box-shadow: 0 18px 50px rgba(7,26,46,.16); padding: 24px 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
-  .pl-facts-in > div { border-inline-start: 2px solid var(--sea-tint); padding-inline-start: 16px; }
-  .pl-facts b { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-  .pl-facts span, .pl-facts a { font-size: 16.5px; color: var(--ink); line-height: 1.45; }
-  .pl-facts bdi, .pl-hchips bdi { white-space: nowrap; }
-  .pl-facts .pl-addr bdi { white-space: normal; }
-  .pl-facts a { text-decoration: none; color: var(--aegean); font-weight: 700; }
-  .pl-follow { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pl-facts .pl-follow a { font-size: 14px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
-  .pl-facts .pl-follow a:hover { border-color: var(--sea); }
+  .pl-hero .pl-tag { background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); }
+  .pl-hero h1 { font-family: var(--p-head); text-transform: var(--p-case); letter-spacing: var(--p-track); font-weight: 400; font-size: clamp(48px, 8.5vw, 104px); line-height: 1; margin: 0 0 10px; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+  .pl.caps .pl-hero h1 { font-family: var(--text); font-weight: 900; }
+  .pl-kind { font-size: clamp(17px, 2vw, 22px); margin: 0 0 28px; color: rgba(255,255,255,.92); }
+  .pl-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .pl-cta a, .pl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 700 16px var(--text); text-decoration: none; cursor: pointer; border: 0; }
+  .pl-btn-acc { background: var(--p-acc); color: var(--p-acc-ink); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .pl-btn-acc:hover { filter: brightness(1.07); }
+  .pl-btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .pl-btn-ghost:hover { background: rgba(255,255,255,.26); }
+  .pl-btn-line { background: transparent; color: var(--p-ink); border: 1.5px solid var(--p-line); }
+  .pl-btn-line:hover { border-color: var(--p-acc); color: var(--p-acc); }
   /* sections */
-  .pl-sec { max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) 20px 0; scroll-margin-top: 120px; }
-  .pl-sec h2, .pl-more h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1; letter-spacing: -.01em; margin: 0 0 26px; color: var(--aegean); }
-  .pl-about { max-width: 760px; }
-  .pl-about .big { font-size: 20px; line-height: 1.7; color: var(--ink); margin: 0 0 16px; }
-  .pl-about p { font-size: 18px; line-height: 1.75; margin: 0 0 22px; color: var(--ink); }
-  .pl-hl { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .pl-hl li { background: var(--sea-tint); color: var(--aegean); border-radius: 999px; padding: 8px 15px; font-weight: 700; font-size: 14.5px; }
-  .pl-hl li::before { content: "✓ "; color: var(--sea); }
-  /* bento gallery */
-  .pl-gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 16vw, 210px); gap: 10px; }
-  .pl-gal button { position: relative; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--line); }
-  .pl-gal button:first-child { grid-column: span 2; grid-row: span 2; }
-  .pl-gal img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .pl-gal button:hover img { transform: scale(1.06); }
-  .pl-gal button:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
-  /* video reel */
-  .pl-reelwrap { position: relative; }
-  .pl-vids { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 24vw, 280px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+  .pl-sec { padding: clamp(56px, 8vw, 92px) 20px; scroll-margin-top: 70px; }
+  .pl-sec.alt { background: var(--p-alt); }
+  .pl-in { max-width: 1180px; margin: 0 auto; }
+  .pl-h { text-align: center; margin: 0 auto clamp(28px, 4vw, 44px); max-width: 720px; }
+  .pl-h h2 { font-family: var(--p-head); text-transform: var(--p-case); letter-spacing: var(--p-track); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; margin: 0; color: var(--p-ink); }
+  .pl.caps .pl-h h2 { font-family: var(--text); font-weight: 900; }
+  .pl-h h2::after { content: ""; display: block; width: 64px; height: 3px; border-radius: 3px; background: var(--p-acc); margin: 14px auto 0; }
+  .pl-h p { color: var(--p-muted); font-size: 17px; margin: 14px 0 0; }
+  /* info cards */
+  .pl-info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .pl-card2 { background: var(--p-card); border: 1px solid var(--p-line); border-radius: 18px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+  .pl-card2 svg { width: 30px; height: 30px; color: var(--p-acc); margin-bottom: 10px; }
+  .pl-card2 b { display: block; font-size: 16.5px; margin-bottom: 4px; color: var(--p-ink); }
+  .pl-card2 span, .pl-card2 a { color: var(--p-muted); font-size: 15px; line-height: 1.45; text-decoration: none; }
+  .pl-card2 a:hover { color: var(--p-acc); }
+  /* about */
+  .pl-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .pl-about-img { position: relative; }
+  .pl-about-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+  .pl-badge { position: absolute; inset-inline-end: -10px; top: 18px; background: var(--p-card); color: var(--p-ink); border-radius: 14px; padding: 10px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .pl-badge svg { width: 20px; height: 20px; color: var(--p-acc); }
+  .pl-badge b { display: block; }
+  .pl-about p { font-size: 17.5px; line-height: 1.75; margin: 0 0 16px; color: var(--p-ink); }
+  .pl-hl { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .pl-hl li { border: 1px solid var(--p-line); background: var(--p-card); color: var(--p-ink); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 14.5px; }
+  .pl-hl li::before { content: "✓ "; color: var(--p-acc); font-weight: 800; }
+  /* gallery */
+  .pl-gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .pl-gal button { padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--p-line); aspect-ratio: 1 / 1; box-shadow: 0 8px 22px rgba(0,0,0,.1); transition: transform .25s ease, box-shadow .25s ease; }
+  .pl-gal button:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,.16); }
+  .pl-gal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pl-gal button:focus-visible { outline: 3px solid var(--p-acc); outline-offset: 3px; }
+  /* videos */
+  .pl-vids { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 24vw, 270px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; justify-content: safe center; }
   .pl-vids.wide { grid-auto-columns: clamp(300px, 46vw, 560px); }
   .pl-vids > * { scroll-snap-align: start; }
-  .pl-vid, .pl-vframe { width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; border: 0; }
+  .pl-vid, .pl-vframe { width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; border: 0; }
   .pl-vids.wide .pl-vid, .pl-vids.wide .pl-vframe { aspect-ratio: 16 / 9; }
-  .pl-vid { position: relative; cursor: pointer; background: #0B2A4A center / cover no-repeat; overflow: hidden; transition: transform .3s ease; }
-  .pl-vid:hover { transform: translateY(-4px); }
-  .pl-vid::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,26,46,0) 40%, rgba(7,26,46,.7)); }
-  .pl-vid span { position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin: auto; border-radius: 50%; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-size: 22px; }
+  .pl-vid { position: relative; cursor: pointer; background: #111 center / cover no-repeat; overflow: hidden; }
+  .pl-vid::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.65)); }
+  .pl-vid span { position: relative; display: grid; place-items: center; width: 62px; height: 62px; margin: auto; border-radius: 50%; background: var(--p-acc); color: var(--p-acc-ink); font-size: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
   .pl-vid small { position: absolute; inset-inline-start: 14px; bottom: 12px; color: #fff; font-weight: 700; font-size: 13px; }
-  .pl-vid:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
+  .pl-vid:focus-visible { outline: 3px solid var(--p-acc); outline-offset: 3px; }
   .pl-vframe { background: #000; }
-  .pl-vframe.ig { aspect-ratio: auto; height: 620px; background: #fff; border: 1px solid var(--line); }
-  .pl-arrows { display: flex; gap: 8px; justify-content: flex-end; margin: -64px 0 22px; }
-  .pl-arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--aegean); font-size: 20px; cursor: pointer; }
-  .pl-arrows button:hover { border-color: var(--sea); }
-  .pl-small { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
-  /* location */
-  .pl-loc { position: relative; border-radius: 26px; overflow: hidden; min-height: 440px; background: var(--sea-tint) center / cover no-repeat; display: grid; align-items: end; }
-  .pl-loc::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,26,46,.15), rgba(7,26,46,.6)); }
-  .pl-loc iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .pl-vframe.ig { aspect-ratio: auto; height: 620px; background: #fff; }
+  .pl-arrows { display: flex; gap: 8px; justify-content: center; margin: 18px 0 0; }
+  .pl-arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--p-line); background: var(--p-card); color: var(--p-ink); font-size: 20px; cursor: pointer; }
+  .pl-small { font-size: 13.5px; color: var(--p-muted); margin: 12px 0 0; text-align: center; }
+  /* visit us */
+  .pl-visit { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: stretch; }
+  .pl-contact { display: grid; gap: 18px; align-content: start; }
+  .pl-row { display: flex; gap: 14px; align-items: flex-start; }
+  .pl-row i { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--p-card); border: 1px solid var(--p-line); color: var(--p-acc); }
+  .pl-row svg { width: 20px; height: 20px; }
+  .pl-row b { display: block; color: var(--p-ink); }
+  .pl-row span, .pl-row a { color: var(--p-muted); text-decoration: none; }
+  .pl-row a:hover { color: var(--p-acc); }
+  .pl-follow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pl-follow a { font-size: 14px; font-weight: 700; color: var(--p-ink); border: 1px solid var(--p-line); border-radius: 999px; padding: 5px 12px; }
+  .pl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .pl-loc { position: relative; border-radius: 20px; overflow: hidden; min-height: 360px; display: grid; place-items: center; align-content: center; gap: 14px; background-color: var(--p-card); background-image: linear-gradient(var(--p-line) 1px, transparent 1px), linear-gradient(90deg, var(--p-line) 1px, transparent 1px); background-size: 34px 34px; border: 1px solid var(--p-line); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+  .pl-loc-pin { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--p-acc); color: var(--p-acc-ink); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .pl-loc-pin svg { width: 36px; height: 36px; }
+  .pl-loc > button { position: relative; z-index: 1; }
+  .pl-loc iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
   .pl-loc.on::before { display: none; }
-  .pl-loc-card { position: relative; z-index: 2; margin: 20px; max-width: 380px; background: var(--surface); border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(7,26,46,.3); display: grid; gap: 12px; }
-  .pl-loc-card h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--aegean); }
-  .pl-loc-card p { margin: 0; font-size: 15.5px; }
-  .pl-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pl-btns a, .pl-btns button { text-decoration: none; justify-content: center; }
-  .pl-more { max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) 20px 0; }
-  .pl-biz { max-width: 1160px; margin: 48px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 22px 26px; border-radius: 20px; background: var(--sea-tint); box-shadow: inset 0 0 0 1px var(--line); }
+  /* bottom */
+  .pl-more { max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 92px) 20px 0; }
+  .pl-more h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 22px; color: var(--p-ink); }
+  .pl.dark .plc { background: #16181C; border-color: rgba(255,255,255,.1); color: #fff; }
+  .pl.dark .plc-top small, .pl.dark .plc-meta { color: rgba(255,255,255,.65); }
+  .pl-biz { max-width: 1140px; margin: 48px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 22px 26px; border-radius: 20px; background: var(--sea-tint); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
   .pl-biz b { display: block; font: 700 20px var(--display); color: var(--aegean); }
   .pl-biz span { color: var(--ink); font-size: 15.5px; }
   .wrap .pl-biz { margin-left: 0; margin-right: 0; }
   main > .pl-biz { margin-left: 20px; margin-right: 20px; }
-  @media (min-width: 1200px) { main > .pl-biz { margin-left: auto; margin-right: auto; } }
-  .pl-note { max-width: 1200px; margin: 18px auto 0; padding: 0 20px 90px; font-size: 13px; color: var(--muted); }
+  @media (min-width: 1180px) { main > .pl-biz { margin-left: auto; margin-right: auto; } }
+  .pl-note { max-width: 1180px; margin: 18px auto 0; padding: 0 20px 90px; font-size: 13px; color: var(--p-muted, var(--muted)); }
   .pl-dock { display: none; }
-  @media (prefers-reduced-motion: reduce) { .pl-slides i { animation: none; opacity: 1; } .pl-slides i:not(:first-child) { display: none; } .pl-gal img, .pl-vid { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .pl-slides i { animation: none; } .pl-slides i:first-child { opacity: 1; } .pl-gal button { transition: none; } }
   /* cards (index + "more") */
   .plc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .plc { display: grid; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
@@ -312,25 +314,42 @@ CSS = """
   .lb .lb-x { top: 16px; inset-inline-end: 16px; }
   .lb .lb-p { left: 16px; top: 50%; } .lb .lb-n { right: 16px; top: 50%; }
   @media (max-width: 860px) {
-    .pl-hero { min-height: 88vh; min-height: 88svh; }
-    .pl-top .crumbs { display: none; }
-    .pl-logo { width: 60px; height: 60px; }
-    .pl-facts { margin-top: -28px; padding: 0 14px; }
-    .pl-facts-in { grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 18px; }
-    .pl-facts .pl-addr { grid-column: 1 / -1; order: 3; }
-    .pl-about .big { font-size: 18px; }
-    .pl-gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 8px; }
-    .pl-gal button:first-child { grid-column: span 2; grid-row: span 1; }
-    .pl-bar { display: none; }
-    .pl-arrows { display: none; }
-    .pl-bar { top: 56px; }
-    .pl-bar .pl-bar-call { display: none; }
-    .pl-loc { min-height: 380px; }
+    .pl-hero { min-height: 78svh; }
+    .pl-logo { width: 78px; height: 78px; }
+    .pl-info { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pl-card2 { padding: 18px 12px; }
+    .pl-about, .pl-visit { grid-template-columns: 1fr; }
+    .pl-badge { inset-inline-end: 10px; }
+    .pl-gal { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pl-loc { min-height: 280px; }
     .pl-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; }
-    .pl-dock a { justify-content: center; box-shadow: 0 10px 30px rgba(8,28,50,.35); }
+    .pl-dock a { justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .pl .pl-dock .btn-bloom { background: var(--p-acc); color: var(--p-acc-ink); border-color: var(--p-acc); }
     body:has(.pl-dock) .rt-a11y-btn { bottom: 84px !important; }
   }
 """
+
+
+# Each partner page uses colours that match the business's own website.
+THEMES = {
+    "el-greco":    {"dark": False, "caps": False, "v": "--p-bg:#FFFDF6;--p-alt:#FDF3D6;--p-card:#FFFFFF;--p-ink:#1F2A37;--p-muted:#5F6B7A;--p-acc:#C9970F;--p-acc-ink:#1F1A0A"},
+    "rock-island": {"dark": True,  "caps": True,  "v": "--p-bg:#0B0B0D;--p-alt:#141418;--p-card:#1A1B20;--p-ink:#F5F5F5;--p-muted:#A9ABB2;--p-acc:#E11D48;--p-acc-ink:#FFFFFF;--p-case:uppercase;--p-track:.01em"},
+    "ixia-beach":  {"dark": False, "caps": False, "v": "--p-bg:#FFFFFF;--p-alt:#EEF7FD;--p-card:#FFFFFF;--p-ink:#13293D;--p-muted:#536579;--p-acc:#0B8FD0;--p-acc-ink:#FFFFFF"},
+    "da-romeo":    {"dark": False, "caps": False, "v": "--p-bg:#FFFFFF;--p-alt:#F8F5F1;--p-card:#FFFFFF;--p-ink:#1F1F1F;--p-muted:#66625C;--p-acc:#D9731A;--p-acc-ink:#FFFFFF"},
+    "golden-fish": {"dark": True,  "caps": False, "v": "--p-bg:#0E0E0E;--p-alt:#17150F;--p-card:#1B1A17;--p-ink:#F3EEE2;--p-muted:#B5AE9C;--p-acc:#D4AF37;--p-acc-ink:#1A1405"},
+}
+ICON = {
+    "clock": '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    "food": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/>',
+    "night": '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    "beach": '<path d="M12 3a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9zM12 12v9M8 21h8"/>',
+}
+
+
+def icon(k):
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % ICON[k]
 
 
 def maps(p):
@@ -372,8 +391,8 @@ def videos(p, lang, img):
     plat = " / ".join(PLATFORM[k] for k in sorted(kinds))
     arrows = ('<div class="pl-arrows"><button type="button" data-d="-1" aria-label="%s">%s</button><button type="button" data-d="1" aria-label="%s">%s</button></div>'
               % (esc(ex(lang, "sec", "prev")), "→" if lang == "he" else "‹", esc(ex(lang, "sec", "next")), "←" if lang == "he" else "›")) if len(vids) > 3 else ""
-    return '<section class="pl-sec" id="videos"><h2>%s</h2>%s<div class="pl-vids%s">%s</div><p class="pl-small">%s</p></section>' % (
-        esc(ex(lang, "sec", "videos")), arrows, " wide" if wide else "", items, esc(ex(lang, "sec", "vnote").replace("{p}", plat)))
+    return '<section class="pl-sec" id="videos"><div class="pl-in"><div class="pl-h"><h2>%s</h2></div><div class="pl-vids%s">%s</div>%s<p class="pl-small">%s</p></div></section>' % (
+        esc(ex(lang, "sec", "videos")), " wide" if wide else "", items, arrows, esc(ex(lang, "sec", "vnote").replace("{p}", plat)))
 
 
 def follow(p, lang):
@@ -381,8 +400,7 @@ def follow(p, lang):
     links = [(h, n) for h, n in links if h]
     if not links:
         return ""
-    return '<div><b>%s</b><div class="pl-follow">%s</div></div>' % (esc(ex(lang, "sec", "follow")), "".join(
-        '<a href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(h), n) for h, n in links))
+    return '<div class="pl-follow">%s</div>' % "".join('<a href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(h), n) for h, n in links)
 
 
 JS = """<script>
@@ -443,43 +461,47 @@ def body(p, lang, root, img, idx):
     others.sort(key=lambda o: (o["cat"] != p["cat"]))
     more = "".join(card(o, lang, "%s%s/" % (idx, o["slug"]), img) for o in others[:3])
     arrow_back, arrow_prev, arrow_next = ("→", "→", "←") if lang == "he" else ("←", "‹", "›")
-    return """<main id="main" class="pl">
+    return """<main id="main" class="pl%(cls)s" style="%(theme)s">
 <header class="pl-hero">
   <div class="pl-slides" aria-hidden="true">%(slides)s</div>
-  <div class="pl-top">
-    <a class="pl-back" href="%(idx)s" onclick="if (document.referrer.indexOf(location.origin) === 0 &amp;&amp; history.length > 1) { history.back(); return false; }"><span aria-hidden="true">%(ab)s</span> %(back)s</a>
-    <div class="crumbs"><a href="%(root)s">%(home)s</a> › <a href="%(idx)s">%(places)s</a></div>
-  </div>
+  <a class="pl-back" href="%(idx)s" onclick="if (document.referrer.indexOf(location.origin) === 0 &amp;&amp; history.length > 1) { history.back(); return false; }"><span aria-hidden="true">%(ab)s</span> %(back)s</a>
   <div class="pl-hero-in">
-    <div class="pl-id">
-      <div class="pl-logo-wrap"><img class="pl-logo" src="%(img)splaces/%(slug)s-logo.webp" alt="" width="74" height="74"><span class="pl-tag">%(partner)s</span></div>
-      <p class="pl-kind">%(kline)s</p>
-    </div>
+    <div class="pl-logo-wrap"><img class="pl-logo" src="%(img)splaces/%(slug)s-logo.webp" alt="" width="96" height="96"><span class="pl-tag">%(partner)s</span></div>
     <h1>%(name)s</h1>
-    <ul class="pl-hchips"><li>🕒 %(hours)s</li>%(hchips)s</ul>
-    <div class="pl-cta"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="pl-glassbtn" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a>%(vbtn)s</div>
+    <p class="pl-kind">%(kline)s</p>
+    <div class="pl-cta"><a class="pl-btn-acc" href="tel:%(tel)s">📞 %(call)s</a><a class="pl-btn-ghost" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a>%(vbtn)s</div>
   </div>
 </header>
-<section class="pl-facts" aria-label="%(name)s"><div class="pl-facts-in">
-  <div><b>%(l_hours)s</b><span>%(hours)s</span></div>
-  <div class="pl-addr"><b>%(l_addr)s</b><span><bdi dir="ltr">%(address)s</bdi></span></div>
-  <div><b>%(l_phone)s</b><a href="tel:%(tel)s"><bdi dir="ltr">%(phone)s</bdi></a></div>
-  %(follow)s
-</div></section>
-<nav class="pl-bar" aria-label="%(name)s"><div class="pl-bar-in"><b>%(name)s</b>
-  <a href="#about">%(s_about)s</a><a href="#photos">%(s_photos)s</a>%(vnav)s<a href="#location">%(s_loc)s</a>
-  <a class="pl-bar-call" href="tel:%(tel)s">📞 %(call)s</a></div></nav>
-<section class="pl-sec" id="about"><div class="pl-about">
-  <h2>%(s_about)s</h2><p class="big">%(d1)s</p><p>%(d2)s</p><ul class="pl-hl">%(hl)s</ul>
-</div></section>
-<section class="pl-sec" id="photos"><h2>%(s_photos)s</h2><div class="pl-gal">%(gal)s</div></section>
-%(videos)s
-<section class="pl-sec" id="location"><h2>%(s_loc)s</h2>
-  <div class="pl-loc" style="background-image:url('%(img)splaces/%(slug)s-%(c3)d.webp')">
-    <div class="pl-loc-card"><h3>%(name)s</h3><p><bdi dir="ltr">%(address)s</bdi></p><p>🕒 %(hours)s</p>
-      <div class="pl-btns"><a class="btn btn-bloom" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a><button type="button" class="btn btn-line" data-map="%(embed)s">📍 %(s_map)s</button></div></div>
+<section class="pl-sec" id="about"><div class="pl-in">
+  <div class="pl-info">
+    <div class="pl-card2">%(i_clock)s<b>%(l_hours)s</b><span>%(hours)s</span></div>
+    <div class="pl-card2">%(i_pin)s<b>%(s_loc)s</b><span>%(area)s</span></div>
+    <div class="pl-card2">%(i_phone)s<b>%(l_phone)s</b><a href="tel:%(tel)s"><bdi dir="ltr">%(phone)s</bdi></a></div>
+    <div class="pl-card2">%(i_kind)s<b>%(kind)s</b><span>%(hl1)s</span></div>
   </div>
-  <p class="pl-small">%(s_mapnote)s</p></section>
+</div></section>
+<section class="pl-sec alt"><div class="pl-in">
+  <div class="pl-h"><h2>%(s_about)s %(name)s</h2></div>
+  <div class="pl-about">
+    <div class="pl-about-img"><img src="%(img)splaces/%(slug)s-%(c1)d.webp" alt="%(alt)s" loading="lazy"><div class="pl-badge">%(i_clock)s<div><b>%(daily)s</b><bdi dir="ltr">%(hrs)s</bdi></div></div></div>
+    <div><p>%(d1)s</p><p>%(d2)s</p><ul class="pl-hl">%(hl)s</ul></div>
+  </div>
+</div></section>
+<section class="pl-sec" id="photos"><div class="pl-in"><div class="pl-h"><h2>%(s_photos)s</h2></div><div class="pl-gal">%(gal)s</div></div></section>
+%(videos)s
+<section class="pl-sec alt" id="location"><div class="pl-in">
+  <div class="pl-h"><h2>%(s_loc)s</h2></div>
+  <div class="pl-visit">
+    <div class="pl-contact">
+      <div class="pl-row"><i>%(i_pin)s</i><div><b>%(l_addr)s</b><span><bdi dir="ltr">%(address)s</bdi></span></div></div>
+      <div class="pl-row"><i>%(i_clock)s</i><div><b>%(l_hours)s</b><span>%(hours)s</span></div></div>
+      <div class="pl-row"><i>%(i_phone)s</i><div><b>%(l_phone)s</b><a href="tel:%(tel)s"><bdi dir="ltr">%(phone)s</bdi></a>%(follow)s</div></div>
+      <div class="pl-btns"><a class="pl-btn pl-btn-acc" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a><a class="pl-btn pl-btn-line" href="tel:%(tel)s">📞 %(call)s</a></div>
+    </div>
+    <div class="pl-loc"><span class="pl-loc-pin">%(i_pin)s</span><button type="button" class="pl-btn pl-btn-acc" data-map="%(embed)s">📍 %(s_map)s</button></div>
+  </div>
+  <p class="pl-small">%(s_mapnote)s</p>
+</div></section>
 <section class="pl-more"><h2>%(s_more)s</h2><div class="plc-grid">%(more)s</div></section>
 %(biz)s
 <p class="pl-note">%(note)s</p>
@@ -489,9 +511,14 @@ def body(p, lang, root, img, idx):
 </main>""" % {
         "slides": "".join('<i style="background-image:url(\'%splaces/%s-%d.webp\')"></i>' % (img, p["slug"], i) for i in range(min(3, n))),
         "kline": esc(kind_line), "hchips": "".join("<li>%s</li>" % esc(ex(lang, "hl", k)) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:2]),
-        "vbtn": ('<a class="pl-glassbtn" href="#videos">▶ %s</a>' % esc(ex(lang, "sec", "videos"))) if p.get("videos") else "",
+        "vbtn": ('<a class="pl-btn-ghost" href="#videos">▶ %s</a>' % esc(ex(lang, "sec", "videos"))) if p.get("videos") else "",
         "vnav": ('<a href="#videos">%s</a>' % esc(ex(lang, "sec", "videos"))) if p.get("videos") else "",
-        "c1": 3 % n, "c2": 4 % n, "c3": 5 % n,
+        "c1": 3 % n, "c3": 5 % n,
+        "cls": (" dark" if THEMES.get(p["slug"], {}).get("dark") else "") + (" caps" if THEMES.get(p["slug"], {}).get("caps") else ""),
+        "theme": THEMES.get(p["slug"], {}).get("v", ""), "alt": esc(alt),
+        "i_clock": icon("clock"), "i_pin": icon("pin"), "i_phone": icon("phone"), "i_kind": icon(p["cat"] if p["cat"] in ICON else "food"),
+        "hl1": esc(" · ".join(ex(lang, "hl", k) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:2])),
+        "daily": esc(u["daily"] if p.get("every_day", True) else u["hours"]), "hrs": esc(p["hours"].replace("-", "–")),
         "img": img, "biz": biz_cta(lang, img[:-4]), "slug": p["slug"], "idx": idx, "root": root, "ab": arrow_back, "ap": arrow_prev, "an": arrow_next, "back": esc(BACK.get(lang, "Back")),
         "home": esc(u["home"]), "places": esc(u["places"]), "partner": esc(u["partner"]), "name": esc(p["name"]), "kind": esc(u["kind"][p["kind"]]),
         "area": esc(area(p, lang)), "hours": hours, "hl": hl, "s_about": esc(ex(lang, "sec", "about")), "d1": esc(d1), "d2": esc(d2),
