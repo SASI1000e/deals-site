@@ -4,6 +4,7 @@ Same Travelpayouts token and affiliate setup as fetch_deals.py. Prices come from
 Aviasales searches, so they are "found recently", not live. Writes cache/fly_deals.json.
 """
 import json
+import re
 import os
 import sys
 import time
@@ -15,6 +16,7 @@ import fetch_deals as FD
 OUT = os.path.join(FD.CACHE_DIR, "fly_deals.json")
 DAYS = 10
 MAX_PRICE = 199         # visitors can choose up to $99 (default), $149 or $199
+MAX_AGE = 3             # only prices found in searches from the last 3 days (older ones have often changed)
 
 # Departure cities (Travelpayouts city codes)
 ORIGINS = ["TLV", "LON", "MAN", "DUB", "PAR", "BER", "FRA", "MUC", "HAM", "AMS", "BRU", "MAD", "BCN", "LIS",
@@ -27,6 +29,17 @@ def fetch(token, origin, month):
               "sorting": "price", "unique": "false", "limit": 1000, "page": 1}
     res = FD.http_json(FD.API + "?" + urllib.parse.urlencode(params), token)
     return res.get("data") or []
+
+
+def age(link, today):
+    """Days since the search that found this price (from search_date=DDMMYYYY in the Aviasales link)."""
+    m = re.search(r"search_date=(\d{2})(\d{2})(\d{4})", link)
+    if not m:
+        return 99
+    try:
+        return (today - date(int(m.group(3)), int(m.group(2)), int(m.group(1)))).days
+    except ValueError:
+        return 99
 
 
 def main():
@@ -55,7 +68,7 @@ def main():
             if not (start.isoformat() <= d <= end.isoformat()) or not r.get("price") or not r.get("destination") or not r.get("link"):
                 continue
             k = r.get("destination")
-            if k == o:
+            if k == o or age(r["link"], start) > MAX_AGE:
                 continue
             if k not in best or r["price"] < best[k]["p"]:
                 c = cities.get(k, {})
