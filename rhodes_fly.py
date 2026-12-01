@@ -28,7 +28,7 @@ TYPES = {k: v.split() for k, v in TYPES.items()}
 # Text in every site language
 T = {
  "en": dict(budget="Budget", upto="up to", pill="Next 10 days · return · up to ${max}", nav="Getaways", h1="Let's get away!", sub="Cheap return flights in the next 10 days, up to ${max}, from where you are.", frm="Flying from", any="Anywhere cheap", beach="Beach holiday", city="City break", love="Romantic for two", go="Find my flight", res="Return flights from {city} in the next 10 days", under="under ${max}", none="No return flights under ${max} from {city} in the next 10 days right now. Try another departure city, or check back soon: prices update every hour.", notype="Nothing in this category right now. Try another one.", direct="Direct", book="See flight", note="Prices found in recent flight searches (updated {t}), not live fares. Check the final price before you book. We may earn a commission, at no extra cost to you.", loading="Looking for flights…", err="Couldn't load the flights. Please try again."),
- "he": dict(budget="תקציב", upto="עד", pill="10 הימים הקרובים · הלוך-חזור · עד ${max}", nav="יאללה לעוף", h1="יאללה, טסים!", sub="טיסות הלוך-חזור זולות ב-10 הימים הקרובים, עד ${max}, מהמקום שבו אתם נמצאים.", frm="טסים מ", any="זול, לא משנה לאן", beach="חופשת חוף", city="טיול בעיר", love="רומנטי לזוגות", go="מצאו לי טיסה", res="טיסות הלוך-חזור מ{city} ב-10 הימים הקרובים", under="עד ${max}", none="כרגע אין טיסות הלוך-חזור עד ${max} מ{city} ב-10 הימים הקרובים. נסו עיר יציאה אחרת, או חזרו בקרוב: המחירים מתעדכנים כל שעה.", notype="כרגע אין טיסות בקטגוריה הזו. נסו אחרת.", direct="ישירה", book="לטיסה", note="מחירים שנמצאו בחיפושי טיסות אחרונים (עודכן {t}), לא מחירים חיים. בדקו את המחיר הסופי לפני ההזמנה. ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם.", loading="מחפשים טיסות…", err="לא הצלחנו לטעון את הטיסות. נסו שוב."),
+ "he": dict(budget="תקציב", upto="עד", pill="10 הימים הקרובים · הלוך-חזור · עד ${max}", nav="יאללה לעוף", h1="יאללה, טסים!", sub="טיסות הלוך-חזור זולות ב-10 הימים הקרובים, עד ${max}, מהמקום שבו אתם נמצאים.", frm="טסים מ", any="זול, לא משנה לאן", beach="חופשת חוף", city="טיול בעיר", love="רומנטי לזוגות", go="מצאו לי טיסה", res="טיסות הלוך-חזור מ-{city} ב-10 הימים הקרובים", under="עד ${max}", none="כרגע אין טיסות הלוך-חזור עד ${max} מ-{city} ב-10 הימים הקרובים. נסו עיר יציאה אחרת, או חזרו בקרוב: המחירים מתעדכנים כל שעה.", notype="כרגע אין טיסות בקטגוריה הזו. נסו אחרת.", direct="ישירה", book="לטיסה", note="מחירים שנמצאו בחיפושי טיסות אחרונים (עודכן {t}), לא מחירים חיים. בדקו את המחיר הסופי לפני ההזמנה. ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם.", loading="מחפשים טיסות…", err="לא הצלחנו לטעון את הטיסות. נסו שוב."),
  "de": dict(budget="Budget", upto="bis", pill="Nächste 10 Tage · hin und zurück · bis {max} $", nav="Kurzurlaub", h1="Nichts wie weg!", sub="Günstige Hin- und Rückflüge in den nächsten 10 Tagen, bis {max} $, von dort, wo du bist.", frm="Abflug ab", any="Egal wohin, Hauptsache günstig", beach="Strandurlaub", city="Städtereise", love="Romantisch zu zweit", go="Flug finden", res="Hin- und Rückflüge ab {city} in den nächsten 10 Tagen", under="unter {max} $", none="Gerade keine Hin- und Rückflüge unter {max} $ ab {city} in den nächsten 10 Tagen. Probier eine andere Abflugstadt oder schau bald wieder vorbei: Die Preise werden stündlich aktualisiert.", notype="In dieser Kategorie gibt es gerade nichts. Probier eine andere.", direct="Direkt", book="Zum Flug", note="Preise aus aktuellen Flugsuchen (aktualisiert {t}), keine Live-Preise. Prüfe den Endpreis vor der Buchung. Wir erhalten eventuell eine Provision, ohne Mehrkosten für dich.", loading="Suche Flüge…", err="Flüge konnten nicht geladen werden. Bitte versuche es erneut."),
  "fr": dict(budget="Budget", upto="jusqu'à", pill="10 prochains jours · aller-retour · jusqu'à {max} $", nav="Escapades", h1="On s'évade !", sub="Des vols aller-retour pas chers dans les 10 prochains jours, jusqu'à {max} $, depuis là où vous êtes.", frm="Départ de", any="Peu importe où, pas cher", beach="Vacances à la plage", city="City break", love="Romantique à deux", go="Trouver mon vol", res="Vols aller-retour depuis {city} dans les 10 prochains jours", under="moins de {max} $", none="Aucun aller-retour à moins de {max} $ depuis {city} dans les 10 prochains jours pour l'instant. Essayez une autre ville de départ ou revenez bientôt : les prix sont mis à jour toutes les heures.", notype="Rien dans cette catégorie pour l'instant. Essayez-en une autre.", direct="Direct", book="Voir le vol", note="Prix trouvés lors de recherches de vols récentes (mis à jour {t}), pas en temps réel. Vérifiez le prix final avant de réserver. Nous pouvons toucher une commission, sans frais pour vous.", loading="Recherche de vols…", err="Impossible de charger les vols. Réessayez."),
  "it": dict(budget="Budget", upto="fino a", pill="Prossimi 10 giorni · A/R · fino a {max} $", nav="Fughe", h1="Si parte!", sub="Voli andata e ritorno economici nei prossimi 10 giorni, fino a {max} $, da dove ti trovi.", frm="Partenza da", any="Ovunque, purché economico", beach="Vacanza al mare", city="Città", love="Romantico in coppia", go="Trova il mio volo", res="Voli andata e ritorno da {city} nei prossimi 10 giorni", under="sotto {max} $", none="Al momento nessun volo A/R sotto {max} $ da {city} nei prossimi 10 giorni. Prova un'altra città di partenza o torna presto: i prezzi si aggiornano ogni ora.", notype="Niente in questa categoria al momento. Provane un'altra.", direct="Diretto", book="Vedi il volo", note="Prezzi trovati in ricerche di voli recenti (aggiornati {t}), non in tempo reale. Controlla il prezzo finale prima di prenotare. Potremmo ricevere una commissione, senza costi per te.", loading="Cerco voli…", err="Impossibile caricare i voli. Riprova."),
@@ -43,6 +43,29 @@ T = {
  "hu": dict(budget="Keret", upto="legfeljebb", pill="Következő 10 nap · retúr · legfeljebb {max} $", nav="Kiruccanások", h1="Irány a nyaralás!", sub="Olcsó retúr repülőjegyek a következő 10 napra, legfeljebb {max} $-ért, onnan, ahol vagy.", frm="Indulás innen", any="Olcsón, bárhová", beach="Tengerparti nyaralás", city="Városlátogatás", love="Romantikusan kettesben", go="Járat keresése", res="Retúr járatok innen: {city}, a következő 10 napban", under="{max} $ alatt", none="Jelenleg nincs {max} $ alatti retúr járat innen: {city}, a következő 10 napban. Próbálj másik indulási várost, vagy nézz vissza hamarosan: az árak óránként frissülnek.", notype="Ebben a kategóriában most nincs semmi. Próbálj egy másikat.", direct="Közvetlen", book="Járat megtekintése", note="Az árak friss járatkeresésekből származnak (frissítve: {t}), nem élő árak. Foglalás előtt ellenőrizd a végső árat. Jutalékot kaphatunk, neked ez nem kerül többe.", loading="Járatok keresése…", err="Nem sikerült betölteni a járatokat. Próbáld újra."),
  "el": dict(budget="Προϋπολογισμός", upto="έως", pill="Επόμενες 10 ημέρες · με επιστροφή · έως {max} $", nav="Αποδράσεις", h1="Πάμε διακοπές!", sub="Φθηνές πτήσεις με επιστροφή τις επόμενες 10 ημέρες, έως {max} $, από εκεί που βρίσκεστε.", frm="Αναχώρηση από", any="Φθηνά, οπουδήποτε", beach="Διακοπές στη θάλασσα", city="Ταξίδι σε πόλη", love="Ρομαντικά για δύο", go="Βρες μου πτήση", res="Πτήσεις με επιστροφή από {city} τις επόμενες 10 ημέρες", under="κάτω από {max} $", none="Αυτή τη στιγμή δεν υπάρχουν πτήσεις με επιστροφή κάτω από {max} $ από {city} τις επόμενες 10 ημέρες. Δοκιμάστε άλλη πόλη αναχώρησης ή ελάτε ξανά σύντομα: οι τιμές ενημερώνονται κάθε ώρα.", notype="Δεν υπάρχει τίποτα σε αυτή την κατηγορία τώρα. Δοκιμάστε άλλη.", direct="Απευθείας", book="Δείτε την πτήση", note="Τιμές από πρόσφατες αναζητήσεις πτήσεων (ενημέρωση {t}), όχι ζωντανές τιμές. Ελέγξτε την τελική τιμή πριν κλείσετε. Μπορεί να λάβουμε προμήθεια, χωρίς επιπλέον κόστος για εσάς.", loading="Αναζήτηση πτήσεων…", err="Δεν ήταν δυνατή η φόρτωση των πτήσεων. Δοκιμάστε ξανά."),
 }
+
+# Result filters and the hotel button ({city} = destination)
+X = {
+ "en": ("Direct only", "Weekend trips", "Hotels in {city}", "No flights match these filters right now. Try turning one off."),
+ "he": ("רק טיסות ישירות", "סופי שבוע", "מלונות ב-{city}", "כרגע אין טיסות שמתאימות לסינון. נסו לבטל אחד מהם."),
+ "de": ("Nur Direktflüge", "Wochenendtrips", "Hotels in {city}", "Gerade passen keine Flüge zu diesen Filtern. Schalte einen aus."),
+ "fr": ("Vols directs", "Week-ends", "Hôtels à {city}", "Aucun vol ne correspond à ces filtres pour l'instant. Désactivez-en un."),
+ "it": ("Solo diretti", "Weekend", "Hotel a {city}", "Al momento nessun volo corrisponde ai filtri. Prova a disattivarne uno."),
+ "es": ("Solo directos", "Fines de semana", "Hoteles en {city}", "Ahora no hay vuelos con estos filtros. Prueba a quitar uno."),
+ "nl": ("Alleen direct", "Weekendtrips", "Hotels in {city}", "Nu geen vluchten met deze filters. Zet er een uit."),
+ "sv": ("Bara direktflyg", "Helgresor", "Hotell i {city}", "Inga flyg matchar filtren just nu. Prova att stänga av ett."),
+ "no": ("Bare direktefly", "Helgeturer", "Hoteller i {city}", "Ingen fly passer filtrene akkurat nå. Prøv å slå av ett."),
+ "da": ("Kun direkte fly", "Weekendture", "Hoteller i {city}", "Ingen fly passer til filtrene lige nu. Prøv at slå et fra."),
+ "fi": ("Vain suorat", "Viikonloppumatkat", "Hotellit: {city}", "Suodattimiin ei nyt sovi lentoja. Kokeile poistaa yksi."),
+ "pl": ("Tylko bezpośrednie", "Weekendowe wypady", "Hotele: {city}", "Teraz żaden lot nie pasuje do filtrów. Wyłącz jeden z nich."),
+ "cs": ("Jen přímé lety", "Víkendové výlety", "Hotely: {city}", "Teď filtrům neodpovídá žádný let. Zkuste jeden vypnout."),
+ "hu": ("Csak közvetlen", "Hétvégi utak", "Szállodák: {city}", "Most egy járat sem felel meg a szűrőknek. Kapcsolj ki egyet."),
+ "el": ("Μόνο απευθείας", "Σαββατοκύριακα", "Ξενοδοχεία: {city}", "Καμία πτήση δεν ταιριάζει τώρα με τα φίλτρα. Απενεργοποιήστε ένα."),
+}
+for _l, _v in X.items():
+    T[_l].update(dict(zip(("fdirect", "fweekend", "hotel", "nofit"), _v)))
+EXP_DOM = {"de": "www.expedia.de", "fr": "www.expedia.fr", "it": "www.expedia.it", "es": "www.expedia.es", "nl": "www.expedia.nl",
+           "sv": "www.expedia.se", "no": "www.expedia.no", "da": "www.expedia.dk", "fi": "www.expedia.fi"}
 
 # time zone -> origin code (best match among the origins we collect)
 TZ = {"Asia/Jerusalem": "TLV", "Asia/Tel_Aviv": "TLV", "Europe/London": "LON", "Europe/Belfast": "LON", "Europe/Dublin": "DUB",
@@ -120,7 +143,16 @@ CSS = """
   .fly-res h2 { font: 800 clamp(26px, 3.2vw, 38px)/1.1 var(--text); letter-spacing: -.02em; margin: 0 0 6px; color: #0B2A4A; }
   .fly-res .msg { color: var(--muted); margin: 0 0 18px; font-weight: 600; }
   .fly-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-  .fly-item { display: grid; background: var(--surface); border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 10px 28px rgba(11,42,74,.10); transition: transform .2s ease, box-shadow .2s ease; }
+  .fly-item { display: flex; flex-direction: column; background: var(--surface); border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 10px 28px rgba(11,42,74,.10); transition: transform .2s ease, box-shadow .2s ease; }
+  .fly-main { display: grid; flex: 1; text-decoration: none; color: inherit; }
+  .fly-hotel { display: block; margin: 0 16px 16px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 999px; text-align: center; text-decoration: none; color: var(--aegean); font-weight: 800; font-size: 14.5px; }
+  .fly-hotel::before { content: "🏨 "; }
+  .fly-hotel:hover { border-color: var(--sea); background: var(--sea-tint); }
+  .fly-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+  .fly-filters button { border: 1.5px solid #0B2A4A; background: #fff; color: #0B2A4A; font: 800 14.5px var(--text); padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .fly-filters button[aria-pressed="true"] { background: #0B2A4A; color: #fff; }
+  .fly-filters button[aria-pressed="true"]::before { content: "✓ "; }
+  .fly-filters button:focus-visible { outline: 3px solid var(--bloom); outline-offset: 2px; }
   .fly-item:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(11,42,74,.18); }
   .fly-item .ph { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sea-tint); }
   .fly-item .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -141,7 +173,7 @@ CSS = """
   @media (max-width: 600px) {
     .fly-types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .fly-types button { aspect-ratio: 16 / 10; } .fly-copy h1 { margin-top: 10px; } .fly-copy .sub { margin-bottom: 14px; } .fly-from { margin-bottom: 12px; }
     .fly-go { font-size: 20px; padding: 18px 22px; }
-    .fly-list { grid-template-columns: 1fr 1fr; gap: 10px; } .fly-item b { font-size: 16px; } .fly-item .p { font-size: 17px; padding: 4px 10px; } .fly-item .bd { padding: 10px 12px 12px; } .fly-art { max-width: 180px; } .fly-art svg { display: none; } .fly-row { margin-bottom: 12px; gap: 8px; }
+    .fly-list { grid-template-columns: 1fr 1fr; gap: 10px; } .fly-item b { font-size: 16px; } .fly-item .p { font-size: 17px; padding: 4px 10px; } .fly-item .bd { padding: 10px 12px 12px; } .fly-hotel { margin: 0 10px 12px; font-size: 13px; padding: 8px 6px; } .fly-art { max-width: 180px; } .fly-art svg { display: none; } .fly-row { margin-bottom: 12px; gap: 8px; }
   }
 """
 
@@ -149,7 +181,7 @@ CSS = """
 def page(lang, origins, root):
     t = T[lang]
     opts = "".join('<option value="%s">%s</option>' % (esc(c), esc(n)) for c, n in sorted(origins.items(), key=lambda x: x[1]))
-    js_cfg = json.dumps({"t": t, "types": TYPES, "tz": TZ, "cc": COUNTRY_ORIGIN, "oc": ORIGIN_COUNTRY, "def": LANG_ORIGIN[lang], "data": root + "fly/deals.json", "img": root + "img/", "sub": "fly" + ("" if lang == "en" else "-" + lang), "kl": "nb" if lang == "no" else lang,
+    js_cfg = json.dumps({"t": t, "types": TYPES, "tz": TZ, "cc": COUNTRY_ORIGIN, "oc": ORIGIN_COUNTRY, "def": LANG_ORIGIN[lang], "data": root + "fly/deals.json", "img": root + "img/", "exp": EXP_DOM.get(lang, "www.expedia.com"), "sub": "fly" + ("" if lang == "en" else "-" + lang), "kl": "nb" if lang == "no" else lang,
                          "lang": "nb" if lang == "no" else lang}, ensure_ascii=False).replace("</", "<\\/")
     body = """<main id="main" class="fly-page">
 <section class="fly-hero">
@@ -178,6 +210,7 @@ def page(lang, origins, root):
 </section>
 <section class="fly-res" id="fly-res" hidden aria-live="polite">
   <h2 id="fly-h"></h2>
+  <div class="fly-filters" id="fly-filters"><button type="button" aria-pressed="false" data-f="direct">%(fdirect)s</button><button type="button" aria-pressed="false" data-f="weekend">%(fweekend)s</button></div>
   <p class="msg" id="fly-msg"></p>
   <div class="fly-list" id="fly-list"></div>
   <p class="fly-note" id="fly-note"></p>
@@ -185,7 +218,7 @@ def page(lang, origins, root):
 </main>
 <script>
 (function () {
-  var C = %(cfg)s, t = C.t, data = null, type = "any", budget = 99;
+  var C = %(cfg)s, t = C.t, data = null, type = "any", budget = 99, direct = false, wknd = false;
   function M(txt) { return txt.split("{max}").join(String(budget)); }
   document.getElementById("fly-budget").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; budget = +b.dataset.v;
@@ -222,15 +255,30 @@ def page(lang, origins, root):
     var u = "https://www.aviasales.com" + x.l + (x.l.indexOf("?") > -1 ? "&" : "?") + "currency=usd";
     return "https://tp.media/r?" + new URLSearchParams({ campaign_id: "100", marker: "312658", p: "4114", sub_id: C.sub, trs: "608671", u: u });
   }
+  document.getElementById("fly-filters").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
+    if (b.dataset.f === "direct") direct = on; else wknd = on;
+    if (data) show();
+  });
+  function day(d) { return new Date(d + "T12:00:00"); }
+  // out on Thu, Fri or Sat, back on Sat, Sun or Mon, at most 4 nights
+  function weekend(x) { var a = day(x.d), b = day(x.r), n = Math.round((b - a) / 864e5); return [4, 5, 6].indexOf(a.getDay()) > -1 && [6, 0, 1].indexOf(b.getDay()) > -1 && n >= 1 && n <= 4; }
+  function hotel(x) {
+    var u = "https://" + C.exp + "/Hotel-Search?" + new URLSearchParams({ destination: x.city, startDate: x.d, endDate: x.r, adults: "2" });
+    return "https://tp.media/r?" + new URLSearchParams({ campaign_id: "594", marker: "312658", p: "8645", sub_id: C.sub + "-hotel", trs: "489655", u: u });
+  }
   function show() {
     var o = data.origins[sel.value]; if (!o) return;
     var city = sel.options[sel.selectedIndex].text;
     var offers = o.offers.filter(function (x) { return x.l && x.p <= budget && (type === "any" || (C.types[type] || []).indexOf(x.to) > -1); });
+    var any = offers.length;
+    offers = offers.filter(function (x) { return (!direct || x.direct) && (!wknd || weekend(x)); });
     document.getElementById("fly-h").textContent = t.res.replace("{city}", city);
-    document.getElementById("fly-msg").textContent = offers.length ? M(t.under) : (type === "any" ? M(t.none).replace("{city}", city) : t.notype);
+    document.getElementById("fly-msg").textContent = offers.length ? M(t.under) : any ? t.nofit : (type === "any" ? M(t.none).replace("{city}", city) : t.notype);
     list.textContent = "";
     offers.forEach(function (x, n) {
-      var a = el("a", "fly-item"); a.href = avia(x); a.target = "_blank"; a.rel = "sponsored noopener";
+      var card = el("div", "fly-item"), a = el("a", "fly-main"); a.href = avia(x); a.target = "_blank"; a.rel = "sponsored noopener";
       var ph = el("span", "ph"), im = el("img"); im.src = x.img || (C.img + (n %% 2 ? "fly-t-beach.jpg" : "fly-t-any.jpg")); im.alt = ""; im.loading = "lazy"; im.width = 480; im.height = 300;
       ph.appendChild(im); ph.appendChild(el("span", "p", "$" + x.p));
       if (x.img) ph.appendChild(el("span", "cr", "\u00A9 " + x.by + " · " + x.lic + " · Wikimedia"));
@@ -238,7 +286,9 @@ def page(lang, origins, root):
       var bd = el("span", "bd");
       bd.appendChild(el("b", null, x.city)); bd.appendChild(el("small", null, fmt(x.d) + " – " + fmt(x.r)));
       if (x.direct) bd.appendChild(el("span", "tag", t.direct));
-      bd.appendChild(el("span", "go2", t.book)); a.appendChild(bd); list.appendChild(a);
+      bd.appendChild(el("span", "go2", t.book)); a.appendChild(bd); card.appendChild(a);
+      var h = el("a", "fly-hotel", t.hotel.replace("{city}", x.city)); h.href = hotel(x); h.target = "_blank"; h.rel = "sponsored noopener"; card.appendChild(h);
+      list.appendChild(card);
     });
     document.getElementById("fly-note").textContent = t.note.replace("{t}", data.updated);
     document.getElementById("fly-res").hidden = false;
@@ -252,7 +302,7 @@ def page(lang, origins, root):
   });
 })();
 </script>""" % dict(root=root, budget=esc(t["budget"]), upto=esc(t["upto"]), pill=esc(t["pill"]).replace("{max}", "99"), h1=esc(t["h1"]), sub=esc(t["sub"]).replace("{max}", "99"), frm=esc(t["frm"]), opts=opts, nav=esc(t["nav"]), any=esc(t["any"]),
-                     beach=esc(t["beach"]), city=esc(t["city"]), love=esc(t["love"]), go=esc(t["go"]), cfg=js_cfg)
+                     beach=esc(t["beach"]), city=esc(t["city"]), love=esc(t["love"]), go=esc(t["go"]), fdirect=esc(t["fdirect"]), fweekend=esc(t["fweekend"]), cfg=js_cfg)
     return body
 
 
