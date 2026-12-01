@@ -22,7 +22,7 @@ LINKS = {
 }
 
 
-from rhodes_articles import GROUP_URL, FB_SVG
+from rhodes_articles import GROUP_URL, FB_ICON
 
 RT_HEAD = """<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -35,7 +35,8 @@ RT_HEAD = """<link rel="stylesheet" href="../fonts/fonts.css">
   .rt-bar nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: 999px; white-space: nowrap; color: rgba(255,255,255,.82); }
   .rt-bar nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
   .rt-bar nav a[aria-current="page"] { color: #0B2A4A; background: #fff; }
-  .rt-fb { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: #1565D8; flex-shrink: 0; }
+  .rt-fb { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; color: #fff; background: #0866FF; flex-shrink: 0; }
+  .rt-fb svg { width: 100%; height: 100%; display: block; }
   .rt-bar a:focus-visible, .rt-foot a:focus-visible { outline: 3px solid #ffbf00; outline-offset: 2px; }
   header.top { top: 56px !important; }
   html { scroll-padding-top: 140px !important; }
@@ -57,7 +58,7 @@ RT_BAR = """<header class="rt-bar">
   </div>
 </header>
 <script>(function () { var n = document.querySelector(".rt-bar nav"), a = n && n.querySelector("[aria-current]"); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; })();</script>
-""" % (GROUP_URL, FB_SVG)
+""" % (GROUP_URL, FB_ICON)
 RT_FOOT = """<div class="rt-foot">Car rental on Rhodes Travellers is provided by our partner MY WAY Rent a Car. &nbsp;
 <a href="../">Rhodes Travellers</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../accessibility/">Accessibility</a></div>
 """

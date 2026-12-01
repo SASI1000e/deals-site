@@ -7,6 +7,7 @@ import html, json, os, re
 from urllib.parse import urlencode
 
 GROUP_URL = "https://www.facebook.com/groups/691281086357454"
+FB_ICON = '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M16.67 15.56l.53-3.5h-3.33V9.8c0-.96.47-1.89 1.96-1.89h1.5V4.95s-1.37-.24-2.68-.24c-2.74 0-4.54 1.68-4.54 4.7v2.66H7.08v3.49h3.04V24h3.75z"/></svg>'
 FB_SVG = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>')
 PHOTO_CREDITS = {
     "lindos.jpg": ("Ввласенко", "CC BY-SA 3.0", "Lindos._View_of_the_Acropolis_and_town_from_the_north-east._Rhodes,_Greece.jpg"),
@@ -410,7 +411,7 @@ def _shell(css, title, desc, canonical, head_extra, body, root):
 </body>
 </html>
 """ % (esc(title), esc(desc), canonical, esc(title), esc(desc), canonical, root, root, root, head_extra, css, ARTICLE_CSS, root,
-       root, root, root, root, root, root, root, root, GROUP_URL, FB_SVG, body, root, GROUP_URL, FB_SVG, root, root, root, root, root)
+       root, root, root, root, root, root, root, root, GROUP_URL, FB_ICON, body, root, GROUP_URL, FB_SVG, root, root, root, root, root)
 
 
 CAR_BOX = """<aside class="car-box wrap" aria-label="Car rental in Rhodes">
