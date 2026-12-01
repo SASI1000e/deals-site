@@ -84,6 +84,8 @@ Licence-free boats are offered in **Lindos, Lardos, Kiotari, Kolymbia, Faliraki*
 
 [[tours: Rhodes boat rental without licence | See boat rentals]]
 
+Want the whole boat to yourselves, with or without a skipper? See our [private boat hire guide](/rhodes/guides/rhodes-private-boat-hire/).
+
 ## Day trips to Halki and Turkey
 
 - **Halki** is a tiny, peaceful island off the west coast. The quickest route is the morning ferry from **Kamiros Skala**, about 50 minutes. You will need a car or a taxi to reach Kamiros Skala, so a [rental car](/rhodes/car-rental/) makes this trip much easier.
