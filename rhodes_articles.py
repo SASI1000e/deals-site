@@ -383,7 +383,7 @@ def _shell(css, title, desc, canonical, head_extra, body, root):
 <link rel="apple-touch-icon" href="%simg/apple-touch-icon.png">
 %s
 <style>%s%s</style>
-<script src="%sa11y.js?v=4" defer></script>
+<script src="%sa11y.js?v=5" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 </head>
 <body>
