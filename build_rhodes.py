@@ -171,7 +171,7 @@ def build():
         pl_prefix = ("" if lang in RPL.UI and lang != "en" else root) + "places/" if lang in RPL.UI else root + "places/"
         pl_cards = "".join(
             '<a class="pl-card" href="%s%s/" rel="sponsored"><img src="%simg/places/%s-1.webp" alt="" loading="lazy" width="800" height="600"><span class="pl-c"><span class="pl-tag">%s</span><b>%s</b><small>%s · %s</small><small><bdi dir="ltr">%s</bdi></small></span></a>'
-            % (pl_prefix, pl["slug"], root, pl["slug"], esc(get("pl_partner")), esc(pl["name"]), esc(get("pl_rest") if pl["kind"] == "restaurant" else get("pl_bar")), esc(get("pl_area")),
+            % (pl_prefix, pl["slug"], root, pl["slug"], esc(get("pl_partner")), esc(pl["name"]), esc(get({"restaurant": "pl_rest", "bar": "pl_bar", "beach": "pl_beach", "multi": "pl_multi", "asian": "pl_asian"}[pl["kind"]])), esc(RPL.AREA[pl["area"]].get(lang, RPL.AREA[pl["area"]]["en"])),
                esc(pl["hours"].replace("-", "–"))) for pl in RPL.PLACES)
         h = h.replace("  <!-- PARTNERS -->", '  <section class="section wrap" id="partners">\n    <div class="section-head"><div><h2>%s</h2><p>%s</p></div></div>\n    <div class="pl-cards">%s</div>\n  </section>'
                       % (esc(get("pl_title")), esc(get("pl_sub")), pl_cards), 1)

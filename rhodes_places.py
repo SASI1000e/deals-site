@@ -14,9 +14,12 @@ import rhodes_articles as RA
 esc = lambda s: html.escape(str(s), quote=True)
 UTM = "utm_source=rhodestravelers&utm_medium=referral&utm_campaign=partner"
 
+AREA = {"ialyssos": {"en": "Ialyssos", "he": "איאליסוס", "de": "Ialyssos", "el": "Ιαλυσός", "hu": "Ialüszosz"},
+        "ixia": {"en": "Ixia", "he": "איקסיה", "de": "Ixia", "el": "Ιξιά", "hu": "Ixia"}}
+
 PLACES = [
     {
-        "slug": "el-greco", "name": "El Greco", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant",
+        "slug": "el-greco", "name": "El Greco", "area": "ialyssos", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant",
         "address": "Ialisou 477, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 092867",
         "hours": "10:00-23:30", "schema_hours": "Mo-Su 10:00-23:30",
         "site": "https://el-greco-f2b33256.base44.app/", "photos": 5,
@@ -28,7 +31,7 @@ PLACES = [
         },
     },
     {
-        "slug": "rock-island", "name": "Rock Island", "type": "BarOrPub", "kind": "bar",
+        "slug": "rock-island", "name": "Rock Island", "area": "ialyssos", "type": "BarOrPub", "kind": "bar",
         "address": "Leof. Iraklidon 80, Ialysos 851 01, Rhodes, Greece", "phone": "+30 693 9134061",
         "email": "rockislandrhodes@gmail.com", "hours": "18:00-01:30", "schema_hours": "Mo-Su 18:00-01:30",
         "site": "https://rock-island-e5afb895.base44.app/", "photos": 4,
@@ -39,21 +42,58 @@ PLACES = [
             "de": ("Rockbar mit Livemusik in Ialyssos", "Rock Island ist eine Rockbar an der Iraklidon-Allee, der Hauptstraße durch Ialyssos und Ixia. Jeden Abend spielt eine Liveband – von Klassikern der 60er und 70er bis zu modernem Rock – und du kannst dir deine Lieblingssongs wünschen. Der Eintritt ist frei, die Getränke sind kalt.", "Jeden Abend von 18:00 bis 01:30 Uhr geöffnet. Für einen Tisch ruf vorher an."),
         },
     },
+    {
+        "slug": "ixia-beach", "name": "IXIA Beach", "area": "ixia", "type": "Restaurant", "cuisine": "Greek", "kind": "beach", "every_day": False,
+        "address": "Ixia Beach, Ixia, Rhodes, Greece", "locality": "Ixia", "phone": "+30 693 913 4061", "email": "beachixia@gmail.com",
+        "hours": "09:00-18:30", "schema_hours": "",
+        "site": "https://ixia-media-e515a93d.base44.app/", "instagram": "https://www.instagram.com/rhodes_ixia_beach/", "photos": 5,
+        "alts": ["Sunbeds and straw umbrellas on Ixia beach", "Burgers, fries and drinks on the beach", "A burger with a sea view", "Coffee by the sea", "An Aperol spritz on the beach"],
+        "text": {
+            "en": ("Beach bar and restaurant on Ixia beach", "IXIA Beach is a beach bar and restaurant right on the sand at Ixia, on the north-west coast close to Rhodes Town. Rent a sunbed and umbrella, and order a Greek salad, a burger, coffee or a cocktail with a view of the sea.", "Open from 09:00 to 18:30. Opening days depend on the season, so call ahead outside the summer."),
+            "he": ("בר-מסעדה על חוף איקסיה", "IXIA Beach הוא בר-מסעדה על החול בחוף איקסיה, בחוף הצפון-מערבי, קרוב לעיר רודוס. אפשר לשכור מיטת שיזוף ושמשייה, ולהזמין סלט יווני, המבורגר, קפה או קוקטייל מול הים.", "פתוח מ-09:00 עד 18:30. ימי הפתיחה תלויים בעונה, אז מחוץ לקיץ כדאי להתקשר מראש."),
+            "de": ("Strandbar und Restaurant am Strand von Ixia", "IXIA Beach ist eine Strandbar mit Restaurant direkt am Strand von Ixia, an der Nordwestküste nahe Rhodos-Stadt. Miete eine Liege mit Sonnenschirm und bestell einen griechischen Salat, einen Burger, Kaffee oder einen Cocktail mit Blick aufs Meer.", "Geöffnet von 09:00 bis 18:30 Uhr. Die Öffnungstage hängen von der Saison ab – außerhalb des Sommers ruf am besten vorher an."),
+        },
+    },
+    {
+        "slug": "da-romeo", "name": "Da Romeo", "area": "ialyssos", "type": "Restaurant", "cuisine": ["Greek", "Italian", "Mexican"], "kind": "multi",
+        "address": "Leof. Iraklidon 185, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 093344",
+        "hours": "10:00-23:30", "schema_hours": "Mo-Su 10:00-23:30",
+        "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "photos": 5,
+        "alts": ["A table of Greek and Italian dishes at Da Romeo", "Spaghetti with tomato and basil", "Tagliatelle with mushrooms", "A dessert at Da Romeo", "Da Romeo from the street in the evening"],
+        "text": {
+            "en": ("Greek, Italian and Mexican restaurant in Ialyssos", "Da Romeo is a restaurant on Iraklidon Avenue in Ialyssos, on the west coast near Ixia, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options, a full bar and live music.", "Open every day from 10:00 to 23:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
+            "he": ("מסעדה יוונית, איטלקית ומקסיקנית באיאליסוס", "Da Romeo היא מסעדה בשדרות איראקלידון באיאליסוס, בחוף המערבי ליד איקסיה, עם מנות יווניות, איטלקיות ומקסיקניות בתפריט אחד, וגם גריל ומנות ים-תיכוניות. יש אפשרויות טבעוניות וללא גלוטן, בר מלא ומוזיקה חיה.", "פתוחה כל יום מ-10:00 עד 23:30, מארוחת בוקר ובראנץ' ועד ארוחת ערב ואוכל לשעות הלילה. המסעדה נגישה לכיסאות גלגלים ומקבלת כרטיסי אשראי."),
+            "de": ("Griechisch, italienisch und mexikanisch in Ialyssos", "Da Romeo ist ein Restaurant an der Iraklidon-Allee in Ialyssos, an der Westküste nahe Ixia, mit griechischen, italienischen und mexikanischen Gerichten auf einer Karte, dazu Grill- und Mittelmeerküche. Es gibt vegane und glutenfreie Optionen, eine volle Bar und Livemusik.", "Täglich von 10:00 bis 23:30 Uhr geöffnet – vom Frühstück und Brunch bis zum Abendessen und späten Snack. Das Restaurant ist rollstuhlgerecht und nimmt Kreditkarten."),
+        },
+    },
+    {
+        "slug": "golden-fish", "name": "Golden Fish", "area": "ixia", "type": "Restaurant", "cuisine": ["Chinese", "Sushi"], "kind": "asian",
+        "address": "Ixia, Rhodes, Greece", "locality": "Ixia", "phone": "+30 2241 092878",
+        "hours": "17:00-01:00", "schema_hours": "Mo-Su 17:00-01:00",
+        "maps_url": "https://www.google.com/maps/place/Golden+Fish/@36.4185257,28.1787269,17z/data=!3m1!4b1!4m5!3m4!1s0x149563b84ea1da93:0xa11332534c8fc316!8m2!3d36.4186346!4d28.1808964",
+        "site": "https://golden-fish-9194ed50.base44.app/", "instagram": "https://www.instagram.com/golden_fish_rodos/", "photos": 5,
+        "alts": ["Sushi and cocktails on the bar at Golden Fish", "A sushi roll with salmon", "A Chinese dish on a sizzling plate", "Cocktails at Golden Fish", "A sushi and sashimi platter"],
+        "text": {
+            "en": ("Chinese and sushi restaurant in Ixia", "Golden Fish is a Chinese restaurant in Ixia, on the north-west coast close to Rhodes Town, with a big choice of sushi alongside the Chinese kitchen. Sushi platters are made for sharing with family and friends, and the evening ends with the house cocktails.", "Open every day from 17:00 to 01:00. To book a table, call ahead."),
+            "he": ("מסעדה סינית וסושי באיקסיה", "Golden Fish היא מסעדה סינית באיקסיה, בחוף הצפון-מערבי קרוב לעיר רודוס, עם מבחר גדול של סושי לצד המטבח הסיני. מגשי הסושי מתאימים לשיתוף עם המשפחה והחברים, ואת הערב סוגרים עם הקוקטיילים של הבית.", "פתוחה כל יום מ-17:00 עד 01:00. להזמנת שולחן, התקשרו מראש."),
+            "de": ("Chinesisches Restaurant mit Sushi in Ixia", "Golden Fish ist ein chinesisches Restaurant in Ixia, an der Nordwestküste nahe Rhodos-Stadt, mit einer großen Sushi-Auswahl neben der chinesischen Küche. Die Sushi-Platten sind zum Teilen mit Familie und Freunden gemacht, und der Abend endet mit den Cocktails des Hauses.", "Täglich von 17:00 bis 01:00 Uhr geöffnet. Für einen Tisch ruf vorher an."),
+        },
+    },
 ]
 
 UI = {
     "en": {"area": "Ialyssos", "partner": "Partner", "hours": "Opening hours", "daily": "Every day", "phone": "Phone", "address": "Address",
            "call": "Call", "dir": "Directions", "web": "Website", "home": "Rhodes trip planner", "places": "Recommended in Rhodes",
            "note": "Partner: a business that works with Rhodes Travellers. Opening hours can change, especially outside the summer season, so call ahead.",
-           "kind": {"restaurant": "Greek restaurant", "bar": "Live rock bar"}},
+           "kind": {"restaurant": "Greek restaurant", "bar": "Live rock bar", "beach": "Beach bar & restaurant", "multi": "Greek, Italian & Mexican", "asian": "Chinese & sushi"}, "insta": "Instagram"},
     "he": {"area": "איאליסוס", "partner": "שותף", "hours": "שעות פתיחה", "daily": "כל יום", "phone": "טלפון", "address": "כתובת",
            "call": "התקשרו", "dir": "ניווט", "web": "לאתר", "home": "מתכנן הטיול לרודוס", "places": "מומלצים ברודוס",
            "note": "שותף: עסק שעובד עם Rhodes Travellers. שעות הפתיחה יכולות להשתנות, במיוחד מחוץ לעונת הקיץ, אז כדאי להתקשר מראש.",
-           "kind": {"restaurant": "מסעדה יוונית", "bar": "בר רוק עם הופעות חיות"}},
+           "kind": {"restaurant": "מסעדה יוונית", "bar": "בר רוק עם הופעות חיות", "beach": "בר-מסעדה על החוף", "multi": "יווני, איטלקי ומקסיקני", "asian": "סיני וסושי"}, "insta": "אינסטגרם"},
     "de": {"area": "Ialyssos", "partner": "Partner", "hours": "Öffnungszeiten", "daily": "Täglich", "phone": "Telefon", "address": "Adresse",
            "call": "Anrufen", "dir": "Route", "web": "Website", "home": "Rhodos-Reiseplaner", "places": "Empfehlungen auf Rhodos",
            "note": "Partner: ein Unternehmen, das mit Rhodes Travellers zusammenarbeitet. Öffnungszeiten können sich ändern, besonders außerhalb der Sommersaison – ruf am besten vorher an.",
-           "kind": {"restaurant": "Griechisches Restaurant", "bar": "Rockbar mit Livemusik"}},
+           "kind": {"restaurant": "Griechisches Restaurant", "bar": "Rockbar mit Livemusik", "beach": "Strandbar & Restaurant", "multi": "Griechisch, italienisch & mexikanisch", "asian": "Chinesisch & Sushi"}, "insta": "Instagram"},
 }
 
 CSS = """
@@ -97,6 +137,8 @@ def link(p, lang):
 
 
 def maps(p):
+    if p.get("maps_url"):
+        return p["maps_url"]
     return "https://www.google.com/maps/search/?api=1&query=" + quote(p["name"] + ", " + p["address"])
 
 
@@ -114,29 +156,33 @@ def body(p, lang, root, img):
 <div class="pl-main">
   <div class="pl-text"><p>%s</p><p>%s</p></div>
   <aside class="pl-side"><div class="pl-facts">
-    <div><b>%s</b>%s · <bdi dir="ltr">%s</bdi></div>
+    <div><b>%s</b>%s<bdi dir="ltr">%s</bdi></div>
     <div><b>%s</b><a href="tel:%s"><bdi dir="ltr">%s</bdi></a></div>
     <div><b>%s</b><bdi dir="ltr">%s</bdi></div>
     <div class="pl-btns">
       <a class="btn btn-bloom" href="tel:%s">%s</a>
       <a class="btn btn-line" href="%s" target="_blank" rel="sponsored noopener">%s</a>
-      <a class="btn btn-line" href="%s" target="_blank" rel="sponsored noopener">%s</a>
+      <a class="btn btn-line" href="%s" target="_blank" rel="sponsored noopener">%s</a>%s
     </div>
   </div></aside>
 </div>
 <div class="pl-gal">%s</div>
 <p class="pl-note">%s</p>
-</main>""" % (img, p["slug"], root, esc(u["home"]), esc(u["places"]), img, p["slug"], esc(u["partner"]), esc(p["name"]), esc(u["kind"][p["kind"]]), esc(u["area"]),
-              esc(d1), esc(d2), esc(u["hours"]), esc(u["daily"]), esc(p["hours"].replace("-", "–")),
+</main>""" % (img, p["slug"], root, esc(u["home"]), esc(u["places"]), img, p["slug"], esc(u["partner"]), esc(p["name"]), esc(u["kind"][p["kind"]]), esc(AREA[p["area"]].get(lang, AREA[p["area"]]["en"])),
+              esc(d1), esc(d2), esc(u["hours"]), (esc(u["daily"]) + " · ") if p.get("every_day", True) else "", esc(p["hours"].replace("-", "–")),
               esc(u["phone"]), esc(tel), esc(p["phone"]), esc(u["address"]), esc(p["address"]),
-              esc(tel), esc(u["call"]), esc(maps(p)), esc(u["dir"]), esc(link(p, lang)), esc(u["web"]), gal, esc(u["note"]))
+              esc(tel), esc(u["call"]), esc(maps(p)), esc(u["dir"]), esc(link(p, lang)), esc(u["web"]),
+              ('\n      <a class="btn btn-line" href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(p["instagram"]), esc(u["insta"]))) if p.get("instagram") else "",
+              gal, esc(u["note"]))
 
 
 def schema(p, url, lang):
     d = {"@context": "https://schema.org", "@type": p["type"], "name": p["name"], "url": url, "telephone": p["phone"],
-         "address": {"@type": "PostalAddress", "streetAddress": p["address"].split(",")[0], "addressLocality": "Ialysos", "postalCode": "85101", "addressCountry": "GR"},
-         "openingHours": p["schema_hours"], "sameAs": [p["site"]], "description": p["text"][lang][1],
+         "address": {"@type": "PostalAddress", "streetAddress": p["address"].split(",")[0], "addressLocality": p.get("locality", "Ialysos"), "postalCode": "85101", "addressCountry": "GR"},
+         "sameAs": [p["site"]] + ([p["instagram"]] if p.get("instagram") else []), "description": p["text"][lang][1],
          "image": url.split("/places/")[0].rsplit("/he", 1)[0].rsplit("/de", 1)[0] + "/img/places/%s-0.jpg" % p["slug"]}
+    if p.get("schema_hours"):
+        d["openingHours"] = p["schema_hours"]
     if p.get("cuisine"):
         d["servesCuisine"] = p["cuisine"]
     return '<script type="application/ld+json">%s</script>' % json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
