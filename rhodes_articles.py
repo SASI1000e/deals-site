@@ -53,7 +53,51 @@ HE = {
     "index_title": "מדריכים לרודוס", "index_lede": "תשובות ברורות לשאלות שנשאלות כל יום בקבוצת Rhodes Travellers.",
     "index_desc": "מדריכים מעשיים לרודוס, יוון: איפה לישון, החופים הכי יפים, לינדוס, סימי, העיר העתיקה, השכרת רכב, טיולים עם ילדים ומתי לנסוע.",
 }
-FAQ_TITLES = ("faq", "faqs", "frequently asked questions", "שאלות נפוצות")
+HE.update({
+    "name": "עברית", "dir": "rtl", "gyg": "he-il/", "og_locale": "he_IL", "place": "רודוס", "country": "יוון",
+    "skip": "דילוג לתוכן הראשי", "brand_aria": "Rhodes Travellers – דף הבית", "nav_aria": "תפריט",
+    "nav": ("מתכנן הטיול", "מדריכים", "טיסות", "יאללה לעוף", "השכרת רכב", "אטרקציות"),
+    "legal": ("אודות", "פרטיות", "תנאי שימוש", "הצהרת נגישות", "פרסום באתר"), "own_a11y": True,
+    "fb": "Rhodes Travellers בפייסבוק", "logo_alt": "הלוגו של Rhodes Travellers",
+    "group": "בקבוצת Rhodes Travellers יש יותר מ-127,000 חברים שאוהבים את רודוס. הצטרפו לשיחה, שאלו שאלות ושתפו תמונות. יחד עם הקבוצה השנייה שלנו, WE LOVE – Rhodes, יותר מ-135,000 איש.",
+    "join": "הצטרפו לקבוצה בפייסבוק", "advertise": "פרסום ושיתופי פעולה (מלונות, סיורים, מסעדות, שירותים): ",
+    "affiliate": "חלק מהקישורים בעמוד הם קישורי שותפים. אם תזמינו דרכם, ייתכן שנקבל עמלה קטנה, בלי עלות נוספת עבורכם. זה עוזר לנו להמשיך להפעיל את הקבוצה. המחירים, הזמינות ותנאי הביטול נקבעים על ידי כל ספק; בדקו תמיד את הפרטים העדכניים לפני הנסיעה.",
+    "head_extra": '<link rel="stylesheet" href="{r}fonts/fonts-he.css">',
+    "style": ':root { --display: "Frank Ruhl Libre", serif; --text: "Heebo", system-ui, sans-serif; } .skip { left: auto; right: 12px; }',
+    "car": ("השכרת רכב ברודוס", "השכרת רכב עם השותף שלנו", "לגלות את רודוס בקצב שלכם",
+            "לינדוס, צמביקה, פרסוניסי וכפרי ההרים הרבה יותר קלים ברכב. MY WAY Rent a Car מוסרים את הרכב בחינם בשדה התעופה או במלון, להרבה רכבים אין פיקדון, ומזמינים בוואטסאפ מול אדם אמיתי.",
+            "לרכבים", "תכננו טיול ברכב: 5 מסלולי נסיעה יפים ברודוס"),
+})
+DE = {
+    "exp": "www.expedia.de",
+    "name": "Deutsch", "dir": "ltr", "gyg": "de-de/", "og_locale": "de_DE", "place": "Rhodos", "country": "Griechenland",
+    "box_label": {"tours": "Touren und Tagesausflüge", "hotels": "Hotels", "flights": "Flüge nach Rhodos", "transfer": "Flughafentransfer", "esim": "Mobile Daten"},
+    "tours_desc": "Vergleiche Touren und Bewertungen. Die meisten kannst du bis 24 Stunden vorher kostenlos stornieren.",
+    "hotel_one": "Aktuelle Preise für %s zu deinen Reisedaten.",
+    "hotel_area": "Vergleiche Hotels in %s mit aktuellen Preisen zu deinen Reisedaten.",
+    "transfer_desc": "Ein Festpreis und ein Fahrer, der mit deinem Namen in der Ankunftshalle wartet.",
+    "esim_desc": "Mobile Daten für Griechenland, schon vor dem Abflug installiert. Keine Roaming-Gebühren.",
+    "flights_desc": "Durchsuche alle Airlines ab deinem nächsten Flughafen, im Monat deiner Wahl.",
+    "flights_btn": "Flüge nach Rhodos finden", "see_options": "Angebote ansehen", "check_prices": "Preise prüfen",
+    "yes": "✓ Ja", "no": "Nein", "quick": "Kurz gesagt", "toc": "In diesem Guide",
+    "home": "Rhodos-Reiseplaner", "guides": "Reiseführer", "byline": "Von der Rhodes-Travellers-Community · Aktualisiert am %s",
+    "more": "Weitere Rhodos-Guides", "photo": "Foto", "via": "über Wikimedia Commons",
+    "index_title": "Rhodos-Reiseführer", "index_lede": "Klare Antworten auf die Fragen, die jeden Tag in der Gruppe Rhodes Travellers gestellt werden.",
+    "index_desc": "Praktische Reiseführer für Rhodos: wo übernachten, die schönsten Strände, Lindos, Symi, die Altstadt, Mietwagen, Urlaub mit Kindern und die beste Reisezeit.",
+    "skip": "Zum Inhalt springen", "brand_aria": "Rhodes Travellers – Startseite", "nav_aria": "Bereiche",
+    "nav": ("Reiseplaner", "Reiseführer", "Flüge", "Kurzurlaub", "Mietwagen", "Erlebnisse"),
+    "legal": ("Über uns", "Datenschutz", "Nutzungsbedingungen", "Barrierefreiheit", "Werben bei uns"), "own_a11y": False,
+    "fb": "Rhodes Travellers auf Facebook", "logo_alt": "Logo von Rhodes Travellers",
+    "group": "Die Gruppe Rhodes Travellers hat mehr als 127.000 Mitglieder, die Rhodos lieben. Diskutiere mit, stell deine Fragen und teile deine Fotos. Zusammen mit unserer zweiten Gruppe, WE LOVE – Rhodes, sind es mehr als 135.000 Menschen.",
+    "join": "Tritt der Gruppe auf Facebook bei", "advertise": "Werbung oder Partnerschaft (Hotels, Touren, Restaurants, Dienstleistungen): ",
+    "affiliate": "Einige Links auf dieser Seite sind Affiliate-Links. Wenn du darüber buchst, erhalten wir eventuell eine kleine Provision, ohne Mehrkosten für dich. Das hilft, die Gruppe am Laufen zu halten. Preise, Verfügbarkeit und Stornobedingungen legt der jeweilige Anbieter fest; prüfe vor der Reise immer die aktuellen Details.",
+    "head_extra": "", "style": "",
+    "car": ("Mietwagen auf Rhodos", "Mietwagen mit unserem Partner", "Entdecke Rhodos in deinem Tempo",
+            "Lindos, Tsambika, Prasonisi und die Bergdörfer erreichst du mit dem Auto viel leichter. MY WAY Rent a Car liefert kostenlos zum Flughafen Rhodos oder zu deinem Hotel, viele Autos ohne Kaution, und du buchst per WhatsApp bei einem echten Menschen.",
+            "Zu den Autos", "Roadtrip planen: 5 schöne Strecken auf Rhodos"),
+}
+LOC = {"he": HE, "de": DE}
+FAQ_TITLES = ("faq", "faqs", "frequently asked questions", "שאלות נפוצות", "häufige fragen")
 # pages that exist only in English (links from Hebrew guides go to the English page)
 EN_ONLY = ("car-rental/", "flights/", "about/", "privacy/", "terms/", "partner/", "media/")
 
@@ -93,18 +137,19 @@ def inline(text, link):
     return t
 
 
-HE_SLUGS = set()   # Hebrew guides that exist; links to the others go to the English guide
+LANG_SLUGS = {}   # lang -> slugs translated into it; links to the others go to the English guide
 
 
 def md_to_html(body, slug, lang="en"):
-    he = lang == "he"
-    sub = "guide-" + slug + ("-he" if he else "")
+    L = LOC.get(lang)
+    he = L is not None   # a translated (non-English) guide
+    sub = "guide-" + slug + ("-" + lang if he else "")
     faq, toc = [], []
 
     def href(url):
         if url.startswith("/rhodes/guides/"):
             rest = url[len("/rhodes/guides/"):]
-            if he and rest.split("/")[0].split("#")[0] not in HE_SLUGS:
+            if he and rest.split("/")[0].split("#")[0] not in LANG_SLUGS.get(lang, ()):
                 return "../../../guides/" + rest, False
             return "../" + rest, False
         if url.startswith("/rhodes/"):
@@ -120,9 +165,9 @@ def md_to_html(body, slug, lang="en"):
 
     def box(kind, arg, label):
         if kind == "tours":
-            url = "https://www.getyourguide.com/" + ("he-il/" if he else "") + "s/?" + urlencode({"q": arg, "partner_id": "UFE9XFV", "cmp": sub})
+            url = "https://www.getyourguide.com/" + (L["gyg"] if he else "") + "s/?" + urlencode({"q": arg, "partner_id": "UFE9XFV", "cmp": sub})
         elif kind == "hotels":
-            url = tp(PROG["hotels"], "https://www.expedia.com/Hotel-Search?" + urlencode({"destination": arg, "adults": "2"}), sub)
+            url = tp(PROG["hotels"], "https://" + (L.get("exp", "www.expedia.com") if he else "www.expedia.com") + "/Hotel-Search?" + urlencode({"destination": arg, "adults": "2"}), sub)
         elif kind == "transfer":
             url = tp(PROG["transfer"], "https://www.welcomepickups.com/", sub)
         elif kind == "esim":
@@ -130,7 +175,7 @@ def md_to_html(body, slug, lang="en"):
         else:  # flights -> the planner's flight search (detects the reader's airport)
             if he:
                 return ('<aside class="cta"><span class="ci">%s</span><div><small>%s</small><p>%s</p></div>'
-                        '<a class="btn btn-bloom" href="../../#flights">%s</a></aside>' % (BOX_ICON[kind], HE["box_label"][kind], HE["flights_desc"], esc(label or HE["flights_btn"])))
+                        '<a class="btn btn-bloom" href="../../#flights">%s</a></aside>' % (BOX_ICON[kind], L["box_label"][kind], L["flights_desc"], esc(label or L["flights_btn"])))
             return ('<aside class="cta"><span class="ci">%s</span><div><small>%s</small><p>Search every airline from your nearest airport, for the month you want.</p></div>'
                     '<a class="btn btn-bloom" href="../../#flights">%s</a></aside>' % (BOX_ICON[kind], BOX_LABEL[kind], esc(label or "Find flights to Rhodes")))
         desc = {"tours": "Compare tours and reviews. Most have free cancellation up to 24 hours before.",
@@ -139,11 +184,11 @@ def md_to_html(body, slug, lang="en"):
                 "esim": "Data for Greece, installed before you fly. No roaming charges."}[kind]
         if he:
             one = desc.startswith("Live prices")
-            desc = {"tours": HE["tours_desc"], "hotels": (HE["hotel_one"] if one else HE["hotel_area"]) % arg.split(",")[0],
-                    "transfer": HE["transfer_desc"], "esim": HE["esim_desc"]}[kind]
+            desc = {"tours": L["tours_desc"], "hotels": (L["hotel_one"] if one else L["hotel_area"]) % arg.split(",")[0],
+                    "transfer": L["transfer_desc"], "esim": L["esim_desc"]}[kind]
         return ('<aside class="cta"><span class="ci">%s</span><div><small>%s</small><p>%s</p></div>'
                 '<a class="btn btn-bloom" href="%s" target="_blank" rel="sponsored noopener">%s</a></aside>'
-                % (BOX_ICON[kind], (HE["box_label"] if he else BOX_LABEL)[kind], esc(desc), esc(url), esc(label or (HE["see_options"] if he else "See options"))))
+                % (BOX_ICON[kind], (L["box_label"] if he else BOX_LABEL)[kind], esc(desc), esc(url), esc(label or (L["see_options"] if he else "See options"))))
 
     out, para, lst, lst_tag = [], [], [], None
     in_faq, cur_q = False, None
@@ -154,12 +199,12 @@ def md_to_html(body, slug, lang="en"):
         c = c.strip()
         mp = re.match(r"^\{\{price:\s*(.+?)\s*\}\}$", c)
         if mp:
-            url = tp(PROG["hotels"], "https://www.expedia.com/Hotel-Search?" + urlencode({"destination": mp.group(1), "adults": "2"}), sub)
-            return '<td class="go" data-label="%s"><a class="btn btn-bloom" href="%s" target="_blank" rel="sponsored noopener">%s</a></td>' % (esc(label), esc(url), HE["check_prices"] if he else "Check prices")
+            url = tp(PROG["hotels"], "https://" + (L.get("exp", "www.expedia.com") if he else "www.expedia.com") + "/Hotel-Search?" + urlencode({"destination": mp.group(1), "adults": "2"}), sub)
+            return '<td class="go" data-label="%s"><a class="btn btn-bloom" href="%s" target="_blank" rel="sponsored noopener">%s</a></td>' % (esc(label), esc(url), L["check_prices"] if he else "Check prices")
         low = c.lower()
         if low in ("yes", "no"):
-            return '<td data-label="%s"><span class="%s">%s</span></td>' % (esc(label), low, (HE["yes"] if he else "✓ Yes") if low == "yes" else (HE["no"] if he else "No"))
-        if he and re.match(r"^[\d\s+\-–€.,%/:]+$", c):   # numbers like "17+" keep their order in right-to-left text
+            return '<td data-label="%s"><span class="%s">%s</span></td>' % (esc(label), low, (L["yes"] if he else "✓ Yes") if low == "yes" else (L["no"] if he else "No"))
+        if he and L["dir"] == "rtl" and re.match(r"^[\d\s+\-–€.,%/:]+$", c):   # numbers like "17+" keep their order in right-to-left text
             return '<td data-label="%s"><bdi dir="ltr">%s</bdi></td>' % (esc(label), esc(c))
         return '<td data-label="%s">%s</td>' % (esc(label), inline(c, link))
 
@@ -218,7 +263,7 @@ def md_to_html(body, slug, lang="en"):
                 cur_q = q; faq.append((q, []))
             continue
         if s.startswith("> "):
-            flush(); out.append('<div class="quick"><b>%s</b><p>%s</p></div>' % (HE["quick"] if he else "Quick answer", inline(s[2:].strip(), link))); continue
+            flush(); out.append('<div class="quick"><b>%s</b><p>%s</p></div>' % (L["quick"] if he else "Quick answer", inline(s[2:].strip(), link))); continue
         m = re.match(r"^(?:- |\* )(.*)", s.strip())
         n = re.match(r"^\d+\.\s+(.*)", s.strip())
         if m or n:
@@ -388,16 +433,21 @@ CAR_BOX = """<aside class="car-box wrap" aria-label="Car rental in Rhodes">
 </style>"""
 
 
-def _alts(site, slug, has_he):
-    """hreflang links for a guide (or the guides index when slug is None) that exists in English and Hebrew."""
-    if not has_he:
+def _alts(site, slug, langs):
+    """hreflang links for a guide (or the guides index when slug is None) in English plus the given languages."""
+    if not langs:
         return ""
     path = "guides/" + (slug + "/" if slug else "")
-    return ('<link rel="alternate" hreflang="en" href="%s/%s">\n<link rel="alternate" hreflang="he" href="%s/he/%s">\n'
-            '<link rel="alternate" hreflang="x-default" href="%s/%s">\n' % (site, path, site, path, site, path))
+    out = '<link rel="alternate" hreflang="en" href="%s/%s">\n' % (site, path)
+    out += "".join('<link rel="alternate" hreflang="%s" href="%s/%s/%s">\n' % (l, site, l, path) for l in sorted(langs))
+    return out + '<link rel="alternate" hreflang="x-default" href="%s/%s">\n' % (site, path)
 
 
-def build_articles(articles, css, site, rh_dir, he_slugs=()):
+def _langs_of(slug):
+    return [l for l in sorted(LANG_SLUGS) if slug is None or slug in LANG_SLUGS[l]]
+
+
+def build_articles(articles, css, site, rh_dir):
     """Writes site/guides/<slug>/index.html and site/guides/index.html."""
     base = site + "/guides/"
     for a in articles:
@@ -425,7 +475,7 @@ def build_articles(articles, css, site, rh_dir, he_slugs=()):
                 {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]
         if faq:
             graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]})
-        head = _alts(site, a["slug"], a["slug"] in he_slugs) + ('<meta property="og:image" content="%s/img/%s">\n<script type="application/ld+json">%s</script>'
+        head = _alts(site, a["slug"], _langs_of(a["slug"])) + ('<meta property="og:image" content="%s/img/%s">\n<script type="application/ld+json">%s</script>'
                 % (site, esc(img), json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")))
         body = """<main id="main">
 <div class="art-top"><div class="wrap">
@@ -441,7 +491,7 @@ def build_articles(articles, css, site, rh_dir, he_slugs=()):
 </article>
 %s
 <section class="related"><h2>More Rhodes guides</h2>%s</section>
-</main>""" % ((' <span aria-hidden="true">·</span> <a href="../../he/guides/%s/" lang="he" hreflang="he">עברית</a>' % a["slug"]) if a["slug"] in he_slugs else "",
+</main>""" % ("".join(' <span aria-hidden="true">·</span> <a href="../../%s/guides/%s/" lang="%s" hreflang="%s">%s</a>' % (l, a["slug"], l, l, LOC[l]["name"]) for l in _langs_of(a["slug"])),
               esc(a["title"]), esc(a["description"]), esc(a.get("updated", "")), esc(img), esc(a.get("image_alt", "")), credit, body_html, CAR_BOX,
               guide_cards(articles, "../", "../../", exclude=a["slug"], limit=3))
         out = os.path.join(rh_dir, "guides", a["slug"])
@@ -463,69 +513,68 @@ def build_articles(articles, css, site, rh_dir, he_slugs=()):
 </main>""" % guide_cards(articles, "", "../")
     gdir = os.path.join(rh_dir, "guides")
     os.makedirs(gdir, exist_ok=True)
-    shell = page_shell(css, title + " | Rhodes Travellers", desc, base, _alts(site, None, bool(he_slugs)) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body, "../")
+    shell = page_shell(css, title + " | Rhodes Travellers", desc, base, _alts(site, None, [l for l in LANG_SLUGS if LANG_SLUGS[l]]) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body, "../")
     open(os.path.join(gdir, "index.html"), "w", encoding="utf-8").write(shell)
     return [base] + [base + a["slug"] + "/" for a in articles]
 
 
-# ---------------- Hebrew guides: site/he/guides/ ----------------
-CAR_BOX_HE = (CAR_BOX
-    .replace('aria-label="Car rental in Rhodes"', 'aria-label="השכרת רכב ברודוס"')
-    .replace("<small>Car rental with our partner</small>", "<small>השכרת רכב עם השותף שלנו</small>")
-    .replace("<h2>See Rhodes at your own pace</h2>", "<h2>לגלות את רודוס בקצב שלכם</h2>")
-    .replace("<p>Lindos, Tsambika, Prasonisi and the mountain villages are far easier by car. MY WAY Rent a Car delivers free to Rhodes Airport or your hotel, many cars need no deposit, and you book on WhatsApp with a real person.</p>",
-             "<p>לינדוס, צמביקה, פרסוניסי וכפרי ההרים הרבה יותר קלים ברכב. MY WAY Rent a Car מוסרים את הרכב בחינם בשדה התעופה או במלון, להרבה רכבים אין פיקדון, ומזמינים בוואטסאפ מול אדם אמיתי.</p>")
-    .replace('href="../../car-rental/"', 'href="../../../car-rental/"')
-    .replace("</svg>See the cars</a>", "</svg>לרכבים</a>")
-    .replace(">Plan a road trip: 5 scenic drives in Rhodes</a>", ">תכננו טיול ברכב: 5 מסלולי נסיעה יפים ברודוס</a>")
-    .replace('src="../../media/', 'src="../../../media/'))
-
-HE_FOOTER = (
-    ("<p>The Rhodes Travellers group has more than 127,000 members who love Rhodes. Join the conversation, ask questions and share your photos. Together with our second group, WE LOVE – Rhodes, more than 135,000 people.</p>",
-     "<p>בקבוצת Rhodes Travellers יש יותר מ-127,000 חברים שאוהבים את רודוס. הצטרפו לשיחה, שאלו שאלות ושתפו תמונות. יחד עם הקבוצה השנייה שלנו, WE LOVE – Rhodes, יותר מ-135,000 איש.</p>"),
-    ("Join the group on Facebook</a>", "הצטרפו לקבוצה בפייסבוק</a>"),
-    ("<p>Advertise or partner with us (hotels, tours, restaurants, services): ", "<p>פרסום ושיתופי פעולה (מלונות, סיורים, מסעדות, שירותים): "),
-    ("<p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel.</p>",
-     "<p>חלק מהקישורים בעמוד הם קישורי שותפים. אם תזמינו דרכם, ייתכן שנקבל עמלה קטנה, בלי עלות נוספת עבורכם. זה עוזר לנו להמשיך להפעיל את הקבוצה. המחירים, הזמינות ותנאי הביטול נקבעים על ידי כל ספק; בדקו תמיד את הפרטים העדכניים לפני הנסיעה.</p>"),
-)
+# ---------------- translated guides: site/<lang>/guides/ ----------------
+def car_box_for(lang):
+    L = LOC[lang]; c = L["car"]
+    box = (CAR_BOX
+        .replace('aria-label="Car rental in Rhodes"', 'aria-label="%s"' % c[0])
+        .replace("<small>Car rental with our partner</small>", "<small>%s</small>" % c[1])
+        .replace("<h2>See Rhodes at your own pace</h2>", "<h2>%s</h2>" % c[2])
+        .replace("<p>Lindos, Tsambika, Prasonisi and the mountain villages are far easier by car. MY WAY Rent a Car delivers free to Rhodes Airport or your hotel, many cars need no deposit, and you book on WhatsApp with a real person.</p>", "<p>%s</p>" % c[3])
+        .replace('href="../../car-rental/"', 'href="../../../car-rental/"')
+        .replace("</svg>See the cars</a>", "</svg>%s</a>" % c[4])
+        .replace(">Plan a road trip: 5 scenic drives in Rhodes</a>", ">%s</a>" % c[5])
+        .replace('src="../../media/', 'src="../../../media/'))
+    if "rhodes-scenic-drives" not in LANG_SLUGS.get(lang, ()):
+        box = box.replace('href="../rhodes-scenic-drives/"', 'href="../../../guides/rhodes-scenic-drives/"')
+    return box
 
 
-def page_shell_he(css, title, desc, canonical, head_extra, body):
-    """The English shell, turned into a Hebrew, right-to-left page under /he/guides/... (three levels deep)."""
-    r = "../../../"
+def page_shell_loc(lang, css, title, desc, canonical, head_extra, body):
+    """The English shell, translated, for a page under /<lang>/guides/... (three levels deep)."""
+    L, r = LOC[lang], "../../../"
     h = page_shell(css, title, desc, canonical, head_extra, body, r)
+    n, g = L["nav"], L["legal"]
     nav_en = ('<nav aria-label="Sections"><a href="{r}">Trip planner</a><a href="{r}guides/">Guides</a><a href="{r}flights/">Flights</a>'
               '<a href="{r}fly/">Getaways</a><a href="{r}car-rental/">Car rental</a><a href="{r}#do">Things to do</a></nav>').format(r=r)
-    nav_he = ('<nav aria-label="תפריט"><a href="{r}he/">מתכנן הטיול</a><a href="{r}he/guides/">מדריכים</a><a href="{r}flights/">טיסות</a>'
-              '<a href="{r}he/fly/">יאללה לעוף</a><a href="{r}car-rental/">השכרת רכב</a><a href="{r}he/#do">אטרקציות</a></nav>').format(r=r)
+    nav_l = ('<nav aria-label="{a}"><a href="{r}{l}/">{n[0]}</a><a href="{r}{l}/guides/">{n[1]}</a><a href="{r}flights/">{n[2]}</a>'
+             '<a href="{r}{l}/fly/">{n[3]}</a><a href="{r}car-rental/">{n[4]}</a><a href="{r}{l}/#do">{n[5]}</a></nav>').format(r=r, l=lang, n=[esc(x) for x in n], a=esc(L["nav_aria"]))
     legal_en = ('<p class="legal-links"><a href="{r}about/">About</a> · <a href="{r}privacy/">Privacy</a> · <a href="{r}terms/">Terms</a> · '
                 '<a href="{r}accessibility/">Accessibility</a> · <a href="{r}partner/">Advertise with us</a></p>').format(r=r)
-    legal_he = ('<p class="legal-links"><a href="{r}about/">אודות</a> · <a href="{r}privacy/">פרטיות</a> · <a href="{r}terms/">תנאי שימוש</a> · '
-                '<a href="{r}he/accessibility/">הצהרת נגישות</a> · <a href="{r}partner/">פרסום באתר</a></p>').format(r=r)
-    reps = [('<html lang="en" dir="ltr">', '<html lang="he" dir="rtl">'),
-            ('<a class="skip" href="#main">Skip to main content</a>', '<a class="skip" href="#main">דילוג לתוכן הראשי</a>'),
-            ('<a class="brand" href="%s" aria-label="Rhodes Travellers home">' % r, '<a class="brand" href="%she/" aria-label="Rhodes Travellers – דף הבית">' % r),
-            (nav_en, nav_he), (legal_en, legal_he),
-            ('aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook"', 'aria-label="Rhodes Travellers בפייסבוק" title="Rhodes Travellers בפייסבוק"'),
-            ('alt="Rhodes Travellers logo"', 'alt="הלוגו של Rhodes Travellers"'),
-            ('<link rel="stylesheet" href="%sfonts/fonts.css">' % r,
-             '<link rel="stylesheet" href="%sfonts/fonts.css">\n<link rel="stylesheet" href="%sfonts/fonts-he.css">' % (r, r)),
-            ("</head>", '<style>:root { --display: "Frank Ruhl Libre", serif; --text: "Heebo", system-ui, sans-serif; } .skip { left: auto; right: 12px; }</style>\n</head>')]
-    reps += list(HE_FOOTER)
+    legal_l = ('<p class="legal-links"><a href="{r}about/">{g[0]}</a> · <a href="{r}privacy/">{g[1]}</a> · <a href="{r}terms/">{g[2]}</a> · '
+               '<a href="{r}{a11y}accessibility/">{g[3]}</a> · <a href="{r}partner/">{g[4]}</a></p>').format(r=r, g=[esc(x) for x in g], a11y=(lang + "/") if L["own_a11y"] else "")
+    reps = [('<html lang="en" dir="ltr">', '<html lang="%s" dir="%s">' % (lang, L["dir"])),
+            ('<a class="skip" href="#main">Skip to main content</a>', '<a class="skip" href="#main">%s</a>' % esc(L["skip"])),
+            ('<a class="brand" href="%s" aria-label="Rhodes Travellers home">' % r, '<a class="brand" href="%s%s/" aria-label="%s">' % (r, lang, esc(L["brand_aria"]))),
+            (nav_en, nav_l), (legal_en, legal_l),
+            ('aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook"', 'aria-label="%s" title="%s"' % (esc(L["fb"]), esc(L["fb"]))),
+            ('alt="Rhodes Travellers logo"', 'alt="%s"' % esc(L["logo_alt"])),
+            ("<p>The Rhodes Travellers group has more than 127,000 members who love Rhodes. Join the conversation, ask questions and share your photos. Together with our second group, WE LOVE – Rhodes, more than 135,000 people.</p>", "<p>%s</p>" % esc(L["group"])),
+            ("Join the group on Facebook</a>", "%s</a>" % esc(L["join"])),
+            ("<p>Advertise or partner with us (hotels, tours, restaurants, services): ", "<p>%s" % esc(L["advertise"])),
+            ("<p>Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider; always check the latest details before you travel.</p>", "<p>%s</p>" % esc(L["affiliate"]))]
+    if L["head_extra"]:
+        reps.append(('<link rel="stylesheet" href="%sfonts/fonts.css">' % r, '<link rel="stylesheet" href="%sfonts/fonts.css">\n%s' % (r, L["head_extra"].format(r=r))))
+    if L["style"]:
+        reps.append(("</head>", "<style>%s</style>\n</head>" % L["style"]))
     for a, b in reps:
         assert a in h, a[:60]
         h = h.replace(a, b, 1)
     return h
 
 
-def build_articles_he(articles_he, css, site, rh_dir):
-    """Writes site/he/guides/<slug>/index.html and site/he/guides/index.html from templates/articles/he/*.md."""
-    base = site + "/he/guides/"
-    T = HE
-    HE_SLUGS.clear(); HE_SLUGS.update(a["slug"] for a in articles_he)
-    car_box = CAR_BOX_HE if "rhodes-scenic-drives" in HE_SLUGS else CAR_BOX_HE.replace('href="../rhodes-scenic-drives/"', 'href="../../../guides/rhodes-scenic-drives/"')
-    for a in articles_he:
-        body_html, faq, toc = md_to_html(a["body"], a["slug"], "he")
+def build_articles_loc(lang, articles_l, css, site, rh_dir):
+    """Writes site/<lang>/guides/<slug>/index.html and site/<lang>/guides/index.html from templates/articles/<lang>/*.md."""
+    T = LOC[lang]
+    base = site + "/" + lang + "/guides/"
+    car_box = car_box_for(lang)
+    for a in articles_l:
+        body_html, faq, toc = md_to_html(a["body"], a["slug"], lang)
         url = base + a["slug"] + "/"
         img = a.get("image", "lindos.jpg")
         cred = PHOTO_CREDITS.get(img)
@@ -538,21 +587,24 @@ def build_articles_he(articles_he, css, site, rh_dir):
         body_html = body_html[:cut] + toc_html + body_html[cut:]
         graph = [
             {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/img/" + img,
-             "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": "he", "mainEntityOfPage": url,
+             "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": lang, "mainEntityOfPage": url,
              "author": {"@type": "Organization", "name": "Rhodes Travellers", "url": site + "/"},
              "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "logo": {"@type": "ImageObject", "url": site + "/img/apple-touch-icon.png"}, "sameAs": [GROUP_URL]},
-             "about": {"@type": "TouristDestination", "name": "רודוס", "containedInPlace": {"@type": "Country", "name": "יוון"}}},
+             "about": {"@type": "TouristDestination", "name": T["place"], "containedInPlace": {"@type": "Country", "name": T["country"]}}},
             {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": T["home"], "item": site + "/he/"},
+                {"@type": "ListItem", "position": 1, "name": T["home"], "item": site + "/" + lang + "/"},
                 {"@type": "ListItem", "position": 2, "name": T["guides"], "item": base},
                 {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]
         if faq:
             graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]})
-        head = _alts(site, a["slug"], True) + ('<meta property="og:image" content="%s/img/%s">\n<meta property="og:locale" content="he_IL">\n<script type="application/ld+json">%s</script>'
-                % (site, esc(img), json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")))
+        head = _alts(site, a["slug"], _langs_of(a["slug"])) + ('<meta property="og:image" content="%s/img/%s">\n<meta property="og:locale" content="%s">\n<script type="application/ld+json">%s</script>'
+                % (site, esc(img), T["og_locale"], json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")))
+        others = "".join(' <span aria-hidden="true">·</span> <a href="../../../%sguides/%s/" lang="%s" hreflang="%s">%s</a>'
+                         % ("" if l == "en" else l + "/", a["slug"], l, l, "English" if l == "en" else LOC[l]["name"])
+                         for l in ["en"] + [x for x in _langs_of(a["slug"]) if x != lang])
         body = """<main id="main">
 <div class="art-top"><div class="wrap">
-  <div class="crumbs"><a href="../../">%s</a> › <a href="../">%s</a> <span aria-hidden="true">·</span> <a href="../../../guides/%s/" lang="en" hreflang="en">English</a></div>
+  <div class="crumbs"><a href="../../">%s</a> › <a href="../">%s</a>%s</div>
   <h1>%s</h1>
   <p class="lede">%s</p>
   <div class="meta">%s</div>
@@ -564,15 +616,15 @@ def build_articles_he(articles_he, css, site, rh_dir):
 </article>
 %s
 <section class="related"><h2>%s</h2>%s</section>
-</main>""" % (T["home"], T["guides"], a["slug"], esc(a["title"]), esc(a["description"]), esc(T["byline"] % a.get("updated", "")), esc(img), esc(a.get("image_alt", "")),
-              credit, body_html, car_box, T["more"], guide_cards(articles_he, "../", "../../../", exclude=a["slug"], limit=3))
-        out = os.path.join(rh_dir, "he", "guides", a["slug"])
+</main>""" % (T["home"], T["guides"], others, esc(a["title"]), esc(a["description"]), esc(T["byline"] % a.get("updated", "")), esc(img), esc(a.get("image_alt", "")),
+              credit, body_html, car_box, T["more"], guide_cards(articles_l, "../", "../../../", exclude=a["slug"], limit=3))
+        out = os.path.join(rh_dir, lang, "guides", a["slug"])
         os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell_he(css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body))
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell_loc(lang, css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body))
 
-    # Hebrew guides index (one level higher, so fix the relative paths)
+    # guides index (one level higher, so fix the relative paths)
     lst = {"@context": "https://schema.org", "@type": "ItemList", "name": T["index_title"],
-           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": base + a["slug"] + "/", "name": a["title"]} for i, a in enumerate(articles_he)]}
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": base + a["slug"] + "/", "name": a["title"]} for i, a in enumerate(articles_l)]}
     body = """<main id="main">
 <div class="art-top" style="padding-bottom:36px"><div class="wrap">
   <div class="crumbs"><a href="../">%s</a></div>
@@ -580,11 +632,11 @@ def build_articles_he(articles_he, css, site, rh_dir):
   <p class="lede">%s</p>
 </div></div>
 <section class="related" style="margin-top:36px">%s</section>
-</main>""" % (T["home"], T["index_title"], T["index_lede"], guide_cards(articles_he, "", "../../"))
-    gdir = os.path.join(rh_dir, "he", "guides")
+</main>""" % (T["home"], T["index_title"], T["index_lede"], guide_cards(articles_l, "", "../../"))
+    gdir = os.path.join(rh_dir, lang, "guides")
     os.makedirs(gdir, exist_ok=True)
-    page = page_shell_he(css, T["index_title"] + " | Rhodes Travellers", T["index_desc"], base,
-                         _alts(site, None, True) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body)
-    page = page.replace('"../../../', '"../../')   # index is at /he/guides/, two levels deep
+    page = page_shell_loc(lang, css, T["index_title"] + " | Rhodes Travellers", T["index_desc"], base,
+                          _alts(site, None, _langs_of(None)) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body)
+    page = page.replace('"../../../', '"../../')   # index is at /<lang>/guides/, two levels deep
     open(os.path.join(gdir, "index.html"), "w", encoding="utf-8").write(page)
-    return [base] + [base + a["slug"] + "/" for a in articles_he]
+    return [base] + [base + a["slug"] + "/" for a in articles_l]
