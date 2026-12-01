@@ -20,6 +20,7 @@ import rhodes_cars as RC
 import rhodes_partner as RP
 import rhodes_flights as RF
 import rhodes_fly as RY
+import rhodes_places as RPL
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -166,6 +167,15 @@ def build():
         faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(f["q"]), esc(f["a"])) for f in get("faq"))
         h = h.replace('<div class="faq" id="faq-list"></div>', '<div class="faq" id="faq-list">%s</div>' % faq_html)
 
+        # partner places (labelled "Partner"; own pages in en/he/de, others link to the English page)
+        pl_prefix = ("" if lang in RPL.UI and lang != "en" else root) + "places/" if lang in RPL.UI else root + "places/"
+        pl_cards = "".join(
+            '<a class="pl-card" href="%s%s/" rel="sponsored"><span class="pl-tag">%s</span><b>%s</b><small>%s · Ialyssos</small><small><bdi dir="ltr">%s</bdi></small></a>'
+            % (pl_prefix, pl["slug"], esc(get("pl_partner")), esc(pl["name"]), esc(get("pl_rest") if pl["kind"] == "restaurant" else get("pl_bar")),
+               esc(pl["hours"].replace("-", "–"))) for pl in RPL.PLACES)
+        h = h.replace("  <!-- PARTNERS -->", '  <section class="section wrap" id="partners">\n    <div class="section-head"><div><h2>%s</h2><p>%s</p></div></div>\n    <div class="pl-cards">%s</div>\n  </section>'
+                      % (esc(get("pl_title")), esc(get("pl_sub")), pl_cards), 1)
+
         # guides section + nav link
         if articles:
             sec = ('  <section class="section wrap" id="guides">\n    <div class="section-head"><div><h2>%s</h2><p>%s</p></div></div>\n    %s\n  </section>'
@@ -220,6 +230,7 @@ def build():
     guide_urls += RP.build_partner(css, site, SITE_DIR)
     guide_urls += RF.build_flights(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
     guide_urls += RY.build_fly(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
+    guide_urls += RPL.build_places(css, site, SITE_DIR)
     # flight cards for the home page search (loaded only when the visitor presses Search)
     _today = os.path.join(ROOT_DIR, "cache", "rhodes_today.json")   # "Rhodes today" block on the home page
     if os.path.exists(_today):

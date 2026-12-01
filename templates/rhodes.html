@@ -435,6 +435,14 @@
     .qn-car b { font-size: 18px; }
     .qn-car small { font-size: 13px; }
   }
+  /* partner places */
+  main > section#partners { min-height: 0 !important; scroll-snap-align: none; }
+  .pl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .pl-card { display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+  .pl-card:hover { border-color: var(--sea); }
+  .pl-card b { font-size: 19px; }
+  .pl-card small { color: var(--muted); font-size: 14px; }
+  .pl-card .pl-tag, .pl-tag { justify-self: start; display: inline-block; background: #FFE08A; color: #4A3500; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; }
   /* Rhodes today */
   .today { margin-top: 22px; }
   .today[hidden] { display: none; }
@@ -820,6 +828,7 @@
     </div>
   </section>
 
+  <!-- PARTNERS -->
   <!-- ITINERARIES -->
   <section class="section wrap" id="plans">
     <div class="section-head">
