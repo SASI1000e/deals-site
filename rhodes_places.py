@@ -128,6 +128,9 @@ CSS = """
   .pl-hero { position: relative; min-height: clamp(320px, 52vh, 520px); display: flex; align-items: flex-end; color: #fff; background: #0B2A4A center / cover no-repeat; }
   .pl-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,28,50,.15) 30%, rgba(8,28,50,.88)); }
   .pl-hero .wrap { position: relative; padding-top: 30px; padding-bottom: 28px; width: 100%; }
+  .pl-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0B2A4A; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+  .pl-back:hover { background: #fff; }
+  .pl-back:focus-visible { outline: 3px solid var(--bloom); outline-offset: 2px; }
   .pl-hero .crumbs { font-size: 14px; color: rgba(255,255,255,.85); margin-bottom: 12px; }
   .pl-hero .crumbs a { color: #fff; }
   .pl-id { display: flex; align-items: center; gap: 16px; }
@@ -182,6 +185,10 @@ def maps(p):
     return "https://www.google.com/maps/search/?api=1&query=" + quote(p["name"] + ", " + p["address"])
 
 
+BACK = {"en": "Back", "he": "חזרה", "de": "Zurück", "fr": "Retour", "it": "Indietro", "es": "Volver", "nl": "Terug", "sv": "Tillbaka",
+        "no": "Tilbake", "da": "Tilbage", "fi": "Takaisin", "pl": "Wróć", "cs": "Zpět", "hu": "Vissza", "el": "Πίσω"}
+
+
 def body(p, lang, root, img):
     u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
     gal = "".join('<img src="%splaces/%s-%d.webp" alt="%s" loading="lazy" width="800" height="600">' % (img, p["slug"], i, esc(p.get("alts_l", {}).get(lang, p["alts"])[i]))
@@ -189,6 +196,7 @@ def body(p, lang, root, img):
     tel = p["phone"].replace(" ", "")
     return """<main id="main">
 <div class="pl-hero" style="background-image:url('%splaces/%s-0.webp')"><div class="wrap">
+  <a class="pl-back" href="%s#partners" onclick="if (document.referrer.indexOf(location.origin) === 0 &amp;&amp; history.length > 1) { history.back(); return false; }"><span aria-hidden="true">%s</span> %s</a>
   <div class="crumbs"><a href="%s">%s</a> › %s</div>
   <div class="pl-id"><img class="pl-logo" src="%splaces/%s-logo.webp" alt="" width="84" height="84">
     <div><span class="pl-tag">%s</span><h1>%s</h1><p class="pl-kind">%s · %s</p></div></div>
@@ -209,7 +217,7 @@ def body(p, lang, root, img):
 <div class="pl-gal">%s</div>
 %s
 <p class="pl-note">%s</p>
-</main>""" % (img, p["slug"], root, esc(u["home"]), esc(u["places"]), img, p["slug"], esc(u["partner"]), esc(p["name"]), esc(u["kind"][p["kind"]]), esc(AREA[p["area"]].get(lang, AREA[p["area"]]["en"])),
+</main>""" % (img, p["slug"], root, "→" if lang == "he" else "←", esc(BACK.get(lang, "Back")), root, esc(u["home"]), esc(u["places"]), img, p["slug"], esc(u["partner"]), esc(p["name"]), esc(u["kind"][p["kind"]]), esc(AREA[p["area"]].get(lang, AREA[p["area"]]["en"])),
               esc(d1), esc(d2), esc(u["hours"]), (esc(u["daily"]) + " · ") if p.get("every_day", True) else "", esc(p["hours"].replace("-", "–")),
               esc(u["phone"]), esc(tel), esc(p["phone"]), esc(u["address"]), esc(p["address"]),
               esc(tel), esc(u["call"]), esc(maps(p)), esc(u["dir"]), esc(link(p, lang)), esc(u["web"]),
