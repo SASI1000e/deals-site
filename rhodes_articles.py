@@ -24,7 +24,15 @@ PHOTO_CREDITS = {
 }
 MARKER = "312658"
 PROG = {"hotels": ("489655", "8645", "594"), "transfer": ("608671", "8919", "627"), "esim": ("608671", "8310", "541")}
-BOX_ICON = {"tours": "⛵", "hotels": "🏨", "flights": "✈️", "transfer": "🚐", "esim": "📱"}
+_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+# Lucide icons (ISC licence)
+BOX_ICON = {
+    "hotels": _SVG % '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+    "tours": _SVG % '<path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/>',
+    "flights": _SVG % '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+    "transfer": _SVG % '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    "esim": _SVG % '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+}
 BOX_LABEL = {"tours": "Tours and day trips", "hotels": "Hotels", "flights": "Flights to Rhodes", "transfer": "Airport transfer", "esim": "Mobile data"}
 
 esc = lambda s: html.escape(str(s), quote=True)
@@ -182,7 +190,8 @@ ARTICLE_CSS = """
   .toc b { display: block; margin-bottom: 6px; }
   .toc ol { margin: 0; padding-left: 20px; }
   .cta { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: var(--surface); border-radius: 18px; padding: 16px 18px; margin: 24px 0; box-shadow: inset 0 0 0 1.5px var(--line); }
-  .cta .ci { font-size: 28px; }
+  .cta .ci { display: grid; place-items: center; width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; background: var(--sea-tint); color: var(--sea); }
+  .cta .ci svg { width: 26px; height: 26px; }
   .cta small { color: var(--muted); font-weight: 700; font-size: 13px; }
   .cta p { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
   .cta .btn { white-space: nowrap; font-size: 15px; padding: 11px 18px; }
