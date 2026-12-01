@@ -308,7 +308,6 @@ def page(lang, origins, root):
 </section>
 <section class="fly-res" id="fly-res" hidden aria-live="polite">
   <h2 id="fly-h"></h2>
-  <div class="fly-filters" id="fly-filters"><button type="button" aria-pressed="false" data-f="direct">%(fdirect)s</button><button type="button" aria-pressed="false" data-f="weekend">%(fweekend)s</button></div>
   <p class="msg" id="fly-msg"></p>
   <p class="fly-chg" id="fly-chg"></p>
   <div class="fly-list" id="fly-list"></div>
@@ -354,12 +353,6 @@ def page(lang, origins, root):
     var u = "https://www.aviasales.com" + x.l + (x.l.indexOf("?") > -1 ? "&" : "?") + "currency=usd";
     return "https://tp.media/r?" + new URLSearchParams({ campaign_id: "100", marker: "312658", p: "4114", sub_id: C.sub, trs: "608671", u: u });
   }
-  document.getElementById("fly-filters").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
-    if (b.dataset.f === "direct") direct = on; else wknd = on;
-    if (data) show();
-  });
   // "Price found: yesterday" from the search date in the Aviasales link
   function found(l) {
     var m = /search_date=(\d{2})(\d{2})(\d{4})/.exec(l || ""); if (!m) return "";
