@@ -218,20 +218,19 @@ def page(lang, origins, root):
   });
   function fmt(d) { try { return new Date(d + "T12:00:00").toLocaleDateString(C.lang, { day: "numeric", month: "short" }); } catch (e) { return d; } }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function kiwi(from, to, d, r) {
-    function dm(x) { var p = x.split("-"); return p[2] + "-" + p[1] + "-" + p[0]; }
-    var u = "https://www.kiwi.com/deep?" + new URLSearchParams({ from: from, to: to, departure: dm(d), "return": dm(r), currency: "USD", lang: C.kl });
-    return "https://tp.media/r?" + new URLSearchParams({ campaign_id: "111", marker: "312658", p: "4136", sub_id: C.sub, trs: "608671", u: u });
+  function avia(x) {
+    var u = "https://www.aviasales.com" + x.l + (x.l.indexOf("?") > -1 ? "&" : "?") + "currency=usd";
+    return "https://tp.media/r?" + new URLSearchParams({ campaign_id: "100", marker: "312658", p: "4114", sub_id: C.sub, trs: "608671", u: u });
   }
   function show() {
     var o = data.origins[sel.value]; if (!o) return;
     var city = sel.options[sel.selectedIndex].text;
-    var offers = o.offers.filter(function (x) { return x.p <= budget && (type === "any" || (C.types[type] || []).indexOf(x.to) > -1); });
+    var offers = o.offers.filter(function (x) { return x.l && x.p <= budget && (type === "any" || (C.types[type] || []).indexOf(x.to) > -1); });
     document.getElementById("fly-h").textContent = t.res.replace("{city}", city);
     document.getElementById("fly-msg").textContent = offers.length ? M(t.under) : (type === "any" ? M(t.none).replace("{city}", city) : t.notype);
     list.textContent = "";
     offers.forEach(function (x, n) {
-      var a = el("a", "fly-item"); a.href = kiwi(sel.value, x.to, x.d, x.r); a.target = "_blank"; a.rel = "sponsored noopener";
+      var a = el("a", "fly-item"); a.href = avia(x); a.target = "_blank"; a.rel = "sponsored noopener";
       var ph = el("span", "ph"), im = el("img"); im.src = x.img || (C.img + (n %% 2 ? "fly-t-beach.jpg" : "fly-t-any.jpg")); im.alt = ""; im.loading = "lazy"; im.width = 480; im.height = 300;
       ph.appendChild(im); ph.appendChild(el("span", "p", "$" + x.p));
       if (x.img) ph.appendChild(el("span", "cr", "\u00A9 " + x.by + " · " + x.lic + " · Wikimedia"));

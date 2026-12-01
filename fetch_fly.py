@@ -52,7 +52,7 @@ def main():
         best = {}
         for r in rows:
             d = (r.get("departure_at") or "")[:10]
-            if not (start.isoformat() <= d <= end.isoformat()) or not r.get("price") or not r.get("destination"):
+            if not (start.isoformat() <= d <= end.isoformat()) or not r.get("price") or not r.get("destination") or not r.get("link"):
                 continue
             k = r.get("destination")
             if k == o:
@@ -61,7 +61,8 @@ def main():
                 c = cities.get(k, {})
                 best[k] = {"to": k, "city": c.get("name") or k, "cc": c.get("country_code") or "",
                            "p": round(r["price"]), "d": d, "r": (r.get("return_at") or "")[:10],
-                           "direct": r.get("transfers") == 0 and r.get("return_transfers") == 0}
+                           "direct": r.get("transfers") == 0 and r.get("return_transfers") == 0,
+                           "l": r.get("link") or ""}
         offers = sorted(best.values(), key=lambda x: x["p"])
         keep = [x for x in offers if x["p"] <= MAX_PRICE]
         oc = cities.get(o, {})
