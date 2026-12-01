@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Small and laid-back, with beach tavernas, ten minutes from Lindos."
   },
-  "waterpark": {"n": "Faliraki Water Park", "d": "A big water park just outside Faliraki with slides and pools for all ages. Usually open from about May to October."},
-  "embonas": {"n": "Embonas", "d": "The island's wine village on the slopes of Mount Attavyros. Stop for a tasting and a taverna lunch."},
+  "waterpark": {
+   "n": "Faliraki Water Park",
+   "d": "A big water park just outside Faliraki with slides and pools for all ages. Usually open from about May to October."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "The island's wine village on the slopes of Mount Attavyros. Stop for a tasting and a taverna lunch."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "A castle on top of a huge rock, and one of the best sunsets on the island."
@@ -527,7 +533,12 @@
  "hg_c": "Hotels with water parks",
  "hg_more": "See the guide",
  "boat_guide": "Boat trips guide",
- "food_m": {"old": "Old Town", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Old Town",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Your Rhodes holiday, without the stress",
  "easy_text": "Couples, families, friends. The island guide, tips from our members and trusted booking links in one place, so planning takes an evening, not a week.",
  "easy_why": "Why book the big things before you fly",
@@ -541,5 +552,10 @@
  "easy_cta2": "Book a car",
  "easy_p1": "Couples",
  "easy_p2": "Families",
- "easy_p3": "Friends"
+ "easy_p3": "Friends",
+ "qn_label": "Plan your trip",
+ "qn_boats": "Boat trips",
+ "qn_beaches": "Beaches",
+ "qn_guides": "Travel guides",
+ "qn_car": "Delivered to the airport or your hotel"
 }

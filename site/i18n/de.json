@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Klein und entspannt, mit Strandtavernen, zehn Minuten von Lindos entfernt."
   },
-  "waterpark": {"n": "Wasserpark Faliraki", "d": "Ein großer Wasserpark bei Faliraki mit Rutschen und Becken für jedes Alter. Meist etwa von Mai bis Oktober geöffnet."},
-  "embonas": {"n": "Embonas", "d": "Das Weindorf der Insel am Hang des Attavyros. Ideal für eine Weinprobe und ein Mittagessen in der Taverne."},
+  "waterpark": {
+   "n": "Wasserpark Faliraki",
+   "d": "Ein großer Wasserpark bei Faliraki mit Rutschen und Becken für jedes Alter. Meist etwa von Mai bis Oktober geöffnet."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "Das Weindorf der Insel am Hang des Attavyros. Ideal für eine Weinprobe und ein Mittagessen in der Taverne."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "Eine Burg auf einem riesigen Felsen und einer der schönsten Sonnenuntergänge der Insel."
@@ -527,7 +533,12 @@
  "hg_c": "Hotels mit Wasserpark",
  "hg_more": "Zum Ratgeber",
  "boat_guide": "Ratgeber Bootsausflüge",
- "food_m": {"old": "Altstadt", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Altstadt",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Ihr Rhodos-Urlaub, ganz entspannt",
  "easy_text": "Paare, Familien, Freunde. Inselführer, Tipps unserer Mitglieder und vertrauenswürdige Buchungslinks an einem Ort, damit die Planung einen Abend dauert und keine Woche.",
  "easy_why": "Warum Sie das Wichtigste vor dem Flug buchen sollten",
@@ -541,5 +552,10 @@
  "easy_cta2": "Auto buchen",
  "easy_p1": "Paare",
  "easy_p2": "Familien",
- "easy_p3": "Freunde"
+ "easy_p3": "Freunde",
+ "qn_label": "Reise planen",
+ "qn_boats": "Bootstouren",
+ "qn_beaches": "Strände",
+ "qn_guides": "Reiseführer",
+ "qn_car": "Lieferung zum Flughafen oder Hotel"
 }

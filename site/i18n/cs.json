@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Malé a pohodové místo s tavernami na pláži, deset minut od Lindosu."
   },
-  "waterpark": {"n": "Aquapark Faliraki", "d": "Velký aquapark kousek od Faliraki se skluzavkami a bazény pro všechny věkové kategorie. Obvykle otevřen zhruba od května do října."},
-  "embonas": {"n": "Embonas", "d": "Vinařská vesnice ostrova na úbočí hory Attavyros. Zastavte se na ochutnávku vína a oběd v taverně."},
+  "waterpark": {
+   "n": "Aquapark Faliraki",
+   "d": "Velký aquapark kousek od Faliraki se skluzavkami a bazény pro všechny věkové kategorie. Obvykle otevřen zhruba od května do října."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "Vinařská vesnice ostrova na úbočí hory Attavyros. Zastavte se na ochutnávku vína a oběd v taverně."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "Hrad na vrcholu obrovské skály a jeden z nejkrásnějších západů slunce na ostrově."
@@ -527,7 +533,12 @@
  "hg_c": "Hotely s aquaparkem",
  "hg_more": "Zobrazit průvodce",
  "boat_guide": "Průvodce výlety lodí",
- "food_m": {"old": "Staré město", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Staré město",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Dovolená na Rhodu bez stresu",
  "easy_text": "Páry, rodiny, přátelé. Průvodce ostrovem, tipy od našich členů a spolehlivé odkazy na rezervace na jednom místě, takže plánování zabere jeden večer, ne týden.",
  "easy_why": "Proč si to hlavní zarezervovat před odletem",
@@ -541,5 +552,10 @@
  "easy_cta2": "Rezervovat auto",
  "easy_p1": "Páry",
  "easy_p2": "Rodiny",
- "easy_p3": "Přátelé"
+ "easy_p3": "Přátelé",
+ "qn_label": "Naplánujte cestu",
+ "qn_boats": "Výlety lodí",
+ "qn_beaches": "Pláže",
+ "qn_guides": "Průvodci",
+ "qn_car": "Přistavení na letiště nebo k hotelu"
 }

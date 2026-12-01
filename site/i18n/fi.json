@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Pieni ja leppoisa, rantatavernoja, kymmenen minuutin päässä Lindoksesta."
   },
-  "waterpark": {"n": "Falirakin vesipuisto", "d": "Suuri vesipuisto Falirakin lähellä, liukumäkiä ja altaita kaikenikäisille. Yleensä auki noin toukokuusta lokakuuhun."},
-  "embonas": {"n": "Embonas", "d": "Saaren viinikylä Attavyros-vuoren rinteillä. Pysähdy viininmaistajaisiin ja lounaalle tavernaan."},
+  "waterpark": {
+   "n": "Falirakin vesipuisto",
+   "d": "Suuri vesipuisto Falirakin lähellä, liukumäkiä ja altaita kaikenikäisille. Yleensä auki noin toukokuusta lokakuuhun."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "Saaren viinikylä Attavyros-vuoren rinteillä. Pysähdy viininmaistajaisiin ja lounaalle tavernaan."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "Linna valtavan kallion huipulla ja yksi saaren upeimmista auringonlaskuista."
@@ -527,7 +533,12 @@
  "hg_c": "Hotellit vesipuistolla",
  "hg_more": "Katso opas",
  "boat_guide": "Veneretkiopas",
- "food_m": {"old": "Vanhakaupunki", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Vanhakaupunki",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Rodoksen loma ilman stressiä",
  "easy_text": "Pariskunnat, perheet, ystävät. Saariopas, jäsentemme vinkit ja luotettavat varauslinkit yhdessä paikassa, joten suunnittelu vie illan eikä viikkoa.",
  "easy_why": "Miksi tärkeimmät kannattaa varata ennen lentoa",
@@ -541,5 +552,10 @@
  "easy_cta2": "Varaa auto",
  "easy_p1": "Pariskunnat",
  "easy_p2": "Perheet",
- "easy_p3": "Ystävät"
+ "easy_p3": "Ystävät",
+ "qn_label": "Suunnittele matka",
+ "qn_boats": "Veneretket",
+ "qn_beaches": "Rannat",
+ "qn_guides": "Matkaoppaat",
+ "qn_car": "Toimitus lentokentälle tai hotellille"
 }

@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Klein en relaxed, met strandtaverna's, tien minuten van Lindos."
   },
-  "waterpark": {"n": "Waterpark Faliraki", "d": "Een groot waterpark bij Faliraki met glijbanen en zwembaden voor alle leeftijden. Meestal open van ongeveer mei tot oktober."},
-  "embonas": {"n": "Embonas", "d": "Het wijndorp van het eiland, op de hellingen van de Attavyros. Stop voor een proeverij en een lunch in een taverne."},
+  "waterpark": {
+   "n": "Waterpark Faliraki",
+   "d": "Een groot waterpark bij Faliraki met glijbanen en zwembaden voor alle leeftijden. Meestal open van ongeveer mei tot oktober."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "Het wijndorp van het eiland, op de hellingen van de Attavyros. Stop voor een proeverij en een lunch in een taverne."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "Een kasteel boven op een enorme rots, en een van de mooiste zonsondergangen van het eiland."
@@ -527,7 +533,12 @@
  "hg_c": "Hotels met waterpark",
  "hg_more": "Bekijk de gids",
  "boat_guide": "Gids boottochten",
- "food_m": {"old": "Oude stad", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Oude stad",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Je vakantie op Rhodos, zonder stress",
  "easy_text": "Stellen, gezinnen, vrienden. De eilandgids, tips van onze leden en betrouwbare boekingslinks op één plek, zodat plannen een avond kost en geen week.",
  "easy_why": "Waarom je de grote dingen vóór je vlucht boekt",
@@ -541,5 +552,10 @@
  "easy_cta2": "Auto boeken",
  "easy_p1": "Stellen",
  "easy_p2": "Gezinnen",
- "easy_p3": "Vrienden"
+ "easy_p3": "Vrienden",
+ "qn_label": "Plan je reis",
+ "qn_boats": "Boottochten",
+ "qn_beaches": "Stranden",
+ "qn_guides": "Reisgidsen",
+ "qn_car": "Bezorgd op het vliegveld of bij je hotel"
 }

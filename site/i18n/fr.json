@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Petit et décontracté, avec des tavernes sur la plage, à dix minutes de Lindos."
   },
-  "waterpark": {"n": "Parc aquatique de Faliraki", "d": "Un grand parc aquatique près de Faliraki, avec toboggans et piscines pour tous les âges. Ouvert en général de mai à octobre environ."},
-  "embonas": {"n": "Embonas", "d": "Le village du vin de l'île, sur les pentes du mont Attavyros. Arrêtez-vous pour une dégustation et un déjeuner en taverne."},
+  "waterpark": {
+   "n": "Parc aquatique de Faliraki",
+   "d": "Un grand parc aquatique près de Faliraki, avec toboggans et piscines pour tous les âges. Ouvert en général de mai à octobre environ."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "Le village du vin de l'île, sur les pentes du mont Attavyros. Arrêtez-vous pour une dégustation et un déjeuner en taverne."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "Un château au sommet d'un énorme rocher, et l'un des plus beaux couchers de soleil de l'île."
@@ -527,7 +533,12 @@
  "hg_c": "Hôtels avec parc aquatique",
  "hg_more": "Voir le guide",
  "boat_guide": "Guide des excursions en bateau",
- "food_m": {"old": "Vieille ville", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Vieille ville",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Vos vacances à Rhodes, sans stress",
  "easy_text": "Couples, familles, amis. Le guide de l'île, les conseils de nos membres et des liens de réservation fiables au même endroit : la préparation prend une soirée, pas une semaine.",
  "easy_why": "Pourquoi réserver l'essentiel avant de partir",
@@ -541,5 +552,10 @@
  "easy_cta2": "Réserver une voiture",
  "easy_p1": "Couples",
  "easy_p2": "Familles",
- "easy_p3": "Amis"
+ "easy_p3": "Amis",
+ "qn_label": "Préparer le voyage",
+ "qn_boats": "Excursions en bateau",
+ "qn_beaches": "Plages",
+ "qn_guides": "Guides de voyage",
+ "qn_car": "Livrée à l'aéroport ou à votre hôtel"
 }

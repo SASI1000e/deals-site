@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Litet och avslappnat, med strandtavernor, tio minuter från Lindos."
   },
-  "waterpark": {"n": "Faliraki vattenpark", "d": "En stor vattenpark strax utanför Faliraki med rutschbanor och pooler för alla åldrar. Brukar vara öppen ungefär maj till oktober."},
-  "embonas": {"n": "Embonas", "d": "Öns vinby på sluttningarna av berget Attavyros. Stanna för en vinprovning och lunch på en taverna."},
+  "waterpark": {
+   "n": "Faliraki vattenpark",
+   "d": "En stor vattenpark strax utanför Faliraki med rutschbanor och pooler för alla åldrar. Brukar vara öppen ungefär maj till oktober."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "Öns vinby på sluttningarna av berget Attavyros. Stanna för en vinprovning och lunch på en taverna."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "En borg högst upp på en enorm klippa, och en av öns vackraste solnedgångar."
@@ -527,7 +533,12 @@
  "hg_c": "Hotell med vattenpark",
  "hg_more": "Se guiden",
  "boat_guide": "Guide till båtturer",
- "food_m": {"old": "Gamla stan", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Gamla stan",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Din semester på Rhodos, utan stress",
  "easy_text": "Par, familjer, vänner. Ö-guiden, tips från våra medlemmar och pålitliga bokningslänkar på ett ställe, så att planeringen tar en kväll och inte en vecka.",
  "easy_why": "Därför bokar du det viktigaste före resan",
@@ -541,5 +552,10 @@
  "easy_cta2": "Boka bil",
  "easy_p1": "Par",
  "easy_p2": "Familjer",
- "easy_p3": "Vänner"
+ "easy_p3": "Vänner",
+ "qn_label": "Planera resan",
+ "qn_boats": "Båtturer",
+ "qn_beaches": "Stränder",
+ "qn_guides": "Reseguider",
+ "qn_car": "Levereras till flygplatsen eller hotellet"
 }

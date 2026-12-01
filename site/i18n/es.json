@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Pequeño y relajado, con tabernas en la playa, a diez minutos de Lindos."
   },
-  "waterpark": {"n": "Parque acuático de Faliraki", "d": "Un gran parque acuático junto a Faliraki con toboganes y piscinas para todas las edades. Suele abrir de mayo a octubre aproximadamente."},
-  "embonas": {"n": "Embonas", "d": "El pueblo del vino de la isla, en las laderas del monte Attavyros. Para a hacer una cata y comer en una taberna."},
+  "waterpark": {
+   "n": "Parque acuático de Faliraki",
+   "d": "Un gran parque acuático junto a Faliraki con toboganes y piscinas para todas las edades. Suele abrir de mayo a octubre aproximadamente."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "El pueblo del vino de la isla, en las laderas del monte Attavyros. Para a hacer una cata y comer en una taberna."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "Un castillo en lo alto de una enorme roca y uno de los mejores atardeceres de la isla."
@@ -527,7 +533,12 @@
  "hg_c": "Hoteles con parque acuático",
  "hg_more": "Ver la guía",
  "boat_guide": "Guía de excursiones en barco",
- "food_m": {"old": "Casco antiguo", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Casco antiguo",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Tus vacaciones en Rodas, sin estrés",
  "easy_text": "Parejas, familias, amigos. La guía de la isla, consejos de nuestros miembros y enlaces de reserva fiables en un solo lugar, para que planificar lleve una tarde y no una semana.",
  "easy_why": "Por qué reservar lo importante antes del vuelo",
@@ -541,5 +552,10 @@
  "easy_cta2": "Reservar un coche",
  "easy_p1": "Parejas",
  "easy_p2": "Familias",
- "easy_p3": "Amigos"
+ "easy_p3": "Amigos",
+ "qn_label": "Planifica tu viaje",
+ "qn_boats": "Excursiones en barco",
+ "qn_beaches": "Playas",
+ "qn_guides": "Guías de viaje",
+ "qn_car": "Entrega en el aeropuerto o en tu hotel"
 }

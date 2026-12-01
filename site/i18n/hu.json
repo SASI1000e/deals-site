@@ -309,8 +309,14 @@
    "n": "Pefkosz",
    "d": "Kicsi és laza hangulatú, strandi tavernákkal, tíz percre Lindosztól."
   },
-  "waterpark": {"n": "Faliraki élményfürdő", "d": "Nagy vízipark Faliraki mellett csúszdákkal és medencékkel minden korosztálynak. Általában nagyjából májustól októberig tart nyitva."},
-  "embonas": {"n": "Embonas", "d": "A sziget borfaluja az Attavyros-hegy lejtőin. Álljon meg egy borkóstolóra és egy ebédre egy tavernában."},
+  "waterpark": {
+   "n": "Faliraki élményfürdő",
+   "d": "Nagy vízipark Faliraki mellett csúszdákkal és medencékkel minden korosztálynak. Általában nagyjából májustól októberig tart nyitva."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "A sziget borfaluja az Attavyros-hegy lejtőin. Álljon meg egy borkóstolóra és egy ebédre egy tavernában."
+  },
   "monolithos": {
    "n": "Monolithosz",
    "d": "Vár egy hatalmas szikla tetején, és a sziget egyik legszebb naplementéje."
@@ -527,7 +533,12 @@
  "hg_c": "Szállodák élményfürdővel",
  "hg_more": "Az útmutatóhoz",
  "boat_guide": "Hajókirándulás-útmutató",
- "food_m": {"old": "Óváros", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Óváros",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "Rodoszi nyaralás stressz nélkül",
  "easy_text": "Párok, családok, barátok. A szigetkalauz, tagjaink tippjei és megbízható foglalási linkek egy helyen, így a tervezés egy estét vesz igénybe, nem egy hetet.",
  "easy_why": "Miért érdemes a fontos dolgokat indulás előtt lefoglalni",
@@ -541,5 +552,10 @@
  "easy_cta2": "Autó foglalása",
  "easy_p1": "Párok",
  "easy_p2": "Családok",
- "easy_p3": "Barátok"
+ "easy_p3": "Barátok",
+ "qn_label": "Tervezd meg az utat",
+ "qn_boats": "Hajókirándulások",
+ "qn_beaches": "Strandok",
+ "qn_guides": "Útikalauzok",
+ "qn_car": "Kiszállítás a repülőtérre vagy a szállodába"
 }

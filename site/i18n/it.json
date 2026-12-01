@@ -309,8 +309,14 @@
    "n": "Pefkos",
    "d": "Piccola e rilassata, con taverne sulla spiaggia, a dieci minuti da Lindos."
   },
-  "waterpark": {"n": "Parco acquatico di Faliraki", "d": "Un grande parco acquatico vicino a Faliraki, con scivoli e piscine per tutte le età. Di solito aperto da maggio a ottobre circa."},
-  "embonas": {"n": "Embonas", "d": "Il villaggio del vino dell'isola, sulle pendici del monte Attavyros. Fermatevi per una degustazione e un pranzo in taverna."},
+  "waterpark": {
+   "n": "Parco acquatico di Faliraki",
+   "d": "Un grande parco acquatico vicino a Faliraki, con scivoli e piscine per tutte le età. Di solito aperto da maggio a ottobre circa."
+  },
+  "embonas": {
+   "n": "Embonas",
+   "d": "Il villaggio del vino dell'isola, sulle pendici del monte Attavyros. Fermatevi per una degustazione e un pranzo in taverna."
+  },
   "monolithos": {
    "n": "Monolithos",
    "d": "Un castello in cima a un'enorme rupe e uno dei tramonti più belli dell'isola."
@@ -527,7 +533,12 @@
  "hg_c": "Hotel con parco acquatico",
  "hg_more": "Vai alla guida",
  "boat_guide": "Guida alle gite in barca",
- "food_m": {"old": "Città vecchia", "kam": "Kamiros Skala", "sia": "Siana", "emb": "Embonas"},
+ "food_m": {
+  "old": "Città vecchia",
+  "kam": "Kamiros Skala",
+  "sia": "Siana",
+  "emb": "Embonas"
+ },
  "easy_title": "La tua vacanza a Rodi, senza stress",
  "easy_text": "Coppie, famiglie, amici. La guida dell'isola, i consigli dei nostri membri e link di prenotazione affidabili in un unico posto: organizzare richiede una sera, non una settimana.",
  "easy_why": "Perché prenotare le cose importanti prima di partire",
@@ -541,5 +552,10 @@
  "easy_cta2": "Prenota un'auto",
  "easy_p1": "Coppie",
  "easy_p2": "Famiglie",
- "easy_p3": "Amici"
+ "easy_p3": "Amici",
+ "qn_label": "Organizza il viaggio",
+ "qn_boats": "Gite in barca",
+ "qn_beaches": "Spiagge",
+ "qn_guides": "Guide di viaggio",
+ "qn_car": "Consegna in aeroporto o in hotel"
 }
