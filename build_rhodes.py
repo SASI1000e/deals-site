@@ -90,6 +90,11 @@ def build():
     articles = RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles"))
     FIRST = ["rhodes-all-inclusive-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "rhodes-boat-trips", "rhodes-scenic-drives", "where-to-stay-in-rhodes"]
     articles.sort(key=lambda x: FIRST.index(x["slug"]) if x["slug"] in FIRST else len(FIRST))
+    # Hebrew guides (templates/articles/he/<same slug>.md), in the same order as the English ones
+    order = [a["slug"] for a in articles]
+    articles_he = [a for a in RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles", "he")) if a["slug"] in order]
+    articles_he.sort(key=lambda x: order.index(x["slug"]))
+    he_slugs = {a["slug"] for a in articles_he}
     css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
 
     alternates = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
@@ -158,9 +163,15 @@ def build():
         # guides section + nav link
         if articles:
             sec = ('  <section class="section wrap" id="guides">\n    <div class="section-head"><div><h2>%s</h2><p>%s</p></div></div>\n    %s\n  </section>'
-                   % (esc(get("guides_title")), esc(get("guides_sub")), RA.guide_cards(articles, root + "guides/", root)))
+                   % (esc(get("guides_title")), esc(get("guides_sub")),
+                      RA.guide_cards(articles_he, "guides/", root) if lang == "he" and articles_he else RA.guide_cards(articles, root + "guides/", root)))
             h = h.replace("  <!-- GUIDES -->", sec + "\n<style>" + RA.ARTICLE_CSS + "</style>", 1)
-            h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', '<a href="%sguides/">%s</a>' % (root, esc(get("guides_nav"))), 1)
+            h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', '<a href="%sguides/">%s</a>' % ("" if lang == "he" and articles_he else root, esc(get("guides_nav"))), 1)
+            if lang == "he":   # point the Hebrew home page at the Hebrew guides that exist
+                for slug in he_slugs:
+                    h = h.replace('href="../guides/%s/"' % slug, 'href="guides/%s/"' % slug)
+                if articles_he:
+                    h = h.replace('href="../guides/"', 'href="guides/"')
         else:
             h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', "", 1)
 
@@ -194,7 +205,9 @@ def build():
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
             fh.write(h)
 
-    guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
+    guide_urls = RA.build_articles(articles, css, site, RH_DIR, he_slugs) if articles else []
+    if articles_he:
+        guide_urls += RA.build_articles_he(articles_he, css, site, RH_DIR)
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
     guide_urls += RP.build_partner(css, site, SITE_DIR)
