@@ -1,0 +1,42 @@
+{
+ "place": "Rhodos",
+ "country": "Grekland",
+ "box_label": {
+  "tours": "Turer och dagsutflykter",
+  "hotels": "Hotell",
+  "flights": "Flyg till Rhodos",
+  "transfer": "Flygplatstransfer",
+  "esim": "Mobildata"
+ },
+ "tours_desc": "Jämför turer och omdömen. De flesta kan avbokas kostnadsfritt fram till 24 timmar innan.",
+ "hotel_one": "Aktuella priser för %s för dina datum.",
+ "hotel_area": "Jämför hotell i %s med aktuella priser för dina datum.",
+ "transfer_desc": "Ett fast pris och en chaufför som väntar med ditt namn i ankomsthallen.",
+ "esim_desc": "Mobildata för Grekland, installerad innan du flyger. Inga roamingavgifter.",
+ "flights_desc": "Sök bland alla flygbolag från din närmaste flygplats, i den månad du väljer.",
+ "flights_btn": "Hitta flyg till Rhodos",
+ "see_options": "Se alternativ",
+ "check_prices": "Kolla priser",
+ "yes": "✓ Ja",
+ "no": "Nej",
+ "quick": "Kort svar",
+ "toc": "I den här guiden",
+ "home": "Reseplanerare för Rhodos",
+ "guides": "Guider",
+ "byline": "Av Rhodes Travellers-communityn · Uppdaterad %s",
+ "more": "Fler guider om Rhodos",
+ "photo": "Foto",
+ "via": "via Wikimedia Commons",
+ "index_title": "Reseguider till Rhodos",
+ "index_lede": "Tydliga svar på frågorna som ställs varje dag i gruppen Rhodes Travellers.",
+ "index_desc": "Praktiska reseguider till Rhodos: var du ska bo, de bästa stränderna, Lindos, Symi, Gamla stan, hyrbil, semester med barn och bästa tiden att resa.",
+ "car": [
+  "Hyrbil på Rhodos",
+  "Hyrbil via vår partner",
+  "Upptäck Rhodos i din egen takt",
+  "Lindos, Tsambika, Prasonisi och bergsbyarna är mycket lättare att nå med bil. MY WAY Rent a Car levererar kostnadsfritt till Rhodos flygplats eller ditt hotell, många bilar utan deposition, och du bokar via WhatsApp med en riktig människa.",
+  "Se bilarna",
+  "Planera en bilsemester: 5 natursköna bilturer på Rhodos"
+ ],
+ "faq": "Vanliga frågor"
+}

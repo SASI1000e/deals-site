@@ -497,7 +497,7 @@ def body(p, lang, root, img, idx):
         "vbtn": ('<a class="pl-glassbtn" href="#videos">▶ %s</a>' % esc(ex(lang, "sec", "videos"))) if p.get("videos") else "",
         "vnav": ('<a href="#videos">%s</a>' % esc(ex(lang, "sec", "videos"))) if p.get("videos") else "",
         "c1": 3 % n, "c2": 4 % n, "c3": 5 % n,
-        "img": img, "biz": biz_cta(lang, root), "slug": p["slug"], "idx": idx, "root": root, "ab": arrow_back, "ap": arrow_prev, "an": arrow_next, "back": esc(BACK.get(lang, "Back")),
+        "img": img, "biz": biz_cta(lang, img[:-4]), "slug": p["slug"], "idx": idx, "root": root, "ab": arrow_back, "ap": arrow_prev, "an": arrow_next, "back": esc(BACK.get(lang, "Back")),
         "home": esc(u["home"]), "places": esc(u["places"]), "partner": esc(u["partner"]), "name": esc(p["name"]), "kind": esc(u["kind"][p["kind"]]),
         "area": esc(area(p, lang)), "hours": hours, "hl": hl, "s_about": esc(ex(lang, "sec", "about")), "d1": esc(d1), "d2": esc(d2),
         "s_photos": esc(ex(lang, "sec", "photos")), "gal": gal, "videos": videos(p, lang, img), "s_loc": esc(ex(lang, "sec", "location")),
@@ -542,7 +542,7 @@ def index_body(lang, root, img):
   var h = location.hash.slice(1); if (h && tabs.querySelector('[data-c="' + h + '"]')) pick(h);
 })();
 </script>
-</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), esc(u["places"]), tabs, grid, biz_cta(lang, root), esc(u["note"]))
+</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), esc(u["places"]), tabs, grid, biz_cta(lang, img[:-4]), esc(u["note"]))
 
 
 def schema(p, url, lang, site):

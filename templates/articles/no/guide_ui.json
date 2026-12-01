@@ -1,0 +1,42 @@
+{
+ "place": "Rhodos",
+ "country": "Hellas",
+ "box_label": {
+  "tours": "Turer og dagsutflukter",
+  "hotels": "Hoteller",
+  "flights": "Fly til Rhodos",
+  "transfer": "Flyplasstransfer",
+  "esim": "Mobildata"
+ },
+ "tours_desc": "Sammenlign turer og omtaler. De fleste kan avbestilles gratis inntil 24 timer før.",
+ "hotel_one": "Aktuelle priser for %s på dine datoer.",
+ "hotel_area": "Sammenlign hoteller i %s med aktuelle priser for dine datoer.",
+ "transfer_desc": "Fast pris og en sjåfør som venter med navnet ditt i ankomsthallen.",
+ "esim_desc": "Mobildata for Hellas, installert før du reiser. Ingen roamingavgifter.",
+ "flights_desc": "Søk blant alle flyselskaper fra flyplassen nærmest deg, i måneden du velger.",
+ "flights_btn": "Finn fly til Rhodos",
+ "see_options": "Se alternativer",
+ "check_prices": "Sjekk priser",
+ "yes": "✓ Ja",
+ "no": "Nei",
+ "quick": "Kort svar",
+ "toc": "I denne guiden",
+ "home": "Reiseplanlegger for Rhodos",
+ "guides": "Reiseguider",
+ "byline": "Av Rhodes Travellers-fellesskapet · Oppdatert %s",
+ "more": "Flere Rhodos-guider",
+ "photo": "Foto",
+ "via": "via Wikimedia Commons",
+ "index_title": "Reiseguider for Rhodos",
+ "index_lede": "Klare svar på spørsmålene som stilles hver dag i Rhodes Travellers-gruppen.",
+ "index_desc": "Praktiske reiseguider for Rhodos: hvor du bør bo, de beste strendene, Lindos, Symi, gamlebyen, leiebil, ferie med barn og beste tid å reise.",
+ "car": [
+  "Leiebil på Rhodos",
+  "Leiebil med vår partner",
+  "Opplev Rhodos i ditt eget tempo",
+  "Lindos, Tsambika, Prasonisi og fjellandsbyene er mye enklere å nå med bil. MY WAY Rent a Car leverer gratis til Rhodos lufthavn eller hotellet ditt, mange biler uten depositum, og du booker på WhatsApp med et ekte menneske.",
+  "Se bilene",
+  "Planlegg en biltur: 5 naturskjønne kjøreturer på Rhodos"
+ ],
+ "faq": "Ofte stilte spørsmål"
+}

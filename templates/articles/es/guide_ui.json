@@ -1,0 +1,42 @@
+{
+ "place": "Rodas",
+ "country": "Grecia",
+ "box_label": {
+  "tours": "Excursiones y visitas",
+  "hotels": "Hoteles",
+  "flights": "Vuelos a Rodas",
+  "transfer": "Traslado desde el aeropuerto",
+  "esim": "Datos móviles"
+ },
+ "tours_desc": "Compara excursiones y opiniones. La mayoría se pueden cancelar gratis hasta 24 horas antes.",
+ "hotel_one": "Precios actuales de %s para tus fechas.",
+ "hotel_area": "Compara hoteles en %s con precios actuales para tus fechas.",
+ "transfer_desc": "Un precio cerrado y un conductor esperándote con tu nombre en la sala de llegadas.",
+ "esim_desc": "Datos móviles para Grecia, instalados antes de volar. Sin costes de roaming.",
+ "flights_desc": "Busca en todas las aerolíneas desde tu aeropuerto más cercano, en el mes que elijas.",
+ "flights_btn": "Buscar vuelos a Rodas",
+ "see_options": "Ver opciones",
+ "check_prices": "Ver precios",
+ "yes": "✓ Sí",
+ "no": "No",
+ "quick": "Respuesta rápida",
+ "toc": "En esta guía",
+ "home": "Planificador de viaje a Rodas",
+ "guides": "Guías",
+ "byline": "Por la comunidad Rhodes Travellers · Actualizado el %s",
+ "more": "Más guías de Rodas",
+ "photo": "Foto",
+ "via": "vía Wikimedia Commons",
+ "index_title": "Guías de viaje de Rodas",
+ "index_lede": "Respuestas claras a las preguntas que se hacen cada día en el grupo Rhodes Travellers.",
+ "index_desc": "Guías prácticas de Rodas: dónde alojarse, las mejores playas, Lindos, Symi, el casco antiguo, alquiler de coche, vacaciones con niños y la mejor época para ir.",
+ "car": [
+  "Alquiler de coche en Rodas",
+  "Alquiler de coche con nuestro colaborador",
+  "Descubre Rodas a tu ritmo",
+  "Lindos, Tsambika, Prasonisi y los pueblos de montaña son mucho más fáciles de visitar en coche. MY WAY Rent a Car te lo entrega gratis en el aeropuerto de Rodas o en tu hotel, muchos coches sin fianza, y reservas por WhatsApp con una persona de verdad.",
+  "Ver los coches",
+  "Planea una ruta en coche: 5 rutas panorámicas por Rodas"
+ ],
+ "faq": "Preguntas frecuentes"
+}

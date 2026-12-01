@@ -1,0 +1,42 @@
+{
+ "place": "Rodi",
+ "country": "Grecia",
+ "box_label": {
+  "tours": "Tour ed escursioni",
+  "hotels": "Hotel",
+  "flights": "Voli per Rodi",
+  "transfer": "Transfer dall'aeroporto",
+  "esim": "Dati mobili"
+ },
+ "tours_desc": "Confronta tour e recensioni. La maggior parte si può cancellare gratuitamente fino a 24 ore prima.",
+ "hotel_one": "Prezzi aggiornati per %s nelle tue date.",
+ "hotel_area": "Confronta gli hotel a %s con i prezzi aggiornati per le tue date.",
+ "transfer_desc": "Prezzo fisso e un autista che ti aspetta con il tuo nome nella sala arrivi.",
+ "esim_desc": "Dati mobili per la Grecia, installati prima di partire. Nessun costo di roaming.",
+ "flights_desc": "Cerca tra tutte le compagnie aeree dall'aeroporto più vicino a te, nel mese che preferisci.",
+ "flights_btn": "Trova voli per Rodi",
+ "see_options": "Vedi le offerte",
+ "check_prices": "Verifica i prezzi",
+ "yes": "✓ Sì",
+ "no": "No",
+ "quick": "In breve",
+ "toc": "In questa guida",
+ "home": "Pianifica il viaggio a Rodi",
+ "guides": "Guide",
+ "byline": "Dalla community Rhodes Travellers · Aggiornato il %s",
+ "more": "Altre guide su Rodi",
+ "photo": "Foto",
+ "via": "da Wikimedia Commons",
+ "index_title": "Guide di viaggio di Rodi",
+ "index_lede": "Risposte chiare alle domande che ogni giorno vengono fatte nel gruppo Rhodes Travellers.",
+ "index_desc": "Guide pratiche per Rodi: dove dormire, le spiagge più belle, Lindos, Symi, la Città Vecchia, noleggio auto, vacanze con bambini e il periodo migliore per andarci.",
+ "car": [
+  "Noleggio auto a Rodi",
+  "Noleggio auto con il nostro partner",
+  "Scopri Rodi con i tuoi tempi",
+  "Lindos, Tsambika, Prasonisi e i villaggi di montagna sono molto più facili da raggiungere in auto. MY WAY Rent a Car consegna gratis all'aeroporto di Rodi o al tuo hotel, molte auto senza deposito cauzionale, e prenoti su WhatsApp con una persona vera.",
+  "Vedi le auto",
+  "Organizza un road trip: 5 strade panoramiche a Rodi"
+ ],
+ "faq": "Domande frequenti"
+}

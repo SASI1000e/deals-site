@@ -1,0 +1,42 @@
+{
+ "place": "Rodos",
+ "country": "Kreikka",
+ "box_label": {
+  "tours": "Retket ja päiväretket",
+  "hotels": "Hotellit",
+  "flights": "Lennot Rodokselle",
+  "transfer": "Lentokenttäkuljetus",
+  "esim": "Mobiilidata"
+ },
+ "tours_desc": "Vertaile retkiä ja arvosteluja. Useimmat voi perua maksutta 24 tuntia ennen lähtöä.",
+ "hotel_one": "Ajankohtaiset hinnat kohteeseen %s omille päivillesi.",
+ "hotel_area": "Vertaile hotelleja alueella %s ja katso ajankohtaiset hinnat omille päivillesi.",
+ "transfer_desc": "Kiinteä hinta ja kuljettaja, joka odottaa nimikyltin kanssa saapuvien aulassa.",
+ "esim_desc": "Mobiilidata Kreikkaan, asennettuna jo ennen lentoa. Ei roaming-maksuja.",
+ "flights_desc": "Hae kaikkien lentoyhtiöiden lennot lähimmältä lentoasemaltasi valitsemanasi kuukautena.",
+ "flights_btn": "Etsi lennot Rodokselle",
+ "see_options": "Katso vaihtoehdot",
+ "check_prices": "Tarkista hinnat",
+ "yes": "✓ Kyllä",
+ "no": "Ei",
+ "quick": "Lyhyesti",
+ "toc": "Tässä oppaassa",
+ "home": "Rodoksen matkasuunnittelija",
+ "guides": "Oppaat",
+ "byline": "Rhodes Travellers -yhteisö · Päivitetty %s",
+ "more": "Lisää Rodos-oppaita",
+ "photo": "Kuva",
+ "via": "Wikimedia Commonsin kautta",
+ "index_title": "Rodoksen matkaoppaat",
+ "index_lede": "Selkeät vastaukset kysymyksiin, joita Rhodes Travellers -ryhmässä kysytään joka päivä.",
+ "index_desc": "Käytännölliset matkaoppaat Rodokselle: missä yöpyä, parhaat rannat, Lindos, Symi, vanhakaupunki, autonvuokraus, lomailu lasten kanssa ja paras matka-aika.",
+ "car": [
+  "Autonvuokraus Rodoksella",
+  "Autonvuokraus yhteistyökumppanimme kautta",
+  "Tutustu Rodokseen omaan tahtiisi",
+  "Lindokseen, Tsambikaan, Prasonisiin ja vuoristokyliin pääsee autolla paljon helpommin. MY WAY Rent a Car tuo auton maksutta Rodoksen lentoasemalle tai hotellillesi, moniin autoihin ei tarvita takuumaksua, ja varaat WhatsAppissa oikean ihmisen kanssa.",
+  "Katso autot",
+  "Suunnittele road trip: 5 maisemareittiä Rodoksella"
+ ],
+ "faq": "Usein kysyttyä"
+}

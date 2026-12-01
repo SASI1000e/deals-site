@@ -1,0 +1,42 @@
+{
+ "place": "Rodosz",
+ "country": "Görögország",
+ "box_label": {
+  "tours": "Túrák és egynapos kirándulások",
+  "hotels": "Szállodák",
+  "flights": "Repülőjáratok Rodoszra",
+  "transfer": "Reptéri transzfer",
+  "esim": "Mobilinternet"
+ },
+ "tours_desc": "Túrák és értékelések egy helyen. A legtöbb az indulás előtt 24 óráig ingyenesen lemondható.",
+ "hotel_one": "Aktuális árak a kiválasztott dátumokra: %s.",
+ "hotel_area": "Szállodák itt: %s – aktuális árak a kiválasztott dátumokra.",
+ "transfer_desc": "Fix ár, és a sofőr névtáblával vár az érkezési csarnokban.",
+ "esim_desc": "Mobilinternet Görögországra, már indulás előtt telepítve. Roamingdíjak nélkül.",
+ "flights_desc": "Az összes légitársaság járatai a legközelebbi repülőtérről, a kiválasztott hónapban.",
+ "flights_btn": "Repülőjegyek Rodoszra",
+ "see_options": "Ajánlatok megtekintése",
+ "check_prices": "Árak ellenőrzése",
+ "yes": "✓ Igen",
+ "no": "Nem",
+ "quick": "Röviden",
+ "toc": "Ebben az útikalauzban",
+ "home": "Rodoszi útitervező",
+ "guides": "Útikalauzok",
+ "byline": "A Rhodes Travellers közösség írása · Frissítve: %s",
+ "more": "További rodoszi útikalauzok",
+ "photo": "Fotó",
+ "via": "forrás: Wikimedia Commons",
+ "index_title": "Rodoszi útikalauzok",
+ "index_lede": "Világos válaszok azokra a kérdésekre, amelyek nap mint nap felmerülnek a Rhodes Travellers csoportban.",
+ "index_desc": "Gyakorlati útikalauzok Rodoszhoz: hol érdemes megszállni, a legszebb strandok, Lindosz, Symi, az óváros, autóbérlés, nyaralás gyerekekkel és a legjobb utazási időszak.",
+ "car": [
+  "Autóbérlés Rodoszon",
+  "Autóbérlés partnerünknél",
+  "Rodosz felfedezése saját tempóban",
+  "Lindosz, Tsambika, Prasonisi és a hegyi falvak autóval sokkal könnyebben elérhetők. A MY WAY Rent a Car ingyen kiszállítja az autót a rodoszi repülőtérre vagy a szállodához, sok autó kaució nélkül bérelhető, a foglalás pedig WhatsAppon történik, egy valódi emberrel.",
+  "Az autók megtekintése",
+  "Autós körút tervezése: 5 festői útvonal Rodoszon"
+ ],
+ "faq": "Gyakori kérdések"
+}

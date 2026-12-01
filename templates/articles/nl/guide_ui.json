@@ -1,0 +1,42 @@
+{
+ "place": "Rhodos",
+ "country": "Griekenland",
+ "box_label": {
+  "tours": "Excursies en dagtochten",
+  "hotels": "Hotels",
+  "flights": "Vluchten naar Rhodos",
+  "transfer": "Luchthaventransfer",
+  "esim": "Mobiele data"
+ },
+ "tours_desc": "Vergelijk excursies en reviews. De meeste kun je tot 24 uur van tevoren gratis annuleren.",
+ "hotel_one": "Actuele prijzen voor %s op jouw reisdata.",
+ "hotel_area": "Vergelijk hotels in %s met actuele prijzen voor jouw reisdata.",
+ "transfer_desc": "Een vaste prijs en een chauffeur die met je naam in de aankomsthal op je wacht.",
+ "esim_desc": "Mobiele data voor Griekenland, al geïnstalleerd voordat je vliegt. Geen roamingkosten.",
+ "flights_desc": "Doorzoek alle luchtvaartmaatschappijen vanaf het vliegveld bij jou in de buurt, in de maand die jij kiest.",
+ "flights_btn": "Vluchten naar Rhodos zoeken",
+ "see_options": "Opties bekijken",
+ "check_prices": "Prijzen bekijken",
+ "yes": "✓ Ja",
+ "no": "Nee",
+ "quick": "Kort antwoord",
+ "toc": "In deze gids",
+ "home": "Rhodos-reisplanner",
+ "guides": "Reisgidsen",
+ "byline": "Door de Rhodes Travellers-community · Bijgewerkt op %s",
+ "more": "Meer gidsen over Rhodos",
+ "photo": "Foto",
+ "via": "via Wikimedia Commons",
+ "index_title": "Reisgidsen voor Rhodos",
+ "index_lede": "Duidelijke antwoorden op de vragen die elke dag in de groep Rhodes Travellers worden gesteld.",
+ "index_desc": "Praktische reisgidsen voor Rhodos: waar je verblijft, de mooiste stranden, Lindos, Symi, de oude stad, autohuur, vakantie met kinderen en de beste reistijd.",
+ "car": [
+  "Auto huren op Rhodos",
+  "Auto huren bij onze partner",
+  "Ontdek Rhodos in je eigen tempo",
+  "Lindos, Tsambika, Prasonisi en de bergdorpen bereik je veel makkelijker met de auto. MY WAY Rent a Car levert gratis af op het vliegveld van Rhodos of bij je hotel, veel auto's zonder borg, en je boekt via WhatsApp bij een echt persoon.",
+  "Bekijk de auto's",
+  "Plan een roadtrip: 5 mooie autoroutes op Rhodos"
+ ],
+ "faq": "Veelgestelde vragen"
+}

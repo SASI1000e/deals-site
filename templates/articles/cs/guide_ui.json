@@ -1,0 +1,42 @@
+{
+ "place": "Rhodos",
+ "country": "Řecko",
+ "box_label": {
+  "tours": "Výlety a zájezdy",
+  "hotels": "Hotely",
+  "flights": "Letenky na Rhodos",
+  "transfer": "Transfer z letiště",
+  "esim": "Mobilní data"
+ },
+ "tours_desc": "Porovnejte výlety a recenze. Většinu z nich můžete zdarma zrušit až 24 hodin předem.",
+ "hotel_one": "Aktuální ceny pro %s ve vašem termínu.",
+ "hotel_area": "Porovnejte hotely v lokalitě %s s aktuálními cenami ve vašem termínu.",
+ "transfer_desc": "Pevná cena a řidič, který na vás čeká se jmenovkou v příletové hale.",
+ "esim_desc": "Mobilní data pro Řecko, nainstalovaná ještě před odletem. Žádné poplatky za roaming.",
+ "flights_desc": "Prohledejte všechny aerolinky z nejbližšího letiště ve vámi zvoleném měsíci.",
+ "flights_btn": "Najít letenky na Rhodos",
+ "see_options": "Zobrazit nabídky",
+ "check_prices": "Zjistit ceny",
+ "yes": "✓ Ano",
+ "no": "Ne",
+ "quick": "Stručná odpověď",
+ "toc": "V tomto průvodci",
+ "home": "Plánovač cesty na Rhodos",
+ "guides": "Průvodci",
+ "byline": "Komunita Rhodes Travellers · Aktualizováno %s",
+ "more": "Další průvodci po Rhodu",
+ "photo": "Foto",
+ "via": "přes Wikimedia Commons",
+ "index_title": "Cestovní průvodci po Rhodu",
+ "index_lede": "Jasné odpovědi na otázky, které ve skupině Rhodes Travellers padají každý den.",
+ "index_desc": "Praktičtí průvodci po Rhodu: kde se ubytovat, nejlepší pláže, Lindos, Symi, Staré Město, půjčení auta, dovolená s dětmi a nejlepší doba k návštěvě.",
+ "car": [
+  "Půjčení auta na Rhodu",
+  "Půjčení auta u našeho partnera",
+  "Objevte Rhodos svým tempem",
+  "Do Lindu, na Tsambiku, Prasonisi a do horských vesnic se autem dostanete mnohem snáz. MY WAY Rent a Car vám auto zdarma přistaví na letiště Rhodos nebo k hotelu, mnoho vozů je bez kauce a rezervujete přes WhatsApp se skutečným člověkem.",
+  "Prohlédnout auta",
+  "Naplánujte si road trip: 5 nejhezčích tras na Rhodu"
+ ],
+ "faq": "Časté otázky"
+}

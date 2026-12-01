@@ -1,0 +1,42 @@
+{
+ "place": "Rodos",
+ "country": "Grecja",
+ "box_label": {
+  "tours": "Wycieczki i rejsy",
+  "hotels": "Hotele",
+  "flights": "Loty na Rodos",
+  "transfer": "Transfer z lotniska",
+  "esim": "Internet mobilny"
+ },
+ "tours_desc": "Porównajcie wycieczki i opinie. Większość można bezpłatnie odwołać do 24 godzin przed terminem.",
+ "hotel_one": "Aktualne ceny obiektu %s w wybranym terminie.",
+ "hotel_area": "Porównajcie hotele w okolicy: %s, z aktualnymi cenami w wybranym terminie.",
+ "transfer_desc": "Stała cena i kierowca czekający z tabliczką z waszym nazwiskiem w hali przylotów.",
+ "esim_desc": "Internet mobilny w Grecji, zainstalowany jeszcze przed wylotem. Bez opłat za roaming.",
+ "flights_desc": "Przeszukajcie wszystkie linie lotnicze z najbliższego lotniska, w wybranym miesiącu.",
+ "flights_btn": "Znajdź loty na Rodos",
+ "see_options": "Zobacz oferty",
+ "check_prices": "Sprawdź ceny",
+ "yes": "✓ Tak",
+ "no": "Nie",
+ "quick": "W skrócie",
+ "toc": "W tym przewodniku",
+ "home": "Planer podróży na Rodos",
+ "guides": "Przewodniki",
+ "byline": "Społeczność Rhodes Travellers · Aktualizacja: %s",
+ "more": "Więcej przewodników po Rodos",
+ "photo": "Zdjęcie",
+ "via": "z Wikimedia Commons",
+ "index_title": "Przewodniki po Rodos",
+ "index_lede": "Jasne odpowiedzi na pytania, które codziennie padają w grupie Rhodes Travellers.",
+ "index_desc": "Praktyczne przewodniki po Rodos: gdzie się zatrzymać, najlepsze plaże, Lindos, Symi, Stare Miasto, wynajem auta, wakacje z dziećmi i najlepszy termin na wyjazd.",
+ "car": [
+  "Wynajem samochodu na Rodos",
+  "Wynajem auta z naszym partnerem",
+  "Zwiedzajcie Rodos we własnym tempie",
+  "Do Lindos, Tsambiki, Prasonisi i górskich wiosek znacznie łatwiej dotrzeć samochodem. MY WAY Rent a Car podstawia auto bezpłatnie na lotnisko na Rodos lub pod hotel, wiele aut jest dostępnych bez kaucji, a rezerwacji dokonujecie przez WhatsApp z prawdziwym człowiekiem.",
+  "Zobacz samochody",
+  "Zaplanujcie road trip: 5 malowniczych tras na Rodos"
+ ],
+ "faq": "Często zadawane pytania"
+}

@@ -1,0 +1,42 @@
+{
+ "place": "Rhodes",
+ "country": "Grèce",
+ "box_label": {
+  "tours": "Excursions et visites",
+  "hotels": "Hôtels",
+  "flights": "Vols pour Rhodes",
+  "transfer": "Transfert aéroport",
+  "esim": "Données mobiles"
+ },
+ "tours_desc": "Comparez les excursions et les avis. La plupart sont annulables gratuitement jusqu'à 24 heures avant.",
+ "hotel_one": "Prix actuels pour %s à vos dates.",
+ "hotel_area": "Comparez les hôtels à %s avec les prix actuels pour vos dates.",
+ "transfer_desc": "Un prix fixe et un chauffeur qui vous attend avec votre nom dans le hall des arrivées.",
+ "esim_desc": "Des données mobiles pour la Grèce, installées avant le départ. Sans frais d'itinérance.",
+ "flights_desc": "Cherchez parmi toutes les compagnies depuis l'aéroport le plus proche de chez vous, le mois de votre choix.",
+ "flights_btn": "Trouver un vol pour Rhodes",
+ "see_options": "Voir les offres",
+ "check_prices": "Voir les prix",
+ "yes": "✓ Oui",
+ "no": "Non",
+ "quick": "En bref",
+ "toc": "Dans ce guide",
+ "home": "Planificateur de voyage à Rhodes",
+ "guides": "Guides",
+ "byline": "Par la communauté Rhodes Travellers · Mis à jour le %s",
+ "more": "Plus de guides sur Rhodes",
+ "photo": "Photo",
+ "via": "via Wikimedia Commons",
+ "index_title": "Guides de voyage sur Rhodes",
+ "index_lede": "Des réponses claires aux questions posées chaque jour dans le groupe Rhodes Travellers.",
+ "index_desc": "Guides pratiques pour Rhodes : où loger, les plus belles plages, Lindos, Symi, la vieille ville, la location de voiture, les vacances en famille et quand partir.",
+ "car": [
+  "Location de voiture à Rhodes",
+  "Location de voiture avec notre partenaire",
+  "Découvrez Rhodes à votre rythme",
+  "Lindos, Tsambika, Prasonisi et les villages de montagne sont bien plus faciles d'accès en voiture. MY WAY Rent a Car livre gratuitement à l'aéroport de Rhodes ou à votre hôtel, beaucoup de voitures sont sans caution, et vous réservez sur WhatsApp avec une vraie personne.",
+  "Voir les voitures",
+  "Préparer un road trip : 5 belles routes à Rhodes"
+ ],
+ "faq": "Questions fréquentes"
+}
