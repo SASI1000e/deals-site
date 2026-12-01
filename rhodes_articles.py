@@ -111,8 +111,36 @@ def md_to_html(body, slug):
     out, para, lst, lst_tag = [], [], [], None
     in_faq, cur_q = False, None
 
+    tbl = []
+
+    def cell(c, label):
+        c = c.strip()
+        mp = re.match(r"^\{\{price:\s*(.+?)\s*\}\}$", c)
+        if mp:
+            url = tp(PROG["hotels"], "https://www.expedia.com/Hotel-Search?" + urlencode({"destination": mp.group(1), "adults": "2"}), sub)
+            return '<td class="go" data-label="%s"><a class="btn btn-bloom" href="%s" target="_blank" rel="sponsored noopener">Check prices</a></td>' % (esc(label), esc(url))
+        low = c.lower()
+        if low in ("yes", "no"):
+            return '<td data-label="%s"><span class="%s">%s</span></td>' % (esc(label), low, "✓ Yes" if low == "yes" else "No")
+        return '<td data-label="%s">%s</td>' % (esc(label), inline(c, link))
+
+    def flush_table():
+        nonlocal tbl
+        rows = [[c for c in r.strip().strip("|").split("|")] for r in tbl if not re.match(r"^\|?\s*:?-{3,}", r.strip())]
+        tbl = []
+        if not rows:
+            return
+        head = [h.strip() for h in rows[0]]
+        thead = "".join("<th scope=\"col\">%s</th>" % inline(h, link) for h in head)
+        body_rows = "".join("<tr>%s</tr>" % "".join(
+            ('<th scope="row" data-label="%s">%s</th>' % (esc(head[0]), inline(c.strip(), link))) if i == 0 else cell(c, head[i] if i < len(head) else "")
+            for i, c in enumerate(r)) for r in rows[1:])
+        out.append('<div class="cmp"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (thead, body_rows))
+
     def flush():
         nonlocal para, lst, lst_tag
+        if tbl:
+            flush_table()
         if para:
             text = " ".join(para)
             out.append("<p>%s</p>" % inline(text, link))
@@ -128,6 +156,12 @@ def md_to_html(body, slug):
     for line in body.splitlines():
         s = line.rstrip()
         mbox = re.match(r"^\[\[\s*(\w+)\s*(?::\s*([^|\]]*))?(?:\|\s*([^\]]*))?\]\]$", s.strip())
+        if s.strip().startswith("|"):
+            if para or lst:
+                flush()
+            tbl.append(s); continue
+        if tbl:
+            flush_table()
         if not s.strip():
             flush(); continue
         if mbox and mbox.group(1) in BOX_ICON:
@@ -163,6 +197,26 @@ def md_to_html(body, slug):
 
 
 ARTICLE_CSS = """
+  .cmp { margin: 22px 0 30px; overflow-x: auto; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
+  .cmp table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .cmp th, .cmp td { padding: 12px 14px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .cmp thead th { background: var(--aegean); color: #fff; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+  .cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+  .cmp tbody tr:hover { background: var(--sea-tint); }
+  .cmp tbody th { font-weight: 700; color: var(--ink); }
+  .cmp .yes { display: inline-block; background: #E6F4EA; color: #1E6B34; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .cmp .no { display: inline-block; background: var(--bg); color: var(--muted); font-weight: 600; font-size: 13px; border-radius: 999px; padding: 3px 10px; }
+  .cmp td.go .btn { padding: 9px 14px; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .cmp { background: none; box-shadow: none; overflow: visible; }
+    .cmp thead { display: none; }
+    .cmp table, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: 100%; }
+    .cmp tr { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: 16px; margin-bottom: 12px; padding: 6px 0; }
+    .cmp tbody th { font-size: 17px; border-bottom: 1px solid var(--line); }
+    .cmp td { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 0; padding: 7px 14px; }
+    .cmp td::before { content: attr(data-label); color: var(--muted); font-size: 13.5px; font-weight: 600; }
+    .cmp td.go::before { content: none; } .cmp td.go .btn { width: 100%; justify-content: center; }
+  }
   .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--bloom); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
   .skip:focus { top: 10px; }
   .legal-links a { color: rgba(255,255,255,.85); }

@@ -19,6 +19,18 @@ A hotel with its own water park can make a family holiday: the kids get slides e
 
 For more family tips, read our [Rhodes with kids guide](/rhodes/guides/rhodes-with-kids/).
 
+## Compare at a glance
+
+| Hotel | Area | Slides for | Beach | All-inclusive | |
+|---|---|---|---|---|---|
+| [Lindos Imperial](#lindos-imperial-resort-spa-kiotari) | Kiotari | Ages 7+ and 10+ | On the beach | Yes | {{price: Lindos Imperial Resort, Kiotari, Rhodes, Greece}} |
+| [Princess Andriana](#princess-andriana-resort-spa-kiotari) | Kiotari | Toddlers to teens | Short walk | Yes | {{price: Princess Andriana Resort, Kiotari, Rhodes, Greece}} |
+| [Amada Colossos](#amada-colossos-resort-faliraki) | Faliraki | All ages | On the beach | Yes | {{price: Amada Colossos Resort, Faliraki, Rhodes, Greece}} |
+| [Atlantica Holiday Village](#atlantica-holiday-village-rhodes-kolymbia) | Kolymbia | Mixed ages | Near the beach | Yes | {{price: Atlantica Holiday Village Rhodes, Kolymbia, Rhodes, Greece}} |
+| [Atlantica Aegean Park](#atlantica-aegean-park-kolymbia) | Kolymbia | Older kids, splash zones | About 150 m | Check | {{price: Atlantica Aegean Park, Kolymbia, Rhodes, Greece}} |
+| [Atlantica Aegean Blue](#atlantica-aegean-blue-kolymbia) | Kolymbia | Families | On the beach | Yes | {{price: Atlantica Aegean Blue, Kolymbia, Rhodes, Greece}} |
+| [Blue Bay Resort](#blue-bay-resort-ialyssos) | Ialyssos | Families | On the beach | Yes | {{price: Blue Bay Resort, Ialyssos, Rhodes, Greece}} |
+
 ## Lindos Imperial Resort & Spa, Kiotari
 
 A five-star beachfront all-inclusive resort with an aqua park of six waterslides: four for children aged 10 and over (with a height limit) and two for ages 7 and over, plus an octopus-shaped pool for little ones.

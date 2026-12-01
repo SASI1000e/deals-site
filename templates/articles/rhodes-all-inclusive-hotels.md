@@ -18,6 +18,21 @@ All-inclusive is a popular way to do Rhodes, especially for families: one price,
 
 New to the island? Read [where to stay in Rhodes](/rhodes/guides/where-to-stay-in-rhodes/) first.
 
+## Compare at a glance
+
+| Hotel | Area | Stars | On the beach | Water park | Best for | |
+|---|---|---|---|---|---|---|
+| [Lindos Imperial](#lindos-imperial-resort-spa-kiotari) | Kiotari | 5 | Yes | Yes | Families | {{price: Lindos Imperial Resort, Kiotari, Rhodes, Greece}} |
+| [Princess Andriana](#princess-andriana-resort-spa-kiotari) | Kiotari | 5 | Short walk | Yes | Families | {{price: Princess Andriana Resort, Kiotari, Rhodes, Greece}} |
+| [Mitsis Rodos Village](#mitsis-rodos-village-kiotari) | Kiotari | 5 | About 100 m | – | Families, couples | {{price: Mitsis Rodos Village, Kiotari, Rhodes, Greece}} |
+| [Aulūs Lindos Rhodes](#aul-s-lindos-rhodes-lardos) | Lardos | 5 | Yes | – | Upscale families | {{price: Aulus Lindos Rhodes, Lardos, Rhodes, Greece}} |
+| [Atlantica Aegean Blue](#atlantica-aegean-blue-kolymbia) | Kolymbia | 5 | Yes | Yes | Families | {{price: Atlantica Aegean Blue, Kolymbia, Rhodes, Greece}} |
+| [Amada Colossos](#amada-colossos-resort-faliraki) | Faliraki | 5 | Yes | Yes | Families with toddlers | {{price: Amada Colossos Resort, Faliraki, Rhodes, Greece}} |
+| [The Ixian Grand](#the-ixian-grand-all-suites-ixia) | Ixia | 5 | Yes | – | Couples (18+) | {{price: The Ixian Grand, Ixia, Rhodes, Greece}} |
+| [Blue Bay Resort](#blue-bay-resort-ialyssos) | Ialyssos | 4 | Yes | Yes | Families, short transfer | {{price: Blue Bay Resort, Ialyssos, Rhodes, Greece}} |
+
+"–" means the hotel doesn't list one.
+
 ## Lindos Imperial Resort & Spa, Kiotari
 
 A five-star beachfront resort on Kiotari's sand-and-pebble beach, sold as all-inclusive or all-inclusive plus. It has an aqua park with six waterslides and a kids' pool, plus a mini club for ages 4 to 12 in summer.

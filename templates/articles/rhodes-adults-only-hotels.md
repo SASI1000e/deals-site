@@ -19,6 +19,21 @@ An adults-only hotel means quiet pools, calm dinners and a holiday built around 
 
 Not sure about the area yet? Read [where to stay in Rhodes](/rhodes/guides/where-to-stay-in-rhodes/) first.
 
+## Compare at a glance
+
+| Hotel | Area | On the beach | All-inclusive | Adults from | |
+|---|---|---|---|---|---|
+| [Lindos Blu](#lindos-blu-luxury-hotel-suites-vlicha-bay-lindos) | Vlicha Bay, Lindos | Steps to the beach | Check | 17+ | {{price: Lindos Blu Luxury Hotel, Lindos, Rhodes, Greece}} |
+| [Lindos Grand](#lindos-grand-resort-spa-vlicha-bay-lindos) | Vlicha Bay, Lindos | Yes | Check | 16+ | {{price: Lindos Grand Resort, Lindos, Rhodes, Greece}} |
+| [Lindos Village](#lindos-village-resort-spa-vlicha-bay-lindos) | Vlicha Bay, Lindos | Yes | Option | Check | {{price: Lindos Village Resort, Lindos, Rhodes, Greece}} |
+| [Atlantica Imperial](#atlantica-imperial-resort-kolymbia) | Kolymbia | Yes | Yes | 16+ | {{price: Atlantica Imperial Resort, Kolymbia, Rhodes, Greece}} |
+| [Casa Cook Rhodes](#casa-cook-rhodes-kolymbia) | Kolymbia | No | No | 16+ | {{price: Casa Cook Rhodes, Kolymbia, Rhodes, Greece}} |
+| [Esperos Village Blue](#esperos-village-blue-spa-faliraki) | Faliraki | No | Check | Check | {{price: Esperos Village Blue, Faliraki, Rhodes, Greece}} |
+| [The Ixian Grand](#the-ixian-grand-all-suites-ixia) | Ixia | Yes | Yes | 18+ | {{price: The Ixian Grand, Ixia, Rhodes, Greece}} |
+| [Boutique 5](#boutique-5-hotel-spa-kiotari) | Kiotari | Yes | Check | Check | {{price: Boutique 5 Hotel, Kiotari, Rhodes, Greece}} |
+
+"Check" means the hotel's terms vary by booking site or season, so confirm when you book.
+
 ## Lindos Blu Luxury Hotel & Suites, Vlicha Bay (Lindos)
 
 A five-star, 70-room hotel set on terraces above Vlicha Bay, a short drive from Lindos. Steps and lifts lead down to a sandy beach, and the views over the bay are the main event. It welcomes adults only (the hotel states 17 and over).
