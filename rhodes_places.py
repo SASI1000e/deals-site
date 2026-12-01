@@ -23,6 +23,7 @@ PLACES = [
         "address": "Ialisou 477, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 092867",
         "hours": "10:00-23:30", "schema_hours": "Mo-Su 10:00-23:30",
         "site": "https://el-greco-f2b33256.base44.app/", "photos": 5,
+        "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho", "videos": ["7643549177967824150", "7639992228634479894", "7527777637960387862"],
         "alts": ["A table full of Greek dishes at El Greco", "Grilled meat platter with pitta and salad", "A Greek mezze plate", "The terrace of El Greco", "Pitta, dips and Greek starters"],
         "text": {
             "en": ("A Greek restaurant in Ialyssos", "El Greco is a Greek restaurant on Ialisou Street in Ialyssos, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 10:00 to 23:30, so it works for a late breakfast, a long lunch or dinner."),
@@ -85,15 +86,15 @@ UI = {
     "en": {"area": "Ialyssos", "partner": "Partner", "hours": "Opening hours", "daily": "Every day", "phone": "Phone", "address": "Address",
            "call": "Call", "dir": "Directions", "web": "Website", "home": "Rhodes trip planner", "places": "Recommended in Rhodes",
            "note": "Partner: a business that works with Rhodes Travellers. Opening hours can change, especially outside the summer season, so call ahead.",
-           "kind": {"restaurant": "Greek restaurant", "bar": "Live rock bar", "beach": "Beach bar & restaurant", "multi": "Greek, Italian & Mexican", "asian": "Chinese & sushi"}, "insta": "Instagram"},
+           "videos": "Videos", "play": "Play video", "tt": "TikTok", "vnote": "Videos play from TikTok when you press play.", "kind": {"restaurant": "Greek restaurant", "bar": "Live rock bar", "beach": "Beach bar & restaurant", "multi": "Greek, Italian & Mexican", "asian": "Chinese & sushi"}, "insta": "Instagram"},
     "he": {"area": "איאליסוס", "partner": "שותף", "hours": "שעות פתיחה", "daily": "כל יום", "phone": "טלפון", "address": "כתובת",
            "call": "התקשרו", "dir": "ניווט", "web": "לאתר", "home": "מתכנן הטיול לרודוס", "places": "מומלצים ברודוס",
            "note": "שותף: עסק שעובד עם Rhodes Travellers. שעות הפתיחה יכולות להשתנות, במיוחד מחוץ לעונת הקיץ, אז כדאי להתקשר מראש.",
-           "kind": {"restaurant": "מסעדה יוונית", "bar": "בר רוק עם הופעות חיות", "beach": "בר-מסעדה על החוף", "multi": "יווני, איטלקי ומקסיקני", "asian": "סיני וסושי"}, "insta": "אינסטגרם"},
+           "videos": "סרטונים", "play": "הפעלת הסרטון", "tt": "טיקטוק", "vnote": "הסרטונים נטענים מטיקטוק כשלוחצים על הפעלה.", "kind": {"restaurant": "מסעדה יוונית", "bar": "בר רוק עם הופעות חיות", "beach": "בר-מסעדה על החוף", "multi": "יווני, איטלקי ומקסיקני", "asian": "סיני וסושי"}, "insta": "אינסטגרם"},
     "de": {"area": "Ialyssos", "partner": "Partner", "hours": "Öffnungszeiten", "daily": "Täglich", "phone": "Telefon", "address": "Adresse",
            "call": "Anrufen", "dir": "Route", "web": "Website", "home": "Rhodos-Reiseplaner", "places": "Empfehlungen auf Rhodos",
            "note": "Partner: ein Unternehmen, das mit Rhodes Travellers zusammenarbeitet. Öffnungszeiten können sich ändern, besonders außerhalb der Sommersaison – ruf am besten vorher an.",
-           "kind": {"restaurant": "Griechisches Restaurant", "bar": "Rockbar mit Livemusik", "beach": "Strandbar & Restaurant", "multi": "Griechisch, italienisch & mexikanisch", "asian": "Chinesisch & Sushi"}, "insta": "Instagram"},
+           "videos": "Videos", "play": "Video abspielen", "tt": "TikTok", "vnote": "Die Videos werden erst beim Abspielen von TikTok geladen.", "kind": {"restaurant": "Griechisches Restaurant", "bar": "Rockbar mit Livemusik", "beach": "Strandbar & Restaurant", "multi": "Griechisch, italienisch & mexikanisch", "asian": "Chinesisch & Sushi"}, "insta": "Instagram"},
 }
 
 CSS = """
@@ -116,6 +117,17 @@ CSS = """
   .pl-btns a { text-decoration: none; justify-content: center; }
   .pl-gal { max-width: 1100px; margin: 10px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
   .pl-gal img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
+  .pl-videos { max-width: 1100px; margin: 26px auto 0; padding: 0 20px; }
+  .pl-videos h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0 0 12px; }
+  .pl-vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .pl-vid, .pl-vframe { width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; border: 0; }
+  .pl-vid { position: relative; cursor: pointer; background: #0B2A4A center / cover no-repeat; }
+  .pl-vid::before { content: ""; position: absolute; inset: 0; border-radius: 16px; background: rgba(8,28,50,.35); }
+  .pl-vid span { position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin: auto; border-radius: 50%; background: rgba(255,255,255,.92); color: #0B2A4A; font-size: 26px; }
+  .pl-vid:hover span { background: #fff; }
+  .pl-vid:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
+  .pl-vframe { background: #000; }
+  .pl-vnote { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
   .pl-note { max-width: 1100px; margin: 16px auto 0; padding: 0 20px; font-size: 13.5px; color: var(--muted); }
   @media (max-width: 800px) { .pl-main { grid-template-columns: 1fr; } .pl-side { position: static; } .pl-logo { width: 64px; height: 64px; } }
   .pl-top { background: var(--aegean); color: #fff; padding: 40px 0 34px; }
@@ -167,19 +179,42 @@ def body(p, lang, root, img):
   </div></aside>
 </div>
 <div class="pl-gal">%s</div>
+%s
 <p class="pl-note">%s</p>
 </main>""" % (img, p["slug"], root, esc(u["home"]), esc(u["places"]), img, p["slug"], esc(u["partner"]), esc(p["name"]), esc(u["kind"][p["kind"]]), esc(AREA[p["area"]].get(lang, AREA[p["area"]]["en"])),
               esc(d1), esc(d2), esc(u["hours"]), (esc(u["daily"]) + " · ") if p.get("every_day", True) else "", esc(p["hours"].replace("-", "–")),
               esc(u["phone"]), esc(tel), esc(p["phone"]), esc(u["address"]), esc(p["address"]),
               esc(tel), esc(u["call"]), esc(maps(p)), esc(u["dir"]), esc(link(p, lang)), esc(u["web"]),
-              ('\n      <a class="btn btn-line" href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(p["instagram"]), esc(u["insta"]))) if p.get("instagram") else "",
-              gal, esc(u["note"]))
+              (('\n      <a class="btn btn-line" href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(p["instagram"]), esc(u["insta"]))) if p.get("instagram") else "") +
+              (('\n      <a class="btn btn-line" href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(p["tiktok"]), esc(u["tt"]))) if p.get("tiktok") else ""),
+              gal, videos(p, lang, img), esc(u["note"]))
+
+
+def videos(p, lang, img):
+    """TikTok videos behind a click: nothing loads from TikTok until the visitor presses play."""
+    if not p.get("videos"):
+        return ""
+    u = UI[lang]
+    items = "".join(
+        '<button type="button" class="pl-vid" data-id="%s" style="background-image:url(\'%splaces/%s-%d.webp\')" aria-label="%s %d"><span aria-hidden="true">▶</span></button>'
+        % (v, img, p["slug"], (i % (p["photos"] - 1)) + 1, esc(u["play"]), i + 1) for i, v in enumerate(p["videos"]))
+    return """<section class="pl-videos"><h2>%s</h2><div class="pl-vids">%s</div><p class="pl-vnote">%s <a href="%s" target="_blank" rel="sponsored noopener">%s ↗</a></p></section>
+<script>
+document.querySelectorAll(".pl-vid").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.tiktok.com/player/v1/" + b.dataset.id + "?music_info=1&description=1";
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label");
+    f.className = "pl-vframe"; b.replaceWith(f);
+  });
+});
+</script>""" % (esc(u["videos"]), items, esc(u["vnote"]), esc(p["tiktok"]), esc(u["tt"]))
 
 
 def schema(p, url, lang):
     d = {"@context": "https://schema.org", "@type": p["type"], "name": p["name"], "url": url, "telephone": p["phone"],
          "address": {"@type": "PostalAddress", "streetAddress": p["address"].split(",")[0], "addressLocality": p.get("locality", "Ialysos"), "postalCode": "85101", "addressCountry": "GR"},
-         "sameAs": [p["site"]] + ([p["instagram"]] if p.get("instagram") else []), "description": p["text"][lang][1],
+         "sameAs": [p["site"]] + ([p["instagram"]] if p.get("instagram") else []) + ([p["tiktok"]] if p.get("tiktok") else []), "description": p["text"][lang][1],
          "image": url.split("/places/")[0].rsplit("/he", 1)[0].rsplit("/de", 1)[0] + "/img/places/%s-0.jpg" % p["slug"]}
     if p.get("schema_hours"):
         d["openingHours"] = p["schema_hours"]
