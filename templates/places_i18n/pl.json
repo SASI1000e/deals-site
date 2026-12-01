@@ -28,7 +28,7 @@
  },
  "ui": {
   "area": "Ialisos",
-  "partner": "Partner",
+  "partner": "Sponsorowane",
   "hours": "Godziny otwarcia",
   "daily": "Codziennie",
   "phone": "Telefon",
@@ -38,7 +38,7 @@
   "web": "Strona internetowa",
   "home": "Planer podróży na Rodos",
   "places": "Polecane na Rodos",
-  "note": "Partner: firma współpracująca z Rhodes Travellers. Godziny otwarcia mogą się zmieniać, zwłaszcza poza sezonem letnim, dlatego warto wcześniej zadzwonić.",
+  "note": "Sponsorowane: firma współpracująca z Rhodes Travellers. Godziny otwarcia mogą się zmieniać, zwłaszcza poza sezonem letnim, dlatego warto wcześniej zadzwonić.",
   "videos": "Filmy",
   "play": "Odtwórz film",
   "tt": "TikTok",

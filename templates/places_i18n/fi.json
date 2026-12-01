@@ -28,7 +28,7 @@
  },
  "ui": {
   "area": "Ialyssos",
-  "partner": "Kumppani",
+  "partner": "Sponsoroitu",
   "hours": "Aukioloajat",
   "daily": "Joka päivä",
   "phone": "Puhelin",
@@ -38,7 +38,7 @@
   "web": "Verkkosivusto",
   "home": "Rodoksen matkasuunnittelija",
   "places": "Suosittelemme Rodoksella",
-  "note": "Kumppani: yritys, joka tekee yhteistyötä Rhodes Travellersin kanssa. Aukioloajat voivat muuttua etenkin kesäkauden ulkopuolella, joten soita etukäteen.",
+  "note": "Sponsoroitu: yritys, joka tekee yhteistyötä Rhodes Travellersin kanssa. Aukioloajat voivat muuttua etenkin kesäkauden ulkopuolella, joten soita etukäteen.",
   "videos": "Videot",
   "play": "Toista video",
   "tt": "TikTok",

@@ -88,17 +88,17 @@ PLACES = [
 ]
 
 UI = {
-    "en": {"area": "Ialyssos", "partner": "Partner", "hours": "Opening hours", "daily": "Every day", "phone": "Phone", "address": "Address",
+    "en": {"area": "Ialyssos", "partner": "Sponsored", "hours": "Opening hours", "daily": "Every day", "phone": "Phone", "address": "Address",
            "call": "Call", "dir": "Directions", "web": "Website", "home": "Rhodes trip planner", "places": "Recommended in Rhodes",
-           "note": "Partner: a business that works with Rhodes Travellers. Opening hours can change, especially outside the summer season, so call ahead.",
+           "note": "Sponsored: a business that works with Rhodes Travellers. Opening hours can change, especially outside the summer season, so call ahead.",
            "videos": "Videos", "play": "Play video", "tt": "TikTok", "vnote": "Videos play from TikTok when you press play.", "kind": {"restaurant": "Greek restaurant", "bar": "Live rock bar", "beach": "Beach bar & restaurant", "multi": "Greek, Italian & Mexican", "asian": "Chinese & sushi"}, "insta": "Instagram"},
-    "he": {"area": "איאליסוס", "partner": "שותף", "hours": "שעות פתיחה", "daily": "כל יום", "phone": "טלפון", "address": "כתובת",
+    "he": {"area": "איאליסוס", "partner": "ממומן", "hours": "שעות פתיחה", "daily": "כל יום", "phone": "טלפון", "address": "כתובת",
            "call": "התקשרו", "dir": "ניווט", "web": "לאתר", "home": "מתכנן הטיול לרודוס", "places": "מומלצים ברודוס",
-           "note": "שותף: עסק שעובד עם Rhodes Travellers. שעות הפתיחה יכולות להשתנות, במיוחד מחוץ לעונת הקיץ, אז כדאי להתקשר מראש.",
+           "note": "ממומן: עסק שעובד עם Rhodes Travellers. שעות הפתיחה יכולות להשתנות, במיוחד מחוץ לעונת הקיץ, אז כדאי להתקשר מראש.",
            "videos": "סרטונים", "play": "הפעלת הסרטון", "tt": "טיקטוק", "vnote": "הסרטונים נטענים מטיקטוק כשלוחצים על הפעלה.", "kind": {"restaurant": "מסעדה יוונית", "bar": "בר רוק עם הופעות חיות", "beach": "בר-מסעדה על החוף", "multi": "יווני, איטלקי ומקסיקני", "asian": "סיני וסושי"}, "insta": "אינסטגרם"},
-    "de": {"area": "Ialyssos", "partner": "Partner", "hours": "Öffnungszeiten", "daily": "Täglich", "phone": "Telefon", "address": "Adresse",
+    "de": {"area": "Ialyssos", "partner": "Anzeige", "hours": "Öffnungszeiten", "daily": "Täglich", "phone": "Telefon", "address": "Adresse",
            "call": "Anrufen", "dir": "Route", "web": "Website", "home": "Rhodos-Reiseplaner", "places": "Empfehlungen auf Rhodos",
-           "note": "Partner: ein Unternehmen, das mit Rhodes Travellers zusammenarbeitet. Öffnungszeiten können sich ändern, besonders außerhalb der Sommersaison – ruf am besten vorher an.",
+           "note": "Anzeige: ein Unternehmen, das mit Rhodes Travellers zusammenarbeitet. Öffnungszeiten können sich ändern, besonders außerhalb der Sommersaison – ruf am besten vorher an.",
            "videos": "Videos", "play": "Video abspielen", "tt": "TikTok", "vnote": "Die Videos werden erst beim Abspielen von TikTok geladen.", "kind": {"restaurant": "Griechisches Restaurant", "bar": "Rockbar mit Livemusik", "beach": "Strandbar & Restaurant", "multi": "Griechisch, italienisch & mexikanisch", "asian": "Chinesisch & Sushi"}, "insta": "Instagram"},
 }
 
@@ -125,6 +125,19 @@ if os.path.isdir(_DIR):
         _extra = {"el": ('<link rel="stylesheet" href="{r}fonts/fonts-el.css">',
                          ':root { --display: "Noto Serif Display", serif; --text: "Noto Sans", system-ui, sans-serif; }')}.get(_l, ("", ""))
         RA.LOC.setdefault(_l, dict(_s, nav=tuple(_nav), legal=tuple(_s["legal"]), dir="ltr", own_a11y=False, head_extra=_extra[0], style=_extra[1]))
+        # guide-page labels for this language (written with the guide translations): templates/articles/<lang>/guide_ui.json
+        _g = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "articles", _l, "guide_ui.json")
+        if os.path.isfile(_g) and _l not in ("he", "de"):
+            _gu = json.load(open(_g, encoding="utf-8"))
+            _gu["car"] = tuple(_gu["car"])
+            _gu.setdefault("gyg", {"fr": "fr-fr", "it": "it-it", "es": "es-es", "nl": "nl-nl", "sv": "sv-se", "no": "no-no", "da": "da-dk", "fi": "fi-fi",
+                                   "pl": "pl-pl", "cs": "cs-cz", "hu": "hu-hu", "el": "el-gr"}.get(_l, "en-gb") + "/")
+            _gu.setdefault("exp", {"fr": "www.expedia.fr", "it": "www.expedia.it", "es": "www.expedia.es", "nl": "www.expedia.nl", "sv": "www.expedia.se",
+                                   "no": "www.expedia.no", "da": "www.expedia.dk", "fi": "www.expedia.fi"}.get(_l, "www.expedia.com"))
+            _gu.setdefault("og_locale", {"no": "nb_NO", "da": "da_DK", "sv": "sv_SE", "cs": "cs_CZ", "el": "el_GR"}.get(_l, "%s_%s" % (_l, _l.upper())))
+            RA.LOC[_l].update(_gu)
+            if _gu.get("faq"):
+                RA.FAQ_TITLES = RA.FAQ_TITLES + (_gu["faq"].lower(),)
 
 
 
@@ -166,7 +179,7 @@ CSS = """
   .pl-id { display: flex; align-items: center; gap: 18px; }
   .pl-logo-wrap { display: grid; justify-items: center; gap: 6px; flex-shrink: 0; }
   .pl-logo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-  .pl-tag { display: inline-block; background: #FFE08A; color: #4A3500; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; border-radius: 999px; padding: 2px 8px; }
+  .pl-tag { display: inline-block; background: var(--aegean, #0E2A47); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; border-radius: 999px; padding: 2px 8px; }
   .pl-hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 6.4vw, 70px); line-height: 1; margin: 0 0 6px; }
   .pl-kind { color: rgba(255,255,255,.92); font-size: 18px; margin: 0 0 10px; }
   .pl-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

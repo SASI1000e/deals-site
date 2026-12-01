@@ -28,7 +28,7 @@
  },
  "ui": {
   "area": "Ialyssos",
-  "partner": "Partner",
+  "partner": "Szponzorált",
   "hours": "Nyitvatartás",
   "daily": "Minden nap",
   "phone": "Telefon",
@@ -38,7 +38,7 @@
   "web": "Weboldal",
   "home": "Rodoszi útitervező",
   "places": "Ajánlott helyek Rodoszon",
-  "note": "Partner: a Rhodes Travellersszel együttműködő vállalkozás. A nyitvatartás változhat, különösen a nyári szezonon kívül, ezért telefonálj előre.",
+  "note": "Szponzorált: a Rhodes Travellersszel együttműködő vállalkozás. A nyitvatartás változhat, különösen a nyári szezonon kívül, ezért telefonálj előre.",
   "videos": "Videók",
   "play": "Videó lejátszása",
   "tt": "TikTok",

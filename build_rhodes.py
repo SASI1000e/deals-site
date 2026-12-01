@@ -95,6 +95,8 @@ def build():
     order = [a["slug"] for a in articles]
     articles_loc = {}
     for l in RA.LOC:
+        if "car" not in RA.LOC[l]:   # guide labels for this language not ready yet (templates/articles/<lang>/guide_ui.json)
+            continue
         lst = [a for a in RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles", l)) if a["slug"] in order]
         if lst:
             articles_loc[l] = sorted(lst, key=lambda x: order.index(x["slug"]))
