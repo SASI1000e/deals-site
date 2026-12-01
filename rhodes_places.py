@@ -251,6 +251,93 @@ CSS = """
   @media (min-width: 1040px) { main > .pl-biz { margin-left: auto; margin-right: auto; } }
   .pl-note { max-width: 1040px; margin: 18px auto 0; padding: 0 20px 90px; font-size: 13px; color: var(--pmuted, var(--muted)); }
   .pl-dock { display: none; }
+  /* ---- Golden Fish: same look as the restaurant's own site ---- */
+  .gf { --gold: #FBBF24; --gold-d: #D9A21B; --p-acc: #FBBF24; --p-acc-ink: #0A0A0A; background: #000; color: #fff; font-family: "Inter", var(--text); font-weight: 300; }
+  [dir="rtl"] .gf-k, [dir="rtl"] .gf-btn, [dir="rtl"] .gf-side small, [dir="rtl"] .gf-soc a { letter-spacing: .04em; }
+  .gf em { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); }
+  .gf-k { font-size: 12.5px; font-weight: 400; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin: 0 0 18px; }
+  .gf-hero { position: relative; min-height: min(100vh, 860px); display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+  .gf-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .gf-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.35) 60%, rgba(0,0,0,.55)), linear-gradient(180deg, rgba(0,0,0,0) 60%, #000); }
+  [dir="rtl"] .gf-hero::before { background: linear-gradient(270deg, rgba(0,0,0,.78), rgba(0,0,0,.35) 60%, rgba(0,0,0,.55)), linear-gradient(180deg, rgba(0,0,0,0) 60%, #000); }
+  .gf-in { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .gf-hero .gf-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; padding-top: 70px; padding-bottom: 70px; }
+  .gf-top { position: absolute; top: 18px; inset-inline: 0; }
+  .gf-top .gf-in { display: flex; align-items: center; gap: 12px; }
+  .gf-back { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(251,191,36,.45); color: var(--gold); font-weight: 400; font-size: 14px; text-decoration: none; letter-spacing: .04em; }
+  .gf-back:hover { background: rgba(251,191,36,.1); }
+  .gf-brand { display: inline-flex; align-items: center; gap: 10px; margin-inline-start: auto; }
+  .gf-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(251,191,36,.5); }
+  .gf-brand .pl-tag { background: rgba(251,191,36,.15); color: var(--gold); border: 1px solid rgba(251,191,36,.4); }
+  .gf h1 { font-weight: 300; font-size: clamp(64px, 10vw, 128px); line-height: .95; letter-spacing: -.01em; margin: 0 0 26px; text-transform: uppercase; }
+  .gf h1 em { display: block; text-transform: uppercase; }
+  .gf-lede { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.6; color: rgba(255,255,255,.75); max-width: 34ch; margin: 0 0 34px; }
+  .gf-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .gf-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; background: transparent; cursor: pointer; font-family: inherit; }
+  .gf-btn:hover { background: var(--gold); color: #0A0A0A; }
+  .gf-btn.solid { background: var(--gold); color: #0A0A0A; }
+  .gf-btn.solid:hover { background: #fff; border-color: #fff; }
+  .gf-side { border-inline-start: 1px solid rgba(255,255,255,.15); padding-inline-start: 26px; }
+  .gf-side small { display: block; font-size: 11.5px; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 14px; }
+  .gf-side a { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 17px; padding: 8px 0; }
+  .gf-side a::before { content: ""; width: 22px; height: 1px; background: var(--gold); transition: width .3s ease; }
+  .gf-side a:hover::before { width: 40px; }
+  .gf-sec { padding: clamp(70px, 10vw, 120px) 0; background: #0A0A0A; scroll-margin-top: 60px; }
+  .gf-sec.black { background: #000; }
+  .gf-h { text-align: center; margin-bottom: clamp(40px, 5vw, 64px); }
+  .gf-h h2 { font-weight: 300; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.1; margin: 0; }
+  .gf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .gf-card { background: #111; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden; transition: transform .35s ease, border-color .35s ease; }
+  .gf-card:hover { transform: translateY(-6px); border-color: rgba(251,191,36,.4); }
+  .gf-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .gf-card div { padding: 26px 26px 30px; }
+  .gf-card h3 { font-weight: 300; font-size: 25px; margin: 0 0 12px; color: #fff; }
+  .gf-card p { font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,.62); margin: 0; }
+  .gf-band { position: relative; min-height: 640px; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+  .gf-band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .gf-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.45)); }
+  [dir="rtl"] .gf-band::before { background: linear-gradient(270deg, rgba(0,0,0,.85), rgba(0,0,0,.45)); }
+  .gf-band h2 { font-weight: 300; font-size: clamp(48px, 7vw, 92px); line-height: 1; margin: 0 0 26px; }
+  .gf-band h2 em { display: block; }
+  .gf-band p { font-size: 18px; line-height: 1.75; color: rgba(255,255,255,.78); max-width: 52ch; margin: 0 0 16px; }
+  .gf .pl-gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .gf .pl-gal button { padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; aspect-ratio: 4 / 3; background: #111; }
+  .gf .pl-gal img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .gf .pl-gal button:hover img { transform: scale(1.06); }
+  .gf-visit { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .gf .pl-loc { position: relative; border-radius: 18px; overflow: hidden; min-height: 380px; display: grid; place-items: center; background: #151515 center / cover no-repeat; border: 1px solid rgba(255,255,255,.08); }
+  .gf .pl-loc::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+  .gf .pl-loc > button { position: relative; z-index: 1; }
+  .gf .pl-loc iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
+  .gf-rows { display: grid; gap: 30px; }
+  .gf-row { display: flex; gap: 18px; align-items: flex-start; }
+  .gf-row i { flex-shrink: 0; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: rgba(251,191,36,.1); color: var(--gold); }
+  .gf-row svg { width: 22px; height: 22px; }
+  .gf-row h3 { font-weight: 400; font-size: 19px; margin: 0 0 6px; }
+  .gf-row p, .gf-row a { margin: 0; font-size: 16px; color: rgba(255,255,255,.62); text-decoration: none; }
+  .gf-row a.gold { color: var(--gold); font-size: 14.5px; display: inline-block; margin-top: 6px; }
+  .gf-soc { display: flex; gap: 10px; padding-inline-start: 68px; }
+  .gf-soc a { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(251,191,36,.35); border-radius: 999px; padding: 7px 14px; text-decoration: none; }
+  .gf-foot { background: #0A0A0A; color: #fff; padding: 56px 0 90px; border-top: 1px solid rgba(255,255,255,.06); }
+  .gf-foot .pl-more { padding-top: 0; max-width: 1240px; }
+  .gf-foot .pl-more h2 { color: #fff; font-family: "Inter", var(--text); font-weight: 300; }
+  .gf-foot .plc, .gf-foot .plc-b b { color: #fff; }
+  .gf-foot .plc-kind, .gf-foot .plc-meta { color: rgba(255,255,255,.55); border-color: rgba(255,255,255,.1); }
+  .gf-foot .plc-hl { color: rgba(255,255,255,.75); }
+  .gf-foot .plc-meta i { color: var(--gold); }
+  .gf-foot .pl-note { color: rgba(255,255,255,.45); }
+  .gf .pl-small { color: rgba(255,255,255,.45); font-size: 13px; margin-top: 14px; }
+  @media (max-width: 900px) {
+    .gf-hero .gf-in { grid-template-columns: 1fr; text-align: center; justify-items: center; padding-top: 96px; }
+    .gf-lede { margin-inline: auto; }
+    .gf-btns { justify-content: center; }
+    .gf-side { display: none; }
+    .gf-cards, .gf-visit { grid-template-columns: 1fr; }
+    .gf .pl-gal { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gf-band { min-height: 520px; }
+    .gf-soc { padding-inline-start: 0; }
+    .gf .pl-dock .btn-bloom { background: var(--gold); color: #0A0A0A; border-color: var(--gold); }
+  }
   /* cards (index + "more"), magazine style */
   .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; }
   .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0; }
@@ -424,8 +511,104 @@ JS = """<script>
 </script>"""
 
 
+GF_SPEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "places_i18n", "spec", "golden-fish.json"), encoding="utf-8"))
+
+
+def em_last(text):
+    """'Moments of Flavor' -> 'Moments of <em>Flavor</em>' (the restaurant site's heading style)."""
+    parts = text.rsplit(" ", 1)
+    return esc(parts[0]) + " <em>%s</em>" % esc(parts[1]) if len(parts) == 2 else "<em>%s</em>" % esc(text)
+
+
+def body_gf(p, lang, root, img, idx):
+    u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
+    sp = GF_SPEC.get(lang, GF_SPEC["en"])
+    tel = p["phone"].replace(" ", "")
+    n = p["photos"]
+    alt = esc("%s, %s" % (p["name"], u["kind"][p["kind"]]))
+    hours = (esc(u["daily"]) + " · " if p.get("every_day", True) else "") + '<bdi dir="ltr">%s</bdi>' % esc(p["hours"].replace("-", "–"))
+    place = RA.LOC.get(lang, {}).get("place", "Rhodes")
+    spec_img = (1, 2, 9)
+    cards = "".join('<article class="gf-card"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></article>'
+                    % (img, p["slug"], spec_img[i] % n, esc(t), esc(t), esc(d)) for i, (t, d) in enumerate(sp[:3]))
+    side = "".join('<a href="#specialties">%s</a>' % esc(t) for t, _ in sp[:3])
+    gal = "".join('<button type="button" data-full="%splaces/%s-%d.webp" aria-label="%s %d"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"></button>'
+                  % (img, p["slug"], i, esc(ex(lang, "sec", "view")), i + 1, img, p["slug"], i, alt) for i in range(n))
+    others = [o for o in PLACES if o["slug"] != p["slug"]]
+    others.sort(key=lambda o: (o["cat"] != p["cat"]))
+    more = "".join(card(o, lang, "%s%s/" % (idx, o["slug"]), img) for o in others[:3])
+    links = [(p.get(k), nm) for k, nm in (("instagram", "Instagram"), ("tiktok", "TikTok"), ("youtube", "YouTube"), ("facebook", "Facebook"))]
+    soc = "".join('<a href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(h), nm) for h, nm in links if h)
+    ab, ap, an = ("→", "→", "←") if lang == "he" else ("←", "‹", "›")
+    name1, _, name2 = p["name"].partition(" ")
+    return """<main id="main" class="pl gf">
+<link rel="stylesheet" href="%(fonts)sfonts/gf/gf.css">
+<header class="gf-hero">
+  <img src="%(img)splaces/%(slug)s-0.webp" alt="%(alt)s">
+  <div class="gf-top"><div class="gf-in">
+    <a class="gf-back" href="%(idx)s" onclick="if (document.referrer.indexOf(location.origin) === 0 &amp;&amp; history.length > 1) { history.back(); return false; }"><span aria-hidden="true">%(ab)s</span> %(back)s</a>
+    <span class="gf-brand"><span class="pl-tag">%(partner)s</span><img src="%(img)splaces/%(slug)s-logo.webp" alt="" width="44" height="44"></span>
+  </div></div>
+  <div class="gf-in">
+    <div>
+      <p class="gf-k">%(area)s · %(place)s</p>
+      <h1>%(n1)s <em>%(n2)s</em></h1>
+      <p class="gf-lede">%(kline)s. %(hours)s</p>
+      <div class="gf-btns"><a class="gf-btn" href="tel:%(tel)s">%(call)s</a><a class="gf-btn" href="%(maps)s" target="_blank" rel="sponsored noopener">%(dir)s</a></div>
+    </div>
+    <nav class="gf-side" aria-label="%(spec_h)s"><small>%(spec_h)s</small>%(side)s</nav>
+  </div>
+</header>
+<section class="gf-sec" id="specialties"><div class="gf-in">
+  <div class="gf-h"><p class="gf-k">%(spec_h)s</p><h2>%(spec_h2)s</h2></div>
+  <div class="gf-cards">%(cards)s</div>
+</div></section>
+<section class="gf-band" id="about">
+  <img src="%(img)splaces/%(slug)s-%(band)d.webp" alt="" loading="lazy">
+  <div class="gf-in"><p class="gf-k">%(s_about)s</p><h2>%(n1)s <em>%(n2)s</em></h2><p>%(d1)s</p><p>%(d2)s</p></div>
+</section>
+<section class="gf-sec black" id="photos"><div class="gf-in">
+  <div class="gf-h"><p class="gf-k">%(s_photos)s</p><h2>%(name_h)s</h2></div>
+  <div class="pl-gal">%(gal)s</div>
+</div></section>
+<section class="gf-sec" id="location"><div class="gf-in">
+  <div class="gf-h"><p class="gf-k">%(visit)s</p><h2>%(s_loc_h)s</h2></div>
+  <div class="gf-visit">
+    <div class="pl-loc" style="background-image:url('%(img)splaces/%(slug)s-8-s.webp')"><button type="button" class="gf-btn solid" data-map="%(embed)s">%(s_map)s</button></div>
+    <div class="gf-rows">
+      <div class="gf-row"><i>%(i_pin)s</i><div><h3>%(l_addr)s</h3><p><bdi dir="ltr">%(address)s</bdi></p><a class="gold" href="%(maps)s" target="_blank" rel="sponsored noopener">%(dir)s</a></div></div>
+      <div class="gf-row"><i>%(i_clock)s</i><div><h3>%(l_hours)s</h3><p>%(hours)s</p></div></div>
+      <div class="gf-row"><i>%(i_phone)s</i><div><h3>%(l_phone)s</h3><a href="tel:%(tel)s"><bdi dir="ltr">%(phone)s</bdi></a></div></div>
+      <div class="gf-soc">%(soc)s</div>
+    </div>
+  </div>
+  <p class="pl-small">%(s_mapnote)s</p>
+</div></section>
+<div class="gf-foot">
+  <section class="pl-more"><h2>%(s_more)s</h2><div class="plc-grid">%(more)s</div></section>
+  %(biz)s
+  <p class="pl-note">%(note)s</p>
+</div>
+<div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="%(s_photos)s"><img src="" alt="">
+  <button type="button" class="lb-x" aria-label="%(s_close)s">✕</button><button type="button" class="lb-p" aria-label="%(s_prev)s">%(ap)s</button><button type="button" class="lb-n" aria-label="%(s_next)s">%(an)s</button></div>
+</main>""" % {
+        "fonts": img[:-4], "img": img, "slug": p["slug"], "alt": alt, "idx": idx, "ab": ab, "ap": ap, "an": an, "back": esc(BACK.get(lang, "Back")),
+        "partner": esc(u["partner"]), "area": esc(area(p, lang)), "place": esc(place), "n1": esc(name1), "n2": esc(name2 or ""),
+        "kline": esc(kind_line), "hours": hours, "tel": esc(tel), "call": esc(u["call"]), "maps": esc(maps(p)), "dir": esc(u["dir"]),
+        "spec_h": esc(sp[3]), "spec_h2": em_last(sp[3]), "side": side, "cards": cards, "band": 6 % n, "s_about": esc(ex(lang, "sec", "about")),
+        "d1": esc(d1), "d2": esc(d2), "s_photos": esc(ex(lang, "sec", "photos")), "name_h": em_last(ex(lang, "sec", "photos")), "gal": gal,
+        "visit": esc(sp[4]), "s_loc_h": em_last(p["name"]), "embed": esc(map_embed(p)), "s_map": esc(ex(lang, "sec", "map")),
+        "i_pin": icon("pin"), "i_clock": icon("clock"), "i_phone": icon("phone"), "l_addr": esc(u["address"]), "address": esc(p["address"]),
+        "l_hours": esc(u["hours"]), "l_phone": esc(u["phone"]), "phone": esc(p["phone"]), "soc": soc, "s_mapnote": esc(ex(lang, "sec", "mapnote")),
+        "s_more": esc(ex(lang, "sec", "more")), "more": more, "biz": biz_cta(lang, img[:-4]), "note": esc(u["note"]),
+        "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
+
+
 def body(p, lang, root, img, idx):
     """root = this language's home page, idx = this language's /places/ page (both relative)."""
+    if p["slug"] == "golden-fish":
+        return body_gf(p, lang, root, img, idx)
     u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
     tel = p["phone"].replace(" ", "")
     n = p["photos"]
