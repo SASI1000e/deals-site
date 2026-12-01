@@ -445,26 +445,15 @@
   .pl-card b { font-size: 19px; }
   .pl-card small { color: var(--muted); font-size: 14px; }
   .pl-card .pl-tag, .pl-tag { justify-self: start; display: inline-block; background: #FFE08A; color: #4A3500; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 9px; }
-  /* Rhodes today: one compact strip */
-  .today { margin-top: 18px; }
+  /* Rhodes today: one short line */
+  .today { margin-top: 14px; }
   .today[hidden] { display: none; }
-  .td-bar { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; font-size: 14.5px; }
-  .today h2 { font: 700 15px var(--text); margin: 0; color: var(--sea); white-space: nowrap; }
-  .td-wx { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .td-now { display: inline-flex; align-items: center; gap: 6px; }
-  .td-now .ic { font-size: 22px; line-height: 1; }
-  .td-now b { font-size: 20px; }
-  .td-meta { color: var(--muted); display: inline-flex; gap: 10px; flex-wrap: wrap; }
-  .td-meta .arr { display: inline-block; }
-  .td-days { display: inline-flex; gap: 10px; color: var(--muted); }
-  .td-days span { white-space: nowrap; }
-  .td-sea { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-inline-start: auto; }
-  .td-sea .lab { font-weight: 700; }
-  .td-sea .sp { white-space: nowrap; background: var(--bg); border-radius: 999px; padding: 3px 10px; }
-  .td-sea .sp i { font-style: normal; font-weight: 700; }
-  .td-sea .sp.calm i { color: #1E6B34; } .td-sea .sp.small i { color: var(--sea); } .td-sea .sp.wavy i { color: #8A4B08; }
-  .td-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
-  @media (max-width: 760px) { .td-bar { gap: 8px 14px; } .td-sea { margin-inline-start: 0; } .td-days { display: none; } }
+  .td-line { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; font-size: 14.5px; color: var(--muted); }
+  .td-line b { color: var(--sea); font-weight: 700; }
+  .td-line strong { color: var(--ink); }
+  .td-line .arr { display: inline-block; }
+  .td-src { font-size: 12px; }
+  .td-src a { color: var(--muted); }
   /* desktop: each section fits one screen */
   @media (min-width: 1000px) and (min-height: 640px) {
     html { scroll-snap-type: y proximity; }
@@ -637,12 +626,7 @@
   </nav>
 
   <section class="wrap today" id="today" hidden aria-labelledby="td-h">
-    <div class="td-bar">
-      <h2 id="td-h">Rhodes today</h2>
-      <div class="td-wx" id="td-wx"></div>
-      <div class="td-sea" id="td-sea"></div>
-    </div>
-    <p class="td-note" id="td-note"></p>
+    <p class="td-line"><b id="td-h">Rhodes today</b><span id="td-wx"></span><span id="td-sea"></span><span class="td-src" id="td-note"></span></p>
   </section>
 
   <!-- THINGS TO DO -->
@@ -1495,29 +1479,20 @@
       function icon(c) { return c === 0 ? "☀️" : c <= 2 ? "🌤️" : c === 3 ? "☁️" : c <= 48 ? "🌫️" : c <= 67 ? "🌧️" : c <= 77 ? "🌨️" : c <= 82 ? "🌦️" : "⛈️"; }
       var names = get("td_spots") || {}, enNames = EN.td_spots || {};
       document.getElementById("td-h").textContent = get("td_title");
+      // one line: weather now, sea temperature, the calmest stretch of coast
       var wx = document.getElementById("td-wx"); wx.textContent = "";
-      var now = el("span", "td-now"); now.appendChild(el("span", "ic", icon(D.now.code))); now.appendChild(el("b", null, D.now.t + "°C")); wx.appendChild(now);
-      var meta = el("span", "td-meta");
-      var wnd = el("span"); var arr = el("span", "arr", "↓"); arr.style.transform = "rotate(" + D.now.dir + "deg)"; arr.setAttribute("aria-hidden", "true");
-      wnd.appendChild(document.createTextNode(get("td_wind") + " ")); wnd.appendChild(arr); wnd.appendChild(document.createTextNode(" " + D.now.wind + " km/h"));
-      meta.appendChild(wnd); if (D.sea != null) meta.appendChild(el("span", null, get("td_sea") + " " + D.sea + "°C")); wx.appendChild(meta);
-      var days = el("span", "td-days");
-      D.days.slice(1).forEach(function (d) {
-        var lab = d.d; try { lab = new Date(d.d + "T12:00:00").toLocaleDateString(INTL, { weekday: "short" }); } catch (e) {}
-        days.appendChild(el("span", null, lab + " " + icon(d.code) + " " + d.max + "°/" + d.min + "°"));
-      });
-      wx.appendChild(days);
-      // the 3 calmest stretches of coast right now
+      wx.appendChild(document.createTextNode(icon(D.now.code) + " "));
+      wx.appendChild(el("strong", null, D.now.t + "°C"));
+      wx.appendChild(document.createTextNode(" · " + get("td_wind") + " "));
+      var kmh = el("bdi", null, D.now.wind + " km/h"); kmh.dir = "ltr"; wx.appendChild(kmh);
+      if (D.sea != null) wx.appendChild(document.createTextNode(" · " + get("td_sea") + " " + D.sea + "°C"));
       var sea = document.getElementById("td-sea"); sea.textContent = "";
-      sea.appendChild(el("span", "lab", get("td_beach") + ":"));
-      D.spots.slice(0, 3).forEach(function (s) {
-        var lv = s.w < 0.3 ? "calm" : s.w < 0.8 ? "small" : "wavy", sp = el("span", "sp " + lv);
-        sp.appendChild(document.createTextNode((names[s.k] || enNames[s.k] || s.k) + " "));
-        sp.appendChild(el("i", null, s.w + " m")); sp.title = get(lv === "calm" ? "td_calm" : lv === "small" ? "td_small" : "td_wavy");
-        sea.appendChild(sp);
-      });
-      var nt = document.getElementById("td-note"); nt.textContent = get("td_note") + " ";
-      var src = ext(el("a", null, get("td_src"))); src.rel = "noopener"; src.href = "https://open-meteo.com/"; nt.appendChild(src);
+      var best = D.spots[0];
+      sea.appendChild(document.createTextNode("🌊 " + get("td_beach") + ": "));
+      var bs = el("strong", null, (names[best.k] || enNames[best.k] || best.k) + " "), bm = el("bdi", null, best.w + " m"); bm.dir = "ltr"; bs.appendChild(bm); sea.appendChild(bs);
+      sea.title = get("td_note");
+      var nt = document.getElementById("td-note"); nt.textContent = "";
+      var src = ext(el("a", null, "Open-Meteo")); src.rel = "noopener"; src.href = "https://open-meteo.com/"; src.title = get("td_src"); nt.appendChild(src);
       box.hidden = false;
     }).catch(function () {});
 
