@@ -567,5 +567,7 @@
  "fr_direct": "Suora",
  "fr_stops": "Vaihdollinen",
  "fr_note": "Hinnat ovat viimeisen 7 päivän lentohauista (päivitetty {t}), eivät reaaliaikaisia. Tarkista lopullinen hinta ennen varausta.",
- "hg_d": "Luksushotellit"
+ "hg_d": "Luksushotellit",
+ "fr_age": "Hinta löydetty",
+ "fr_chg": "Lentojen hinnat muuttuvat usein, varsinkin halpalentoyhtiöillä, ja varaussivun hinta voi olla eri. Lopullisen hinnan näet siellä ennen maksua."
 }

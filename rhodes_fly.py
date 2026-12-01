@@ -87,6 +87,70 @@ Y = {
 }
 for _l, _v in Y.items():
     T[_l].update(pp=_v[0], bag=_v[1])
+PRICE_AGE = {
+ "en": [
+  "Price found",
+  "Prices change often, especially on low-cost airlines, and the price on the booking site may be different. You'll see the final price there before you pay."
+ ],
+ "he": [
+  "המחיר נמצא",
+  "מחירי טיסות משתנים לעתים קרובות, במיוחד בחברות הלואו-קוסט, והמחיר באתר ההזמנה יכול להיות שונה. את המחיר הסופי תראו שם לפני התשלום."
+ ],
+ "de": [
+  "Preis gefunden",
+  "Flugpreise ändern sich oft, vor allem bei Billigairlines, und der Preis auf der Buchungsseite kann abweichen. Den Endpreis siehst du dort vor dem Bezahlen."
+ ],
+ "fr": [
+  "Prix trouvé",
+  "Les prix des vols changent souvent, surtout chez les low-cost, et le prix sur le site de réservation peut être différent. Le prix final s'affiche avant le paiement."
+ ],
+ "it": [
+  "Prezzo trovato",
+  "I prezzi dei voli cambiano spesso, soprattutto con le low cost, e il prezzo sul sito di prenotazione può essere diverso. Il prezzo finale lo vedi lì prima di pagare."
+ ],
+ "es": [
+  "Precio encontrado",
+  "Los precios de los vuelos cambian a menudo, sobre todo en las low cost, y el precio en la web de reserva puede ser distinto. Verás el precio final allí antes de pagar."
+ ],
+ "nl": [
+  "Prijs gevonden",
+  "Vliegprijzen veranderen vaak, vooral bij budgetmaatschappijen, en de prijs op de boekingssite kan afwijken. De eindprijs zie je daar voordat je betaalt."
+ ],
+ "sv": [
+  "Pris hittat",
+  "Flygpriser ändras ofta, särskilt hos lågprisbolag, och priset på bokningssidan kan vara ett annat. Slutpriset ser du där innan du betalar."
+ ],
+ "no": [
+  "Pris funnet",
+  "Flypriser endrer seg ofte, særlig hos lavprisselskaper, og prisen på bestillingssiden kan være en annen. Sluttprisen ser du der før du betaler."
+ ],
+ "da": [
+  "Pris fundet",
+  "Flypriser ændrer sig ofte, især hos lavprisselskaber, og prisen på bookingsiden kan være en anden. Slutprisen ser du dér, før du betaler."
+ ],
+ "fi": [
+  "Hinta löydetty",
+  "Lentojen hinnat muuttuvat usein, varsinkin halpalentoyhtiöillä, ja varaussivun hinta voi olla eri. Lopullisen hinnan näet siellä ennen maksua."
+ ],
+ "pl": [
+  "Cena znaleziona",
+  "Ceny lotów często się zmieniają, zwłaszcza w tanich liniach, a cena na stronie rezerwacji może być inna. Ostateczną cenę zobaczysz tam przed zapłatą."
+ ],
+ "cs": [
+  "Cena nalezena",
+  "Ceny letenek se často mění, hlavně u nízkonákladových aerolinek, a cena na rezervační stránce se může lišit. Konečnou cenu uvidíte tam před zaplacením."
+ ],
+ "hu": [
+  "Ár megtalálva",
+  "A repülőjegyárak gyakran változnak, főleg a fapadosoknál, és a foglalási oldalon más lehet az ár. A végső árat ott látod fizetés előtt."
+ ],
+ "el": [
+  "Η τιμή βρέθηκε",
+  "Οι τιμές των πτήσεων αλλάζουν συχνά, ειδικά στις low-cost εταιρείες, και η τιμή στη σελίδα κράτησης μπορεί να διαφέρει. Την τελική τιμή θα τη δείτε εκεί πριν πληρώσετε."
+ ]
+}
+for _l, _v in PRICE_AGE.items():
+    T[_l].update(age=_v[0], chg=_v[1])
 EXP_DOM = {"de": "www.expedia.de", "fr": "www.expedia.fr", "it": "www.expedia.it", "es": "www.expedia.es", "nl": "www.expedia.nl",
            "sv": "www.expedia.se", "no": "www.expedia.no", "da": "www.expedia.dk", "fi": "www.expedia.fi"}
 
@@ -186,6 +250,9 @@ CSS = """
   .fly-item b { font: 800 20px var(--text); color: var(--ink); }
   .fly-item small { color: var(--muted); font-size: 14.5px; }
   .fly-item small.pp { font-size: 12.5px; margin-top: -3px; }
+  .fly-item small.age { font-size: 12px; }
+  .fly-chg { background: #FFF6E5; color: #6B4A12; border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 14.5px; font-weight: 600; }
+  .fly-chg[hidden] { display: none; }
   .fly-item .tag { justify-self: start; background: var(--sea-tint); color: var(--aegean); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 800; }
   .fly-item .go2 { color: var(--sea); font-weight: 800; font-size: 15px; margin-top: 4px; }
   .fly-note { font-size: 13.5px; color: var(--muted); margin: 18px 0 0; }
@@ -236,6 +303,7 @@ def page(lang, origins, root):
   <h2 id="fly-h"></h2>
   <div class="fly-filters" id="fly-filters"><button type="button" aria-pressed="false" data-f="direct">%(fdirect)s</button><button type="button" aria-pressed="false" data-f="weekend">%(fweekend)s</button></div>
   <p class="msg" id="fly-msg"></p>
+  <p class="fly-chg" id="fly-chg"></p>
   <div class="fly-list" id="fly-list"></div>
   <p class="fly-note" id="fly-note"></p>
 </section>
@@ -285,6 +353,13 @@ def page(lang, origins, root):
     if (b.dataset.f === "direct") direct = on; else wknd = on;
     if (data) show();
   });
+  // "Price found: yesterday" from the search date in the Aviasales link
+  function found(l) {
+    var m = /search_date=(\d{2})(\d{2})(\d{4})/.exec(l || ""); if (!m) return "";
+    var then = new Date(+m[3], +m[2] - 1, +m[1]), now = new Date(); now.setHours(0, 0, 0, 0);
+    var n = Math.max(0, Math.round((now - then) / 864e5));
+    try { return t.age + ": " + new Intl.RelativeTimeFormat(C.lang, { numeric: "auto" }).format(-n, "day"); } catch (e) { return ""; }
+  }
   function day(d) { return new Date(d + "T12:00:00"); }
   // out on Thu, Fri or Sat, back on Sat, Sun or Mon, at most 4 nights
   function weekend(x) { var a = day(x.d), b = day(x.r), n = Math.round((b - a) / 864e5); return [4, 5, 6].indexOf(a.getDay()) > -1 && [6, 0, 1].indexOf(b.getDay()) > -1 && n >= 1 && n <= 4; }
@@ -308,13 +383,14 @@ def page(lang, origins, root):
       if (x.img) ph.appendChild(el("span", "cr", "\u00A9 " + x.by + " · " + x.lic + " · Wikimedia"));
       a.appendChild(ph);
       var bd = el("span", "bd");
-      bd.appendChild(el("b", null, x.city)); bd.appendChild(el("small", null, fmt(x.d) + " – " + fmt(x.r))); bd.appendChild(el("small", "pp", t.pp));
+      bd.appendChild(el("b", null, x.city)); bd.appendChild(el("small", null, fmt(x.d) + " – " + fmt(x.r))); bd.appendChild(el("small", "pp", t.pp)); var ag = found(x.l); if (ag) bd.appendChild(el("small", "age", ag));
       if (x.direct) bd.appendChild(el("span", "tag", t.direct));
       bd.appendChild(el("span", "go2", t.book)); a.appendChild(bd); card.appendChild(a);
       var h = el("a", "fly-hotel", t.hotel.replace("{city}", x.city)); h.href = hotel(x); h.target = "_blank"; h.rel = "sponsored noopener"; card.appendChild(h);
       list.appendChild(card);
     });
     document.getElementById("fly-note").textContent = t.note.replace("{t}", data.updated) + " " + t.bag;
+    var cg = document.getElementById("fly-chg"); cg.textContent = t.chg; cg.hidden = !offers.length;
     document.getElementById("fly-res").hidden = false;
   }
   document.getElementById("fly-go").addEventListener("click", function () {

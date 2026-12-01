@@ -567,5 +567,7 @@
  "fr_direct": "Direkte",
  "fr_stops": "Med skift",
  "fr_note": "Priser fra flysøgninger de seneste 7 dage (opdateret {t}), ikke livepriser. Tjek slutprisen før du booker.",
- "hg_d": "Luksushoteller"
+ "hg_d": "Luksushoteller",
+ "fr_age": "Pris fundet",
+ "fr_chg": "Flypriser ændrer sig ofte, især hos lavprisselskaber, og prisen på bookingsiden kan være en anden. Slutprisen ser du dér, før du betaler."
 }

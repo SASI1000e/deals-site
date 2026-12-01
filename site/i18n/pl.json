@@ -567,5 +567,7 @@
  "fr_direct": "Bezpośredni",
  "fr_stops": "Z przesiadką",
  "fr_note": "Ceny z wyszukiwań lotów z ostatnich 7 dni (aktualizacja {t}), nie na żywo. Sprawdź cenę końcową przed rezerwacją.",
- "hg_d": "Luksusowe hotele"
+ "hg_d": "Luksusowe hotele",
+ "fr_age": "Cena znaleziona",
+ "fr_chg": "Ceny lotów często się zmieniają, zwłaszcza w tanich liniach, a cena na stronie rezerwacji może być inna. Ostateczną cenę zobaczysz tam przed zapłatą."
 }

@@ -37,6 +37,8 @@ CSS = """
   .fl-item:hover { box-shadow: 0 0 0 3px #B8326A inset; }
   .fl-none { color: #DCE9F4; }
   .fl-note { font-size: 13.5px; color: #BFDBEC; margin: 14px 0 0; }
+  .fl-chg { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; color: #fff; }
+  .fl-item small.age { font-size: 12.5px; opacity: .8; }
   .fl-routes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
   .fl-country { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: 18px; padding: 18px 20px; }
   .fl-country h3 { margin: 0 0 8px; font-size: 19px; }
@@ -70,19 +72,31 @@ def deals_block(prices):
             continue
         seen.add(k)
         items.append(r)
+    from datetime import datetime, timezone
+    today = datetime.now(timezone.utc).date()
+
+    def found(r):
+        try:
+            n = (today - datetime.strptime(r.get("found", ""), "%Y-%m-%d").date()).days
+        except ValueError:
+            return ""
+        txt = "today" if n <= 0 else "yesterday" if n == 1 else "%d days ago" % n
+        return '<small class="age">Price found %s</small>' % txt
+
     cards = []
     for r in items[:60]:
         y, m = r["month"].split("-")
         when = "%s %s" % (MONTHS[int(m) - 1], y)
         cards.append(
             '<a class="fl-item" href="%s" target="_blank" rel="sponsored noopener" data-p="%d" data-ow="%d" data-d="%d">'
-            '<b>From %s</b><span class="p">€%d</span><small>%s · %s</small>%s<span class="go">See this flight</span></a>'
+            '<b>From %s</b><span class="p">€%d</span><small>%s · %s</small>%s%s<span class="go">See this flight</span></a>'
             % (esc(r["url"]), r["price"], 1 if r["one_way"] else 0, 1 if r["direct"] else 0, esc(r["city"]), r["price"],
-               "One way" if r["one_way"] else "Return", when, '<span class="tag">Direct</span>' if r["direct"] else ""))
+               "One way" if r["one_way"] else "Return", when, found(r), '<span class="tag">Direct</span>' if r["direct"] else ""))
     return """
   <section class="fl-deals" aria-labelledby="fl-deals-h">
     <h2 id="fl-deals-h">Cheap flights to Rhodes found recently</h2>
-    <p class="sub">The lowest prices other travellers found recently, by departure city. Prices and seats change quickly, so check the final price before you book.</p>
+    <p class="sub">The lowest prices other travellers found in the last 7 days, by departure city.</p>
+    <p class="fl-chg"><b>Prices change often</b>, especially on low-cost airlines, and the price on the booking site may be different. You'll see the final price there before you pay.</p>
     <div class="fl-filters">
       <div class="fl-chips" role="group" aria-label="Trip type" id="fl-type"><button type="button" aria-pressed="true" data-v="0">Return</button><button type="button" aria-pressed="false" data-v="1">One way</button></div>
       <div class="fl-chips" role="group" aria-label="Budget" id="fl-budget"><button type="button" aria-pressed="true" data-v="99">Under €99</button><button type="button" aria-pressed="false" data-v="149">Under €149</button><button type="button" aria-pressed="false" data-v="199">Under €199</button><button type="button" aria-pressed="false" data-v="9999">Any price</button></div>
@@ -90,7 +104,7 @@ def deals_block(prices):
     </div>
     <div class="fl-list" id="fl-list">%s</div>
     <p class="fl-none" id="fl-none" hidden>Nothing matches these filters right now. Try another budget, or search your own airport and dates below.</p>
-    <p class="fl-note">Prices in euros, from searches on Aviasales over recent days (updated %s), not live fares. We may earn a commission if you book, at no extra cost to you.</p>
+    <p class="fl-note">Prices in euros, from searches on Aviasales in the last 7 days (updated %s), not live fares. Low-cost fares often include only a small bag. We may earn a commission if you book, at no extra cost to you.</p>
   </section>
 <script>
 (function () {

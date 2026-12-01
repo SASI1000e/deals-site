@@ -567,5 +567,7 @@
  "fr_direct": "Directo",
  "fr_stops": "Con escalas",
  "fr_note": "Precios encontrados en búsquedas de vuelos de los últimos 7 días (actualizado {t}), no en tiempo real. Comprueba el precio final antes de reservar.",
- "hg_d": "Hoteles de lujo"
+ "hg_d": "Hoteles de lujo",
+ "fr_age": "Precio encontrado",
+ "fr_chg": "Los precios de los vuelos cambian a menudo, sobre todo en las low cost, y el precio en la web de reserva puede ser distinto. Verás el precio final allí antes de pagar."
 }

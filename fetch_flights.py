@@ -50,11 +50,13 @@ def main():
                 city = cities.get(r.get("origin"), {})
                 if city.get("country_code") not in AUDIENCE or not r.get("price") or not r.get("link"):
                     continue
+                if _age(r["link"], datetime.now(timezone.utc).date()) > OPT_MAX_AGE:   # only prices found in the last week
+                    continue
                 key = (r["origin"], month, one_way)
                 if key not in best or r["price"] < best[key]["price"]:
                     best[key] = {
                         "origin": r["origin"], "city": city.get("name") or r["origin"], "country": city.get("country_code"),
-                        "month": month, "one_way": one_way, "price": round(r["price"]),
+                        "month": month, "one_way": one_way, "price": _shown(r), "found": _found(r["link"]),
                         "depart": (r.get("departure_at") or "")[:10], "return": (r.get("return_at") or "")[:10],
                         "direct": r.get("transfers") == 0 and (one_way or r.get("return_transfers") == 0),
                         "url": FD.flight_url(cfg, r["link"]),
@@ -87,6 +89,18 @@ def _age(link, today):
         return 99
 
 
+def _shown(r):
+    """The price Aviasales expects to show for this ticket (expected_price in the link), else the API price."""
+    m = re.search(r"expected_price=(\d+)", r.get("link") or "")
+    return int(m.group(1)) if m else round(r["price"])
+
+
+def _found(link):
+    """Date of the search that found this price, YYYY-MM-DD ('' if unknown)."""
+    m = re.search(r"search_date=(\d{2})(\d{2})(\d{4})", link or "")
+    return "%s-%s-%s" % (m.group(3), m.group(2), m.group(1)) if m else ""
+
+
 def fetch_options(token):
     today, out = datetime.now(timezone.utc).date(), {}
     for o in OPT_ORIGINS:
@@ -106,7 +120,7 @@ def fetch_options(token):
                 continue
             k = (d, b)
             if k not in best or r["price"] < best[k][2]:
-                best[k] = [d, b, round(r["price"]), int(r.get("transfers") == 0 and r.get("return_transfers") == 0), r["link"]]
+                best[k] = [d, b, _shown(r), int(r.get("transfers") == 0 and r.get("return_transfers") == 0), r["link"]]
         if best:
             out[o] = sorted(best.values(), key=lambda x: x[2])
         time.sleep(0.3)
