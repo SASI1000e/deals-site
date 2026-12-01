@@ -1,0 +1,50 @@
+{
+ "nav": "Recomendados",
+ "index_lede": "Restaurantes, bares y chiringuitos en Rodas que colaboran con Rhodes Travellers, con fotos, vídeos, horarios y cómo llegar.",
+ "cats": {
+  "all": "Todos",
+  "food": "Restaurantes",
+  "night": "Bares y vida nocturna",
+  "beach": "Chiringuitos"
+ },
+ "sec": {
+  "highlights": "Lo más destacado",
+  "about": "Información",
+  "photos": "Fotos",
+  "videos": "Vídeos",
+  "location": "Ubicación",
+  "map": "Ver mapa",
+  "more": "Más sitios recomendados",
+  "follow": "Síguenos",
+  "view": "Ver",
+  "close": "Cerrar",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "vnote": "Los vídeos se cargan desde {p} cuando pulsas reproducir.",
+  "mapnote": "El mapa se carga desde Google Maps cuando pulsas el botón.",
+  "count": "{n} sitios"
+ },
+ "hl": {
+  "greek_food": "Cocina griega",
+  "every_day": "Abierto todos los días",
+  "local": "Ingredientes locales frescos",
+  "near_airport": "Cerca del aeropuerto",
+  "live_band": "Música en directo cada noche",
+  "free_entry": "Entrada gratuita",
+  "requests": "Peticiones de canciones",
+  "cocktails": "Cócteles",
+  "on_beach": "En plena playa",
+  "sunbeds": "Tumbonas y sombrillas",
+  "coffee": "Café y snacks",
+  "multi_cuisine": "Griega, italiana y mexicana",
+  "vegan": "Opciones veganas y sin gluten",
+  "live_music": "Música en directo",
+  "wheelchair": "Accesible en silla de ruedas",
+  "cards": "Se aceptan tarjetas",
+  "all_day": "Del desayuno a la madrugada",
+  "chinese": "Cocina china",
+  "sushi": "Sushi",
+  "late": "Abierto hasta la 01:00",
+  "full_bar": "Bar completo"
+ }
+}

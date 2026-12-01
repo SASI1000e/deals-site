@@ -1,0 +1,50 @@
+{
+ "nav": "Recommandés",
+ "index_lede": "Restaurants, bars et bars de plage à Rhodes partenaires de Rhodes Travellers, avec photos, vidéos, horaires d'ouverture et itinéraire.",
+ "cats": {
+  "all": "Tous",
+  "food": "Restaurants",
+  "night": "Bars & vie nocturne",
+  "beach": "Bars de plage"
+ },
+ "sec": {
+  "highlights": "Points forts",
+  "about": "À propos",
+  "photos": "Photos",
+  "videos": "Vidéos",
+  "location": "Emplacement",
+  "map": "Afficher la carte",
+  "more": "Autres adresses recommandées",
+  "follow": "Suivre",
+  "view": "Voir",
+  "close": "Fermer",
+  "prev": "Précédent",
+  "next": "Suivant",
+  "vnote": "Les vidéos se chargent depuis {p} lorsque vous appuyez sur lecture.",
+  "mapnote": "La carte se charge depuis Google Maps lorsque vous appuyez sur le bouton.",
+  "count": "{n} adresses"
+ },
+ "hl": {
+  "greek_food": "Cuisine grecque",
+  "every_day": "Ouvert tous les jours",
+  "local": "Produits locaux frais",
+  "near_airport": "Près de l'aéroport",
+  "live_band": "Groupe live chaque soir",
+  "free_entry": "Entrée gratuite",
+  "requests": "Chansons à la demande",
+  "cocktails": "Cocktails",
+  "on_beach": "Directement sur la plage",
+  "sunbeds": "Transats & parasols",
+  "coffee": "Café & snacks",
+  "multi_cuisine": "Grec, italien & mexicain",
+  "vegan": "Options végétaliennes & sans gluten",
+  "live_music": "Musique live",
+  "wheelchair": "Accessible en fauteuil roulant",
+  "cards": "Cartes acceptées",
+  "all_day": "Du petit-déjeuner à tard le soir",
+  "chinese": "Cuisine chinoise",
+  "sushi": "Sushi",
+  "late": "Ouvert jusqu'à 01h00",
+  "full_bar": "Bar complet"
+ }
+}

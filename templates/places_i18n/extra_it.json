@@ -1,0 +1,50 @@
+{
+ "nav": "Consigliati",
+ "index_lede": "Ristoranti, bar e beach bar a Rodi che collaborano con Rhodes Travellers, con foto, video, orari di apertura e indicazioni stradali.",
+ "cats": {
+  "all": "Tutti",
+  "food": "Ristoranti",
+  "night": "Bar & vita notturna",
+  "beach": "Beach bar"
+ },
+ "sec": {
+  "highlights": "In evidenza",
+  "about": "Chi siamo",
+  "photos": "Foto",
+  "videos": "Video",
+  "location": "Posizione",
+  "map": "Mostra mappa",
+  "more": "Altri locali consigliati",
+  "follow": "Segui",
+  "view": "Guarda",
+  "close": "Chiudi",
+  "prev": "Precedente",
+  "next": "Successivo",
+  "vnote": "I video vengono caricati da {p} quando premi play.",
+  "mapnote": "La mappa viene caricata da Google Maps quando premi il pulsante.",
+  "count": "{n} locali"
+ },
+ "hl": {
+  "greek_food": "Cucina greca",
+  "every_day": "Aperto tutti i giorni",
+  "local": "Ingredienti locali freschi",
+  "near_airport": "Vicino all'aeroporto",
+  "live_band": "Band dal vivo ogni sera",
+  "free_entry": "Ingresso libero",
+  "requests": "Richieste musicali",
+  "cocktails": "Cocktail",
+  "on_beach": "Direttamente sulla spiaggia",
+  "sunbeds": "Lettini & ombrelloni",
+  "coffee": "Caffè & snack",
+  "multi_cuisine": "Greco, italiano & messicano",
+  "vegan": "Opzioni vegane & senza glutine",
+  "live_music": "Musica dal vivo",
+  "wheelchair": "Accessibile in sedia a rotelle",
+  "cards": "Carte accettate",
+  "all_day": "Dalla colazione a notte fonda",
+  "chinese": "Cucina cinese",
+  "sushi": "Sushi",
+  "late": "Aperto fino all'01:00",
+  "full_bar": "Bar completo"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "nav": "Rekommenderat",
+ "index_lede": "Restauranger, barer och strandbarer på Rhodos som samarbetar med Rhodes Travellers, med bilder, videor, öppettider och vägbeskrivning.",
+ "cats": {
+  "all": "Alla",
+  "food": "Restauranger",
+  "night": "Barer & nattliv",
+  "beach": "Strandbarer"
+ },
+ "sec": {
+  "highlights": "Höjdpunkter",
+  "about": "Om",
+  "photos": "Bilder",
+  "videos": "Videor",
+  "location": "Plats",
+  "map": "Visa karta",
+  "more": "Fler rekommenderade ställen",
+  "follow": "Följ",
+  "view": "Visa",
+  "close": "Stäng",
+  "prev": "Föregående",
+  "next": "Nästa",
+  "vnote": "Videor laddas från {p} när du trycker på spela.",
+  "mapnote": "Kartan laddas från Google Maps när du trycker på knappen.",
+  "count": "{n} ställen"
+ },
+ "hl": {
+  "greek_food": "Grekisk mat",
+  "every_day": "Öppet alla dagar",
+  "local": "Färska lokala råvaror",
+  "near_airport": "Nära flygplatsen",
+  "live_band": "Liveband varje kväll",
+  "free_entry": "Fri entré",
+  "requests": "Låtönskemål",
+  "cocktails": "Cocktails",
+  "on_beach": "Direkt på stranden",
+  "sunbeds": "Solstolar & parasoll",
+  "coffee": "Kaffe & snacks",
+  "multi_cuisine": "Grekiskt, italienskt & mexikanskt",
+  "vegan": "Veganska & glutenfria alternativ",
+  "live_music": "Livemusik",
+  "wheelchair": "Rullstolsanpassat",
+  "cards": "Kort accepteras",
+  "all_day": "Från frukost till sent",
+  "chinese": "Kinesisk mat",
+  "sushi": "Sushi",
+  "late": "Öppet till 01:00",
+  "full_bar": "Fullständig bar"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "nav": "Ajánlott",
+ "index_lede": "Rodoszi éttermek, bárok és strandbárok, amelyek a Rhodes Travellersszel működnek együtt – fotókkal, videókkal, nyitvatartással és útvonaltervvel.",
+ "cats": {
+  "all": "Összes",
+  "food": "Éttermek",
+  "night": "Bárok és éjszakai élet",
+  "beach": "Strandbárok"
+ },
+ "sec": {
+  "highlights": "Kiemelések",
+  "about": "Bemutatkozás",
+  "photos": "Fotók",
+  "videos": "Videók",
+  "location": "Elhelyezkedés",
+  "map": "Térkép megjelenítése",
+  "more": "További ajánlott helyek",
+  "follow": "Kövess",
+  "view": "Megnézem",
+  "close": "Bezárás",
+  "prev": "Előző",
+  "next": "Következő",
+  "vnote": "A videók a lejátszás megnyomásakor töltődnek be innen: {p}.",
+  "mapnote": "A térkép a gomb megnyomásakor töltődik be a Google Mapsről.",
+  "count": "{n} hely"
+ },
+ "hl": {
+  "greek_food": "Görög konyha",
+  "every_day": "Minden nap nyitva",
+  "local": "Friss helyi alapanyagok",
+  "near_airport": "A reptér közelében",
+  "live_band": "Élő zenekar minden este",
+  "free_entry": "Ingyenes belépés",
+  "requests": "Zenekérés",
+  "cocktails": "Koktélok",
+  "on_beach": "Közvetlenül a parton",
+  "sunbeds": "Napozóágyak és napernyők",
+  "coffee": "Kávé és snackek",
+  "multi_cuisine": "Görög, olasz és mexikói",
+  "vegan": "Vegán és gluténmentes ételek",
+  "live_music": "Élő zene",
+  "wheelchair": "Akadálymentes",
+  "cards": "Kártyás fizetés",
+  "all_day": "Reggelitől késő estig",
+  "chinese": "Kínai konyha",
+  "sushi": "Sushi",
+  "late": "Nyitva 01:00-ig",
+  "full_bar": "Teljes bárkínálat"
+ }
+}

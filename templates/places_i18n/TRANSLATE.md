@@ -17,3 +17,8 @@ translated into that language. Lists keep the same length and order. Valid JSON,
 - Use the informal "you" where that's normal for travel sites in that language (e.g. German "du", Dutch "je",
   Swedish/Norwegian/Danish "du"); French "vous", Italian "tu" or "voi" is fine, Spanish "tú", Polish/Czech: polite
   plural or neutral forms are fine. Be consistent within a language.
+
+## extra_<lang>.json
+extra_en.json holds new labels (menu tab, categories, section headings, short highlight labels). Translate it into
+extra_<lang>.json with exactly the same keys. Keep "{p}" and "{n}" placeholders unchanged. Highlights are short
+chip labels (2–4 words). "nav" is a short menu tab label meaning "recommended places".

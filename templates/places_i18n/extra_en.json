@@ -1,0 +1,50 @@
+{
+ "nav": "Recommended",
+ "index_lede": "Restaurants, bars and beach bars on Rhodes that work with Rhodes Travellers, with photos, videos, opening hours and directions.",
+ "cats": {
+  "all": "All",
+  "food": "Restaurants",
+  "night": "Bars & nightlife",
+  "beach": "Beach bars"
+ },
+ "sec": {
+  "highlights": "Highlights",
+  "about": "About",
+  "photos": "Photos",
+  "videos": "Videos",
+  "location": "Location",
+  "map": "Show map",
+  "more": "More recommended places",
+  "follow": "Follow",
+  "view": "View",
+  "close": "Close",
+  "prev": "Previous",
+  "next": "Next",
+  "vnote": "Videos load from {p} when you press play.",
+  "mapnote": "The map loads from Google Maps when you press the button.",
+  "count": "{n} places"
+ },
+ "hl": {
+  "greek_food": "Greek cuisine",
+  "every_day": "Open every day",
+  "local": "Fresh local ingredients",
+  "near_airport": "Near the airport",
+  "live_band": "Live band every night",
+  "free_entry": "Free entry",
+  "requests": "Song requests",
+  "cocktails": "Cocktails",
+  "on_beach": "Right on the beach",
+  "sunbeds": "Sunbeds & umbrellas",
+  "coffee": "Coffee & snacks",
+  "multi_cuisine": "Greek, Italian & Mexican",
+  "vegan": "Vegan & gluten-free options",
+  "live_music": "Live music",
+  "wheelchair": "Wheelchair accessible",
+  "cards": "Cards accepted",
+  "all_day": "Breakfast to late night",
+  "chinese": "Chinese cuisine",
+  "sushi": "Sushi",
+  "late": "Open until 01:00",
+  "full_bar": "Full bar"
+ }
+}

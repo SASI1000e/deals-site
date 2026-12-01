@@ -1,0 +1,50 @@
+{
+ "nav": "Polecane",
+ "index_lede": "Restauracje, bary i beach bary na Rodos współpracujące z Rhodes Travellers – ze zdjęciami, filmami, godzinami otwarcia i wskazówkami dojazdu.",
+ "cats": {
+  "all": "Wszystkie",
+  "food": "Restauracje",
+  "night": "Bary i życie nocne",
+  "beach": "Beach bary"
+ },
+ "sec": {
+  "highlights": "Najważniejsze",
+  "about": "O lokalu",
+  "photos": "Zdjęcia",
+  "videos": "Filmy",
+  "location": "Lokalizacja",
+  "map": "Pokaż mapę",
+  "more": "Więcej polecanych miejsc",
+  "follow": "Obserwuj",
+  "view": "Zobacz",
+  "close": "Zamknij",
+  "prev": "Poprzednie",
+  "next": "Następne",
+  "vnote": "Filmy ładują się z {p} po naciśnięciu odtwarzania.",
+  "mapnote": "Mapa ładuje się z Google Maps po naciśnięciu przycisku.",
+  "count": "Miejsca: {n}"
+ },
+ "hl": {
+  "greek_food": "Kuchnia grecka",
+  "every_day": "Otwarte codziennie",
+  "local": "Świeże lokalne produkty",
+  "near_airport": "Blisko lotniska",
+  "live_band": "Zespół na żywo co wieczór",
+  "free_entry": "Wstęp wolny",
+  "requests": "Utwory na życzenie",
+  "cocktails": "Koktajle",
+  "on_beach": "Tuż przy plaży",
+  "sunbeds": "Leżaki i parasole",
+  "coffee": "Kawa i przekąski",
+  "multi_cuisine": "Kuchnia grecka, włoska i meksykańska",
+  "vegan": "Opcje wegańskie i bezglutenowe",
+  "live_music": "Muzyka na żywo",
+  "wheelchair": "Dostęp dla wózków",
+  "cards": "Płatność kartą",
+  "all_day": "Od śniadania do późna",
+  "chinese": "Kuchnia chińska",
+  "sushi": "Sushi",
+  "late": "Otwarte do 01:00",
+  "full_bar": "Pełny bar"
+ }
+}

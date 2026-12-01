@@ -1,0 +1,50 @@
+{
+ "nav": "Aanbevolen",
+ "index_lede": "Restaurants, bars en strandbars op Rhodos die samenwerken met Rhodes Travellers, met foto's, video's, openingstijden en routebeschrijving.",
+ "cats": {
+  "all": "Alle",
+  "food": "Restaurants",
+  "night": "Bars & uitgaan",
+  "beach": "Strandbars"
+ },
+ "sec": {
+  "highlights": "Hoogtepunten",
+  "about": "Over",
+  "photos": "Foto's",
+  "videos": "Video's",
+  "location": "Locatie",
+  "map": "Kaart tonen",
+  "more": "Meer aanbevolen plekken",
+  "follow": "Volgen",
+  "view": "Bekijken",
+  "close": "Sluiten",
+  "prev": "Vorige",
+  "next": "Volgende",
+  "vnote": "Video's worden van {p} geladen als je op afspelen drukt.",
+  "mapnote": "De kaart wordt van Google Maps geladen als je op de knop drukt.",
+  "count": "{n} plekken"
+ },
+ "hl": {
+  "greek_food": "Griekse keuken",
+  "every_day": "Elke dag open",
+  "local": "Verse lokale ingrediënten",
+  "near_airport": "Vlak bij het vliegveld",
+  "live_band": "Elke avond liveband",
+  "free_entry": "Gratis entree",
+  "requests": "Verzoeknummers",
+  "cocktails": "Cocktails",
+  "on_beach": "Direct aan het strand",
+  "sunbeds": "Ligbedden & parasols",
+  "coffee": "Koffie & snacks",
+  "multi_cuisine": "Grieks, Italiaans & Mexicaans",
+  "vegan": "Vegan & glutenvrije opties",
+  "live_music": "Livemuziek",
+  "wheelchair": "Rolstoeltoegankelijk",
+  "cards": "Pinnen mogelijk",
+  "all_day": "Van ontbijt tot laat",
+  "chinese": "Chinese keuken",
+  "sushi": "Sushi",
+  "late": "Open tot 01:00",
+  "full_bar": "Volledige bar"
+ }
+}

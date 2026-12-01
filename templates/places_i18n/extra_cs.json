@@ -1,0 +1,50 @@
+{
+ "nav": "Doporučujeme",
+ "index_lede": "Restaurace, bary a plážové bary na Rhodu, které spolupracují s Rhodes Travellers – s fotkami, videi, otevírací dobou a navigací.",
+ "cats": {
+  "all": "Vše",
+  "food": "Restaurace",
+  "night": "Bary a noční život",
+  "beach": "Plážové bary"
+ },
+ "sec": {
+  "highlights": "To nejlepší",
+  "about": "O podniku",
+  "photos": "Fotky",
+  "videos": "Videa",
+  "location": "Poloha",
+  "map": "Zobrazit mapu",
+  "more": "Další doporučená místa",
+  "follow": "Sledujte",
+  "view": "Zobrazit",
+  "close": "Zavřít",
+  "prev": "Předchozí",
+  "next": "Další",
+  "vnote": "Videa se načtou z {p} po stisknutí přehrát.",
+  "mapnote": "Mapa se načte z Google Maps po stisknutí tlačítka.",
+  "count": "Počet míst: {n}"
+ },
+ "hl": {
+  "greek_food": "Řecká kuchyně",
+  "every_day": "Otevřeno denně",
+  "local": "Čerstvé místní suroviny",
+  "near_airport": "Blízko letiště",
+  "live_band": "Živá kapela každý večer",
+  "free_entry": "Vstup zdarma",
+  "requests": "Písně na přání",
+  "cocktails": "Koktejly",
+  "on_beach": "Přímo na pláži",
+  "sunbeds": "Lehátka a slunečníky",
+  "coffee": "Káva a občerstvení",
+  "multi_cuisine": "Řecká, italská a mexická",
+  "vegan": "Veganské a bezlepkové možnosti",
+  "live_music": "Živá hudba",
+  "wheelchair": "Bezbariérový přístup",
+  "cards": "Platba kartou",
+  "all_day": "Od snídaně do noci",
+  "chinese": "Čínská kuchyně",
+  "sushi": "Sushi",
+  "late": "Otevřeno do 01:00",
+  "full_bar": "Plně vybavený bar"
+ }
+}

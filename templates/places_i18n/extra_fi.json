@@ -1,0 +1,50 @@
+{
+ "nav": "Suositellut",
+ "index_lede": "Rhodes Travellersin kanssa yhteistyötä tekevät Rodoksen ravintolat, baarit ja rantabaarit – kuvat, videot, aukioloajat ja reittiohjeet.",
+ "cats": {
+  "all": "Kaikki",
+  "food": "Ravintolat",
+  "night": "Baarit ja yöelämä",
+  "beach": "Rantabaarit"
+ },
+ "sec": {
+  "highlights": "Kohokohdat",
+  "about": "Tietoa",
+  "photos": "Kuvat",
+  "videos": "Videot",
+  "location": "Sijainti",
+  "map": "Näytä kartta",
+  "more": "Lisää suositeltuja paikkoja",
+  "follow": "Seuraa",
+  "view": "Näytä",
+  "close": "Sulje",
+  "prev": "Edellinen",
+  "next": "Seuraava",
+  "vnote": "Videot ladataan palvelusta {p}, kun painat toistoa.",
+  "mapnote": "Kartta ladataan Google Mapsista, kun painat painiketta.",
+  "count": "{n} paikkaa"
+ },
+ "hl": {
+  "greek_food": "Kreikkalainen keittiö",
+  "every_day": "Avoinna joka päivä",
+  "local": "Tuoreet paikalliset raaka-aineet",
+  "near_airport": "Lähellä lentokenttää",
+  "live_band": "Livebändi joka ilta",
+  "free_entry": "Vapaa sisäänpääsy",
+  "requests": "Kappaletoiveita",
+  "cocktails": "Cocktailit",
+  "on_beach": "Aivan rannalla",
+  "sunbeds": "Aurinkotuolit ja varjot",
+  "coffee": "Kahvia ja välipaloja",
+  "multi_cuisine": "Kreikkalainen, italialainen ja meksikolainen",
+  "vegan": "Vegaanisia ja gluteenittomia vaihtoehtoja",
+  "live_music": "Elävää musiikkia",
+  "wheelchair": "Esteetön pääsy",
+  "cards": "Korttimaksu käy",
+  "all_day": "Aamiaisesta myöhäiseen iltaan",
+  "chinese": "Kiinalainen keittiö",
+  "sushi": "Sushi",
+  "late": "Avoinna klo 01:00 asti",
+  "full_bar": "Täyden palvelun baari"
+ }
+}

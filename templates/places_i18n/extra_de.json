@@ -1,0 +1,50 @@
+{
+ "nav": "Empfohlen",
+ "index_lede": "Restaurants, Bars und Strandbars auf Rhodos, die mit Rhodes Travellers zusammenarbeiten – mit Fotos, Videos, Öffnungszeiten und Wegbeschreibung.",
+ "cats": {
+  "all": "Alle",
+  "food": "Restaurants",
+  "night": "Bars & Nachtleben",
+  "beach": "Strandbars"
+ },
+ "sec": {
+  "highlights": "Highlights",
+  "about": "Über uns",
+  "photos": "Fotos",
+  "videos": "Videos",
+  "location": "Lage",
+  "map": "Karte anzeigen",
+  "more": "Weitere Empfehlungen",
+  "follow": "Folgen",
+  "view": "Ansehen",
+  "close": "Schließen",
+  "prev": "Zurück",
+  "next": "Weiter",
+  "vnote": "Videos werden von {p} geladen, wenn du auf Play drückst.",
+  "mapnote": "Die Karte wird von Google Maps geladen, wenn du auf den Button drückst.",
+  "count": "{n} Orte"
+ },
+ "hl": {
+  "greek_food": "Griechische Küche",
+  "every_day": "Täglich geöffnet",
+  "local": "Frische regionale Zutaten",
+  "near_airport": "Nahe am Flughafen",
+  "live_band": "Jeden Abend Live-Band",
+  "free_entry": "Freier Eintritt",
+  "requests": "Musikwünsche",
+  "cocktails": "Cocktails",
+  "on_beach": "Direkt am Strand",
+  "sunbeds": "Liegen & Sonnenschirme",
+  "coffee": "Kaffee & Snacks",
+  "multi_cuisine": "Griechisch, italienisch & mexikanisch",
+  "vegan": "Vegan & glutenfrei",
+  "live_music": "Livemusik",
+  "wheelchair": "Rollstuhlgerecht",
+  "cards": "Kartenzahlung möglich",
+  "all_day": "Vom Frühstück bis spätabends",
+  "chinese": "Chinesische Küche",
+  "sushi": "Sushi",
+  "late": "Bis 01:00 geöffnet",
+  "full_bar": "Volle Bar"
+ }
+}
