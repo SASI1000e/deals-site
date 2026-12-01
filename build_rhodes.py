@@ -297,7 +297,38 @@ def build():
         fh.write("\n".join(L))
     import rhodes_img
     rhodes_img.optimize(SITE_DIR)
+    ga = add_google_analytics(SITE_DIR, cfg.get("ga_measurement_id", ""))
+    print("Google Analytics tag added to %d pages" % ga)
     print("Rhodes pages built: %d languages, sitemap.xml, robots.txt, llms.txt (%s)" % (len(LANGS), site))
+
+
+def add_google_analytics(site_dir, ga_id):
+    """Puts the Google Analytics tag right after <head> on every page of the site.
+    Skips the old /rhodes/ redirect pages so a visit is not counted twice."""
+    if not ga_id:
+        return 0
+    tag = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+           '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+           "gtag('js',new Date());gtag('config','%s');</script>" % (ga_id, ga_id))
+    n = 0
+    skip = os.path.join(site_dir, "rhodes") + os.sep
+    for root, _, files in os.walk(site_dir):
+        if (root + os.sep).startswith(skip):
+            continue
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            p = os.path.join(root, f)
+            with open(p, encoding="utf-8") as fh:
+                h = fh.read()
+            if "googletagmanager.com/gtag/js" in h:
+                continue
+            h2, k = re.subn(r"(<head\b[^>]*>)", lambda m: m.group(1) + tag, h, count=1, flags=re.I)
+            if k:
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write(h2)
+                n += 1
+    return n
 
 
 if __name__ == "__main__":
