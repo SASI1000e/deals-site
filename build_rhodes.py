@@ -88,7 +88,7 @@ def build():
     tpl = open(os.path.join(ROOT_DIR, "templates", "rhodes.html"), encoding="utf-8").read()
     en = json.load(open(os.path.join(I18N, "en.json"), encoding="utf-8"))
     articles = RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles"))
-    FIRST = ["rhodes-all-inclusive-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "rhodes-boat-trips", "rhodes-scenic-drives", "where-to-stay-in-rhodes"]
+    FIRST = ["rhodes-airport-car-rental", "rhodes-all-inclusive-hotels", "rhodes-luxury-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "driving-and-parking-in-rhodes", "rhodes-boat-trips", "rhodes-private-boat-hire", "where-to-stay-in-rhodes", "rhodes-scenic-drives"]
     articles.sort(key=lambda x: FIRST.index(x["slug"]) if x["slug"] in FIRST else len(FIRST))
     # translated guides (templates/articles/<lang>/<same slug>.md), in the same order as the English ones
     order = [a["slug"] for a in articles]
