@@ -346,7 +346,7 @@
   .dates label { display: grid; gap: 4px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
   .dates input { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
   .dates small { color: var(--muted); font-size: 14px; align-self: center; }
-  .hguides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .hguides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
   .hguide { position: relative; display: block; height: 128px; border-radius: 16px; overflow: hidden; color: #fff; text-decoration: none; background: var(--aegean); }
   .hguide img { width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: transform .5s ease; }
   .hguide:hover img { transform: scale(1.05); }
@@ -354,7 +354,7 @@
   .hguide b { display: block; font-size: 18px; font-weight: 700; }
   .hguide small { font-size: 13.5px; color: #DCE9F4; }
   .hguide:focus-visible { outline: 3px solid var(--bloom); outline-offset: 3px; }
-  @media (max-width: 700px) { .hguides { grid-template-columns: 1fr; } .hguide { height: 96px; } }
+  @media (max-width: 700px) { .hguides { grid-template-columns: 1fr 1fr; gap: 10px; } .hguide { height: 96px; } }
   .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
   .area { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; align-items: start; }
   .area h3 { margin: 0; font-size: 19px; }
@@ -808,6 +808,7 @@
       <a class="hguide" href="{ROOT}guides/rhodes-adults-only-hotels/"><img src="{ROOT}img/hero-lindos-1600.jpg" alt="" loading="lazy" width="1600" height="727"><span><b data-k="hg_a">Adults-only hotels</b><small data-k="hg_more">See the guide</small></span></a>
       <a class="hguide" href="{ROOT}guides/rhodes-all-inclusive-hotels/"><img src="{ROOT}img/tsambika.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_b">All-inclusive hotels</b><small data-k="hg_more">See the guide</small></span></a>
       <a class="hguide" href="{ROOT}guides/rhodes-hotels-with-water-parks/"><img src="{ROOT}img/aqbay.jpg" alt="" loading="lazy" width="1400" height="1050"><span><b data-k="hg_c">Hotels with water parks</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-luxury-hotels/"><img src="{ROOT}img/lindos.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_d">Luxury hotels</b><small data-k="hg_more">See the guide</small></span></a>
     </div>
     <div class="dates">
       <label><span data-i18n="s115">Check-in</span> <input type="date" id="checkin"></label>

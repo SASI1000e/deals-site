@@ -566,5 +566,6 @@
  "fr_see": "Se flyget",
  "fr_direct": "Direkt",
  "fr_stops": "Med byte",
- "fr_note": "Priser från flygsökningar de senaste 7 dagarna (uppdaterat {t}), inte livepriser. Kontrollera slutpriset innan du bokar."
+ "fr_note": "Priser från flygsökningar de senaste 7 dagarna (uppdaterat {t}), inte livepriser. Kontrollera slutpriset innan du bokar.",
+ "hg_d": "Lyxhotell"
 }

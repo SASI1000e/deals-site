@@ -17,6 +17,8 @@ An adults-only hotel means quiet pools, calm dinners and a holiday built around 
 - **Board basis:** some adults-only hotels are all-inclusive, others are bed and breakfast or half board. Decide which you want first.
 - **Season:** most resorts open roughly from April or May to October.
 
+Looking for five-star resorts that also welcome families? See our [luxury hotels guide](/rhodes/guides/rhodes-luxury-hotels/).
+
 Not sure about the area yet? Read [where to stay in Rhodes](/rhodes/guides/where-to-stay-in-rhodes/) first.
 
 ## Compare at a glance

@@ -566,5 +566,6 @@
  "fr_see": "See flight",
  "fr_direct": "Direct",
  "fr_stops": "With stops",
- "fr_note": "Prices found in flight searches in the last 7 days (updated {t}), not live fares. Check the final price before you book."
+ "fr_note": "Prices found in flight searches in the last 7 days (updated {t}), not live fares. Check the final price before you book.",
+ "hg_d": "Luxury hotels"
 }

@@ -566,5 +566,6 @@
  "fr_see": "Járat megtekintése",
  "fr_direct": "Közvetlen",
  "fr_stops": "Átszállással",
- "fr_note": "Az árak az elmúlt 7 nap járatkereséseiből származnak (frissítve: {t}), nem élő árak. Foglalás előtt ellenőrizd a végső árat."
+ "fr_note": "Az árak az elmúlt 7 nap járatkereséseiből származnak (frissítve: {t}), nem élő árak. Foglalás előtt ellenőrizd a végső árat.",
+ "hg_d": "Luxusszállodák"
 }
