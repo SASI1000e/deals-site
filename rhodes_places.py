@@ -293,6 +293,10 @@ CSS = """
   .gf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
   .gf-card { background: #111; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden; transition: transform .35s ease, border-color .35s ease; }
   .gf-card:hover { transform: translateY(-6px); border-color: rgba(251,191,36,.4); }
+  .gf-card { scroll-margin-top: 110px; }
+  .gf-card:target { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 20px 50px rgba(251,191,36,.18); animation: gfPulse 1.6s ease 1; }
+  @keyframes gfPulse { 0% { transform: scale(1); } 30% { transform: scale(1.03); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .gf-card:target { animation: none; } }
   .gf-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
   .gf-card div { padding: 26px 26px 30px; }
   .gf-card h3 { font-weight: 300; font-size: 25px; margin: 0 0 12px; color: #fff; }
@@ -605,9 +609,9 @@ def body_gf(p, lang, root, img, idx):
     hours = (esc(u["daily"]) + " · " if p.get("every_day", True) else "") + '<bdi dir="ltr">%s</bdi>' % esc(p["hours"].replace("-", "–"))
     place = RA.LOC.get(lang, {}).get("place", "Rhodes")
     spec_img = cfg["cards"]
-    cards = "".join('<article class="gf-card"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></article>'
-                    % (img, p["slug"], spec_img[i] % n, esc(t), esc(t), esc(d)) for i, (t, d) in enumerate(sp[:3]))
-    side = "".join('<a href="#specialties">%s</a>' % esc(t) for t, _ in sp[:3])
+    cards = "".join('<article class="gf-card" id="spec-%d" tabindex="-1"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></article>'
+                    % (i + 1, img, p["slug"], spec_img[i] % n, esc(t), esc(t), esc(d)) for i, (t, d) in enumerate(sp[:3]))
+    side = "".join('<a href="#spec-%d">%s</a>' % (i + 1, esc(t)) for i, (t, _) in enumerate(sp[:3]))
     gal = carousel(p, lang, img, alt)
     others = [o for o in PLACES if o["slug"] != p["slug"]]
     others.sort(key=lambda o: (o["cat"] != p["cat"]))
