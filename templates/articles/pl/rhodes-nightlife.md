@@ -57,7 +57,7 @@ Jeśli jedziecie do Lindos na wieczór autem, zaplanujcie powrót taksówką alb
 
 - **Pefkos:** niespieszne, przyjazne rodzinom bary, a latem wieczory quizowe i greckie wieczory.
 - **Ixia:** bary koktajlowe i restauracje nad morzem na zachodnim wybrzeżu, dobre na drinka o zachodzie słońca.
-- **Rock na żywo w Ixii:** w [Rock Island](/rhodes/places/rock-island/) (nasz partner) co wieczór gra zespół na żywo, a wstęp jest wolny.
+- **Rock na żywo w Ixii:** w [Rock Island](/rhodes/places/rock-island/) co wieczór gra zespół na żywo, a wstęp jest wolny.
 - **Kiotari:** kilka spokojnych barów plażowych i rybnych tawern nad morzem na południu.
 
 ## Imprezy na łodziach

@@ -61,7 +61,7 @@ Dla większości odwiedzających tak. Rodos ma około 80 km długości, a wiele 
 
 Jeśli mieszkacie w mieście Rodos i interesuje was głównie Stare Miasto i miejskie plaże, auto może być potrzebne tylko na kilka dni. Wynajęcie go na dwa lub trzy dni w środku pobytu to dobry kompromis. Pomysły na trasy znajdziecie w naszym [przewodniku po malowniczych trasach](/rhodes/guides/rhodes-scenic-drives/).
 
-## Nasz partner: MY WAY Rent a Car
+## Polecana wypożyczalnia: MY WAY Rent a Car
 
 MY WAY to zaufana lokalna wypożyczalnia na Rodos, która się u nas reklamuje. Tak wygląda u nich odbiór auta na lotnisku:
 
@@ -101,7 +101,7 @@ Jeśli wasze prawo jazdy zostało wydane w kraju UE, nie. Jeśli pochodzi spoza 
 
 ### Czy można wynająć auto na Rodos bez karty kredytowej?
 
-Często tak. Wiele międzynarodowych firm wymaga karty kredytowej pod kaucję, ale niektóre lokalne firmy, w tym nasz partner MY WAY, mają auta bez kaucji. Zapytajcie przy rezerwacji.
+Często tak. Wiele międzynarodowych firm wymaga karty kredytowej pod kaucję, ale niektóre lokalne firmy, w tym MY WAY, mają auta bez kaucji. Zapytajcie przy rezerwacji.
 
 ### Czy można odebrać auto na lotnisku i oddać je w hotelu?
 

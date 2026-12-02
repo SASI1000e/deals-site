@@ -77,7 +77,7 @@ For ideas on which beaches to drive to, see our [best beaches in Rhodes](/rhodes
 
 ## Renting a car in Rhodes
 
-Our partner MY WAY Rent a Car delivers [rental cars](/rhodes/car-rental/) free to Rhodes Airport, your hotel or Rhodes port. Many cars have no deposit and all come with unlimited kilometres. If you're picking up at the airport, read our guide to [car rental at Rhodes Airport](/rhodes/guides/rhodes-airport-car-rental/) first: what to bring and what to check before you sign.
+The local company MY WAY Rent a Car delivers [rental cars](/rhodes/car-rental/) free to Rhodes Airport, your hotel or Rhodes port. Many cars have no deposit and all come with unlimited kilometres. If you're picking up at the airport, read our guide to [car rental at Rhodes Airport](/rhodes/guides/rhodes-airport-car-rental/) first: what to bring and what to check before you sign.
 
 ## FAQ
 

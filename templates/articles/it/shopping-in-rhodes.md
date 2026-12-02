@@ -55,7 +55,7 @@ Una barretta di sesamo, miele e mandorle, preparata tradizionalmente per matrimo
 
 Rodi produce olio d'oliva e formaggi locali, tra cui formaggio di capra, feta, kefalotyri e mizithra. Supermercati e negozi di villaggio vendono olio locale.
 
-**Consiglio:** Siana ed Embonas sono sulla costa ovest, a circa un'ora da Rodi città, mentre Archangelos è sulla strada per Lindos. L'auto ti permette di abbinarli a una giornata di visite: il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Leggi anche la nostra [guida alle strade panoramiche](/rhodes/guides/rhodes-scenic-drives/).
+**Consiglio:** Siana ed Embonas sono sulla costa ovest, a circa un'ora da Rodi città, mentre Archangelos è sulla strada per Lindos. L'auto ti permette di abbinarli a una giornata di visite: l'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Leggi anche la nostra [guida alle strade panoramiche](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Cose che non sono come sembrano
 

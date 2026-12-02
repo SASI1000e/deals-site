@@ -70,7 +70,7 @@ A Kallithea-forrásokat az önkormányzat üzemelteti, saját, alacsonyabb árak
 - A KTEL buszokon készpénzzel lehet fizetni, vagy e-jegyet venni. Rodosz városban a RODA jegyeket a kioszkban árulják.
 - A menetrend nyáron és télen eltér, ezért a legfrissebbet a buszpályaudvaron vagy a KTEL honlapján érdemes ellenőrizni.
 
-**A bérautó** családoknak és csoportoknak így is olcsóbb lehet: egy autó négy főre naponta gyakran kevesebbe kerül, mint négy oda-vissza buszjegy Lindoszba plusz a taxik, ráadásul olyan strandokra és falvakba is eljut, ahová busz nem jár. Partnerünk, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához, sokat kaució nélkül. A parkolási díjak elkerüléséhez a [vezetés és parkolás Rodoszon](/rhodes/guides/driving-and-parking-in-rhodes/) című útikalauzunkat ajánljuk.
+**A bérautó** családoknak és csoportoknak így is olcsóbb lehet: egy autó négy főre naponta gyakran kevesebbe kerül, mint négy oda-vissza buszjegy Lindoszba plusz a taxik, ráadásul olyan strandokra és falvakba is eljut, ahová busz nem jár. A helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához, sokat kaució nélkül. A parkolási díjak elkerüléséhez a [vezetés és parkolás Rodoszon](/rhodes/guides/driving-and-parking-in-rhodes/) című útikalauzunkat ajánljuk.
 
 ## Olcsóbb étkezés és italok
 

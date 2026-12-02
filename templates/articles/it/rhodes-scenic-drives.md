@@ -18,7 +18,7 @@ Rodi è fatta per un road trip. In un solo giorno puoi passare da castelli medie
 - **Resta sull'asfalto.** Molti contratti di noleggio non coprono i danni su strade sterrate, a pneumatici o al sottoscocca. Controlla il tuo prima di lasciare l'asfalto.
 - **Parcheggio.** Rodi città è il posto principale con parcheggi a pagamento; nella maggior parte dei villaggi e delle spiagge si parcheggia gratis. Non puoi entrare in auto nella Città Vecchia di Rodi né nel centro di Lindos, quindi parcheggia fuori e prosegui a piedi. Leggi [dove parcheggiare](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Ti serve un'auto? Il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente all'aeroporto di Rodi o al tuo hotel. Ritiri in aeroporto? Leggi [cosa controllare prima di firmare](/rhodes/guides/rhodes-airport-car-rental/).
+Ti serve un'auto? L'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente all'aeroporto di Rodi o al tuo hotel. Ritiri in aeroporto? Leggi [cosa controllare prima di firmare](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. La costa ovest: castelli e tramonto
 

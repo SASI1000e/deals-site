@@ -61,7 +61,7 @@ Useimmille kyllä. Rodos on noin 80 km pitkä, ja monet sen parhaista paikoista,
 
 Jos yövyt Rodoksen kaupungissa ja haluat lähinnä nähdä vanhankaupungin ja kaupungin rannat, saatat tarvita autoa vain muutamaksi päiväksi. Auton vuokraaminen kahdeksi tai kolmeksi päiväksi loman puolivälissä on hyvä kompromissi. Ideoita kohteista löydät [maisemareittioppaastamme](/rhodes/guides/rhodes-scenic-drives/).
 
-## Yhteistyökumppanimme: MY WAY Rent a Car
+## Suositeltu autovuokraamo: MY WAY Rent a Car
 
 MY WAY on luotettava paikallinen autovuokraamo Rodoksella, joka mainostaa sivustollamme. Nouto lentoasemalta toimii heidän kanssaan näin:
 
@@ -101,7 +101,7 @@ Jos ajokorttisi on myönnetty EU-maassa, et tarvitse. Jos se on myönnetty EU:n 
 
 ### Voiko Rodoksella vuokrata auton ilman luottokorttia?
 
-Usein kyllä. Monet kansainväliset yhtiöt vaativat luottokortin takuumaksua varten, mutta joillakin paikallisilla yhtiöillä, kuten yhteistyökumppanillamme MY WAYllä, on autoja ilman takuumaksua. Kysy varatessasi.
+Usein kyllä. Monet kansainväliset yhtiöt vaativat luottokortin takuumaksua varten, mutta joillakin paikallisilla yhtiöillä, kuten MY WAYllä, on autoja ilman takuumaksua. Kysy varatessasi.
 
 ### Voinko noutaa auton lentoasemalta ja palauttaa sen hotellille?
 

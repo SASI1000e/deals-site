@@ -116,7 +116,7 @@ A small five-star adults-only hotel on the outskirts of Kiotari in the quiet sou
 
 ## Getting around
 
-Most adults-only hotels are on the east coast, an hour or more from the airport, and the best beaches, villages and restaurants are spread out. A car gives you the freedom to explore at your own pace: our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. If you would rather not drive, book an airport transfer before you fly.
+Most adults-only hotels are on the east coast, an hour or more from the airport, and the best beaches, villages and restaurants are spread out. A car gives you the freedom to explore at your own pace: the local company MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. If you would rather not drive, book an airport transfer before you fly.
 
 [[transfer | Book an airport transfer]]
 

@@ -161,7 +161,7 @@ def build_flights(css, site, site_dir, cache_dir):
 
   <h2>Found your flight? Plan the rest</h2>
   <div class="fl-next">
-    <a class="car" href="../car-rental/"><b>Rent a car</b><span>Our partner MY WAY delivers free to Rhodes Airport or your hotel. Book on WhatsApp.</span></a>
+    <a class="car" href="../car-rental/"><b>Rent a car</b><span>The local company MY WAY delivers free to Rhodes Airport or your hotel. Book on WhatsApp.</span></a>
     <a href="../guides/rhodes-all-inclusive-hotels/"><b>All-inclusive hotels</b><span>The best all-inclusive resorts, from Kiotari to Faliraki.</span></a>
     <a href="../guides/rhodes-adults-only-hotels/"><b>Adults-only hotels</b><span>Quiet, romantic stays near Lindos and Kolymbia.</span></a>
     <a href="../guides/rhodes-boat-trips/"><b>Boat trips</b><span>Symi, Lindos, sunset cruises and boats you can drive yourself.</span></a>

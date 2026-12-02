@@ -133,7 +133,7 @@ Det gamle Mitsis Grand Hotel ved havnefronten i Rhodos By er lukket for en total
 
 ## Transport på øen
 
-De fleste luksusresorts på Rhodos ligger på østkysten og i syd, en time eller mere fra lufthavnen, og øens bedste strande og landsbyer ligger spredt. En bil lader dig udforske i dit eget tempo: vores partner MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel. Vil du hellere slippe for at køre, så book en lufthavnstransfer, før du flyver.
+De fleste luksusresorts på Rhodos ligger på østkysten og i syd, en time eller mere fra lufthavnen, og øens bedste strande og landsbyer ligger spredt. En bil lader dig udforske i dit eget tempo: det lokale udlejningsfirma MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel. Vil du hellere slippe for at køre, så book en lufthavnstransfer, før du flyver.
 
 [[transfer | Book en lufthavnstransfer]]
 

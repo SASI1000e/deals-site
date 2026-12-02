@@ -55,7 +55,7 @@ Seesamista, hunajasta ja manteleista tehty patukka, jota valmistetaan perinteise
 
 Rodoksella tuotetaan oliiviöljyä ja paikallisia juustoja, kuten vuohenjuustoa, fetaa, kefalotyria ja mizithraa. Supermarketeissa ja kyläkaupoissa myydään paikallista öljyä.
 
-**Vinkki:** Siana ja Embonas ovat länsirannikolla, noin tunnin päässä Rodoksen kaupungista, ja Archangelos on matkalla Lindokseen. Autolla voit yhdistää ne nähtävyyspäivään: yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Katso myös [maisemareittioppaamme](/rhodes/guides/rhodes-scenic-drives/).
+**Vinkki:** Siana ja Embonas ovat länsirannikolla, noin tunnin päässä Rodoksen kaupungista, ja Archangelos on matkalla Lindokseen. Autolla voit yhdistää ne nähtävyyspäivään: paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Katso myös [maisemareittioppaamme](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Kaikki ei ole sitä, miltä näyttää
 

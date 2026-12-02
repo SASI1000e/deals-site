@@ -57,7 +57,7 @@ Se vai a Lindos in auto per la serata, organizza un taxi per il ritorno, oppure 
 
 - **Pefkos:** bar rilassati e adatti alle famiglie, con serate quiz e serate greche in estate.
 - **Ixia:** cocktail bar e ristoranti sul mare sulla costa ovest, ideali per un drink al tramonto.
-- **Rock dal vivo a Ixia:** il [Rock Island](/rhodes/places/rock-island/) (nostro partner) ha una band dal vivo ogni sera e ingresso gratuito.
+- **Rock dal vivo a Ixia:** il [Rock Island](/rhodes/places/rock-island/) ha una band dal vivo ogni sera e ingresso gratuito.
 - **Kiotari:** qualche tranquillo beach bar e taverne di pesce sul lungomare nel sud.
 
 ## Boat party

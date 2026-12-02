@@ -18,7 +18,7 @@ Rhodos är som gjord för en roadtrip. På en enda dag kan du köra från medelt
 - **Håll dig till asfalterade vägar.** Många hyresavtal täcker inte skador som uppstår på grusvägar, på däck eller på bilens undersida. Kolla ditt avtal innan du lämnar asfalten.
 - **Parkering.** Rhodos stad är det främsta stället med avgiftsbelagd parkering; de flesta byar och stränder har gratis parkering. Du kan inte köra in i Gamla stan på Rhodos eller i centrala Lindos, så parkera utanför och gå. Läs [var du parkerar](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Behöver du bil? Vår partner MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till Rhodos flygplats eller ditt hotell. Hämtar du bilen på flygplatsen? Läs [vad du ska kolla innan du skriver under](/rhodes/guides/rhodes-airport-car-rental/).
+Behöver du bil? Det lokala hyrbilsföretaget MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till Rhodos flygplats eller ditt hotell. Hämtar du bilen på flygplatsen? Läs [vad du ska kolla innan du skriver under](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. Västkusten: borgar och solnedgång
 

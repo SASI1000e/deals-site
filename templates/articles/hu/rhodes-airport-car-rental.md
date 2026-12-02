@@ -61,7 +61,7 @@ A legtöbb látogatónak igen. Rodosz nagyjából 80 km hosszú, és számos leg
 
 Aki Rodosz városban száll meg, és főként az óvárost és a városi strandokat akarja látni, annak elég lehet néhány napra autót bérelni. Jó kompromisszum két-három napra bérelni a nyaralás közepén. Úti célokhoz ötleteket a [festői autós útvonalakról szóló útikalauzunk](/rhodes/guides/rhodes-scenic-drives/) ad.
 
-## Partnerünk: MY WAY Rent a Car
+## Ajánlott autókölcsönző: MY WAY Rent a Car
 
 A MY WAY megbízható helyi autókölcsönző Rodoszon, amely nálunk hirdet. Így működik náluk a repülőtéri átvétel:
 
@@ -101,7 +101,7 @@ Ha a jogosítványt EU-tagállamban állították ki, nem. Ha EU-n kívül, sok 
 
 ### Lehet hitelkártya nélkül autót bérelni Rodoszon?
 
-Gyakran igen. Sok nemzetközi cég hitelkártyát kér a kaucióhoz, de egyes helyi cégeknél, köztük partnerünknél, a MY WAY-nél is vannak kaució nélküli autók. Foglaláskor érdemes rákérdezni.
+Gyakran igen. Sok nemzetközi cég hitelkártyát kér a kaucióhoz, de egyes helyi cégeknél, köztük a MY WAY-nél is vannak kaució nélküli autók. Foglaláskor érdemes rákérdezni.
 
 ### Át lehet venni az autót a repülőtéren, és a szállodánál visszaadni?
 

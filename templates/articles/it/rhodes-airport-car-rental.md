@@ -61,7 +61,7 @@ Per la maggior parte dei visitatori sì. Rodi è lunga circa 80 km, e molti dei 
 
 Se alloggi a Rodi città e ti interessano soprattutto la Città Vecchia e le spiagge cittadine, l'auto potrebbe servirti solo per qualche giorno. Noleggiarne una per due o tre giorni a metà soggiorno è un buon compromesso. Per idee su dove andare, leggi la nostra [guida alle strade panoramiche](/rhodes/guides/rhodes-scenic-drives/).
 
-## Il nostro partner: MY WAY Rent a Car
+## Noleggio auto consigliato: MY WAY Rent a Car
 
 MY WAY è una compagnia di noleggio locale affidabile di Rodi che fa pubblicità sul nostro sito. Ecco come funziona con loro il ritiro in aeroporto:
 
@@ -101,7 +101,7 @@ Se la tua patente è stata rilasciata in un paese dell'UE, no. Se è di un paese
 
 ### Si può noleggiare un'auto a Rodi senza carta di credito?
 
-Spesso sì. Molte compagnie internazionali richiedono una carta di credito per il deposito, ma alcune compagnie locali, tra cui il nostro partner MY WAY, hanno auto senza deposito cauzionale. Chiedilo quando prenoti.
+Spesso sì. Molte compagnie internazionali richiedono una carta di credito per il deposito, ma alcune compagnie locali, tra cui MY WAY, hanno auto senza deposito cauzionale. Chiedilo quando prenoti.
 
 ### Posso ritirare l'auto in aeroporto e riconsegnarla in hotel?
 

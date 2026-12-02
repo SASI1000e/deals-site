@@ -61,7 +61,7 @@ Pro většinu návštěvníků ano. Rhodos je dlouhý asi 80 km a mnoho z jeho n
 
 Pokud bydlíte ve městě Rhodos a chcete hlavně Staré Město a městské pláže, možná budete auto potřebovat jen na pár dní. Dobrým kompromisem je půjčit si ho na dva nebo tři dny uprostřed pobytu. Tipy, kam vyrazit, najdete v našem [průvodci po nejhezčích trasách autem](/rhodes/guides/rhodes-scenic-drives/).
 
-## Náš partner: MY WAY Rent a Car
+## Doporučená autopůjčovna: MY WAY Rent a Car
 
 MY WAY je důvěryhodná místní autopůjčovna na Rhodu, která u nás inzeruje. Takhle u nich funguje převzetí na letišti:
 
@@ -101,7 +101,7 @@ Pokud byl váš průkaz vydán v zemi EU, ne. Pokud je ze země mimo EU, mnoho p
 
 ### Můžu si na Rhodu půjčit auto bez kreditní karty?
 
-Často ano. Mnoho mezinárodních společností potřebuje na kauci kreditní kartu, některé místní společnosti, včetně našeho partnera MY WAY, ale mají auta bez kauce. Zeptejte se při rezervaci.
+Často ano. Mnoho mezinárodních společností potřebuje na kauci kreditní kartu, některé místní společnosti, včetně MY WAY, ale mají auta bez kauce. Zeptejte se při rezervaci.
 
 ### Můžu si auto vyzvednout na letišti a vrátit u hotelu?
 

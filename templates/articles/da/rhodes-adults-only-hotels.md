@@ -116,7 +116,7 @@ Et lille femstjernet adults only-hotel i udkanten af Kiotari i det stille sydøs
 
 ## Transport på øen
 
-De fleste adults only-hoteller ligger på østkysten, en time eller mere fra lufthavnen, og de bedste strande, landsbyer og restauranter ligger spredt. En bil giver dig frihed til at udforske i dit eget tempo: vores partner MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel. Vil du hellere slippe for at køre, så book en lufthavnstransfer, før du flyver.
+De fleste adults only-hoteller ligger på østkysten, en time eller mere fra lufthavnen, og de bedste strande, landsbyer og restauranter ligger spredt. En bil giver dig frihed til at udforske i dit eget tempo: det lokale udlejningsfirma MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel. Vil du hellere slippe for at køre, så book en lufthavnstransfer, før du flyver.
 
 [[transfer | Book en lufthavnstransfer]]
 

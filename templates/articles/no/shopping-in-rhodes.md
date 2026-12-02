@@ -55,7 +55,7 @@ En bar av sesam, honning og mandler, tradisjonelt laget til bryllup og feiringer
 
 Rhodos produserer olivenolje og lokale oster, blant dem geitost, feta, kefalotyri og mizithra. Dagligvarebutikker og landsbybutikker selger lokal olje.
 
-**Tips:** Siana og Embonas ligger på vestkysten, en drøy time fra Rhodos by, og Archangelos ligger på veien til Lindos. Med bil kan du kombinere dem med en dag med sightseeing: Vår partner MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Se også guiden vår om [naturskjønne kjøreturer](/rhodes/guides/rhodes-scenic-drives/).
+**Tips:** Siana og Embonas ligger på vestkysten, en drøy time fra Rhodos by, og Archangelos ligger på veien til Lindos. Med bil kan du kombinere dem med en dag med sightseeing: Det lokale utleiefirmaet MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Se også guiden vår om [naturskjønne kjøreturer](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Ikke alt er som det ser ut
 

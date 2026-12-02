@@ -72,7 +72,7 @@ Fin dove puoi arrivare dipende dalla barca e dalla compagnia. Le barche senza pa
 - **Prenota in anticipo** a luglio e agosto, soprattutto le barche senza patente, molto richieste dalle famiglie.
 - **Controlla cosa è incluso:** carburante, giubbotti di salvataggio, attrezzatura da snorkeling, bevande e, per gli yacht, pranzo e transfer.
 - **Porta:** crema solare, cappello, tanta acqua, teli, costume, una custodia impermeabile per il telefono e da mangiare se non è incluso.
-- **Come arrivare:** molte barche partono presto da piccoli porti come Kolymbia, Lindos e Kiotari. Con l'auto è tutto più semplice: il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Leggi anche [guidare e parcheggiare a Rodi](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Come arrivare:** molte barche partono presto da piccoli porti come Kolymbia, Lindos e Kiotari. Con l'auto è tutto più semplice: l'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Leggi anche [guidare e parcheggiare a Rodi](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Domande frequenti
 

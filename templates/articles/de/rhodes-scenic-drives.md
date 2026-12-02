@@ -18,7 +18,7 @@ Rhodos ist wie gemacht für einen Roadtrip. An einem einzigen Tag fährst du von
 - **Bleib auf Asphalt.** Viele Mietverträge decken Schäden auf unbefestigten Straßen, an Reifen oder am Unterboden nicht ab. Prüf deinen Vertrag, bevor du den Asphalt verlässt.
 - **Parken.** Kostenpflichtiges Parken gibt es vor allem in Rhodos-Stadt; in den meisten Dörfern und an den meisten Stränden parkst du kostenlos. In die Altstadt von Rhodos und ins Zentrum von Lindos kannst du nicht hineinfahren, also park außerhalb und geh zu Fuß. Siehe [wo du parken kannst](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Du brauchst ein Auto? Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen Rhodos oder zu deinem Hotel. Du holst am Flughafen ab? Lies, [was du vor der Unterschrift prüfen solltest](/rhodes/guides/rhodes-airport-car-rental/).
+Du brauchst ein Auto? Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen Rhodos oder zu deinem Hotel. Du holst am Flughafen ab? Lies, [was du vor der Unterschrift prüfen solltest](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. Die Westküste: Burgen und Sonnenuntergang
 

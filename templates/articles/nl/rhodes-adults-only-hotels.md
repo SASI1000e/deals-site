@@ -116,7 +116,7 @@ Een klein adults-only vijfsterrenhotel aan de rand van Kiotari in het rustige zu
 
 ## Vervoer
 
-De meeste adults-only hotels liggen aan de oostkust, een uur of meer van het vliegveld, en de mooiste stranden, dorpen en restaurants liggen verspreid. Met een auto heb je de vrijheid om in je eigen tempo op ontdekking te gaan: onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Rijd je liever niet zelf, boek dan voor vertrek een luchthaventransfer.
+De meeste adults-only hotels liggen aan de oostkust, een uur of meer van het vliegveld, en de mooiste stranden, dorpen en restaurants liggen verspreid. Met een auto heb je de vrijheid om in je eigen tempo op ontdekking te gaan: het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Rijd je liever niet zelf, boek dan voor vertrek een luchthaventransfer.
 
 [[transfer | Een luchthaventransfer boeken]]
 

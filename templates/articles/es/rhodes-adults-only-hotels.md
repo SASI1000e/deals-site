@@ -116,7 +116,7 @@ Un pequeño hotel de cinco estrellas solo para adultos en las afueras de Kiotari
 
 ## Cómo moverse
 
-La mayoría de los hoteles solo para adultos están en la costa este, a una hora o más del aeropuerto, y las mejores playas, pueblos y restaurantes están repartidos. Un coche te da libertad para explorar a tu ritmo: nuestro colaborador MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Si prefieres no conducir, reserva un traslado desde el aeropuerto antes de volar.
+La mayoría de los hoteles solo para adultos están en la costa este, a una hora o más del aeropuerto, y las mejores playas, pueblos y restaurantes están repartidos. Un coche te da libertad para explorar a tu ritmo: la empresa local MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Si prefieres no conducir, reserva un traslado desde el aeropuerto antes de volar.
 
 [[transfer | Reservar un traslado desde el aeropuerto]]
 

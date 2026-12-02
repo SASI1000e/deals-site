@@ -133,7 +133,7 @@ Het oude Mitsis Grand Hotel aan de boulevard van Rhodos-stad is gesloten voor ee
 
 ## Vervoer
 
-De meeste luxeresorts op Rhodos liggen aan de oostkust en in het zuiden, een uur of meer van het vliegveld, en de mooiste stranden en dorpen van het eiland liggen verspreid. Met een auto ga je in je eigen tempo op ontdekking: onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Rijd je liever niet zelf, boek dan voor vertrek een luchthaventransfer.
+De meeste luxeresorts op Rhodos liggen aan de oostkust en in het zuiden, een uur of meer van het vliegveld, en de mooiste stranden en dorpen van het eiland liggen verspreid. Met een auto ga je in je eigen tempo op ontdekking: het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Rijd je liever niet zelf, boek dan voor vertrek een luchthaventransfer.
 
 [[transfer | Een luchthaventransfer boeken]]
 

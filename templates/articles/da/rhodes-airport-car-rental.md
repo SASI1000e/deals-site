@@ -61,7 +61,7 @@ For de fleste, ja. Rhodos er cirka 80 km lang, og mange af de bedste steder, som
 
 Bor du i Rhodos By og vil mest se Gamlebyen og byens strande, har du måske kun brug for bil i et par dage. At leje en i to eller tre dage midt i opholdet er et godt kompromis. For idéer til, hvor du kan køre hen, se vores [guide til smukke køreture](/rhodes/guides/rhodes-scenic-drives/).
 
-## Vores partner: MY WAY Rent a Car
+## Anbefalet biludlejning: MY WAY Rent a Car
 
 MY WAY er et pålideligt lokalt biludlejningsfirma på Rhodos, der annoncerer hos os. Sådan fungerer afhentning i lufthavnen hos dem:
 
@@ -101,7 +101,7 @@ Er dit kørekort udstedt i et EU-land, så nej. Er det udstedt uden for EU, bede
 
 ### Kan jeg leje bil på Rhodos uden kreditkort?
 
-Ofte, ja. Mange internationale firmaer kræver et kreditkort til depositummet, men nogle lokale firmaer, blandt andre vores partner MY WAY, har biler uden depositum. Spørg, når du booker.
+Ofte, ja. Mange internationale firmaer kræver et kreditkort til depositummet, men nogle lokale firmaer, blandt andre MY WAY, har biler uden depositum. Spørg, når du booker.
 
 ### Kan jeg hente bilen i lufthavnen og aflevere den ved mit hotel?
 

@@ -72,7 +72,7 @@ Hvor langt du kan sejle, afhænger af båden og firmaet. Både uden bådførerbe
 - **Book i forvejen** i juli og august, især både uden bådførerbevis, som er populære blandt familier.
 - **Tjek, hvad der er inkluderet:** brændstof, redningsveste, snorkeludstyr, drikkevarer og for yachter frokost og transfer.
 - **Tag med:** solcreme, hat, rigeligt med vand, håndklæder, badetøj, en vandtæt pose til telefonen og mad, hvis det ikke er inkluderet.
-- **Sådan kommer du derhen:** mange både sejler tidligt fra små havne som Kolymbia, Lindos og Kiotari. En bil gør det nemt: vores partner MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel. Se også [bilkørsel og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Sådan kommer du derhen:** mange både sejler tidligt fra små havne som Kolymbia, Lindos og Kiotari. En bil gør det nemt: det lokale udlejningsfirma MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel. Se også [bilkørsel og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Ofte stillede spørgsmål
 

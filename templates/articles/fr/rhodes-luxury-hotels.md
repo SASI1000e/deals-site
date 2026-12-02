@@ -133,7 +133,7 @@ L'ancien Mitsis Grand Hotel, sur le front de mer de la ville de Rhodes, est ferm
 
 ## Se déplacer
 
-La plupart des complexes de luxe de Rhodes sont sur la côte est et dans le sud, à une heure ou plus de l'aéroport, et les plus belles plages et les villages de l'île sont dispersés. Une voiture vous permet d'explorer à votre rythme : notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Si vous préférez ne pas conduire, réservez un transfert aéroport avant de partir.
+La plupart des complexes de luxe de Rhodes sont sur la côte est et dans le sud, à une heure ou plus de l'aéroport, et les plus belles plages et les villages de l'île sont dispersés. Une voiture vous permet d'explorer à votre rythme : le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Si vous préférez ne pas conduire, réservez un transfert aéroport avant de partir.
 
 [[transfer | Réserver un transfert aéroport]]
 

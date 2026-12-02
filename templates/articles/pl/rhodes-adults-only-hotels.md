@@ -116,7 +116,7 @@ Mały pięciogwiazdkowy hotel tylko dla dorosłych na obrzeżach Kiotari, na spo
 
 ## Jak się przemieszczać
 
-Większość hoteli tylko dla dorosłych leży na wschodnim wybrzeżu, godzinę lub więcej od lotniska, a najlepsze plaże, wioski i restauracje są rozrzucone po wyspie. Samochód daje swobodę zwiedzania we własnym tempie: nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Jeśli wolicie nie prowadzić, zarezerwujcie transfer z lotniska przed wylotem.
+Większość hoteli tylko dla dorosłych leży na wschodnim wybrzeżu, godzinę lub więcej od lotniska, a najlepsze plaże, wioski i restauracje są rozrzucone po wyspie. Samochód daje swobodę zwiedzania we własnym tempie: lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Jeśli wolicie nie prowadzić, zarezerwujcie transfer z lotniska przed wylotem.
 
 [[transfer | Zarezerwuj transfer z lotniska]]
 

@@ -133,7 +133,7 @@ Das alte Mitsis Grand Hotel an der Uferpromenade von Rhodos-Stadt ist für einen
 
 ## Unterwegs auf der Insel
 
-Die meisten Luxusresorts auf Rhodos liegen an der Ostküste und im Süden, eine Stunde oder mehr vom Flughafen entfernt, und die schönsten Strände und Dörfer der Insel sind weit verteilt. Mit einem Auto erkundest du alles in deinem eigenen Tempo: Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel. Wenn du lieber nicht selbst fahren willst, buch vor dem Abflug einen Flughafentransfer.
+Die meisten Luxusresorts auf Rhodos liegen an der Ostküste und im Süden, eine Stunde oder mehr vom Flughafen entfernt, und die schönsten Strände und Dörfer der Insel sind weit verteilt. Mit einem Auto erkundest du alles in deinem eigenen Tempo: Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel. Wenn du lieber nicht selbst fahren willst, buch vor dem Abflug einen Flughafentransfer.
 
 [[transfer | Flughafentransfer buchen]]
 

@@ -55,7 +55,7 @@ Een reep van sesam, honing en amandelen, traditioneel gemaakt voor bruiloften en
 
 Rhodos produceert olijfolie en lokale kazen, waaronder geitenkaas, feta, kefalotyri en mizithra. Supermarkten en dorpswinkels verkopen lokale olie.
 
-**Tip:** Siana en Embonas liggen aan de westkust, een uur of zo van Rhodos-stad, en Archangelos ligt op de weg naar Lindos. Met een auto combineer je ze met een dag sightseeing: onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Zie ook onze [gids met mooie autoroutes](/rhodes/guides/rhodes-scenic-drives/).
+**Tip:** Siana en Embonas liggen aan de westkust, een uur of zo van Rhodos-stad, en Archangelos ligt op de weg naar Lindos. Met een auto combineer je ze met een dag sightseeing: het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Zie ook onze [gids met mooie autoroutes](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Niet alles is wat het lijkt
 

@@ -133,7 +133,7 @@ Bývalý Mitsis Grand Hotel na nábřeží města Rhodos je zavřený kvůli kom
 
 ## Jak se pohybovat
 
-Většina luxusních rezortů na Rhodu leží na východním pobřeží a na jihu, hodinu i víc od letiště, a nejlepší pláže a vesnice ostrova jsou rozeseté po celém ostrově. Auto vám umožní objevovat vlastním tempem: náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Pokud nechcete řídit, zarezervujte si transfer z letiště ještě před odletem.
+Většina luxusních rezortů na Rhodu leží na východním pobřeží a na jihu, hodinu i víc od letiště, a nejlepší pláže a vesnice ostrova jsou rozeseté po celém ostrově. Auto vám umožní objevovat vlastním tempem: místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Pokud nechcete řídit, zarezervujte si transfer z letiště ještě před odletem.
 
 [[transfer | Rezervovat transfer z letiště]]
 

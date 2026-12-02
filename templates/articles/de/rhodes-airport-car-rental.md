@@ -61,7 +61,7 @@ Für die meisten Urlauber: ja. Rhodos ist etwa 80 km lang, und viele der schöns
 
 Wenn du in Rhodos-Stadt wohnst und vor allem die Altstadt und die Stadtstrände sehen willst, brauchst du vielleicht nur für ein paar Tage ein Auto. Zwei oder drei Tage Miete mitten im Urlaub sind ein guter Kompromiss. Ideen für Ausflüge findest du in unserem [Guide zu den schönsten Panoramastrecken](/rhodes/guides/rhodes-scenic-drives/).
 
-## Unser Partner: MY WAY Rent a Car
+## Empfohlene Autovermietung: MY WAY Rent a Car
 
 MY WAY ist ein zuverlässiger lokaler Autovermieter auf Rhodos, der bei uns wirbt. So läuft die Abholung am Flughafen bei ihnen ab:
 
@@ -101,7 +101,7 @@ Wenn dein Führerschein in einem EU-Land ausgestellt wurde, nein. Stammt er von 
 
 ### Kann ich auf Rhodos ein Auto ohne Kreditkarte mieten?
 
-Oft ja. Viele internationale Anbieter brauchen für die Kaution eine Kreditkarte, aber manche lokale Vermieter, darunter unser Partner MY WAY, haben Autos ohne Kaution. Frag bei der Buchung nach.
+Oft ja. Viele internationale Anbieter brauchen für die Kaution eine Kreditkarte, aber manche lokale Vermieter, darunter MY WAY, haben Autos ohne Kaution. Frag bei der Buchung nach.
 
 ### Kann ich das Auto am Flughafen abholen und am Hotel zurückgeben?
 

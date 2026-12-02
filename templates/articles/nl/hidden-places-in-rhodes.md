@@ -10,7 +10,7 @@ De meeste bezoekers van Rhodos zien de oude stad, Lindos en een paar beroemde st
 
 > Voor een eerste kennismaking combineer je **Eleousa, de kerk van Fountoukli en Profitis Ilias** in de groene bergen, of je gaat naar het zuiden voor **Asklipio, het klooster van Thari en Vroulia**. Aan de oostkust zijn **het kasteel van Feraklos en het strand van Agathi** bij Haraki een makkelijke halve dag. In de oude stad bezoek je **Kahal Shalom**, de oudste nog bestaande synagoge van Griekenland.
 
-Bijna al deze plekken liggen ver van busroutes, dus je hebt een auto nodig. Onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Lees voordat je gaat onze gids over [autorijden en parkeren op Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+Bijna al deze plekken liggen ver van busroutes, dus je hebt een auto nodig. Het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Lees voordat je gaat onze gids over [autorijden en parkeren op Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## De groene bergen
 

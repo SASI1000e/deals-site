@@ -113,7 +113,7 @@ Et firestjernet all inclusive-resort helt ned til stranden, tidligere Labranda B
 
 ## Få mest muligt ud af all inclusive
 
-Med all inclusive er det fristende at blive på hotellet hele ugen, men Rhodos belønner dig for et par dage ude: Lindos, Gamlebyen, Anthony Quinn Bay og Prasonisi ligger alle inden for en dagstur i bil. Vores partner MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel, så du kan leje til hele opholdet eller bare et par dage. For organiserede ture, se vores [guide til bådture på Rhodos](/rhodes/guides/rhodes-boat-trips/).
+Med all inclusive er det fristende at blive på hotellet hele ugen, men Rhodos belønner dig for et par dage ude: Lindos, Gamlebyen, Anthony Quinn Bay og Prasonisi ligger alle inden for en dagstur i bil. Det lokale udlejningsfirma MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til lufthavnen eller dit hotel, så du kan leje til hele opholdet eller bare et par dage. For organiserede ture, se vores [guide til bådture på Rhodos](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Sammenlign dagsture]]
 

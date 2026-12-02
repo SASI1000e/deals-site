@@ -77,7 +77,7 @@ Voor ideeën over naar welke stranden je kunt rijden, bekijk onze gidsen over [d
 
 ## Een auto huren op Rhodos
 
-Onze partner MY WAY Rent a Car levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld van Rhodos, bij je hotel of in de haven van Rhodos. Voor veel auto's betaal je geen borg en alle auto's hebben onbeperkt kilometers. Haal je de auto op het vliegveld op, lees dan eerst onze gids over [autohuur op het vliegveld van Rhodos](/rhodes/guides/rhodes-airport-car-rental/): wat je mee moet nemen en wat je moet checken voordat je tekent.
+Het lokale verhuurbedrijf MY WAY Rent a Car levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld van Rhodos, bij je hotel of in de haven van Rhodos. Voor veel auto's betaal je geen borg en alle auto's hebben onbeperkt kilometers. Haal je de auto op het vliegveld op, lees dan eerst onze gids over [autohuur op het vliegveld van Rhodos](/rhodes/guides/rhodes-airport-car-rental/): wat je mee moet nemen en wat je moet checken voordat je tekent.
 
 ## Veelgestelde vragen
 

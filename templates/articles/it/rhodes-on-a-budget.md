@@ -70,7 +70,7 @@ Le Terme di Kallithea sono gestite dal comune e hanno prezzi propri, più bassi.
 - Sugli autobus KTEL paghi in contanti, oppure compri un biglietto elettronico. A Rodi città i biglietti RODA si comprano al chiosco.
 - Gli orari cambiano tra estate e inverno, quindi controlla quello più recente alla stazione degli autobus o sul sito KTEL.
 
-**Un'auto a noleggio** può comunque essere la scelta più economica per famiglie e gruppi: un'auto per quattro persone spesso costa meno al giorno di quattro biglietti dell'autobus per Lindos andata e ritorno, più i taxi, e raggiunge le spiagge e i villaggi che gli autobus non servono. Il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel, molte senza deposito cauzionale. Leggi [guidare e parcheggiare a Rodi](/rhodes/guides/driving-and-parking-in-rhodes/) per evitare di pagare il parcheggio.
+**Un'auto a noleggio** può comunque essere la scelta più economica per famiglie e gruppi: un'auto per quattro persone spesso costa meno al giorno di quattro biglietti dell'autobus per Lindos andata e ritorno, più i taxi, e raggiunge le spiagge e i villaggi che gli autobus non servono. L'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel, molte senza deposito cauzionale. Leggi [guidare e parcheggiare a Rodi](/rhodes/guides/driving-and-parking-in-rhodes/) per evitare di pagare il parcheggio.
 
 ## Mangiare e bere spendendo meno
 

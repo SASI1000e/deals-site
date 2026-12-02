@@ -55,7 +55,7 @@ Una barrita de sésamo, miel y almendras, elaborada tradicionalmente para bodas 
 
 Rodas produce aceite de oliva y quesos locales, como queso de cabra, feta, kefalotyri y mizithra. Los supermercados y las tiendas de los pueblos venden aceite local.
 
-**Consejo:** Siana y Embonas están en la costa oeste, a una hora más o menos de la ciudad de Rodas, y Archangelos está de camino a Lindos. Con coche puedes combinarlos con un día de turismo: nuestro colaborador MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Consulta también nuestra [guía de rutas panorámicas en coche](/rhodes/guides/rhodes-scenic-drives/).
+**Consejo:** Siana y Embonas están en la costa oeste, a una hora más o menos de la ciudad de Rodas, y Archangelos está de camino a Lindos. Con coche puedes combinarlos con un día de turismo: la empresa local MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Consulta también nuestra [guía de rutas panorámicas en coche](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Lo que no es lo que parece
 

@@ -133,7 +133,7 @@ Il vecchio Mitsis Grand Hotel sul lungomare di Rodi città è chiuso per una ric
 
 ## Come spostarsi
 
-La maggior parte dei resort di lusso di Rodi si trova sulla costa est e nel sud, a un'ora o più dall'aeroporto, e le spiagge e i villaggi più belli dell'isola sono sparsi. L'auto ti permette di esplorare con i tuoi tempi: il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Se preferisci non guidare, prenota un transfer dall'aeroporto prima di partire.
+La maggior parte dei resort di lusso di Rodi si trova sulla costa est e nel sud, a un'ora o più dall'aeroporto, e le spiagge e i villaggi più belli dell'isola sono sparsi. L'auto ti permette di esplorare con i tuoi tempi: l'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Se preferisci non guidare, prenota un transfer dall'aeroporto prima di partire.
 
 [[transfer | Prenota un transfer dall'aeroporto]]
 

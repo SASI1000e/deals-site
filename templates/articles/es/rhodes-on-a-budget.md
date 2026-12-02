@@ -70,7 +70,7 @@ Las Termas de Kallithea las gestiona el ayuntamiento y tienen sus propios precio
 - En los autobuses KTEL se paga en efectivo, o puedes comprar un billete electrónico. En la ciudad de Rodas, los billetes de RODA se venden en el quiosco.
 - Los horarios cambian entre verano e invierno, así que consulta el más reciente en la estación de autobuses o en la web de KTEL.
 
-**Un coche de alquiler** puede seguir siendo la opción más barata para familias y grupos: un coche para cuatro personas suele costar menos al día que cuatro billetes de autobús a Lindos ida y vuelta más los taxis, y llega a las playas y pueblos a los que no llegan los autobuses. Nuestro colaborador MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel, muchos sin fianza. Lee [conducir y aparcar en Rodas](/rhodes/guides/driving-and-parking-in-rhodes/) para evitar pagar por aparcar.
+**Un coche de alquiler** puede seguir siendo la opción más barata para familias y grupos: un coche para cuatro personas suele costar menos al día que cuatro billetes de autobús a Lindos ida y vuelta más los taxis, y llega a las playas y pueblos a los que no llegan los autobuses. La empresa local MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel, muchos sin fianza. Lee [conducir y aparcar en Rodas](/rhodes/guides/driving-and-parking-in-rhodes/) para evitar pagar por aparcar.
 
 ## Comer y beber gastando menos
 

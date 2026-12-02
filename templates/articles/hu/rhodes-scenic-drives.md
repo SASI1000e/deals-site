@@ -18,7 +18,7 @@ Rodosz mintha autós körutakra termett volna. Egyetlen nap alatt el lehet jutni
 - **Maradjunk az aszfalton.** Sok bérleti szerződés nem fedezi a burkolatlan úton keletkezett károkat, a gumikat és az autó alját. Mielőtt elhagynánk az aszfaltot, érdemes ellenőrizni a saját szerződést.
 - **Parkolás.** Fizetős parkolás főként Rodosz városban van; a legtöbb faluban és strandnál ingyen lehet parkolni. Rodosz óvárosába és Lindosz központjába nem lehet behajtani, ezért kívül kell parkolni, és gyalog bemenni. Bővebben: [hol lehet parkolni](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Autó kellene? Partnerünk, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a rodoszi repülőtérre vagy a szállodához. Aki a repülőtéren veszi át az autót, annak érdemes elolvasnia, [mit kell ellenőrizni aláírás előtt](/rhodes/guides/rhodes-airport-car-rental/).
+Autó kellene? A helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a rodoszi repülőtérre vagy a szállodához. Aki a repülőtéren veszi át az autót, annak érdemes elolvasnia, [mit kell ellenőrizni aláírás előtt](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. A nyugati part: várak és naplemente
 

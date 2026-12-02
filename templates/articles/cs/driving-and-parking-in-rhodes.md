@@ -77,7 +77,7 @@ Tipy, ke kterým plážím vyrazit, najdete v našich průvodcích [nejlepší p
 
 ## Půjčení auta na Rhodu
 
-Náš partner MY WAY Rent a Car přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště Rhodos, k vašemu hotelu nebo do přístavu Rhodos. Mnoho vozů je bez kauce a všechny mají neomezený počet kilometrů. Pokud auto přebíráte na letišti, přečtěte si nejdřív našeho průvodce [půjčení auta na letišti Rhodos](/rhodes/guides/rhodes-airport-car-rental/): co si vzít s sebou a co zkontrolovat, než podepíšete.
+Místní půjčovna MY WAY Rent a Car přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště Rhodos, k vašemu hotelu nebo do přístavu Rhodos. Mnoho vozů je bez kauce a všechny mají neomezený počet kilometrů. Pokud auto přebíráte na letišti, přečtěte si nejdřív našeho průvodce [půjčení auta na letišti Rhodos](/rhodes/guides/rhodes-airport-car-rental/): co si vzít s sebou a co zkontrolovat, než podepíšete.
 
 ## Časté otázky
 

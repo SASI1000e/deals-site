@@ -72,7 +72,7 @@ To, jak daleko możecie popłynąć, zależy od łodzi i firmy. Łodzie bez pate
 - **Rezerwujcie z wyprzedzeniem** w lipcu i sierpniu, zwłaszcza łodzie bez patentu, które są popularne wśród rodzin.
 - **Sprawdźcie, co jest wliczone:** paliwo, kamizelki ratunkowe, sprzęt do snurkowania, napoje, a przy jachtach obiad i transfery.
 - **Zabierzcie:** krem z filtrem, nakrycie głowy, dużo wody, ręczniki, stroje kąpielowe, wodoszczelne etui na telefon i jedzenie, jeśli nie jest wliczone.
-- **Dojazd:** wiele łodzi wypływa wcześnie z małych portów, takich jak Kolymbia, Lindos czy Kiotari. Z samochodem to proste: nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Zajrzyjcie też do przewodnika [jazda samochodem i parkowanie na Rodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Dojazd:** wiele łodzi wypływa wcześnie z małych portów, takich jak Kolymbia, Lindos czy Kiotari. Z samochodem to proste: lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Zajrzyjcie też do przewodnika [jazda samochodem i parkowanie na Rodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Często zadawane pytania
 

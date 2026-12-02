@@ -18,7 +18,7 @@ Rhodos er skabt til en roadtrip. På en enkelt dag kan du køre fra middelalderb
 - **Hold dig til asfalterede veje.** Mange lejeaftaler dækker ikke skader på grusveje, dæk eller bilens undervogn. Tjek din, før du forlader asfalten.
 - **Parkering.** Rhodos By er hovedstedet med betalingsparkering; de fleste landsbyer og strande har gratis parkering. Du kan ikke køre ind i Rhodos' Gamleby eller centrum af Lindos, så parkér udenfor, og gå. Se [hvor du parkerer](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Brug for en bil? Vores partner MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til Rhodos Lufthavn eller dit hotel. Henter du i lufthavnen? Læs [hvad du skal tjekke, før du skriver under](/rhodes/guides/rhodes-airport-car-rental/).
+Brug for en bil? Det lokale udlejningsfirma MY WAY leverer [lejebiler](/rhodes/car-rental/) gratis til Rhodos Lufthavn eller dit hotel. Henter du i lufthavnen? Læs [hvad du skal tjekke, før du skriver under](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. Vestkysten: borge og solnedgang
 

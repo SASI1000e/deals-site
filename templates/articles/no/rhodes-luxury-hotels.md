@@ -133,7 +133,7 @@ Det gamle Mitsis Grand Hotel ved strandpromenaden i Rhodos by er stengt for full
 
 ## Å komme seg rundt
 
-De fleste luksusresortene på Rhodos ligger på østkysten og i sør, en time eller mer fra flyplassen, og øyas beste strender og landsbyer er spredt utover. Med bil kan du utforske i ditt eget tempo: Vår partner MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Vil du heller slippe å kjøre, kan du bestille flyplasstransfer før du reiser.
+De fleste luksusresortene på Rhodos ligger på østkysten og i sør, en time eller mer fra flyplassen, og øyas beste strender og landsbyer er spredt utover. Med bil kan du utforske i ditt eget tempo: Det lokale utleiefirmaet MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Vil du heller slippe å kjøre, kan du bestille flyplasstransfer før du reiser.
 
 [[transfer | Bestill flyplasstransfer]]
 

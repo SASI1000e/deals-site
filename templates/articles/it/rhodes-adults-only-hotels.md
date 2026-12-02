@@ -116,7 +116,7 @@ Un piccolo hotel cinque stelle solo adulti alla periferia di Kiotari, nel tranqu
 
 ## Come spostarsi
 
-La maggior parte degli hotel solo adulti si trova sulla costa est, a un'ora o più dall'aeroporto, e le spiagge, i villaggi e i ristoranti migliori sono sparsi. L'auto ti dà la libertà di esplorare con i tuoi tempi: il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Se preferisci non guidare, prenota un transfer dall'aeroporto prima di partire.
+La maggior parte degli hotel solo adulti si trova sulla costa est, a un'ora o più dall'aeroporto, e le spiagge, i villaggi e i ristoranti migliori sono sparsi. L'auto ti dà la libertà di esplorare con i tuoi tempi: l'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Se preferisci non guidare, prenota un transfer dall'aeroporto prima di partire.
 
 [[transfer | Prenota un transfer dall'aeroporto]]
 

@@ -77,7 +77,7 @@ Pomysły na to, do których plaż pojechać, znajdziecie w naszych przewodnikach
 
 ## Wynajem samochodu na Rodos
 
-Nasz partner MY WAY Rent a Car bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko na Rodos, pod hotel lub do portu w mieście Rodos. Wiele aut jest dostępnych bez kaucji, a wszystkie mają nielimitowany przebieg. Jeśli odbieracie auto na lotnisku, najpierw przeczytajcie nasz przewodnik o [wynajmie samochodu na lotnisku na Rodos](/rhodes/guides/rhodes-airport-car-rental/): co zabrać i co sprawdzić przed podpisaniem umowy.
+Lokalna wypożyczalnia MY WAY Rent a Car bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko na Rodos, pod hotel lub do portu w mieście Rodos. Wiele aut jest dostępnych bez kaucji, a wszystkie mają nielimitowany przebieg. Jeśli odbieracie auto na lotnisku, najpierw przeczytajcie nasz przewodnik o [wynajmie samochodu na lotnisku na Rodos](/rhodes/guides/rhodes-airport-car-rental/): co zabrać i co sprawdzić przed podpisaniem umowy.
 
 ## Często zadawane pytania
 

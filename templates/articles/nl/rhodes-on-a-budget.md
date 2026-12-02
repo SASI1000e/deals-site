@@ -70,7 +70,7 @@ De Kallithea-bronnen worden door de gemeente beheerd en hebben eigen, lagere pri
 - In KTEL-bussen betaal je contant, of je koopt een e-ticket. In Rhodos-stad worden RODA-tickets verkocht bij de kiosk.
 - Dienstregelingen veranderen tussen zomer en winter, dus check de nieuwste op het busstation of op de website van KTEL.
 
-**Een huurauto** kan voor gezinnen en groepen toch de goedkopere keuze zijn: één auto voor vier personen kost per dag vaak minder dan vier busretourtjes naar Lindos plus taxi's, en je komt bij de stranden en dorpen waar geen bus komt. Onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel, veel zonder borg. Lees [autorijden en parkeren op Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) om parkeerkosten te vermijden.
+**Een huurauto** kan voor gezinnen en groepen toch de goedkopere keuze zijn: één auto voor vier personen kost per dag vaak minder dan vier busretourtjes naar Lindos plus taxi's, en je komt bij de stranden en dorpen waar geen bus komt. Het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel, veel zonder borg. Lees [autorijden en parkeren op Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) om parkeerkosten te vermijden.
 
 ## Voordelig eten en drinken
 

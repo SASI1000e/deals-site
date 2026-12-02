@@ -77,7 +77,7 @@ Hogy melyik strandhoz érdemes autózni, abban a [legszebb rodoszi strandokról]
 
 ## Autóbérlés Rodoszon
 
-Partnerünk, a MY WAY Rent a Car ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a rodoszi repülőtérre, a szállodához vagy a rodoszi kikötőbe. Sok autó kaució nélkül bérelhető, és mindegyikhez korlátlan kilométer jár. Aki a repülőtéren veszi át az autót, annak érdemes előbb elolvasnia az [autóbérlésről a rodoszi repülőtéren](/rhodes/guides/rhodes-airport-car-rental/) szóló útikalauzunkat: mit kell vinni, és mit kell ellenőrizni aláírás előtt.
+A helyi autókölcsönző, a MY WAY Rent a Car ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a rodoszi repülőtérre, a szállodához vagy a rodoszi kikötőbe. Sok autó kaució nélkül bérelhető, és mindegyikhez korlátlan kilométer jár. Aki a repülőtéren veszi át az autót, annak érdemes előbb elolvasnia az [autóbérlésről a rodoszi repülőtéren](/rhodes/guides/rhodes-airport-car-rental/) szóló útikalauzunkat: mit kell vinni, és mit kell ellenőrizni aláírás előtt.
 
 ## Gyakori kérdések
 

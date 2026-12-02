@@ -133,7 +133,7 @@ The old Mitsis Grand Hotel on the seafront of Rhodes Town is closed for a comple
 
 ## Getting around
 
-Most luxury resorts on Rhodes are on the east coast and in the south, an hour or more from the airport, and the island's best beaches and villages are spread out. A car lets you explore at your own pace: our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. If you'd rather not drive, book an airport transfer before you fly.
+Most luxury resorts on Rhodes are on the east coast and in the south, an hour or more from the airport, and the island's best beaches and villages are spread out. A car lets you explore at your own pace: the local company MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. If you'd rather not drive, book an airport transfer before you fly.
 
 [[transfer | Book an airport transfer]]
 

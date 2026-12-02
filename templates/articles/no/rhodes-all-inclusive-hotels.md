@@ -113,7 +113,7 @@ Et firestjerners all inclusive-anlegg ved stranden, tidligere Labranda Blue Bay,
 
 ## Få mest mulig ut av all inclusive
 
-Med all inclusive er det fristende å bli på hotellet hele uka, men Rhodos belønner deg for noen dager ute: Lindos, gamlebyen, Anthony Quinn Bay og Prasonisi ligger alle innenfor en dags kjøretur. Vår partner MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt, så du kan leie for hele oppholdet eller bare noen dager. For organiserte turer, se guiden vår om [båtturer på Rhodos](/rhodes/guides/rhodes-boat-trips/).
+Med all inclusive er det fristende å bli på hotellet hele uka, men Rhodos belønner deg for noen dager ute: Lindos, gamlebyen, Anthony Quinn Bay og Prasonisi ligger alle innenfor en dags kjøretur. Det lokale utleiefirmaet MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt, så du kan leie for hele oppholdet eller bare noen dager. For organiserte turer, se guiden vår om [båtturer på Rhodos](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Sammenlign dagsturer]]
 

@@ -133,7 +133,7 @@ Det gamla Mitsis Grand Hotel vid strandpromenaden i Rhodos stad är stängt för
 
 ## Ta sig runt
 
-De flesta lyxresorterna på Rhodos ligger på östkusten och i söder, en timme eller mer från flygplatsen, och öns bästa stränder och byar ligger utspridda. En bil låter dig utforska i din egen takt: vår partner MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Vill du hellre slippa köra, boka en flygplatstransfer innan du flyger.
+De flesta lyxresorterna på Rhodos ligger på östkusten och i söder, en timme eller mer från flygplatsen, och öns bästa stränder och byar ligger utspridda. En bil låter dig utforska i din egen takt: det lokala hyrbilsföretaget MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Vill du hellre slippa köra, boka en flygplatstransfer innan du flyger.
 
 [[transfer | Boka en flygplatstransfer]]
 

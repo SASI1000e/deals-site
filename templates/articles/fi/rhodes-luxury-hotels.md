@@ -133,7 +133,7 @@ Vanha Mitsis Grand Hotel Rodoksen kaupungin rantabulevardilla on suljettu täyde
 
 ## Liikkuminen
 
-Useimmat Rodoksen luksuslomakohteet ovat itärannikolla ja etelässä, tunnin tai enemmän lentoasemalta, ja saaren parhaat rannat ja kylät ovat hajallaan. Autolla voit tutkia saarta omaan tahtiisi: yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Jos et halua ajaa, varaa lentokenttäkuljetus ennen lentoa.
+Useimmat Rodoksen luksuslomakohteet ovat itärannikolla ja etelässä, tunnin tai enemmän lentoasemalta, ja saaren parhaat rannat ja kylät ovat hajallaan. Autolla voit tutkia saarta omaan tahtiisi: paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Jos et halua ajaa, varaa lentokenttäkuljetus ennen lentoa.
 
 [[transfer | Varaa lentokenttäkuljetus]]
 

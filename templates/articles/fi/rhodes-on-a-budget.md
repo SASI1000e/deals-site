@@ -70,7 +70,7 @@ Kallithean lähteitä ylläpitää kunta, ja niillä on omat, edullisemmat hinta
 - KTEL-busseissa maksetaan käteisellä tai ostetaan e-lippu. Rodoksen kaupungissa RODA-lippuja myydään kioskista.
 - Aikataulut vaihtuvat kesän ja talven välillä, joten tarkista uusin aikataulu linja-autoasemalta tai KTEL:n verkkosivuilta.
 
-**Vuokra-auto** voi silti olla perheille ja ryhmille edullisempi vaihtoehto: yksi auto neljälle hengelle maksaa päivässä usein vähemmän kuin neljä bussilippua Lindokseen ja takaisin sekä taksit, ja sillä pääsee rannoille ja kyliin, joihin bussit eivät kulje. Yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi, ja moniin ei tarvita takuumaksua. Lue [autoilusta ja pysäköinnistä Rodoksella](/rhodes/guides/driving-and-parking-in-rhodes/), niin vältät pysäköintimaksut.
+**Vuokra-auto** voi silti olla perheille ja ryhmille edullisempi vaihtoehto: yksi auto neljälle hengelle maksaa päivässä usein vähemmän kuin neljä bussilippua Lindokseen ja takaisin sekä taksit, ja sillä pääsee rannoille ja kyliin, joihin bussit eivät kulje. Paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi, ja moniin ei tarvita takuumaksua. Lue [autoilusta ja pysäköinnistä Rodoksella](/rhodes/guides/driving-and-parking-in-rhodes/), niin vältät pysäköintimaksut.
 
 ## Edullisemmin syömään ja juomaan
 

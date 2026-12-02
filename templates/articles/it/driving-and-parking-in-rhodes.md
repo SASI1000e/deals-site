@@ -77,7 +77,7 @@ Per idee sulle spiagge da raggiungere in auto, leggi le nostre guide alle [spiag
 
 ## Noleggiare un'auto a Rodi
 
-Il nostro partner MY WAY Rent a Car consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente all'aeroporto di Rodi, al tuo hotel o al porto di Rodi. Molte auto sono senza deposito cauzionale e tutte hanno chilometraggio illimitato. Se ritiri l'auto in aeroporto, leggi prima la nostra guida al [noleggio auto all'aeroporto di Rodi](/rhodes/guides/rhodes-airport-car-rental/): cosa portare e cosa controllare prima di firmare.
+L'autonoleggio locale MY WAY Rent a Car consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente all'aeroporto di Rodi, al tuo hotel o al porto di Rodi. Molte auto sono senza deposito cauzionale e tutte hanno chilometraggio illimitato. Se ritiri l'auto in aeroporto, leggi prima la nostra guida al [noleggio auto all'aeroporto di Rodi](/rhodes/guides/rhodes-airport-car-rental/): cosa portare e cosa controllare prima di firmare.
 
 ## Domande frequenti
 

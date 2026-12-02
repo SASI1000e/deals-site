@@ -70,7 +70,7 @@ Die Kallithea Springs werden von der Gemeinde betrieben und haben eigene, niedri
 - In KTEL-Bussen zahlst du bar oder kaufst ein E-Ticket. In Rhodos-Stadt gibt es RODA-Tickets am Kiosk.
 - Die Fahrpläne wechseln zwischen Sommer und Winter, prüfe also den aktuellen Fahrplan am Busbahnhof oder auf der KTEL-Website.
 
-**Ein Mietwagen** kann für Familien und Gruppen trotzdem die günstigere Wahl sein: Ein Auto für vier Personen kostet pro Tag oft weniger als vier Bustickets nach Lindos und zurück plus Taxis, und du erreichst damit die Strände und Dörfer, die Busse nicht anfahren. Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel, viele davon ohne Kaution. Lies unseren Ratgeber zu [Autofahren und Parken auf Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/), um Parkgebühren zu vermeiden.
+**Ein Mietwagen** kann für Familien und Gruppen trotzdem die günstigere Wahl sein: Ein Auto für vier Personen kostet pro Tag oft weniger als vier Bustickets nach Lindos und zurück plus Taxis, und du erreichst damit die Strände und Dörfer, die Busse nicht anfahren. Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel, viele davon ohne Kaution. Lies unseren Ratgeber zu [Autofahren und Parken auf Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/), um Parkgebühren zu vermeiden.
 
 ## Günstiger essen und trinken
 

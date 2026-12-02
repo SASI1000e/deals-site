@@ -77,7 +77,7 @@ Si buscas ideas de playas a las que ir en coche, consulta nuestras guías de [la
 
 ## Alquilar un coche en Rodas
 
-Nuestro colaborador MY WAY Rent a Car entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto de Rodas, en tu hotel o en el puerto de Rodas. Muchos coches no tienen fianza y todos incluyen kilometraje ilimitado. Si vas a recoger el coche en el aeropuerto, lee antes nuestra guía de [alquiler de coche en el aeropuerto de Rodas](/rhodes/guides/rhodes-airport-car-rental/): qué llevar y qué revisar antes de firmar.
+La empresa local MY WAY Rent a Car entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto de Rodas, en tu hotel o en el puerto de Rodas. Muchos coches no tienen fianza y todos incluyen kilometraje ilimitado. Si vas a recoger el coche en el aeropuerto, lee antes nuestra guía de [alquiler de coche en el aeropuerto de Rodas](/rhodes/guides/rhodes-airport-car-rental/): qué llevar y qué revisar antes de firmar.
 
 ## Preguntas frecuentes
 

@@ -133,7 +133,7 @@ Dawny Mitsis Grand Hotel na nabrzeżu w mieście Rodos jest zamknięty z powodu 
 
 ## Jak się przemieszczać
 
-Większość luksusowych resortów na Rodos leży na wschodnim wybrzeżu i na południu, godzinę lub więcej od lotniska, a najlepsze plaże i wioski wyspy są rozrzucone. Samochód pozwala zwiedzać we własnym tempie: nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Jeśli wolicie nie prowadzić, zarezerwujcie transfer z lotniska przed wylotem.
+Większość luksusowych resortów na Rodos leży na wschodnim wybrzeżu i na południu, godzinę lub więcej od lotniska, a najlepsze plaże i wioski wyspy są rozrzucone. Samochód pozwala zwiedzać we własnym tempie: lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Jeśli wolicie nie prowadzić, zarezerwujcie transfer z lotniska przed wylotem.
 
 [[transfer | Zarezerwuj transfer z lotniska]]
 

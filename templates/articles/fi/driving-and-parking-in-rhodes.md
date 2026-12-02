@@ -77,7 +77,7 @@ Ideoita rannoista, joille ajaa, saat oppaistamme [Rodoksen parhaat rannat](/rhod
 
 ## Auton vuokraus Rodoksella
 
-Yhteistyökumppanimme MY WAY Rent a Car tuo [vuokra-autot](/rhodes/car-rental/) maksutta Rodoksen lentoasemalle, hotellillesi tai Rodoksen satamaan. Moniin autoihin ei tarvita takuumaksua, ja kaikissa on rajoittamaton kilometrimäärä. Jos noudat auton lentoasemalta, lue ensin oppaamme [autonvuokrauksesta Rodoksen lentoasemalla](/rhodes/guides/rhodes-airport-car-rental/): mitä ottaa mukaan ja mitä tarkistaa ennen allekirjoittamista.
+Paikallinen vuokraamo MY WAY Rent a Car tuo [vuokra-autot](/rhodes/car-rental/) maksutta Rodoksen lentoasemalle, hotellillesi tai Rodoksen satamaan. Moniin autoihin ei tarvita takuumaksua, ja kaikissa on rajoittamaton kilometrimäärä. Jos noudat auton lentoasemalta, lue ensin oppaamme [autonvuokrauksesta Rodoksen lentoasemalla](/rhodes/guides/rhodes-airport-car-rental/): mitä ottaa mukaan ja mitä tarkistaa ennen allekirjoittamista.
 
 ## Usein kysyttyä
 

@@ -116,7 +116,7 @@ Ein kleines Fünf-Sterne-Adults-only-Hotel am Ortsrand von Kiotari im ruhigen S�
 
 ## Unterwegs auf der Insel
 
-Die meisten Adults-only-Hotels liegen an der Ostküste, eine Stunde oder mehr vom Flughafen entfernt, und die besten Strände, Dörfer und Restaurants sind über die Insel verteilt. Mit einem Auto kannst du alles in deinem eigenen Tempo entdecken: Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel. Wenn du lieber nicht selbst fährst, buche vor dem Abflug einen Flughafentransfer.
+Die meisten Adults-only-Hotels liegen an der Ostküste, eine Stunde oder mehr vom Flughafen entfernt, und die besten Strände, Dörfer und Restaurants sind über die Insel verteilt. Mit einem Auto kannst du alles in deinem eigenen Tempo entdecken: Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel. Wenn du lieber nicht selbst fährst, buche vor dem Abflug einen Flughafentransfer.
 
 [[transfer | Flughafentransfer buchen]]
 

@@ -113,7 +113,7 @@ Een all-inclusive viersterrenresort direct aan het strand, voorheen Labranda Blu
 
 ## Haal het meeste uit all-inclusive
 
-Met all-inclusive is het verleidelijk om de hele week in het hotel te blijven, maar een paar dagen erop uit loont op Rhodos: Lindos, de oude stad, Anthony Quinn Bay en Prasonisi liggen allemaal binnen een dagje rijden. Onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel, dus je kunt voor je hele verblijf huren of maar voor een paar dagen. Voor georganiseerde uitstapjes, zie onze [gids met boottochten op Rhodos](/rhodes/guides/rhodes-boat-trips/).
+Met all-inclusive is het verleidelijk om de hele week in het hotel te blijven, maar een paar dagen erop uit loont op Rhodos: Lindos, de oude stad, Anthony Quinn Bay en Prasonisi liggen allemaal binnen een dagje rijden. Het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel, dus je kunt voor je hele verblijf huren of maar voor een paar dagen. Voor georganiseerde uitstapjes, zie onze [gids met boottochten op Rhodos](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Dagtochten vergelijken]]
 

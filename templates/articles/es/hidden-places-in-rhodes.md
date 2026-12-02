@@ -10,7 +10,7 @@ La mayoría de los visitantes de Rodas ven el casco antiguo, Lindos y unas cuant
 
 > Para una primera toma de contacto, combina **Eleousa, la iglesia de Fountoukli y Profitis Ilias** en las verdes montañas, o ve al sur para ver **Asklipio, el monasterio de Thari y Vroulia**. En la costa este, **el castillo de Feraklos y la playa de Agathi**, en Haraki, son una media jornada fácil. En el casco antiguo, visita **Kahal Shalom**, la sinagoga más antigua que se conserva en Grecia.
 
-Casi todos estos lugares quedan lejos de las rutas de autobús, así que necesitarás coche. Nuestro colaborador MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Antes de salir, lee [conducir y aparcar en Rodas](/rhodes/guides/driving-and-parking-in-rhodes/).
+Casi todos estos lugares quedan lejos de las rutas de autobús, así que necesitarás coche. La empresa local MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Antes de salir, lee [conducir y aparcar en Rodas](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Las montañas verdes
 

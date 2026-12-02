@@ -77,7 +77,7 @@ Ideen, zu welchen Stränden du fahren kannst, findest du in unseren Guides zu de
 
 ## Ein Auto auf Rhodos mieten
 
-Unser Partner MY WAY Rent a Car liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen Rhodos, zu deinem Hotel oder zum Hafen von Rhodos. Viele Autos gibt es ohne Kaution, und alle haben unbegrenzte Kilometer. Wenn du am Flughafen abholst, lies vorher unseren Guide zum [Mietwagen am Flughafen Rhodos](/rhodes/guides/rhodes-airport-car-rental/): was du mitbringen und was du vor der Unterschrift prüfen solltest.
+Der lokale Vermieter MY WAY Rent a Car liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen Rhodos, zu deinem Hotel oder zum Hafen von Rhodos. Viele Autos gibt es ohne Kaution, und alle haben unbegrenzte Kilometer. Wenn du am Flughafen abholst, lies vorher unseren Guide zum [Mietwagen am Flughafen Rhodos](/rhodes/guides/rhodes-airport-car-rental/): was du mitbringen und was du vor der Unterschrift prüfen solltest.
 
 ## Häufige Fragen
 

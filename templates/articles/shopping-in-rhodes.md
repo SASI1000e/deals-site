@@ -55,7 +55,7 @@ A bar of sesame, honey and almonds, traditionally made for weddings and celebrat
 
 Rhodes produces olive oil and local cheeses, including goat's cheese, feta, kefalotyri and mizithra. Supermarkets and village shops sell local oil.
 
-**Tip:** Siana and Embonas are on the west coast, an hour or so from Rhodes Town, and Archangelos is on the way to Lindos. A car lets you combine them with a day of sightseeing: our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. See also our [scenic drives guide](/rhodes/guides/rhodes-scenic-drives/).
+**Tip:** Siana and Embonas are on the west coast, an hour or so from Rhodes Town, and Archangelos is on the way to Lindos. A car lets you combine them with a day of sightseeing: the local company MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. See also our [scenic drives guide](/rhodes/guides/rhodes-scenic-drives/).
 
 ## What isn't what it seems
 

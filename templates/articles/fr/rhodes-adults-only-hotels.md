@@ -116,7 +116,7 @@ Un petit hôtel cinq étoiles réservé aux adultes, en périphérie de Kiotari 
 
 ## Se déplacer
 
-La plupart des hôtels adults only sont sur la côte est, à une heure ou plus de l'aéroport, et les plus belles plages, les villages et les restaurants sont dispersés. Une voiture vous donne la liberté d'explorer à votre rythme : notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Si vous préférez ne pas conduire, réservez un transfert aéroport avant de partir.
+La plupart des hôtels adults only sont sur la côte est, à une heure ou plus de l'aéroport, et les plus belles plages, les villages et les restaurants sont dispersés. Une voiture vous donne la liberté d'explorer à votre rythme : le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Si vous préférez ne pas conduire, réservez un transfert aéroport avant de partir.
 
 [[transfer | Réserver un transfert aéroport]]
 

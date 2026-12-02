@@ -57,7 +57,7 @@ Kører du til Lindos om aftenen, så planlæg en taxa hjem, eller overnat. Se vo
 
 - **Pefkos:** afslappede, børnevenlige barer med quizaftener og græske aftener om sommeren.
 - **Ixia:** cocktailbarer og restauranter ved havet på vestkysten, gode til en drink ved solnedgang.
-- **Live rock i Ixia:** [Rock Island](/rhodes/places/rock-island/) (vores partner) har liveband hver aften og gratis entré.
+- **Live rock i Ixia:** [Rock Island](/rhodes/places/rock-island/) har liveband hver aften og gratis entré.
 - **Kiotari:** et par stille strandbarer og fisketavernaer ved havet i syd.
 
 ## Bådfester

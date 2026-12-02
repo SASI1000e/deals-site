@@ -70,7 +70,7 @@ Kallithea Springs is run by the municipality and has its own, lower prices. You 
 - Pay in cash on KTEL buses, or buy an e-ticket. In Rhodes Town, RODA tickets are sold at the kiosk.
 - Timetables change between summer and winter, so check the latest one at the bus station or on the KTEL website.
 
-**A rental car** can still be the cheaper choice for families and groups: one car for four people often costs less per day than four bus tickets to Lindos and back, plus taxis, and it reaches the beaches and villages buses don't. Our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel, many with no deposit. Read [driving and parking in Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/) to avoid parking fees.
+**A rental car** can still be the cheaper choice for families and groups: one car for four people often costs less per day than four bus tickets to Lindos and back, plus taxis, and it reaches the beaches and villages buses don't. The local company MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel, many with no deposit. Read [driving and parking in Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/) to avoid parking fees.
 
 ## Eating and drinking for less
 

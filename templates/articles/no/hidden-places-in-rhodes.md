@@ -10,7 +10,7 @@ De fleste som besøker Rhodos, ser gamlebyen, Lindos og noen kjente strender. Me
 
 > For en første smakebit kan du kombinere **Eleousa, Fountoukli-kirken og Profitis Ilias** i de grønne fjellene, eller dra sørover til **Asklipio, Thari-klosteret og Vroulia**. På østkysten er **Feraklos-borgen og Agathi-stranden** ved Haraki en enkel halvdagstur. I gamlebyen bør du besøke **Kahal Shalom**, Hellas' eldste bevarte synagoge.
 
-Nesten alle disse stedene ligger langt fra bussrutene, så du trenger bil. Vår partner MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Les [bilkjøring og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) før du drar.
+Nesten alle disse stedene ligger langt fra bussrutene, så du trenger bil. Det lokale utleiefirmaet MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Les [bilkjøring og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) før du drar.
 
 ## De grønne fjellene
 

@@ -116,7 +116,7 @@ Malý pětihvězdičkový hotel jen pro dospělé na okraji Kiotari na klidném 
 
 ## Jak se pohybovat
 
-Většina hotelů jen pro dospělé leží na východním pobřeží, hodinu i víc od letiště, a nejlepší pláže, vesnice a restaurace jsou rozeseté po ostrově. Auto vám dá svobodu objevovat vlastním tempem: náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Pokud nechcete řídit, zarezervujte si transfer z letiště ještě před odletem.
+Většina hotelů jen pro dospělé leží na východním pobřeží, hodinu i víc od letiště, a nejlepší pláže, vesnice a restaurace jsou rozeseté po ostrově. Auto vám dá svobodu objevovat vlastním tempem: místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Pokud nechcete řídit, zarezervujte si transfer z letiště ještě před odletem.
 
 [[transfer | Rezervovat transfer z letiště]]
 

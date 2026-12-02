@@ -10,7 +10,7 @@ Useimmat Rodoksen matkailijat näkevät vanhankaupungin, Lindoksen ja muutaman k
 
 > Ensimmäiseksi maistiaiseksi yhdistä vihreillä vuorilla **Eleousa, Fountouklin kirkko ja Profitis Ilias**, tai suuntaa etelään kohteisiin **Asklipio, Tharin luostari ja Vroulia**. Itärannikolla Harakin **Feraklosin linna ja Agathin ranta** ovat helppo puolen päivän retki. Vanhassakaupungissa käy **Kahal Shalomissa**, Kreikan vanhimmassa säilyneessä synagogassa.
 
-Lähes kaikki nämä paikat ovat kaukana bussireiteistä, joten tarvitset auton. Yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Lue ennen lähtöä [autoilusta ja pysäköinnistä Rodoksella](/rhodes/guides/driving-and-parking-in-rhodes/).
+Lähes kaikki nämä paikat ovat kaukana bussireiteistä, joten tarvitset auton. Paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Lue ennen lähtöä [autoilusta ja pysäköinnistä Rodoksella](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Vihreät vuoret
 

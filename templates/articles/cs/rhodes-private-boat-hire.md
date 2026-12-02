@@ -72,7 +72,7 @@ Jak daleko můžete doplout, záleží na lodi a společnosti. Lodě bez průkaz
 - **Rezervujte předem** v červenci a srpnu, zvlášť lodě bez průkazu, které jsou oblíbené u rodin.
 - **Ověřte si, co je v ceně:** palivo, záchranné vesty, šnorchlovací vybavení, nápoje a u jachet oběd a transfery.
 - **Vezměte si:** opalovací krém, klobouk, dost vody, ručníky, plavky, voděodolný obal na telefon a jídlo, pokud není v ceně.
-- **Cesta na místo:** mnoho lodí vyplouvá brzy ráno z malých přístavů jako Kolymbia, Lindos a Kiotari. S autem je to snadné: náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Viz také [řízení a parkování na Rhodu](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Cesta na místo:** mnoho lodí vyplouvá brzy ráno z malých přístavů jako Kolymbia, Lindos a Kiotari. S autem je to snadné: místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Viz také [řízení a parkování na Rhodu](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Časté otázky
 

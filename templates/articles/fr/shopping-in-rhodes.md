@@ -55,7 +55,7 @@ Une barre de sésame, de miel et d'amandes, traditionnellement préparée pour l
 
 Rhodes produit de l'huile d'olive et des fromages locaux, dont du fromage de chèvre, de la feta, du kefalotyri et de la mizithra. Les supermarchés et les épiceries de village vendent de l'huile locale.
 
-**Astuce :** Siana et Embonas se trouvent sur la côte ouest, à environ une heure de la ville de Rhodes, et Archangelos est sur la route de Lindos. Une voiture permet de les combiner avec une journée de visites : notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Voir aussi notre [guide des routes panoramiques](/rhodes/guides/rhodes-scenic-drives/).
+**Astuce :** Siana et Embonas se trouvent sur la côte ouest, à environ une heure de la ville de Rhodes, et Archangelos est sur la route de Lindos. Une voiture permet de les combiner avec une journée de visites : le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Voir aussi notre [guide des routes panoramiques](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Ce qui n'est pas ce qu'il paraît
 

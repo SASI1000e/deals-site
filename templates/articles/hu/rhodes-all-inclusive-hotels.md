@@ -113,7 +113,7 @@ Négycsillagos tengerparti all inclusive üdülőszálloda (korábban Labranda B
 
 ## Hogyan hozható ki a legtöbb az all inclusive nyaralásból?
 
-All inclusive mellett csábító egész héten a szállodában maradni, de Rodoszon megéri néhány napot kirándulni: Lindosz, az óváros, az Anthony Quinn-öböl és Prasonisi mind elérhető egy napos autózással. Partnerünk, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához, így az egész tartózkodásra vagy csak néhány napra is lehet autót bérelni. Szervezett kirándulásokról a [rodoszi hajókirándulásokról szóló útikalauzunk](/rhodes/guides/rhodes-boat-trips/) szól.
+All inclusive mellett csábító egész héten a szállodában maradni, de Rodoszon megéri néhány napot kirándulni: Lindosz, az óváros, az Anthony Quinn-öböl és Prasonisi mind elérhető egy napos autózással. A helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához, így az egész tartózkodásra vagy csak néhány napra is lehet autót bérelni. Szervezett kirándulásokról a [rodoszi hajókirándulásokról szóló útikalauzunk](/rhodes/guides/rhodes-boat-trips/) szól.
 
 [[tours: Rhodes day trips | Egynapos kirándulások összehasonlítása]]
 

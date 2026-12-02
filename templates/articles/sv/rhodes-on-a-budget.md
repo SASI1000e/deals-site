@@ -70,7 +70,7 @@ Kallitheas källor drivs av kommunen och har egna, lägre priser. Du kan köpa b
 - Betala kontant på KTEL-bussarna, eller köp en e-biljett. I Rhodos stad säljs RODA-biljetter i kiosken.
 - Tidtabellerna ändras mellan sommar och vinter, så kolla den senaste vid busstationen eller på KTEL:s webbplats.
 
-**En hyrbil** kan ändå vara det billigare valet för familjer och grupper: en bil för fyra personer kostar ofta mindre per dag än fyra bussbiljetter till Lindos tur och retur plus taxi, och den når stränder och byar som bussarna inte går till. Vår partner MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell, många utan deposition. Läs [köra bil och parkera på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) för att slippa parkeringsavgifter.
+**En hyrbil** kan ändå vara det billigare valet för familjer och grupper: en bil för fyra personer kostar ofta mindre per dag än fyra bussbiljetter till Lindos tur och retur plus taxi, och den når stränder och byar som bussarna inte går till. Det lokala hyrbilsföretaget MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell, många utan deposition. Läs [köra bil och parkera på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) för att slippa parkeringsavgifter.
 
 ## Äta och dricka billigare
 

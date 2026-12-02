@@ -18,7 +18,7 @@ Rhodos je jako stvořený pro road trip. Za jediný den dojedete od středověk�
 - **Držte se zpevněných silnic.** Mnoho nájemních smluv nekryje poškození na nezpevněných cestách, pneumatik ani spodku auta. Než sjedete z asfaltu, ověřte si tu svou.
 - **Parkování.** Placené parkování je hlavně ve městě Rhodos; ve většině vesnic a u pláží se parkuje zdarma. Do Starého Města na Rhodu ani do centra Lindu autem nevjedete, takže zaparkujte venku a jděte pěšky. Viz [kde parkovat](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Potřebujete auto? Náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště Rhodos nebo k vašemu hotelu. Přebíráte auto na letišti? Přečtěte si, [co zkontrolovat, než podepíšete](/rhodes/guides/rhodes-airport-car-rental/).
+Potřebujete auto? Místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště Rhodos nebo k vašemu hotelu. Přebíráte auto na letišti? Přečtěte si, [co zkontrolovat, než podepíšete](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. Západní pobřeží: hrady a západ slunce
 

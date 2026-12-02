@@ -116,7 +116,7 @@ Et lite femstjerners hotell kun for voksne i utkanten av Kiotari i det rolige s�
 
 ## Å komme seg rundt
 
-De fleste voksenhotellene ligger på østkysten, en time eller mer fra flyplassen, og de beste strendene, landsbyene og restaurantene er spredt utover. Bil gir deg frihet til å utforske i ditt eget tempo: Vår partner MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Vil du heller slippe å kjøre, kan du bestille flyplasstransfer før du reiser.
+De fleste voksenhotellene ligger på østkysten, en time eller mer fra flyplassen, og de beste strendene, landsbyene og restaurantene er spredt utover. Bil gir deg frihet til å utforske i ditt eget tempo: Det lokale utleiefirmaet MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Vil du heller slippe å kjøre, kan du bestille flyplasstransfer før du reiser.
 
 [[transfer | Bestill flyplasstransfer]]
 

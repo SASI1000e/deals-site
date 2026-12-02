@@ -77,7 +77,7 @@ För idéer om vilka stränder du ska köra till, läs våra guider om [de bäst
 
 ## Hyra bil på Rhodos
 
-Vår partner MY WAY Rent a Car levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till Rhodos flygplats, ditt hotell eller hamnen i Rhodos. Många bilar har ingen deposition och alla har obegränsat antal kilometer. Hämtar du bilen på flygplatsen, läs först vår guide om [hyrbil på Rhodos flygplats](/rhodes/guides/rhodes-airport-car-rental/): vad du ska ta med och vad du ska kolla innan du skriver under.
+Det lokala hyrbilsföretaget MY WAY Rent a Car levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till Rhodos flygplats, ditt hotell eller hamnen i Rhodos. Många bilar har ingen deposition och alla har obegränsat antal kilometer. Hämtar du bilen på flygplatsen, läs först vår guide om [hyrbil på Rhodos flygplats](/rhodes/guides/rhodes-airport-car-rental/): vad du ska ta med och vad du ska kolla innan du skriver under.
 
 ## Vanliga frågor
 

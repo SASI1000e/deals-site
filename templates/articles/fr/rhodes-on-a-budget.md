@@ -70,7 +70,7 @@ Les thermes de Kallithea sont gérés par la municipalité et ont leurs propres 
 - Payez en espèces dans les bus KTEL, ou achetez un billet électronique. Dans la ville de Rhodes, les billets RODA sont vendus au kiosque.
 - Les horaires changent entre l'été et l'hiver : vérifiez les plus récents à la gare routière ou sur le site de KTEL.
 
-**Une voiture de location** peut quand même être le choix le plus économique pour les familles et les groupes : une voiture pour quatre personnes coûte souvent moins cher par jour que quatre allers-retours en bus pour Lindos, plus les taxis, et elle permet de rejoindre les plages et les villages que les bus ne desservent pas. Notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel, beaucoup sans caution. Lisez [conduire et se garer à Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/) pour éviter les frais de stationnement.
+**Une voiture de location** peut quand même être le choix le plus économique pour les familles et les groupes : une voiture pour quatre personnes coûte souvent moins cher par jour que quatre allers-retours en bus pour Lindos, plus les taxis, et elle permet de rejoindre les plages et les villages que les bus ne desservent pas. Le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel, beaucoup sans caution. Lisez [conduire et se garer à Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/) pour éviter les frais de stationnement.
 
 ## Manger et boire pour moins cher
 

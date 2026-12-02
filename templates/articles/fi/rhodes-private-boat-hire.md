@@ -72,7 +72,7 @@ Se, kuinka kauas pääset, riippuu veneestä ja yhtiöstä. Ilman venekorttia aj
 - **Varaa etukäteen** heinä- ja elokuussa, varsinkin veneet ilman venekorttia, jotka ovat perheiden suosiossa.
 - **Tarkista, mitä hintaan sisältyy:** polttoaine, pelastusliivit, snorklausvälineet, juomat ja jahdeissa lounas ja kuljetukset.
 - **Ota mukaan:** aurinkovoide, hattu, runsaasti vettä, pyyhkeitä, uima-asu, vesitiivis pussi puhelimelle ja ruokaa, jos sitä ei sisälly.
-- **Perille pääseminen:** monet veneet lähtevät aikaisin pienistä satamista, kuten Kolymbiasta, Lindoksesta ja Kiotarista. Autolla se on helppoa: yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Katso myös [autoilu ja pysäköinti Rodoksella](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Perille pääseminen:** monet veneet lähtevät aikaisin pienistä satamista, kuten Kolymbiasta, Lindoksesta ja Kiotarista. Autolla se on helppoa: paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Katso myös [autoilu ja pysäköinti Rodoksella](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Usein kysyttyä
 

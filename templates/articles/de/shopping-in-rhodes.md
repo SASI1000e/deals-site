@@ -55,7 +55,7 @@ Ein Riegel aus Sesam, Honig und Mandeln, der traditionell für Hochzeiten und Fe
 
 Auf Rhodos werden Olivenöl und lokale Käsesorten hergestellt, darunter Ziegenkäse, Feta, Kefalotyri und Mizithra. Supermärkte und Dorfläden verkaufen Öl aus der Region.
 
-**Tipp:** Siana und Embonas liegen an der Westküste, etwa eine Stunde von Rhodos-Stadt entfernt, und Archangelos liegt auf dem Weg nach Lindos. Mit dem Auto kannst du sie mit einem Besichtigungstag verbinden: Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel. Siehe auch unseren [Ratgeber zu Panoramastrecken](/rhodes/guides/rhodes-scenic-drives/).
+**Tipp:** Siana und Embonas liegen an der Westküste, etwa eine Stunde von Rhodos-Stadt entfernt, und Archangelos liegt auf dem Weg nach Lindos. Mit dem Auto kannst du sie mit einem Besichtigungstag verbinden: Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel. Siehe auch unseren [Ratgeber zu Panoramastrecken](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Nicht alles ist, was es scheint
 

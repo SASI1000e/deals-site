@@ -113,7 +113,7 @@ A four-star beachfront all-inclusive resort, formerly Labranda Blue Bay, with an
 
 ## Make the most of all-inclusive
 
-All-inclusive makes it tempting to stay at the hotel all week, but Rhodes rewards a few days out: Lindos, the Old Town, Anthony Quinn Bay and Prasonisi are all within a day's drive. Our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel, so you can rent for the whole stay or just a few days. For organised trips, see our [Rhodes boat trips guide](/rhodes/guides/rhodes-boat-trips/).
+All-inclusive makes it tempting to stay at the hotel all week, but Rhodes rewards a few days out: Lindos, the Old Town, Anthony Quinn Bay and Prasonisi are all within a day's drive. The local company MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel, so you can rent for the whole stay or just a few days. For organised trips, see our [Rhodes boat trips guide](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Compare day trips]]
 

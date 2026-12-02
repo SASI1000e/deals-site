@@ -57,7 +57,7 @@ Si vas en coche a Lindos a pasar la noche, planea volver en taxi o quédate a do
 
 - **Pefkos:** bares relajados y familiares, con noches de quiz y noches griegas en verano.
 - **Ixia:** bares de cócteles y restaurantes junto al mar en la costa oeste, ideales para tomar algo al atardecer.
-- **Rock en directo en Ixia:** [Rock Island](/rhodes/places/rock-island/) (nuestro colaborador) tiene un grupo en directo todas las noches y entrada gratuita.
+- **Rock en directo en Ixia:** [Rock Island](/rhodes/places/rock-island/) tiene un grupo en directo todas las noches y entrada gratuita.
 - **Kiotari:** algunos chiringuitos tranquilos y tabernas de pescado frente al mar en el sur.
 
 ## Fiestas en barco

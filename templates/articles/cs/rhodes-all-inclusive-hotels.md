@@ -113,7 +113,7 @@ Pětihvězdičkový rezort jen pro dospělé (18+) na západním pobřeží s pr
 
 ## Jak z all inclusive vytěžit maximum
 
-S all inclusive je lákavé zůstat celý týden v hotelu, Rhodos se vám ale odmění, když pár dní vyrazíte ven: Lindos, Staré Město, Anthony Quinn Bay i Prasonisi jsou na jednodenní výlet autem. Náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu, takže si auto můžete půjčit na celý pobyt nebo jen na pár dní. Organizované výlety najdete v našem [průvodci po výletech lodí na Rhodu](/rhodes/guides/rhodes-boat-trips/).
+S all inclusive je lákavé zůstat celý týden v hotelu, Rhodos se vám ale odmění, když pár dní vyrazíte ven: Lindos, Staré Město, Anthony Quinn Bay i Prasonisi jsou na jednodenní výlet autem. Místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu, takže si auto můžete půjčit na celý pobyt nebo jen na pár dní. Organizované výlety najdete v našem [průvodci po výletech lodí na Rhodu](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Porovnat celodenní výlety]]
 

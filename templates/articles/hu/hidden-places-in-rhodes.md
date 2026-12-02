@@ -10,7 +10,7 @@ A legtöbb Rodoszra érkező látogató az óvárost, Lindoszt és néhány hír
 
 > Első ízelítőnek érdemes összekapcsolni **Eleousát, a Fountoukli-templomot és a Profitis Iliast** a zöld hegyekben, vagy délre indulni **Asklipio, a Thari-kolostor és Vroulia** felé. A keleti parton a harakii **Feraklos-vár és az Agathi strand** könnyű félnapos program. Az óvárosban a **Kahal Shalom**, Görögország legrégebbi fennmaradt zsinagógája érdemel egy látogatást.
 
-Szinte mindegyik hely messze esik a buszjáratoktól, ezért autó kell hozzájuk. Partnerünk, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Indulás előtt érdemes elolvasni a [vezetés és parkolás Rodoszon](/rhodes/guides/driving-and-parking-in-rhodes/) című útikalauzunkat.
+Szinte mindegyik hely messze esik a buszjáratoktól, ezért autó kell hozzájuk. A helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Indulás előtt érdemes elolvasni a [vezetés és parkolás Rodoszon](/rhodes/guides/driving-and-parking-in-rhodes/) című útikalauzunkat.
 
 ## A zöld hegyek
 

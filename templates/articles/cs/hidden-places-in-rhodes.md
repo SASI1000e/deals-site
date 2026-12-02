@@ -10,7 +10,7 @@ Většina návštěvníků Rhodu uvidí Staré Město, Lindos a pár slavných p
 
 > Na první ochutnávku spojte **Eleousu, kostel Fountoukli a Profitis Ilias** v zelených horách, nebo vyrazte na jih do **Asklipia, kláštera Thari a Vroulie**. Na východním pobřeží jsou **hrad Feraklos a pláž Agathi** u Haraki snadný půldenní výlet. Ve Starém Městě navštivte **Kahal Shalom**, nejstarší dochovanou synagogu v Řecku.
 
-Téměř všechna tato místa leží daleko od autobusových linek, takže budete potřebovat auto. Náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Než vyrazíte, přečtěte si [řízení a parkování na Rhodu](/rhodes/guides/driving-and-parking-in-rhodes/).
+Téměř všechna tato místa leží daleko od autobusových linek, takže budete potřebovat auto. Místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Než vyrazíte, přečtěte si [řízení a parkování na Rhodu](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Zelené hory
 

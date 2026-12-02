@@ -116,7 +116,7 @@ Ett litet femstjärnigt vuxenhotell i utkanten av Kiotari i det lugna sydöstra 
 
 ## Ta sig runt
 
-De flesta vuxenhotell ligger på östkusten, en timme eller mer från flygplatsen, och de bästa stränderna, byarna och restaurangerna ligger utspridda. En bil ger dig friheten att utforska i din egen takt: vår partner MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Vill du hellre slippa köra, boka en flygplatstransfer innan du flyger.
+De flesta vuxenhotell ligger på östkusten, en timme eller mer från flygplatsen, och de bästa stränderna, byarna och restaurangerna ligger utspridda. En bil ger dig friheten att utforska i din egen takt: det lokala hyrbilsföretaget MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Vill du hellre slippa köra, boka en flygplatstransfer innan du flyger.
 
 [[transfer | Boka en flygplatstransfer]]
 

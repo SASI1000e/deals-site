@@ -61,7 +61,7 @@ Voor de meeste bezoekers wel. Rhodos is ongeveer 80 km lang, en veel van de mooi
 
 Verblijf je in Rhodos-stad en wil je vooral de oude stad en de stadsstranden zien, dan heb je misschien maar een paar dagen een auto nodig. Er twee of drie dagen een huren midden in je verblijf is een goed compromis. Voor ideeën waar je heen kunt, zie onze [gids met mooie autoroutes](/rhodes/guides/rhodes-scenic-drives/).
 
-## Onze partner: MY WAY Rent a Car
+## Aanbevolen autoverhuur: MY WAY Rent a Car
 
 MY WAY is een betrouwbaar lokaal verhuurbedrijf op Rhodos dat bij ons adverteert. Zo werkt ophalen op het vliegveld bij hen:
 
@@ -101,7 +101,7 @@ Als je rijbewijs in een EU-land is afgegeven, niet. Komt het van buiten de EU, d
 
 ### Kan ik op Rhodos een auto huren zonder creditcard?
 
-Vaak wel. Veel internationale bedrijven hebben een creditcard nodig voor de borg, maar sommige lokale bedrijven, waaronder onze partner MY WAY, hebben auto's zonder borg. Vraag ernaar bij het boeken.
+Vaak wel. Veel internationale bedrijven hebben een creditcard nodig voor de borg, maar sommige lokale bedrijven, waaronder MY WAY, hebben auto's zonder borg. Vraag ernaar bij het boeken.
 
 ### Kan ik de auto op het vliegveld ophalen en bij mijn hotel inleveren?
 

@@ -72,7 +72,7 @@ Hasta dónde puedes llegar depende del barco y de la empresa. Los barcos sin lic
 - **Reserva con antelación** en julio y agosto, sobre todo los barcos sin licencia, que son muy populares entre las familias.
 - **Comprueba qué incluye:** combustible, chalecos salvavidas, material de snorkel, bebidas y, en los yates, comida y traslados.
 - **Lleva:** crema solar, gorra, mucha agua, toallas, bañador, una funda impermeable para el móvil y comida si no está incluida.
-- **Cómo llegar:** muchos barcos salen temprano de pequeños puertos como Kolymbia, Lindos y Kiotari. Con coche es fácil: nuestro colaborador MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Consulta también [conducir y aparcar en Rodas](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Cómo llegar:** muchos barcos salen temprano de pequeños puertos como Kolymbia, Lindos y Kiotari. Con coche es fácil: la empresa local MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel. Consulta también [conducir y aparcar en Rodas](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Preguntas frecuentes
 

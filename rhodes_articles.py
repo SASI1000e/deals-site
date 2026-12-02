@@ -65,7 +65,7 @@ HE.update({
     "affiliate": "חלק מהקישורים בעמוד הם קישורי שותפים. אם תזמינו דרכם, ייתכן שנקבל עמלה קטנה, בלי עלות נוספת עבורכם. זה עוזר לנו להמשיך להפעיל את הקבוצה. המחירים, הזמינות ותנאי הביטול נקבעים על ידי כל ספק; בדקו תמיד את הפרטים העדכניים לפני הנסיעה.",
     "head_extra": '<link rel="stylesheet" href="{r}fonts/fonts-he.css">',
     "style": ':root { --display: "Frank Ruhl Libre", serif; --text: "Heebo", system-ui, sans-serif; } .skip { left: auto; right: 12px; }',
-    "car": ("השכרת רכב ברודוס", "השכרת רכב עם השותף שלנו", "לגלות את רודוס בקצב שלכם",
+    "car": ("השכרת רכב ברודוס", "השכרת רכב מומלצת", "לגלות את רודוס בקצב שלכם",
             "לינדוס, צמביקה, פרסוניסי וכפרי ההרים הרבה יותר קלים ברכב. MY WAY Rent a Car מוסרים את הרכב בחינם בשדה התעופה או במלון, להרבה רכבים אין פיקדון, ומזמינים בוואטסאפ מול אדם אמיתי.",
             "לרכבים", "תכננו טיול ברכב: 5 מסלולי נסיעה יפים ברודוס"),
 })
@@ -93,7 +93,7 @@ DE = {
     "join": "Tritt der Gruppe auf Facebook bei", "advertise": "Werbung oder Partnerschaft (Hotels, Touren, Restaurants, Dienstleistungen): ",
     "affiliate": "Einige Links auf dieser Seite sind Affiliate-Links. Wenn du darüber buchst, erhalten wir eventuell eine kleine Provision, ohne Mehrkosten für dich. Das hilft, die Gruppe am Laufen zu halten. Preise, Verfügbarkeit und Stornobedingungen legt der jeweilige Anbieter fest; prüfe vor der Reise immer die aktuellen Details.",
     "head_extra": "", "style": "",
-    "car": ("Mietwagen auf Rhodos", "Mietwagen mit unserem Partner", "Entdecke Rhodos in deinem Tempo",
+    "car": ("Mietwagen auf Rhodos", "Empfohlene Autovermietung", "Entdecke Rhodos in deinem Tempo",
             "Lindos, Tsambika, Prasonisi und die Bergdörfer erreichst du mit dem Auto viel leichter. MY WAY Rent a Car liefert kostenlos zum Flughafen Rhodos oder zu deinem Hotel, viele Autos ohne Kaution, und du buchst per WhatsApp bei einem echten Menschen.",
             "Zu den Autos", "Roadtrip planen: 5 schöne Strecken auf Rhodos"),
 }
@@ -416,7 +416,7 @@ def _shell(css, title, desc, canonical, head_extra, body, root):
 
 CAR_BOX = """<aside class="car-box wrap" aria-label="Car rental in Rhodes">
   <div>
-    <small>Car rental with our partner</small>
+    <small>Recommended car rental</small>
     <h2>See Rhodes at your own pace</h2>
     <p>Lindos, Tsambika, Prasonisi and the mountain villages are far easier by car. MY WAY Rent a Car delivers free to Rhodes Airport or your hotel, many cars need no deposit, and you book on WhatsApp with a real person.</p>
     <a class="btn-car-box" href="../../car-rental/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>See the cars</a>
@@ -527,7 +527,7 @@ def car_box_for(lang):
     L = LOC[lang]; c = L["car"]
     box = (CAR_BOX
         .replace('aria-label="Car rental in Rhodes"', 'aria-label="%s"' % c[0])
-        .replace("<small>Car rental with our partner</small>", "<small>%s</small>" % c[1])
+        .replace("<small>Recommended car rental</small>", "<small>%s</small>" % c[1])
         .replace("<h2>See Rhodes at your own pace</h2>", "<h2>%s</h2>" % c[2])
         .replace("<p>Lindos, Tsambika, Prasonisi and the mountain villages are far easier by car. MY WAY Rent a Car delivers free to Rhodes Airport or your hotel, many cars need no deposit, and you book on WhatsApp with a real person.</p>", "<p>%s</p>" % c[3])
         .replace('href="../../car-rental/"', 'href="../../car-rental/"' if lang in CAR_LANGS else 'href="../../../car-rental/"')

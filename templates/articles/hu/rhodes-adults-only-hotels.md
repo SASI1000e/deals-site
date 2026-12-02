@@ -116,7 +116,7 @@ Kis, ötcsillagos, csak felnőtteknek szóló szálloda Kiotari szélén, a csen
 
 ## Közlekedés
 
-A legtöbb csak felnőtteknek szóló szálloda a keleti parton van, egy órára vagy még messzebb a repülőtértől, a legjobb strandok, falvak és éttermek pedig szétszórtan helyezkednek el. Autóval saját tempóban lehet felfedezni a szigetet: partnerünk, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Aki inkább nem vezetne, annak érdemes még indulás előtt reptéri transzfert foglalni.
+A legtöbb csak felnőtteknek szóló szálloda a keleti parton van, egy órára vagy még messzebb a repülőtértől, a legjobb strandok, falvak és éttermek pedig szétszórtan helyezkednek el. Autóval saját tempóban lehet felfedezni a szigetet: a helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Aki inkább nem vezetne, annak érdemes még indulás előtt reptéri transzfert foglalni.
 
 [[transfer | Reptéri transzfer foglalása]]
 

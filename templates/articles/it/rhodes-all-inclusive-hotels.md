@@ -113,7 +113,7 @@ Un resort quattro stelle all-inclusive fronte mare, in precedenza Labranda Blue 
 
 ## Sfruttare al meglio l'all-inclusive
 
-Con l'all-inclusive viene la tentazione di restare in hotel tutta la settimana, ma Rodi ripaga chi esce qualche giorno: Lindos, la Città Vecchia, la Baia di Anthony Quinn e Prasonisi sono tutte raggiungibili in giornata in auto. Il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel, quindi puoi noleggiare per tutto il soggiorno o solo per qualche giorno. Per le escursioni organizzate, leggi la nostra [guida alle gite in barca a Rodi](/rhodes/guides/rhodes-boat-trips/).
+Con l'all-inclusive viene la tentazione di restare in hotel tutta la settimana, ma Rodi ripaga chi esce qualche giorno: Lindos, la Città Vecchia, la Baia di Anthony Quinn e Prasonisi sono tutte raggiungibili in giornata in auto. L'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel, quindi puoi noleggiare per tutto il soggiorno o solo per qualche giorno. Per le escursioni organizzate, leggi la nostra [guida alle gite in barca a Rodi](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Confronta le escursioni]]
 

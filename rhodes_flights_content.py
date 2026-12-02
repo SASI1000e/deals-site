@@ -92,7 +92,7 @@ ROUTES = [
 
 AIRPORT_HTML = """
 <p><b>Rhodes International Airport "Diagoras" (RHO)</b> is on the west coast next to the village of Paradisi, about 14 km from Rhodes Town. It is open all year, and by far busiest in July and August.</p>
-<p><b>Rental car:</b> the easiest way to reach the east-coast resorts such as Faliraki, Kolymbia, Lindos and Kiotari, and to explore the island. Our partner <a href="../car-rental/">MY WAY Rent a Car</a> delivers cars free to the airport or your hotel, and you book on WhatsApp.</p>
+<p><b>Rental car:</b> the easiest way to reach the east-coast resorts such as Faliraki, Kolymbia, Lindos and Kiotari, and to explore the island. The local company <a href="../car-rental/">MY WAY Rent a Car</a> delivers cars free to the airport or your hotel, and you book on WhatsApp.</p>
 <p><b>Bus:</b> a public bus runs between the airport and Rhodes Town. The stop is between the old and new terminal buildings. Buses are frequent in summer and fewer in winter, so check the current timetable. For the east-coast resorts, change in Rhodes Town to the KTEL buses.</p>
 <p><b>Taxi:</b> the official taxi rank is in front of Arrivals. Agree the fare or check it with the driver before you set off.</p>
 <p><b>Pre-booked transfer:</b> a driver waiting at Arrivals with your name and a fixed price, handy late at night or with children. See the transfer options on our <a href="../#arrive">trip planner</a>.</p>

@@ -70,7 +70,7 @@ Kallithea Springs zarządza gmina i obowiązują tam własne, niższe ceny. Bile
 - W autobusach KTEL płaci się gotówką lub kupuje e-bilet. W mieście Rodos bilety RODA sprzedawane są w kiosku.
 - Rozkłady zmieniają się między latem a zimą, więc sprawdźcie najnowszy na dworcu autobusowym lub na stronie KTEL.
 
-**Wynajęte auto** może i tak okazać się tańsze dla rodzin i grup: jeden samochód dla czterech osób często kosztuje dziennie mniej niż cztery bilety autobusowe do Lindos i z powrotem plus taksówki, a dociera do plaż i wiosek, do których nie jeżdżą autobusy. Nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel, wiele z nich bez kaucji. Przeczytajcie przewodnik [jazda samochodem i parkowanie na Rodos](/rhodes/guides/driving-and-parking-in-rhodes/), by uniknąć opłat parkingowych.
+**Wynajęte auto** może i tak okazać się tańsze dla rodzin i grup: jeden samochód dla czterech osób często kosztuje dziennie mniej niż cztery bilety autobusowe do Lindos i z powrotem plus taksówki, a dociera do plaż i wiosek, do których nie jeżdżą autobusy. Lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel, wiele z nich bez kaucji. Przeczytajcie przewodnik [jazda samochodem i parkowanie na Rodos](/rhodes/guides/driving-and-parking-in-rhodes/), by uniknąć opłat parkingowych.
 
 ## Tańsze jedzenie i picie
 

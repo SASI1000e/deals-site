@@ -70,7 +70,7 @@ Kallithea Springs provozuje obec a má vlastní, nižší ceny. Vstupenky do Lin
 - V autobusech KTEL plaťte hotově, nebo si kupte elektronickou jízdenku. Ve městě Rhodos se jízdenky RODA prodávají v kiosku.
 - Jízdní řády se mezi létem a zimou mění, takže si aktuální ověřte na autobusovém nádraží nebo na webu KTEL.
 
-**Půjčené auto** může být pro rodiny a skupiny i tak levnější volbou: jedno auto pro čtyři lidi často stojí na den méně než čtyři zpáteční jízdenky do Lindu plus taxíky a dostanete se s ním na pláže a do vesnic, kam autobusy nejezdí. Náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu, mnohá bez kauce. Přečtěte si [řízení a parkování na Rhodu](/rhodes/guides/driving-and-parking-in-rhodes/), abyste se vyhnuli poplatkům za parkování.
+**Půjčené auto** může být pro rodiny a skupiny i tak levnější volbou: jedno auto pro čtyři lidi často stojí na den méně než čtyři zpáteční jízdenky do Lindu plus taxíky a dostanete se s ním na pláže a do vesnic, kam autobusy nejezdí. Místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu, mnohá bez kauce. Přečtěte si [řízení a parkování na Rhodu](/rhodes/guides/driving-and-parking-in-rhodes/), abyste se vyhnuli poplatkům za parkování.
 
 ## Levnější jídlo a pití
 

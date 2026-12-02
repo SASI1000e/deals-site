@@ -116,7 +116,7 @@ Pieni viiden tähden aikuisten hotelli Kiotarin laitamilla rauhallisessa kaakkoi
 
 ## Liikkuminen
 
-Useimmat aikuishotellit ovat itärannikolla, tunnin tai enemmän lentoasemalta, ja parhaat rannat, kylät ja ravintolat ovat hajallaan. Auton kanssa voit tutkia saarta omaan tahtiisi: yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Jos et halua ajaa, varaa lentokenttäkuljetus ennen lentoa.
+Useimmat aikuishotellit ovat itärannikolla, tunnin tai enemmän lentoasemalta, ja parhaat rannat, kylät ja ravintolat ovat hajallaan. Auton kanssa voit tutkia saarta omaan tahtiisi: paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi. Jos et halua ajaa, varaa lentokenttäkuljetus ennen lentoa.
 
 [[transfer | Varaa lentokenttäkuljetus]]
 

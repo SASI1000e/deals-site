@@ -72,7 +72,7 @@ La distance que vous pouvez parcourir dépend du bateau et du loueur. Les bateau
 - **Réservez à l'avance** en juillet et en août, surtout pour les bateaux sans permis, très prisés des familles.
 - **Vérifiez ce qui est inclus :** carburant, gilets de sauvetage, matériel de snorkeling, boissons et, pour les yachts, déjeuner et transferts.
 - **À emporter :** crème solaire, chapeau, beaucoup d'eau, serviettes, maillot de bain, une pochette étanche pour votre téléphone, et de quoi manger si ce n'est pas inclus.
-- **S'y rendre :** beaucoup de bateaux partent tôt de petits ports comme Kolymbia, Lindos et Kiotari. Une voiture facilite les choses : notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Voir aussi [conduire et se garer à Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **S'y rendre :** beaucoup de bateaux partent tôt de petits ports comme Kolymbia, Lindos et Kiotari. Une voiture facilite les choses : le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Voir aussi [conduire et se garer à Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Questions fréquentes
 

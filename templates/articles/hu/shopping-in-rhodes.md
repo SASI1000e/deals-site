@@ -55,7 +55,7 @@ Szezámmagból, mézből és mandulából készült szelet, amelyet hagyományos
 
 Rodoszon olívaolajat és helyi sajtokat is készítenek, köztük kecskesajtot, fetát, kefalotyrit és mizithrát. A szupermarketekben és a falusi boltokban helyi olaj kapható.
 
-**Tipp:** Siana és Embonas a nyugati parton fekszik, nagyjából egyórányira Rodosz várostól, Archangelos pedig útba esik Lindosz felé. Autóval mindez összekapcsolható egy városnéző nappal: partnerünk, a MY WAY ingyen kiszállítja a [bérautót](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Érdemes elolvasni [festői autós útvonalakról szóló útikalauzunkat](/rhodes/guides/rhodes-scenic-drives/) is.
+**Tipp:** Siana és Embonas a nyugati parton fekszik, nagyjából egyórányira Rodosz várostól, Archangelos pedig útba esik Lindosz felé. Autóval mindez összekapcsolható egy városnéző nappal: a helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautót](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Érdemes elolvasni [festői autós útvonalakról szóló útikalauzunkat](/rhodes/guides/rhodes-scenic-drives/) is.
 
 ## Ami nem az, aminek látszik
 

@@ -72,7 +72,7 @@ Hoe ver je kunt varen, hangt af van de boot en het bedrijf. Boten zonder vaarbew
 - **Boek op tijd** in juli en augustus, vooral voor boten zonder vaarbewijs, die populair zijn bij gezinnen.
 - **Check wat er is inbegrepen:** brandstof, reddingsvesten, snorkelspullen, drankjes, en bij jachten de lunch en transfers.
 - **Neem mee:** zonnebrand, een hoed, genoeg water, handdoeken, zwemkleding, een waterdicht zakje voor je telefoon, en eten als dat niet is inbegrepen.
-- **Erheen:** veel boten vertrekken vroeg vanuit kleine havens zoals Kolymbia, Lindos en Kiotari. Met een auto is dat makkelijk: onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Zie ook [autorijden en parkeren op Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Erheen:** veel boten vertrekken vroeg vanuit kleine havens zoals Kolymbia, Lindos en Kiotari. Met een auto is dat makkelijk: het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld of bij je hotel. Zie ook [autorijden en parkeren op Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Veelgestelde vragen
 

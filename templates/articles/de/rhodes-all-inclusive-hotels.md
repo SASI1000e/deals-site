@@ -113,7 +113,7 @@ Ein Vier-Sterne-All-inclusive-Resort direkt am Strand, früher Labranda Blue Bay
 
 ## Das Beste aus All-inclusive herausholen
 
-Bei All-inclusive ist die Versuchung groß, die ganze Woche im Hotel zu bleiben, doch Rhodos belohnt ein paar Ausflugstage: Lindos, die Altstadt, die Anthony-Quinn-Bucht und Prasonisi sind alle im Rahmen eines Tagesausflugs mit dem Auto erreichbar. Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel, sodass du für den ganzen Aufenthalt oder nur für ein paar Tage mieten kannst. Für organisierte Ausflüge lies unseren [Ratgeber zu Bootsausflügen auf Rhodos](/rhodes/guides/rhodes-boat-trips/).
+Bei All-inclusive ist die Versuchung groß, die ganze Woche im Hotel zu bleiben, doch Rhodos belohnt ein paar Ausflugstage: Lindos, die Altstadt, die Anthony-Quinn-Bucht und Prasonisi sind alle im Rahmen eines Tagesausflugs mit dem Auto erreichbar. Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos an den Flughafen oder dein Hotel, sodass du für den ganzen Aufenthalt oder nur für ein paar Tage mieten kannst. Für organisierte Ausflüge lies unseren [Ratgeber zu Bootsausflügen auf Rhodos](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Tagesausflüge vergleichen]]
 

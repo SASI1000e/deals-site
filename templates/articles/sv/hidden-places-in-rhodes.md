@@ -10,7 +10,7 @@ De flesta som besöker Rhodos ser Gamla stan, Lindos och några kända stränder
 
 > För en första smakbit, kombinera **Eleousa, Fountouklikyrkan och Profitis Ilias** i de gröna bergen, eller åk söderut till **Asklipio, Tharíklostret och Vroulia**. På östkusten är **Feraklos borg och Agathistranden** vid Haraki en enkel halvdag. I Gamla stan, besök **Kahal Shalom**, Greklands äldsta bevarade synagoga.
 
-Nästan alla de här platserna ligger långt från busslinjerna, så du behöver bil. Vår partner MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Läs [köra bil och parkera på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) innan du åker.
+Nästan alla de här platserna ligger långt från busslinjerna, så du behöver bil. Det lokala hyrbilsföretaget MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Läs [köra bil och parkera på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) innan du åker.
 
 ## De gröna bergen
 

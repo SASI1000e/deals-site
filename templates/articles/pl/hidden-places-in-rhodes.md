@@ -10,7 +10,7 @@ Większość turystów na Rodos ogląda Stare Miasto, Lindos i kilka słynnych p
 
 > Na dobry początek połączcie **Eleousę, kościół Fountoukli i Profitis Ilias** w zielonych górach albo jedźcie na południe do **Asklipio, klasztoru Thari i Vroulii**. Na wschodnim wybrzeżu **zamek Feraklos i plaża Agathi** w Haraki to łatwe pół dnia. Na Starym Mieście odwiedźcie **Kahal Shalom**, najstarszą zachowaną synagogę w Grecji.
 
-Prawie wszystkie te miejsca leżą z dala od tras autobusowych, więc będziecie potrzebować samochodu. Nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Przed wyjazdem przeczytajcie przewodnik [jazda samochodem i parkowanie na Rodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+Prawie wszystkie te miejsca leżą z dala od tras autobusowych, więc będziecie potrzebować samochodu. Lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Przed wyjazdem przeczytajcie przewodnik [jazda samochodem i parkowanie na Rodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Zielone góry
 

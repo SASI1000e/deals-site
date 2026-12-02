@@ -10,7 +10,7 @@ Die meisten Besucher sehen auf Rhodos die Altstadt, Lindos und ein paar berühmt
 
 > Für den Einstieg kombinierst du **Eleousa, die Kirche Fountoukli und den Profitis Ilias** in den grünen Bergen, oder du fährst in den Süden nach **Asklipio, zum Kloster Thari und nach Vroulia**. An der Ostküste sind **die Burg Feraklos und der Agathi-Strand** bei Charaki ein entspannter halber Tag. In der Altstadt besuchst du **Kahal Shalom**, die älteste erhaltene Synagoge Griechenlands.
 
-Fast alle diese Orte liegen weit abseits der Buslinien, du brauchst also ein Auto. Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen oder zu deinem Hotel. Lies vor der Fahrt [Autofahren und Parken auf Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+Fast alle diese Orte liegen weit abseits der Buslinien, du brauchst also ein Auto. Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen oder zu deinem Hotel. Lies vor der Fahrt [Autofahren und Parken auf Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Die grünen Berge
 

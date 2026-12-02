@@ -10,7 +10,7 @@ La plupart des visiteurs de Rhodes voient la vieille ville, Lindos et quelques p
 
 > Pour une première approche, combinez **Eleousa, l'église de Fountoukli et le Profitis Ilias** dans les montagnes verdoyantes, ou descendez vers le sud pour **Asklipio, le monastère de Thari et Vroulia**. Sur la côte est, **le château de Feraklos et la plage d'Agathi** à Haraki font une demi-journée facile. Dans la vieille ville, visitez **Kahal Shalom**, la plus ancienne synagogue encore debout de Grèce.
 
-Presque tous ces lieux sont loin des lignes de bus : il vous faudra une voiture. Notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Avant de partir, lisez [conduire et se garer à Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
+Presque tous ces lieux sont loin des lignes de bus : il vous faudra une voiture. Le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel. Avant de partir, lisez [conduire et se garer à Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Les montagnes verdoyantes
 

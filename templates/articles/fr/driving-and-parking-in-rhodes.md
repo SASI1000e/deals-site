@@ -77,7 +77,7 @@ Pour savoir vers quelles plages prendre la route, consultez nos guides des [plus
 
 ## Louer une voiture à Rhodes
 
-Notre partenaire MY WAY Rent a Car livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport de Rhodes, à votre hôtel ou au port de Rhodes. Beaucoup de voitures sont sans caution et toutes sont en kilométrage illimité. Si vous récupérez votre voiture à l'aéroport, lisez d'abord notre guide de la [location de voiture à l'aéroport de Rhodes](/rhodes/guides/rhodes-airport-car-rental/) : ce qu'il faut apporter et ce qu'il faut vérifier avant de signer.
+Le loueur local MY WAY Rent a Car livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport de Rhodes, à votre hôtel ou au port de Rhodes. Beaucoup de voitures sont sans caution et toutes sont en kilométrage illimité. Si vous récupérez votre voiture à l'aéroport, lisez d'abord notre guide de la [location de voiture à l'aéroport de Rhodes](/rhodes/guides/rhodes-airport-car-rental/) : ce qu'il faut apporter et ce qu'il faut vérifier avant de signer.
 
 ## Questions fréquentes
 

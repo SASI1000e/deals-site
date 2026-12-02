@@ -72,7 +72,7 @@ Hvor langt du kan dra, avhenger av båten og selskapet. Båter uten båtførerbe
 - **Bestill i forveien** i juli og august, særlig båter uten båtførerbevis, som er populære blant familier.
 - **Sjekk hva som er inkludert:** drivstoff, redningsvester, snorkleutstyr, drikke, og for yachter, lunsj og transport.
 - **Ta med:** solkrem, hatt, rikelig med vann, håndklær, badetøy, en vanntett pose til telefonen og mat hvis det ikke er inkludert.
-- **Å komme seg dit:** Mange båter går tidlig fra små havner som Kolymbia, Lindos og Kiotari. Med bil er det enkelt: Vår partner MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Se også [bilkjøring og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Å komme seg dit:** Mange båter går tidlig fra små havner som Kolymbia, Lindos og Kiotari. Med bil er det enkelt: Det lokale utleiefirmaet MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt. Se også [bilkjøring og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Ofte stilte spørsmål
 

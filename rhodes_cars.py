@@ -59,7 +59,7 @@ RT_BAR = """<header class="rt-bar">
 </header>
 <script>(function () { var n = document.querySelector(".rt-bar nav"), a = n && n.querySelector("[aria-current]"); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; })();</script>
 """ % (GROUP_URL, FB_ICON)
-RT_FOOT = """<div class="rt-foot">Car rental on Rhodes Travellers is provided by our partner MY WAY Rent a Car. &nbsp;
+RT_FOOT = """<div class="rt-foot">Car rental on Rhodes Travellers is provided by the local company MY WAY Rent a Car. &nbsp;
 <a href="../">Rhodes Travellers</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../accessibility/">Accessibility</a></div>
 """
 
@@ -76,7 +76,7 @@ def build_cars(css, site, site_dir, templates_dir):
     h = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", h)
     h = h.replace('<link rel="canonical" href="https://www.rhodesrentalcar.com/">', '<link rel="canonical" href="%s">' % url)
     h = h.replace('<meta property="og:url" content="https://www.rhodesrentalcar.com/">', '<meta property="og:url" content="%s">' % url)
-    h = h.replace('content="%smyway-mercedes-beach.webp"' % ASSETS, 'content="%s/media/rental/myway-mercedes-beach.webp"' % site.rstrip("/"))
+    h = h.replace('content="%smyway-vito-office-wide.webp"' % ASSETS, 'content="%s/media/rental/myway-vito-office-wide.webp"' % site.rstrip("/"))
 
     # language menu points at MY WAY pages that aren't part of this site
     h = re.sub(r'\s*<details class="lang">.*?</details>', "", h, flags=re.S)
@@ -121,7 +121,7 @@ def build_cars(css, site, site_dir, templates_dir):
 
 # ---------------- translated car rental pages: /<lang>/car-rental/ ----------------
 CAR_LANGS = ("he", "de")
-FOOT_TXT = {"he": "השכרת הרכב ב-Rhodes Travellers מסופקת על ידי השותף שלנו MY WAY Rent a Car.",
+FOOT_TXT = {"he": "השכרת הרכב ב-Rhodes Travellers מסופקת על ידי חברת ההשכרה המקומית MY WAY Rent a Car.",
             "de": "Die Autovermietung auf Rhodes Travellers bietet unser Partner MY WAY Rent a Car an."}
 LANGNOTE = {"he": " (Customer language: Hebrew)", "de": " (Customer language: German)"}
 
@@ -148,7 +148,7 @@ def localize(h, lang, tr, en_url, url):
     h = h.replace('<a class="rt-brand" href="../../" aria-label="Rhodes Travellers home">', '<a class="rt-brand" href="../" aria-label="%s">' % _h.escape(L["brand_aria"]), 1)
     h = h.replace('aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook"', 'aria-label="%s" title="%s"' % (_h.escape(L["fb"]), _h.escape(L["fb"])))
     g = L["legal"]
-    foot_en = ('Car rental on Rhodes Travellers is provided by our partner MY WAY Rent a Car. &nbsp;\n<a href="../../">Rhodes Travellers</a> · <a href="../../about/">About</a> · '
+    foot_en = ('Car rental on Rhodes Travellers is provided by the local company MY WAY Rent a Car. &nbsp;\n<a href="../../">Rhodes Travellers</a> · <a href="../../about/">About</a> · '
                '<a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../accessibility/">Accessibility</a>')
     assert foot_en in h
     h = h.replace(foot_en, '%s &nbsp;\n<a href="../">Rhodes Travellers</a> · <a href="../../about/">%s</a> · <a href="../../privacy/">%s</a> · <a href="../../terms/">%s</a> · <a href="../../%saccessibility/">%s</a>'

@@ -61,7 +61,7 @@ For most visitors, yes. Rhodes is about 80 km long, and many of its best places,
 
 If you're staying in Rhodes Town and mainly want the Old Town and the town beaches, you may only need a car for a few days. Hiring one for two or three days in the middle of your stay is a good compromise. For ideas on where to go, see our [scenic drives guide](/rhodes/guides/rhodes-scenic-drives/).
 
-## Our partner: MY WAY Rent a Car
+## Recommended car rental: MY WAY Rent a Car
 
 MY WAY is a trusted local rental company on Rhodes that advertises with us. Here's how airport pickup works with them:
 
@@ -101,7 +101,7 @@ If your licence was issued in an EU country, no. If it's from outside the EU, ma
 
 ### Can I rent a car in Rhodes without a credit card?
 
-Often, yes. Many international companies need a credit card for the deposit, but some local companies, including our partner MY WAY, have cars with no deposit. Ask when you book.
+Often, yes. Many international companies need a credit card for the deposit, but some local companies, including MY WAY, have cars with no deposit. Ask when you book.
 
 ### Can I pick up the car at the airport and return it at my hotel?
 

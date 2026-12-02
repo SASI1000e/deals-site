@@ -72,7 +72,7 @@ How far you can go depends on the boat and the company. Licence-free boats usual
 - **Book ahead** in July and August, especially for licence-free boats, which are popular with families.
 - **Check what's included:** fuel, life jackets, snorkelling gear, drinks, and for yachts, lunch and transfers.
 - **Bring:** sunscreen, a hat, plenty of water, towels, swimwear, a waterproof bag for your phone, and food if it isn't included.
-- **Getting there:** many boats leave early from small harbours like Kolymbia, Lindos and Kiotari. A car makes it easy: our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. See also [driving and parking in Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Getting there:** many boats leave early from small harbours like Kolymbia, Lindos and Kiotari. A car makes it easy: the local company MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. See also [driving and parking in Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## FAQ
 

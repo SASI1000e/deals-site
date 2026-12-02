@@ -72,7 +72,7 @@ Wie weit du fahren kannst, hängt vom Boot und vom Anbieter ab. Führerscheinfre
 - **Im Juli und August vorab buchen**, vor allem führerscheinfreie Boote, die bei Familien sehr beliebt sind.
 - **Prüf, was inklusive ist:** Sprit, Schwimmwesten, Schnorchelausrüstung, Getränke und bei Yachten auch Mittagessen und Transfers.
 - **Mitnehmen:** Sonnencreme, Hut, reichlich Wasser, Handtücher, Badesachen, eine wasserdichte Hülle fürs Handy und Essen, falls keins inklusive ist.
-- **Anreise:** Viele Boote starten früh in kleinen Häfen wie Kolymbia, Lindos und Kiotari. Mit dem Auto ist das einfach: Unser Partner MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen oder zu deinem Hotel. Siehe auch [Autofahren und Parken auf Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Anreise:** Viele Boote starten früh in kleinen Häfen wie Kolymbia, Lindos und Kiotari. Mit dem Auto ist das einfach: Der lokale Vermieter MY WAY liefert [Mietwagen](/rhodes/car-rental/) kostenlos zum Flughafen oder zu deinem Hotel. Siehe auch [Autofahren und Parken auf Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Häufige Fragen
 

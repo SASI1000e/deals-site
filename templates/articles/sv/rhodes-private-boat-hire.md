@@ -72,7 +72,7 @@ Hur långt du kan åka beror på båten och företaget. Båtar utan förarbevis 
 - **Boka i förväg** i juli och augusti, särskilt båtar utan förarbevis, som är populära bland familjer.
 - **Kolla vad som ingår:** bränsle, flytvästar, snorkelutrustning, drycker och, för yachter, lunch och transfer.
 - **Ta med:** solskydd, hatt, gott om vatten, handdukar, badkläder, en vattentät påse för mobilen och mat om den inte ingår.
-- **Ta dig dit:** många båtar avgår tidigt från små hamnar som Kolymbia, Lindos och Kiotari. Med bil är det enkelt: vår partner MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Läs också [köra bil och parkera på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
+- **Ta dig dit:** många båtar avgår tidigt från små hamnar som Kolymbia, Lindos och Kiotari. Med bil är det enkelt: det lokala hyrbilsföretaget MY WAY levererar [hyrbilar](/rhodes/car-rental/) kostnadsfritt till flygplatsen eller ditt hotell. Läs också [köra bil och parkera på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Vanliga frågor
 

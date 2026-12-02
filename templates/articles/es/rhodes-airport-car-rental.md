@@ -61,7 +61,7 @@ Para la mayoría de los visitantes, sí. Rodas mide unos 80 km de largo, y mucho
 
 Si te alojas en la ciudad de Rodas y quieres ver sobre todo el casco antiguo y las playas de la ciudad, puede que solo necesites coche unos días. Alquilarlo dos o tres días a mitad de la estancia es un buen término medio. Para ideas sobre adónde ir, consulta nuestra [guía de rutas panorámicas en coche](/rhodes/guides/rhodes-scenic-drives/).
 
-## Nuestro colaborador: MY WAY Rent a Car
+## Alquiler de coches recomendado: MY WAY Rent a Car
 
 MY WAY es una empresa de alquiler local de confianza en Rodas que se anuncia con nosotros. Así funciona la recogida en el aeropuerto con ellos:
 
@@ -101,7 +101,7 @@ Si tu carné se expidió en un país de la UE, no. Si es de fuera de la UE, much
 
 ### ¿Puedo alquilar un coche en Rodas sin tarjeta de crédito?
 
-A menudo, sí. Muchas empresas internacionales necesitan una tarjeta de crédito para la fianza, pero algunas empresas locales, entre ellas nuestro colaborador MY WAY, tienen coches sin fianza. Pregunta al reservar.
+A menudo, sí. Muchas empresas internacionales necesitan una tarjeta de crédito para la fianza, pero algunas empresas locales, entre ellas MY WAY, tienen coches sin fianza. Pregunta al reservar.
 
 ### ¿Puedo recoger el coche en el aeropuerto y devolverlo en mi hotel?
 

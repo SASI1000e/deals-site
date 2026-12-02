@@ -55,7 +55,7 @@ Tyčinka ze sezamu, medu a mandlí, tradičně připravovaná na svatby a oslavy
 
 Na Rhodu se vyrábí olivový olej a místní sýry, mimo jiné kozí sýr, feta, kefalotyri a mizithra. Místní olej prodávají supermarkety i vesnické obchody.
 
-**Tip:** Siana a Embonas leží na západním pobřeží, zhruba hodinu od města Rhodos, a Archangelos je na cestě do Lindu. S autem je spojíte s dnem poznávání: náš partner MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Viz také náš [průvodce po nejhezčích trasách autem](/rhodes/guides/rhodes-scenic-drives/).
+**Tip:** Siana a Embonas leží na západním pobřeží, zhruba hodinu od města Rhodos, a Archangelos je na cestě do Lindu. S autem je spojíte s dnem poznávání: místní půjčovna MY WAY přistavuje [půjčená auta](/rhodes/car-rental/) zdarma na letiště nebo k vašemu hotelu. Viz také náš [průvodce po nejhezčích trasách autem](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Co není tím, čím se zdá
 

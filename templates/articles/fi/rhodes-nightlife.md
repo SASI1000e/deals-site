@@ -57,7 +57,7 @@ Jos ajat illaksi Lindokseen, suunnittele kotimatka taksilla tai jää yöksi. Ka
 
 - **Pefkos:** rentoja, perheystävällisiä baareja, ja kesällä tietovisailtoja ja kreikkalaisia iltoja.
 - **Ixia:** cocktailbaareja ja merenrantaravintoloita länsirannikolla, hyvä paikka auringonlaskudrinkille.
-- **Live-rockia Ixiassa:** [Rock Islandissa](/rhodes/places/rock-island/) (yhteistyökumppanimme) soittaa joka ilta livebändi, ja sisäänpääsy on ilmainen.
+- **Live-rockia Ixiassa:** [Rock Islandissa](/rhodes/places/rock-island/) soittaa joka ilta livebändi, ja sisäänpääsy on ilmainen.
 - **Kiotari:** muutama rauhallinen rantabaari ja merenrantainen kalataverna etelässä.
 
 ## Venebileet

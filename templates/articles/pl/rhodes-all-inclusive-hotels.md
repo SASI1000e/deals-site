@@ -113,7 +113,7 @@ Czterogwiazdkowy resort all inclusive przy plaży, dawniej Labranda Blue Bay, z 
 
 ## Jak najlepiej wykorzystać all inclusive
 
-Przy all inclusive kusi, żeby cały tydzień nie wychodzić z hotelu, ale Rodos wynagradza kilka dni poza nim: Lindos, Stare Miasto, Zatoka Anthony'ego Quinna i Prasonisi są w zasięgu jednodniowej wycieczki samochodem. Nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel, więc możecie wynająć auto na cały pobyt albo tylko na kilka dni. Zorganizowane wycieczki opisujemy w naszym [przewodniku po rejsach na Rodos](/rhodes/guides/rhodes-boat-trips/).
+Przy all inclusive kusi, żeby cały tydzień nie wychodzić z hotelu, ale Rodos wynagradza kilka dni poza nim: Lindos, Stare Miasto, Zatoka Anthony'ego Quinna i Prasonisi są w zasięgu jednodniowej wycieczki samochodem. Lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel, więc możecie wynająć auto na cały pobyt albo tylko na kilka dni. Zorganizowane wycieczki opisujemy w naszym [przewodniku po rejsach na Rodos](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Porównaj jednodniowe wycieczki]]
 

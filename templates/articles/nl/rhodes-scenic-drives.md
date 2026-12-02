@@ -18,7 +18,7 @@ Rhodos is gemaakt voor een roadtrip. Op één dag rijd je van middeleeuwse kaste
 - **Blijf op verharde wegen.** Veel huurcontracten dekken geen schade op onverharde wegen, aan banden of aan de onderkant van de auto. Check het jouwe voordat je het asfalt verlaat.
 - **Parkeren.** Rhodos-stad is de belangrijkste plek met betaald parkeren; in de meeste dorpen en bij de meeste stranden parkeer je gratis. Je kunt de oude stad van Rhodos en het centrum van Lindos niet in rijden, dus parkeer erbuiten en loop. Zie [waar je parkeert](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Een auto nodig? Onze partner MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld van Rhodos of bij je hotel. Haal je de auto op het vliegveld op? Lees [wat je checkt voordat je tekent](/rhodes/guides/rhodes-airport-car-rental/).
+Een auto nodig? Het lokale verhuurbedrijf MY WAY levert [huurauto's](/rhodes/car-rental/) gratis af op het vliegveld van Rhodos of bij je hotel. Haal je de auto op het vliegveld op? Lees [wat je checkt voordat je tekent](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. De westkust: kastelen en zonsondergang
 

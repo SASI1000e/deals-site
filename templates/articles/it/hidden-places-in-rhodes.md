@@ -10,7 +10,7 @@ La maggior parte dei visitatori di Rodi vede la Città Vecchia, Lindos e qualche
 
 > Per un primo assaggio, abbina **Eleousa, la chiesa di Fountoukli e il Profitis Ilias** tra le montagne verdi, oppure vai a sud per **Asklipio, il Monastero di Thari e Vroulia**. Sulla costa est, **il castello di Feraklos e la spiaggia di Agathi** a Haraki sono una facile mezza giornata. Nella Città Vecchia, visita **Kahal Shalom**, la più antica sinagoga ancora esistente in Grecia.
 
-Quasi tutti questi luoghi sono lontani dalle linee degli autobus, quindi ti servirà un'auto. Il nostro partner MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Prima di partire, leggi [guidare e parcheggiare a Rodi](/rhodes/guides/driving-and-parking-in-rhodes/).
+Quasi tutti questi luoghi sono lontani dalle linee degli autobus, quindi ti servirà un'auto. L'autonoleggio locale MY WAY consegna le [auto a noleggio](/rhodes/car-rental/) gratuitamente in aeroporto o al tuo hotel. Prima di partire, leggi [guidare e parcheggiare a Rodi](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## Le montagne verdi
 

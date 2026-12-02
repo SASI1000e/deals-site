@@ -61,7 +61,7 @@ Pour la plupart des visiteurs, oui. Rhodes mesure environ 80 km de long, et beau
 
 Si vous logez dans la ville de Rhodes et voulez surtout profiter de la vieille ville et des plages urbaines, une voiture pour quelques jours peut suffire. En louer une pour deux ou trois jours au milieu de votre séjour est un bon compromis. Pour des idées de destinations, consultez notre [guide des routes panoramiques](/rhodes/guides/rhodes-scenic-drives/).
 
-## Notre partenaire : MY WAY Rent a Car
+## Location de voiture recommandée: MY WAY Rent a Car
 
 MY WAY est un loueur local de confiance à Rhodes qui fait de la publicité chez nous. Voici comment se passe la prise en charge à l'aéroport avec eux :
 
@@ -101,7 +101,7 @@ Si votre permis a été délivré dans un pays de l'UE, non. S'il a été déliv
 
 ### Peut-on louer une voiture à Rhodes sans carte de crédit ?
 
-Souvent, oui. Beaucoup de loueurs internationaux exigent une carte de crédit pour la caution, mais certains loueurs locaux, dont notre partenaire MY WAY, proposent des voitures sans caution. Renseignez-vous au moment de réserver.
+Souvent, oui. Beaucoup de loueurs internationaux exigent une carte de crédit pour la caution, mais certains loueurs locaux, dont MY WAY, proposent des voitures sans caution. Renseignez-vous au moment de réserver.
 
 ### Peut-on récupérer la voiture à l'aéroport et la rendre à son hôtel ?
 

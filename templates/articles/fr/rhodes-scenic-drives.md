@@ -18,7 +18,7 @@ Rhodes est faite pour le road trip. En une seule journée, vous pouvez passer de
 - **Restez sur les routes goudronnées.** Beaucoup de contrats de location ne couvrent pas les dégâts sur les routes non goudronnées, les pneus ou le dessous du véhicule. Vérifiez le vôtre avant de quitter le bitume.
 - **Stationnement.** La ville de Rhodes est le principal endroit où le stationnement est payant ; la plupart des villages et des plages ont des parkings gratuits. Impossible d'entrer en voiture dans la vieille ville de Rhodes ou dans le centre de Lindos : garez-vous à l'extérieur et continuez à pied. Voir [où se garer](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Besoin d'une voiture ? Notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport de Rhodes ou à votre hôtel. Vous la récupérez à l'aéroport ? Lisez [ce qu'il faut vérifier avant de signer](/rhodes/guides/rhodes-airport-car-rental/).
+Besoin d'une voiture ? Le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport de Rhodes ou à votre hôtel. Vous la récupérez à l'aéroport ? Lisez [ce qu'il faut vérifier avant de signer](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. La côte ouest : châteaux et coucher de soleil
 

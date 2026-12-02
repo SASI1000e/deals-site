@@ -113,7 +113,7 @@ Un resort de cuatro estrellas con todo incluido en primera línea de playa, ante
 
 ## Saca el máximo partido al todo incluido
 
-Con el todo incluido es tentador quedarse en el hotel toda la semana, pero Rodas merece unos cuantos días fuera: Lindos, el casco antiguo, la bahía de Anthony Quinn y Prasonisi están a menos de un día en coche. Nuestro colaborador MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel, así que puedes alquilarlo para toda la estancia o solo unos días. Para excursiones organizadas, consulta nuestra [guía de excursiones en barco por Rodas](/rhodes/guides/rhodes-boat-trips/).
+Con el todo incluido es tentador quedarse en el hotel toda la semana, pero Rodas merece unos cuantos días fuera: Lindos, el casco antiguo, la bahía de Anthony Quinn y Prasonisi están a menos de un día en coche. La empresa local MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto o en tu hotel, así que puedes alquilarlo para toda la estancia o solo unos días. Para excursiones organizadas, consulta nuestra [guía de excursiones en barco por Rodas](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Comparar excursiones de un día]]
 

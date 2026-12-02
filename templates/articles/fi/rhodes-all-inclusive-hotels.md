@@ -113,7 +113,7 @@ Neljän tähden all inclusive -rantalomakohde, entiseltä nimeltään Labranda B
 
 ## Ota kaikki irti all inclusivesta
 
-All inclusive houkuttelee viettämään koko viikon hotellilla, mutta Rodos palkitsee muutaman retkipäivän: Lindos, vanhakaupunki, Anthony Quinn Bay ja Prasonisi ovat kaikki päivän ajomatkan päässä. Yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi, joten voit vuokrata auton koko lomaksi tai vain muutamaksi päiväksi. Järjestetyistä retkistä kerrotaan [Rodoksen veneretkioppaassamme](/rhodes/guides/rhodes-boat-trips/).
+All inclusive houkuttelee viettämään koko viikon hotellilla, mutta Rodos palkitsee muutaman retkipäivän: Lindos, vanhakaupunki, Anthony Quinn Bay ja Prasonisi ovat kaikki päivän ajomatkan päässä. Paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta lentoasemalle tai hotellillesi, joten voit vuokrata auton koko lomaksi tai vain muutamaksi päiväksi. Järjestetyistä retkistä kerrotaan [Rodoksen veneretkioppaassamme](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Vertaile päiväretkiä]]
 

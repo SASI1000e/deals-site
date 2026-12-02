@@ -55,7 +55,7 @@ Batonik z sezamu, miodu i migdałów, tradycyjnie przygotowywany na wesela i uro
 
 Na Rodos produkuje się oliwę z oliwek i lokalne sery, w tym ser kozi, fetę, kefalotyri i mizithrę. Lokalną oliwę sprzedają supermarkety i wiejskie sklepy.
 
-**Wskazówka:** Siana i Embonas leżą na zachodnim wybrzeżu, mniej więcej godzinę od miasta Rodos, a Archangelos jest po drodze do Lindos. Z samochodem połączycie je z dniem zwiedzania: nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Zajrzyjcie też do naszego [przewodnika po malowniczych trasach](/rhodes/guides/rhodes-scenic-drives/).
+**Wskazówka:** Siana i Embonas leżą na zachodnim wybrzeżu, mniej więcej godzinę od miasta Rodos, a Archangelos jest po drodze do Lindos. Z samochodem połączycie je z dniem zwiedzania: lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko lub pod hotel. Zajrzyjcie też do naszego [przewodnika po malowniczych trasach](/rhodes/guides/rhodes-scenic-drives/).
 
 ## Co nie jest tym, czym się wydaje
 

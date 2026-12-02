@@ -10,7 +10,7 @@ Most visitors to Rhodes see the Old Town, Lindos and a few famous beaches. But d
 
 > For a first taste, combine **Eleousa, Fountoukli church and Profitis Ilias** in the green mountains, or go south for **Asklipio, Thari Monastery and Vroulia**. On the east coast, **Feraklos castle and Agathi beach** at Haraki are an easy half day. In the Old Town, visit **Kahal Shalom**, Greece's oldest surviving synagogue.
 
-Almost all of these places are far from bus routes, so you'll need a car. Our partner MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. Before you go, read [driving and parking in Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
+Almost all of these places are far from bus routes, so you'll need a car. The local company MY WAY delivers [rental cars](/rhodes/car-rental/) free to the airport or your hotel. Before you go, read [driving and parking in Rhodes](/rhodes/guides/driving-and-parking-in-rhodes/).
 
 ## The green mountains
 

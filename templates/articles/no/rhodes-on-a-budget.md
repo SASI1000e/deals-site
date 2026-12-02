@@ -70,7 +70,7 @@ Kallithea Springs drives av kommunen og har egne, lavere priser. Du kan kjøpe b
 - Betal kontant på KTEL-bussene, eller kjøp e-billett. I Rhodos by selges RODA-billetter i kiosken.
 - Rutetabellene endres mellom sommer og vinter, så sjekk den nyeste på busstasjonen eller på KTELs nettside.
 
-**Leiebil** kan likevel være det billigste valget for familier og grupper: Én bil for fire personer koster ofte mindre per dag enn fire bussbilletter til Lindos og tilbake, pluss taxi, og den når strendene og landsbyene bussene ikke går til. Vår partner MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt, mange uten depositum. Les [bilkjøring og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) for å unngå parkeringsavgifter.
+**Leiebil** kan likevel være det billigste valget for familier og grupper: Én bil for fire personer koster ofte mindre per dag enn fire bussbilletter til Lindos og tilbake, pluss taxi, og den når strendene og landsbyene bussene ikke går til. Det lokale utleiefirmaet MY WAY leverer [leiebiler](/rhodes/car-rental/) gratis til flyplassen eller hotellet ditt, mange uten depositum. Les [bilkjøring og parkering på Rhodos](/rhodes/guides/driving-and-parking-in-rhodes/) for å unngå parkeringsavgifter.
 
 ## Billigere mat og drikke
 

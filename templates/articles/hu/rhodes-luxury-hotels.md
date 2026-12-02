@@ -133,7 +133,7 @@ Rodosz város tengerpartján a régi Mitsis Grand Hotel teljes újjáépítés m
 
 ## Közlekedés
 
-A legtöbb rodoszi luxusüdülő a keleti parton és a déli részen van, egy órára vagy még messzebb a repülőtértől, a sziget legjobb strandjai és falvai pedig szétszórtan helyezkednek el. Autóval saját tempóban lehet felfedezni a szigetet: partnerünk, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Aki inkább nem vezetne, annak érdemes még indulás előtt reptéri transzfert foglalni.
+A legtöbb rodoszi luxusüdülő a keleti parton és a déli részen van, egy órára vagy még messzebb a repülőtértől, a sziget legjobb strandjai és falvai pedig szétszórtan helyezkednek el. Autóval saját tempóban lehet felfedezni a szigetet: a helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautókat](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Aki inkább nem vezetne, annak érdemes még indulás előtt reptéri transzfert foglalni.
 
 [[transfer | Reptéri transzfer foglalása]]
 

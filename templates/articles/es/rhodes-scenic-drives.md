@@ -18,7 +18,7 @@ Rodas está hecha para recorrerla en coche. En un solo día puedes ir de castill
 - **No salgas del asfalto.** Muchos contratos de alquiler no cubren los daños en pistas sin asfaltar, los neumáticos ni los bajos del coche. Revisa el tuyo antes de dejar el asfalto.
 - **Aparcamiento.** La ciudad de Rodas es el principal lugar con aparcamiento de pago; la mayoría de los pueblos y playas tienen aparcamiento gratuito. No se puede entrar en coche al casco antiguo de Rodas ni al centro de Lindos, así que aparca fuera y sigue a pie. Consulta [dónde aparcar](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-¿Necesitas coche? Nuestro colaborador MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto de Rodas o en tu hotel. ¿Lo recoges en el aeropuerto? Lee [qué revisar antes de firmar](/rhodes/guides/rhodes-airport-car-rental/).
+¿Necesitas coche? La empresa local MY WAY entrega [coches de alquiler](/rhodes/car-rental/) gratis en el aeropuerto de Rodas o en tu hotel. ¿Lo recoges en el aeropuerto? Lee [qué revisar antes de firmar](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. La costa oeste: castillos y atardecer
 

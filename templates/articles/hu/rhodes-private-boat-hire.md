@@ -72,7 +72,7 @@ Hogy meddig lehet eljutni, az a hajótól és a cégtől függ. A jogosítvány 
 - **Előre foglalni** érdemes júliusban és augusztusban, különösen a családok körében népszerű, jogosítvány nélkül vezethető csónakokat.
 - **Mi van benne az árban:** üzemanyag, mentőmellények, sznorkelfelszerelés, italok, jachtoknál pedig az ebéd és a transzfer.
 - **Mit érdemes vinni:** naptej, kalap, bőven víz, törölközők, fürdőruha, vízálló tok a telefonnak, és élelem, ha az nincs benne az árban.
-- **Odajutás:** sok hajó korán indul olyan kis kikötőkből, mint Kolymbia, Lindosz és Kiotari. Autóval egyszerű: partnerünk, a MY WAY ingyen kiszállítja a [bérautót](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Érdemes elolvasni a [rodoszi vezetésről és parkolásról](/rhodes/guides/driving-and-parking-in-rhodes/) szóló útikalauzt is.
+- **Odajutás:** sok hajó korán indul olyan kis kikötőkből, mint Kolymbia, Lindosz és Kiotari. Autóval egyszerű: a helyi autókölcsönző, a MY WAY ingyen kiszállítja a [bérautót](/rhodes/car-rental/) a repülőtérre vagy a szállodához. Érdemes elolvasni a [rodoszi vezetésről és parkolásról](/rhodes/guides/driving-and-parking-in-rhodes/) szóló útikalauzt is.
 
 ## Gyakori kérdések
 

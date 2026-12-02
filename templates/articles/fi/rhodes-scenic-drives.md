@@ -18,7 +18,7 @@ Rodos on kuin tehty road tripille. Yhden päivän aikana voit ajaa meren yllä k
 - **Pysy päällystetyillä teillä.** Monet vuokrasopimukset eivät kata vahinkoja päällystämättömillä teillä, renkaille tai auton pohjalle. Tarkista omasi ennen kuin poistut asfaltilta.
 - **Pysäköinti.** Rodoksen kaupunki on tärkein paikka, jossa pysäköinti on maksullista; useimmissa kylissä ja rannoilla pysäköinti on ilmaista. Rodoksen vanhaankaupunkiin tai Lindoksen keskustaan ei voi ajaa, joten pysäköi ulkopuolelle ja kävele. Katso [missä pysäköidä](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Tarvitsetko auton? Yhteistyökumppanimme MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta Rodoksen lentoasemalle tai hotellillesi. Noudatko auton lentoasemalta? Lue, [mitä tarkistaa ennen allekirjoittamista](/rhodes/guides/rhodes-airport-car-rental/).
+Tarvitsetko auton? Paikallinen vuokraamo MY WAY tuo [vuokra-autot](/rhodes/car-rental/) maksutta Rodoksen lentoasemalle tai hotellillesi. Noudatko auton lentoasemalta? Lue, [mitä tarkistaa ennen allekirjoittamista](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. Länsirannikko: linnoja ja auringonlasku
 

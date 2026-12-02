@@ -113,7 +113,7 @@ Un complexe quatre étoiles en tout compris en bord de mer, anciennement Labrand
 
 ## Profiter au mieux du tout compris
 
-Avec le tout compris, on est tenté de rester à l'hôtel toute la semaine, mais Rhodes vaut bien quelques sorties : Lindos, la vieille ville, la baie d'Anthony Quinn et Prasonisi sont tous accessibles en une journée de route. Notre partenaire MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel : vous pouvez louer pour tout le séjour ou seulement quelques jours. Pour les excursions organisées, consultez notre [guide des sorties en bateau à Rhodes](/rhodes/guides/rhodes-boat-trips/).
+Avec le tout compris, on est tenté de rester à l'hôtel toute la semaine, mais Rhodes vaut bien quelques sorties : Lindos, la vieille ville, la baie d'Anthony Quinn et Prasonisi sont tous accessibles en une journée de route. Le loueur local MY WAY livre gratuitement ses [voitures de location](/rhodes/car-rental/) à l'aéroport ou à votre hôtel : vous pouvez louer pour tout le séjour ou seulement quelques jours. Pour les excursions organisées, consultez notre [guide des sorties en bateau à Rhodes](/rhodes/guides/rhodes-boat-trips/).
 
 [[tours: Rhodes day trips | Comparer les excursions à la journée]]
 

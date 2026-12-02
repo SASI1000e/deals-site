@@ -18,7 +18,7 @@ Rodos jest stworzona do podróży samochodem. W ciągu jednego dnia możecie prz
 - **Trzymajcie się dróg asfaltowych.** Wiele umów najmu nie obejmuje szkód na drogach nieutwardzonych, opon ani podwozia. Sprawdźcie swoją, zanim zjedziecie z asfaltu.
 - **Parkowanie.** Płatne parkingi są głównie w mieście Rodos; w większości wiosek i przy plażach parkuje się za darmo. Na Stare Miasto na Rodos ani do centrum Lindos nie da się wjechać, więc zaparkujcie na zewnątrz i idźcie pieszo. Zobaczcie, [gdzie parkować](/rhodes/guides/driving-and-parking-in-rhodes/).
 
-Potrzebujecie auta? Nasz partner MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko na Rodos lub pod hotel. Odbieracie auto na lotnisku? Przeczytajcie, [co sprawdzić przed podpisaniem umowy](/rhodes/guides/rhodes-airport-car-rental/).
+Potrzebujecie auta? Lokalna wypożyczalnia MY WAY bezpłatnie podstawia [samochody na wynajem](/rhodes/car-rental/) na lotnisko na Rodos lub pod hotel. Odbieracie auto na lotnisku? Przeczytajcie, [co sprawdzić przed podpisaniem umowy](/rhodes/guides/rhodes-airport-car-rental/).
 
 ## 1. Zachodnie wybrzeże: zamki i zachód słońca
 
