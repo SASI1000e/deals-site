@@ -20,16 +20,16 @@ AREA = {"ialyssos": {"en": "Ialyssos", "he": "איאליסוס", "de": "Ialyssos
 PLACES = [
     {
         "slug": "el-greco", "name": "El Greco", "area": "ixia", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant", "cat": "food",
-        "hl": ["greek_food", "dancing", "every_day", "local", "near_airport"],
+        "hl": ["greek_food", "dancing", "family", "veg_gf", "every_day", "local", "near_airport"],
         "address": "Ialisou 477, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 092867",
         "hours": "11:00-23:30", "schema_hours": "Mo-Su 11:00-23:30",
         "site": "https://el-greco-f2b33256.base44.app/", "photos": 8,
         "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho", "facebook": "https://www.facebook.com/profile.php?id=100057520865951",
         "videos": ["tt:7670874007356378390", "tt:7668822919786646806", "tt:7665837371073629463", "tt:7683523578955844886", "tt:7663869720050830614", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7675439184441740546"], "pair": ["d1", "d2"],
         "text": {
-            "en": ("A Greek restaurant in Ixia", "El Greco is a Greek restaurant on Ialisou Street in Ixia, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
-            "he": ("מסעדה יוונית באיקסיה", "El Greco היא מסעדה יוונית ברחוב איאליסו באיקסיה, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
-            "de": ("Griechisches Restaurant in Ixia", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ixia, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen. Es gibt griechische Musik und Tanz, und die Gäste machen beim traditionellen Tellerzerschlagen mit."),
+            "en": ("A Greek restaurant in Ixia", "El Greco is a Greek restaurant on Ialisou Street in Ixia, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients. It is a family-run restaurant, with vegetarian, vegan and gluten-free options.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
+            "he": ("מסעדה יוונית באיקסיה", "El Greco היא מסעדה יוונית ברחוב איאליסו באיקסיה, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים. זו מסעדה משפחתית, עם אפשרויות צמחוניות, טבעוניות וללא גלוטן.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
+            "de": ("Griechisches Restaurant in Ixia", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ixia, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region. Das Restaurant ist familiengeführt und bietet vegetarische, vegane und glutenfreie Optionen.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen. Es gibt griechische Musik und Tanz, und die Gäste machen beim traditionellen Tellerzerschlagen mit."),
         },
     },
     {
@@ -327,6 +327,12 @@ CSS = """
   .gf-foot .plc-meta i { color: var(--gold); }
   .gf-foot .pl-note { color: rgba(255,255,255,.45); }
   .gf .pl-small { color: rgba(255,255,255,.45); font-size: 13px; margin-top: 14px; }
+  .gf .pl-sec { max-width: 1240px; margin: 0 auto; padding: clamp(70px, 10vw, 110px) 24px 0; background: #0A0A0A; }
+  .gf #videos { max-width: none; padding-left: max(24px, calc((100% - 1192px) / 2)); padding-right: max(24px, calc((100% - 1192px) / 2)); padding-bottom: clamp(70px, 10vw, 110px); }
+  .gf .pl-sec h2 { font-family: "Inter", var(--text); font-weight: 300; font-size: clamp(36px, 4.6vw, 52px); color: #fff; text-align: center; margin: 0 0 40px; }
+  .gf .pl-vids { justify-content: safe center; }
+  .gf .pl-vid span { background: var(--gold); color: #0A0A0A; }
+  .gf .pl-arrows { justify-content: center; } .gf .pl-arrows button { background: #111; color: #fff; border-color: rgba(255,255,255,.2); }
   @media (max-width: 900px) {
     .gf-hero .gf-in { grid-template-columns: 1fr; text-align: center; justify-items: center; padding-top: 96px; }
     .gf-lede { margin-inline: auto; }
@@ -519,7 +525,12 @@ JS = """<script>
 </script>"""
 
 
-GF_SPEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "places_i18n", "spec", "golden-fish.json"), encoding="utf-8"))
+_SPEC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "places_i18n", "spec")
+SPECS = {f[:-5]: json.load(open(os.path.join(_SPEC_DIR, f), encoding="utf-8")) for f in os.listdir(_SPEC_DIR) if f.endswith(".json")}
+# Partners whose page copies the layout of the Golden Fish site: photo numbers for the hero, the 3 cards, the wide band and the map, plus colours.
+SKINS = {
+    "golden-fish": {"hero": 0, "cards": (1, 2, 9), "band": 6, "visit": 8, "style": ""},
+}
 
 
 def em_last(text):
@@ -530,13 +541,15 @@ def em_last(text):
 
 def body_gf(p, lang, root, img, idx):
     u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
-    sp = GF_SPEC.get(lang, GF_SPEC["en"])
+    cfg = SKINS[p["slug"]]
+    spec = SPECS[p["slug"]]
+    sp = spec.get(lang, spec["en"])
     tel = p["phone"].replace(" ", "")
     n = p["photos"]
     alt = esc("%s, %s" % (p["name"], u["kind"][p["kind"]]))
     hours = (esc(u["daily"]) + " · " if p.get("every_day", True) else "") + '<bdi dir="ltr">%s</bdi>' % esc(p["hours"].replace("-", "–"))
     place = RA.LOC.get(lang, {}).get("place", "Rhodes")
-    spec_img = (1, 2, 9)
+    spec_img = cfg["cards"]
     cards = "".join('<article class="gf-card"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></article>'
                     % (img, p["slug"], spec_img[i] % n, esc(t), esc(t), esc(d)) for i, (t, d) in enumerate(sp[:3]))
     side = "".join('<a href="#specialties">%s</a>' % esc(t) for t, _ in sp[:3])
@@ -549,10 +562,10 @@ def body_gf(p, lang, root, img, idx):
     soc = "".join('<a href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(h), nm) for h, nm in links if h)
     ab, ap, an = ("→", "→", "←") if lang == "he" else ("←", "‹", "›")
     name1, _, name2 = p["name"].partition(" ")
-    return """<main id="main" class="pl gf">
+    return """<main id="main" class="pl gf" style="%(style)s">
 <link rel="stylesheet" href="%(fonts)sfonts/gf/gf.css">
 <header class="gf-hero">
-  <img src="%(img)splaces/%(slug)s-0.webp" alt="%(alt)s">
+  <img src="%(img)splaces/%(slug)s-%(hero)d.webp" alt="%(alt)s">
   <div class="gf-top"><div class="gf-in">
     <a class="gf-back" href="%(idx)s" onclick="if (document.referrer.indexOf(location.origin) === 0 &amp;&amp; history.length > 1) { history.back(); return false; }"><span aria-hidden="true">%(ab)s</span> %(back)s</a>
     <span class="gf-brand"><span class="pl-tag">%(partner)s</span><img src="%(img)splaces/%(slug)s-logo.webp" alt="" width="44" height="44"></span>
@@ -575,6 +588,7 @@ def body_gf(p, lang, root, img, idx):
   <img src="%(img)splaces/%(slug)s-%(band)d.webp" alt="" loading="lazy">
   <div class="gf-in"><p class="gf-k">%(s_about)s</p><h2>%(n1)s <em>%(n2)s</em></h2><p>%(d1)s</p><p>%(d2)s</p></div>
 </section>
+%(videos)s
 <section class="gf-sec black" id="photos"><div class="gf-in">
   <div class="gf-h"><p class="gf-k">%(s_photos)s</p><h2>%(name_h)s</h2></div>
   <div class="pl-gal">%(gal)s</div>
@@ -582,7 +596,7 @@ def body_gf(p, lang, root, img, idx):
 <section class="gf-sec" id="location"><div class="gf-in">
   <div class="gf-h"><p class="gf-k">%(visit)s</p><h2>%(s_loc_h)s</h2></div>
   <div class="gf-visit">
-    <div class="pl-loc" style="background-image:url('%(img)splaces/%(slug)s-8-s.webp')"><button type="button" class="gf-btn solid" data-map="%(embed)s">%(s_map)s</button></div>
+    <div class="pl-loc" style="background-image:url('%(img)splaces/%(slug)s-%(visit_i)d-s.webp')"><button type="button" class="gf-btn solid" data-map="%(embed)s">%(s_map)s</button></div>
     <div class="gf-rows">
       <div class="gf-row"><i>%(i_pin)s</i><div><h3>%(l_addr)s</h3><p><bdi dir="ltr">%(address)s</bdi></p><a class="gold" href="%(maps)s" target="_blank" rel="sponsored noopener">%(dir)s</a></div></div>
       <div class="gf-row"><i>%(i_clock)s</i><div><h3>%(l_hours)s</h3><p>%(hours)s</p></div></div>
@@ -604,7 +618,7 @@ def body_gf(p, lang, root, img, idx):
         "fonts": img[:-4], "img": img, "slug": p["slug"], "alt": alt, "idx": idx, "ab": ab, "ap": ap, "an": an, "back": esc(BACK.get(lang, "Back")),
         "partner": esc(u["partner"]), "area": esc(area(p, lang)), "place": esc(place), "n1": esc(name1), "n2": esc(name2 or ""),
         "kline": esc(kind_line), "hours": hours, "tel": esc(tel), "call": esc(u["call"]), "maps": esc(maps(p)), "dir": esc(u["dir"]),
-        "spec_h": esc(sp[3]), "spec_h2": em_last(sp[3]), "side": side, "cards": cards, "band": 6 % n, "s_about": esc(ex(lang, "sec", "about")),
+        "spec_h": esc(sp[3]), "spec_h2": em_last(sp[3]), "side": side, "cards": cards, "band": cfg["band"] % n, "hero": cfg["hero"] % n, "visit_i": cfg["visit"] % n, "style": cfg["style"], "videos": videos(p, lang, img), "s_about": esc(ex(lang, "sec", "about")),
         "d1": esc(d1), "d2": esc(d2), "s_photos": esc(ex(lang, "sec", "photos")), "name_h": em_last(ex(lang, "sec", "photos")), "gal": gal,
         "visit": esc(sp[4]), "s_loc_h": em_last(p["name"]), "embed": esc(map_embed(p)), "s_map": esc(ex(lang, "sec", "map")),
         "i_pin": icon("pin"), "i_clock": icon("clock"), "i_phone": icon("phone"), "l_addr": esc(u["address"]), "address": esc(p["address"]),
@@ -615,7 +629,7 @@ def body_gf(p, lang, root, img, idx):
 
 def body(p, lang, root, img, idx):
     """root = this language's home page, idx = this language's /places/ page (both relative)."""
-    if p["slug"] == "golden-fish":
+    if p["slug"] in SKINS:
         return body_gf(p, lang, root, img, idx)
     u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
     tel = p["phone"].replace(" ", "")
