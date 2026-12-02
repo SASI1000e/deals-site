@@ -53,7 +53,7 @@ RT_HEAD = """<link rel="stylesheet" href="../fonts/fonts.css">
 RT_BAR = """<header class="rt-bar">
   <div class="rt-wrap">
     <a class="rt-brand" href="../" aria-label="Rhodes Travellers home"><img src="../img/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
-    <nav aria-label="Rhodes Travellers sections"><a href="../">Trip planner</a><a href="../guides/">Guides</a><a href="../flights/">Flights</a><a href="../fly/">Getaways</a><a href="./" aria-current="page">Car rental</a><a href="../#do">Things to do</a></nav>
+    <nav aria-label="Rhodes Travellers sections"><a href="../">Trip planner</a><a href="../guides/">Guides</a><a href="../places/">Recommended</a><a href="../flights/">Flights</a><a href="../fly/">Getaways</a><a href="./" aria-current="page">Car rental</a><a href="../#do">Things to do</a></nav>
     <a class="rt-fb" href="%s" target="_blank" rel="noopener" aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook">%s</a>
   </div>
 </header>
@@ -139,9 +139,10 @@ def localize(h, lang, tr, en_url, url):
 
     # Rhodes Travellers bar and footer
     n = L["nav"]
-    nav_en = '<a href="../../">Trip planner</a><a href="../../guides/">Guides</a><a href="../../flights/">Flights</a><a href="../../fly/">Getaways</a><a href="./" aria-current="page">Car rental</a><a href="../../#do">Things to do</a>'
-    nav_l = ('<a href="../">%s</a><a href="../guides/">%s</a><a href="../../flights/">%s</a><a href="../fly/">%s</a><a href="./" aria-current="page">%s</a><a href="../#do">%s</a>'
-             % tuple(_h.escape(x) for x in n))
+    nav_en = '<a href="../../">Trip planner</a><a href="../../guides/">Guides</a><a href="../../places/">Recommended</a><a href="../../flights/">Flights</a><a href="../../fly/">Getaways</a><a href="./" aria-current="page">Car rental</a><a href="../../#do">Things to do</a>'
+    pl_href = "../places/"   # every car-rental language also has its own /<lang>/places/ page
+    nav_l = ('<a href="../">%s</a><a href="../guides/">%s</a><a href="%s">%s</a><a href="../../flights/">%s</a><a href="../fly/">%s</a><a href="./" aria-current="page">%s</a><a href="../#do">%s</a>'
+             % ((_h.escape(n[0]), _h.escape(n[1]), pl_href, _h.escape(L.get("places_nav", "Recommended"))) + tuple(_h.escape(x) for x in n[2:])))
     assert nav_en in h
     h = h.replace(nav_en, nav_l, 1)
     h = h.replace('<a class="rt-brand" href="../../" aria-label="Rhodes Travellers home">', '<a class="rt-brand" href="../" aria-label="%s">' % _h.escape(L["brand_aria"]), 1)
