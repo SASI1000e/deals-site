@@ -30,7 +30,26 @@ RT_HEAD = """<link rel="stylesheet" href="../fonts/fonts.css">
   .rt-bar .rt-wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 20px; height: 56px; }
   .rt-brand { font-family: "Marcellus", "Times New Roman", serif; font-size: 21px; color: #fff; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .rt-brand img { width: 38px; height: 38px; border-radius: 50%; }
-  .rt-bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline-start: auto; }
+  .rt-bar nav { display: flex; gap: 2px; overflow: hidden; flex: 0 1 auto; min-width: 0; margin-inline-start: auto; }
+  @media (min-width: 1200px) { .rt-bar .rt-wrap { max-width: 1400px; } }
+  .rt-bar .more { position: relative; flex-shrink: 0; margin-inline-start: -14px; }
+  .rt-bar .more[hidden] { display: none; }
+  .rt-bar .more-i { display: none; font-size: 20px; line-height: 1; }
+  .rt-bar .more > button { font: 500 15px "Figtree", system-ui, sans-serif; color: rgba(255,255,255,.9); background: none; border: 0; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .rt-bar .more > button:hover, .rt-bar .more > button[aria-expanded="true"] { color: #fff; background: rgba(255,255,255,.12); }
+  .rt-bar .more.has-current > button { color: #0B2A4A; background: #fff; }
+  .rt-bar .more-menu { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; min-width: 210px; background: #fff; border-radius: 14px; box-shadow: 0 18px 44px rgba(8,28,50,.28); padding: 6px; display: grid; z-index: 1001; }
+  .rt-bar .more-menu[hidden] { display: none; }
+  .rt-bar .more-menu a { color: #13202F; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 10px; white-space: nowrap; }
+  .rt-bar .more-menu a:hover, .rt-bar .more-menu a[aria-current="page"] { background: #E8F1FA; color: #0B2A4A; }
+  @media (max-width: 640px) {
+    .rt-bar nav { display: none; }
+    .rt-bar .more { margin-inline-start: auto; }
+    .rt-bar .more > button { padding: 6px 10px; }
+    .rt-bar .more .more-i { display: inline; } .rt-bar .more .more-c { display: none; }
+    .rt-bar .more .more-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .rt-bar .more .more-menu { position: fixed; top: 62px; inset-inline: 12px; min-width: 0; }
+  }
   .rt-bar nav::-webkit-scrollbar { display: none; }
   .rt-bar nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: 999px; white-space: nowrap; color: rgba(255,255,255,.82); }
   .rt-bar nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
@@ -54,10 +73,35 @@ RT_BAR = """<header class="rt-bar">
   <div class="rt-wrap">
     <a class="rt-brand" href="../" aria-label="Rhodes Travellers home"><img src="../img/logo-160.webp" width="38" height="38" alt=""><span>Rhodes Travellers</span></a>
     <nav aria-label="Rhodes Travellers sections"><a href="../">Trip planner</a><a href="../guides/">Guides</a><a href="../places/">Recommended</a><a href="../flights/">Flights</a><a href="../fly/">Getaways</a><a href="./" aria-current="page">Car rental</a><a href="../#do">Things to do</a></nav>
+    <div class="more" hidden><button type="button" aria-expanded="false" aria-controls="more-menu"><span class="more-i" aria-hidden="true">☰</span><span class="more-t">More</span><span class="more-c" aria-hidden="true"> ▾</span></button><div class="more-menu" id="more-menu" hidden></div></div>
     <a class="rt-fb" href="%s" target="_blank" rel="noopener" aria-label="Rhodes Travellers on Facebook" title="Rhodes Travellers on Facebook">%s</a>
   </div>
 </header>
-<script>(function () { var n = document.querySelector(".rt-bar nav"), a = n && n.querySelector("[aria-current]"); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; })();</script>
+<script>
+/* top menu: keep it on one row; links that don't fit go into "More" */
+(function () {
+  var MORE = { en: "More", he: "עוד", de: "Mehr", fr: "Plus", it: "Altro", es: "Más", nl: "Meer", sv: "Mer", no: "Mer", da: "Mere", fi: "Lisää", pl: "Więcej", cs: "Více", hu: "Több", el: "Περισσότερα" };
+  var nav = document.querySelector(".rt-bar nav"), wrap = document.querySelector(".rt-bar .more"), btn = wrap.querySelector("button"), menu = document.getElementById("more-menu");
+  wrap.querySelector(".more-t").textContent = MORE[(document.documentElement.lang || "en").slice(0, 2)] || MORE.en;
+  var all = [].slice.call(nav.querySelectorAll("a"));
+  function fit() {
+    all.forEach(function (a) { nav.appendChild(a); });
+    wrap.hidden = true;
+    if (window.innerWidth <= 640) { wrap.hidden = false; all.forEach(function (a) { menu.appendChild(a); }); wrap.classList.toggle("has-current", false); return; }
+    if (nav.scrollWidth <= nav.clientWidth + 1) return;
+    wrap.hidden = false;
+    for (var i = all.length - 1; i >= 0 && nav.scrollWidth > nav.clientWidth + 1; i--) menu.insertBefore(all[i], menu.firstChild);
+    wrap.classList.toggle("has-current", !!menu.querySelector('[aria-current]'));
+  }
+  function open(v) { menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); }
+  btn.addEventListener("click", function () { open(menu.hidden); if (!menu.hidden) { var f = menu.querySelector("a"); f && f.focus(); } });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });
+  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); } });
+  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { open(false); fit(); }, 100); });
+  fit(); window.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
 """ % (GROUP_URL, FB_ICON)
 RT_FOOT = """<div class="rt-foot">Car rental on Rhodes Travellers is provided by the local company MY WAY Rent a Car. &nbsp;
 <a href="../">Rhodes Travellers</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../accessibility/">Accessibility</a></div>
