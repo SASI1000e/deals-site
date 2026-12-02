@@ -529,7 +529,8 @@ CSS = """
   .pli-top h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 7vw, 80px); line-height: 1; margin: 14px 0 14px; color: #1E2630; }
   .pli-top p { font-family: var(--display); color: #3A4350; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; margin: 0 auto; max-width: 40ch; }
   .pli-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 28px 0 34px; padding-bottom: 18px; border-bottom: 1px solid #E6E1D8; }
-  .pli-tabs button { border: 0; background: transparent; color: #3A4350; font: 600 16px var(--text); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .pli-tabs button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: #3A4350; font: 600 16px var(--text); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .pli-ic { flex-shrink: 0; opacity: .85; }
   .pli-tabs button:hover { background: #F0ECE4; }
   .pli-tabs button[aria-pressed="true"] { background: #1E2630; color: #fff; }
   .pli-tabs small { opacity: .6; font-weight: 600; }
@@ -1039,12 +1040,26 @@ def car_card(lang, img):
             % (href, img, esc(u["partner"]), img, esc(c[0]), esc(c[1]), esc(c[2]), "←" if lang == "he" else "→"))
 
 
+TAB_ICON = {   # line icons for the filter tabs on the Recommended page
+    "all": '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+    "food": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-4 2.5-4 6v4h4"/>',
+    "night": '<path d="M5 4h14l-7 8zM12 12v8M8 20h8"/>',
+    "beach": '<path d="M3 11a9 9 0 0 1 18 0zM12 11v10M8 21h8"/>',
+    "car": '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1.5M17 19v1.5M5 11h14"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/>',
+}
+
+
+def tab_icon(k):
+    return ('<svg class="pli-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" '
+            'stroke-linecap="round" stroke-linejoin="round">%s</svg>' % TAB_ICON[k])
+
+
 def index_body(lang, root, img):
     u = UI[lang]
     cats = [c for c in CATS if any(p["cat"] == c for p in PLACES)]
-    tabs = '<button type="button" aria-pressed="true" data-c="all">%s <small>%d</small></button>' % (esc(ex(lang, "cats", "all")), len(PLACES) + 1)
-    tabs += "".join('<button type="button" aria-pressed="false" data-c="%s">%s <small>%d</small></button>' % (c, esc(ex(lang, "cats", c)), sum(p["cat"] == c for p in PLACES)) for c in cats)
-    tabs += '<button type="button" aria-pressed="false" data-c="car">%s <small>1</small></button>' % esc(CAR.get(lang, CAR["en"])[0])
+    tabs = '<button type="button" aria-pressed="true" data-c="all">%s%s <small>%d</small></button>' % (tab_icon("all"), esc(ex(lang, "cats", "all")), len(PLACES) + 1)
+    tabs += "".join('<button type="button" aria-pressed="false" data-c="%s">%s%s <small>%d</small></button>' % (c, tab_icon(c), esc(ex(lang, "cats", c)), sum(p["cat"] == c for p in PLACES)) for c in cats)
+    tabs += '<button type="button" aria-pressed="false" data-c="car">%s%s <small>1</small></button>' % (tab_icon("car"), esc(CAR.get(lang, CAR["en"])[0]))
     grid = "".join(card(p, lang, "%s/" % p["slug"], img) for p in PLACES) + car_card(lang, img)
     return """<main id="main" class="pli">
 <header class="pli-top">
