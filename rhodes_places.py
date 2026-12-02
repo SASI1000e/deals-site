@@ -835,36 +835,35 @@ CSS = """
   .pcv-ball.in { opacity: 1; } .pcv-ball.in i { animation: pcvBounce 1.1s cubic-bezier(.3,0,.7,1) infinite alternate; }
   .pcv-ball::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -14%; height: 18%; border-radius: 50%; background: rgba(0,0,0,.25); filter: blur(2px); }
   @keyframes pcvBounce { from { transform: translateY(-160%) rotate(0); } to { transform: translateY(0) rotate(200deg); } }
-  /* tourists walking out of / into the old town gate, and a Greek captain by the boat */
+  /* tourists walking into the old town through the gate, and a Greek captain by the boat */
   .pcv-kb > .pcv-walk, .pcv-kb > .pcv-capt { position: absolute; z-index: 1; pointer-events: none; }
   .pcv-walk { inset: 0; }
-  .pcv-walk .wk { position: absolute; height: 6.4cqh; aspect-ratio: 24 / 60; transform-origin: 50% 100%; opacity: 0; animation: var(--path) var(--dur) linear var(--del) infinite; }
-  .pcv-walk svg { display: block; width: 100%; height: 100%; animation: pcvBob .62s ease-in-out infinite; }
-  .pcv-walk .lf, .pcv-walk .lb, .pcv-walk .af, .pcv-walk .ab { transform-box: fill-box; transform-origin: 50% 0; animation: pcvStep .62s ease-in-out infinite alternate; }
-  .pcv-walk .lb, .pcv-walk .af { animation-direction: alternate-reverse; }
-  .pcv-walk .w1 { --path: pcvWalkOut; --dur: 15s; --del: 0s; }
-  .pcv-walk .w2 { --path: pcvWalkOut; --dur: 15s; --del: -7.5s; }
-  .pcv-walk .w2 svg { transform: scaleX(-1); }
+  .pcv-walk .wk { position: absolute; height: 6.8cqh; transform-origin: 50% 100%; opacity: 0; animation: var(--path) var(--dur) linear var(--del) infinite; }
+  .pcv-walk .wk::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -3%; height: 7%; border-radius: 50%; background: rgba(60,40,20,.35); filter: blur(1.5px); z-index: -1; }
+  .pcv-walk .wk i { display: block; height: 100%; transform: scaleX(var(--face, -1)); background: 0 0 / 400% 100% no-repeat; animation: pcvSteps .9s steps(4) infinite, pcvBob .45s ease-in-out infinite; }
+  .pcv-walk .w1 { --path: pcvWalkInL; --dur: 15s; --del: 0s; --face: 1; }
+  .pcv-walk .w2 { --path: pcvWalkInL; --dur: 16s; --del: -8s; --face: 1; }
+  .pcv-walk .w2 i { animation-duration: 1s, .5s; }
   .pcv-walk .w3 { --path: pcvWalkIn; --dur: 17s; --del: -3s; }
-  .pcv-walk .w3 svg { transform: scaleX(-1); }
   .pcv-walk .w4 { --path: pcvWalkIn; --dur: 17s; --del: -11.5s; }
-  .pcv-walk .w4 svg { transform: scaleX(-1); }
-  @keyframes pcvStep { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
-  @keyframes pcvBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3%; } }
+  .pcv-walk .w4 i { animation-duration: .95s, .475s; }
+  @keyframes pcvSteps { to { background-position-x: 133.333%; } }
+  @keyframes pcvBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.5%; } }
   /* out of the arch, down the cobbles towards the plates, then gone */
-  @keyframes pcvWalkOut {
-    0% { left: 70%; top: 44.8%; transform: translate(-50%, -100%) scale(.5); opacity: 0; }
-    7% { opacity: 1; }
-    55% { left: 68.8%; top: 48.4%; transform: translate(-50%, -100%) scale(.78); opacity: 1; }
-    82% { left: 67.6%; top: 51.2%; transform: translate(-50%, -100%) scale(.95); opacity: 1; }
-    90%, 100% { left: 67.2%; top: 52%; transform: translate(-50%, -100%) scale(1); opacity: 0; } }
+  /* from the left of the square (by the plates) up through the arch into the old town */
+  @keyframes pcvWalkInL {
+    0% { left: 66.4%; top: 51.4%; transform: translate(-50%, -100%) scale(.95); opacity: 0; }
+    8% { opacity: 1; }
+    50% { left: 68.2%; top: 48.2%; transform: translate(-50%, -100%) scale(.76); opacity: 1; }
+    84% { left: 69.5%; top: 45.4%; transform: translate(-50%, -100%) scale(.55); opacity: 1; }
+    95%, 100% { left: 69.8%; top: 44.4%; transform: translate(-50%, -100%) scale(.44); opacity: 0; } }
   /* from the right of the square up into the arch */
   @keyframes pcvWalkIn {
     0% { left: 72.6%; top: 50.4%; transform: translate(-50%, -100%) scale(.92); opacity: 0; }
     8% { opacity: 1; }
     50% { left: 71.4%; top: 47.8%; transform: translate(-50%, -100%) scale(.74); opacity: 1; }
     86% { left: 70.5%; top: 45.2%; transform: translate(-50%, -100%) scale(.54); opacity: 1; }
-    94%, 100% { left: 70.3%; top: 44.6%; transform: translate(-50%, -100%) scale(.5); opacity: 0; } }
+    95%, 100% { left: 70.2%; top: 44.4%; transform: translate(-50%, -100%) scale(.44); opacity: 0; } }
   .pcv-capt { left: 24.6%; top: 79%; height: 23cqh; aspect-ratio: 70 / 140; transform: translate(-50%, -100%); }
   .pcv-capt svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .pcv-capt .wave { transform-box: view-box; transform-origin: 52px 51px; animation: pcvWave 5s ease-in-out infinite; }
@@ -1405,15 +1404,6 @@ COVER_SPOTS = [("rhodes-7-day-itinerary", 12, 56), ("lindos-guide", 21, 21), ("m
                ("el-greco", 56, 64), ("da-romeo", 68, 55), ("rhodes-old-town-guide", 68, 26), ("golden-fish", 74, 75), ("ixia-beach", 80, 38)]
 
 
-TOURIST_SVG = ('<svg viewBox="0 0 24 60" aria-hidden="true"><ellipse cx="12" cy="58" rx="7" ry="1.6" fill="rgba(40,25,10,.28)"/>'
-    '<g class="lb"><rect x="10.2" y="34" width="3.6" height="21" rx="1.8" fill="#C98E68"/><ellipse cx="13.2" cy="56" rx="3" ry="1.5" fill="#F4F1EA"/></g>'
-    '<rect x="3.6" y="17.5" width="6.4" height="12.5" rx="2.2" fill="var(--bp)"/>'
-    '<g class="ab"><rect x="10.6" y="18" width="2.8" height="13" rx="1.4" fill="#C98E68"/></g>'
-    '<path d="M8.4 17.5Q12 15 15.8 17.5L16.3 31.5H8z" fill="var(--sh)"/><rect x="8.2" y="30" width="8" height="7.2" rx="1.2" fill="var(--st)"/>'
-    '<g class="lf"><rect x="10.4" y="34.5" width="3.6" height="21" rx="1.8" fill="#E0A781"/><ellipse cx="13.4" cy="56.2" rx="3" ry="1.5" fill="#FFFFFF"/></g>'
-    '<g class="af"><rect x="11.4" y="18" width="2.8" height="13" rx="1.4" fill="#E0A781"/></g>'
-    '<rect x="11" y="13" width="3" height="4" fill="#E0A781"/><circle cx="13" cy="10.6" r="4.3" fill="#E9B48E"/><circle cx="16.6" cy="11.4" r=".6" fill="#3A2416"/>'
-    '<path d="M5.5 8.6Q13 6.2 20.5 8.6Q13 10 5.5 8.6z" fill="var(--hat)"/><path d="M8.6 8.2Q9 3.6 13 3.6Q17 3.6 17.4 8.2z" fill="var(--hat)"/><path d="M8.8 7.2H17.2" stroke="var(--band)" stroke-width="1.1"/></svg>')
 CAPTAIN_SVG = ('<svg viewBox="0 0 70 140" aria-hidden="true"><defs><linearGradient id="cpJ" x1="0" x2="1"><stop offset="0" stop-color="#25386A"/><stop offset=".55" stop-color="#1B2A52"/><stop offset="1" stop-color="#121D3C"/></linearGradient>'
     '<linearGradient id="cpS" x1="0" x2="1"><stop offset="0" stop-color="#F1C29C"/><stop offset="1" stop-color="#D99A72"/></linearGradient></defs>'
     '<ellipse cx="35" cy="135" rx="23" ry="4" fill="rgba(60,35,10,.32)"/>'
@@ -1463,11 +1453,8 @@ def cover_scene(img):
             '<span class="pcv-fly b"><img src="%scover-gull-a.webp" alt="" width="123" height="49"></span>'
             % (p, p, p, p)
             + "".join('<span class="pcv-bf %s">%s</span>' % (c, BF_SVG) for c in "abcd")
-            + '<span class="pcv-walk" aria-hidden="true">' + "".join('<span class="wk %s" style="%s">%s</span>' % (c, v, TOURIST_SVG) for c, v in (
-                ("w1", "--sh:#E8524A;--st:#F2EBDD;--bp:#3C6E9E;--hat:#E9D49A;--band:#C0392B"),
-                ("w2", "--sh:#3FA7C9;--st:#2E3A55;--bp:#D9862E;--hat:#F2E6C4;--band:#2E6FA8"),
-                ("w3", "--sh:#F4F1E8;--st:#6E8B5A;--bp:#B23A48;--hat:#D8B66C;--band:#3B2A1A"),
-                ("w4", "--sh:#F2B84B;--st:#3B4E7A;--bp:#5D7F3A;--hat:#F7F0DC;--band:#E8524A"))) + '</span>'
+            + '<span class="pcv-walk" aria-hidden="true">' + "".join('<span class="wk w%d"><i style="background-image:url(%scover-tw-%d.webp);aspect-ratio:%s"></i></span>' % (k + 1, p, n, r)
+                for k, (n, r) in enumerate(((1, ".6"), (3, ".57"), (2, ".555"), (4, ".46")))) + '</span>'
             + '<span class="pcv-capt" aria-hidden="true">%s<i class="puff"></i><i class="puff"></i><i class="puff"></i></span>' % CAPTAIN_SVG
             + '<span class="pcv-fx pcv-tv" data-for="rock-island"><span class="pcv-scr">%s</span><b class="pcv-live">● LIVE</b><span class="pcv-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>'
               % "".join('<img src="%srock-island-%s-s.webp" alt="" loading="lazy">' % (p, n) for n in (0, 2, 4, 3))
