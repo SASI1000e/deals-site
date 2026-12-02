@@ -40,7 +40,9 @@ PLACES = [
         "site": "https://rock-island-e5afb895.base44.app/", "photos": 9,
         "instagram": "https://www.instagram.com/_rock___island/", "facebook": "https://www.facebook.com/profile.php?id=61575164305881",
         "youtube": "https://www.youtube.com/@RockIslandRhodes",
-        "videos": ["yt:v47vz3Sh0_s", "yt:gCjdA-zHFzg", "yt:cbAXBNcP46Q", "yt:SMSy5PDGs7g"],
+        "videos": ["fb:3933071193656265", "fb:1034060845985812", "fb:1665434497871860", "fb:2453918485088408", "fb:1911933273098151", "fb:1532894654995979", "fb:949432398118231"],
+        "yt_videos": ["yt:v47vz3Sh0_s", "yt:gCjdA-zHFzg", "yt:cbAXBNcP46Q", "yt:SMSy5PDGs7g"],
+        "gallery": [1, "k-band", "v-live", "v-crowd", "k-front", "k-stage", 0, 2, 3, "k-guitar", 4, 5, 6, 7, 8],
         "text": {
             "en": ("Live rock bar in Ixia", "Rock Island is a rock bar on Iraklidon Avenue, the main road through Ixia. A live band plays every night, from 60s and 70s classics to modern rock, and you can ask for your favourite songs. Entry is free and the drinks are cold.", "Open every evening from 18:00 to 01:30. To get a table, call ahead."),
             "he": ("בר רוק עם הופעות חיות באיקסיה", "Rock Island הוא בר רוק בשדרות איראקלידון, הכביש הראשי של איקסיה. להקה חיה מנגנת כל ערב, מקלאסיקות של שנות ה-60 וה-70 ועד רוק עכשווי, ואפשר לבקש את השירים האהובים עליכם. הכניסה חופשית והמשקאות קרים.", "פתוח כל ערב מ-18:00 עד 01:30. כדי לקבל שולחן, התקשרו מראש."),
@@ -164,7 +166,7 @@ for _l in list(RA.LOC):
     RA.LOC[_l]["places_nav"] = ex(_l, "nav")
 
 CATS = ["food", "night", "beach"]   # order of the filter tabs; add a new key here (and in extra_*.json "cats") for new kinds of business
-PLATFORM = {"tt": "TikTok", "yt": "YouTube", "ig": "Instagram"}
+PLATFORM = {"tt": "TikTok", "yt": "YouTube", "ig": "Instagram", "fb": "Facebook"}
 BACK = {"en": "Back", "he": "חזרה", "de": "Zurück", "fr": "Retour", "it": "Indietro", "es": "Volver", "nl": "Terug", "sv": "Tillbaka",
         "no": "Tilbake", "da": "Tilbage", "fi": "Takaisin", "pl": "Wróć", "cs": "Zpět", "hu": "Vissza", "el": "Πίσω"}
 
@@ -385,6 +387,115 @@ CSS = """
   .pl-car-slide:focus-visible, .pl-car-nav:focus-visible, .pl-car-thumbs button:focus-visible { outline: 3px solid var(--p-acc, #1565D8); outline-offset: -3px; }
   @media (max-width: 860px) { .pl-car-slide { aspect-ratio: 4 / 3; } .pl-car-nav { width: 40px; height: 40px; font-size: 22px; } .pl-car-prev { left: 10px; } .pl-car-next { right: 10px; } .pl-car-thumbs button { flex-basis: 72px; height: 50px; } }
   @media (prefers-reduced-motion: reduce) { .pl-car-track { scroll-behavior: auto; } }
+  /* ---- Rock Island: 90s rock club ---- */
+  .rk { --brick: #B3141B; --fire: #FF6A13; --volt: #FFC21A; --ink: #0B0908; --paper: #EFE6D2; background: #0B0908; color: #F4EFE6; font-family: var(--text); overflow-x: clip; }
+  .rk-hand { font-family: "Permanent Marker", cursive; }
+  .rk-stencil { font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif; font-weight: 400; letter-spacing: .02em; }
+  [dir="rtl"] .rk-stencil { font-family: "Bebas Neue", var(--text); font-weight: 800; }
+  .rk-hero { position: relative; background: #000; }
+  .rk-hero > img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; }
+  .rk-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, rgba(11,9,8,0), #0B0908); pointer-events: none; }
+  .rk-heroband { position: absolute; z-index: 1; inset-inline-end: max(20px, calc((100% - 1180px) / 2)); bottom: -210px; width: min(30%, 380px); margin: 0; background: #fff; padding: 10px 10px 46px; transform: rotate(4deg); box-shadow: 10px 12px 0 rgba(0,0,0,.65); }
+  .rk-heroband img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .rk-heroband figcaption { position: absolute; bottom: 10px; inset-inline: 0; text-align: center; color: #1a1a1a; font-size: 22px; }
+  .rk-heroband::before { content: ""; position: absolute; top: -12px; left: 40%; width: 90px; height: 24px; background: rgba(255,240,200,.75); transform: rotate(-5deg); }
+  .rk-top { position: absolute; top: 16px; inset-inline: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+  .rk-back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; background: #0B0908; color: #fff; border: 2px solid #fff; font: 700 14px var(--text); text-decoration: none; text-transform: uppercase; letter-spacing: .06em; box-shadow: 4px 4px 0 var(--brick); }
+  .rk-back:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--brick); }
+  .rk-top .pl-tag { background: var(--volt); color: #0B0908; border-radius: 0; font-weight: 800; transform: rotate(-3deg); }
+  .rk-intro { position: relative; z-index: 2; max-width: 1180px; margin: -110px auto 0; padding: 0 20px 34px; padding-inline-end: calc(min(30%, 380px) + 40px); min-height: 230px; }
+  .rk-intro h1 { margin: 0; font-size: clamp(58px, 10vw, 132px); line-height: .86; color: #fff; text-shadow: 4px 4px 0 var(--brick), 8px 8px 0 #000; text-transform: uppercase; }
+  .rk-scrawl { display: inline-block; margin: 14px 0 0; font-size: clamp(24px, 3.4vw, 40px); color: var(--volt); transform: rotate(-4deg); text-shadow: 2px 2px 0 #000; }
+  .rk-sub { margin: 16px 0 22px; font-size: 18px; color: #D9D1C3; max-width: 52ch; }
+  .rk-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .rk-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border: 3px solid #fff; background: #0B0908; color: #fff; font: 400 22px "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; text-decoration: none; box-shadow: 5px 5px 0 var(--fire); transition: transform .15s ease, box-shadow .15s ease; }
+  .rk-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--fire); }
+  .rk .rk-btn.pl-call { background: #16A34A !important; border-color: #fff !important; color: #fff !important; }
+  /* ticker */
+  .rk-tape { position: relative; background: var(--volt); color: #0B0908; border-block: 3px solid #0B0908; transform: rotate(-1.2deg); margin: 18px -20px; overflow: hidden; box-shadow: 0 8px 0 rgba(0,0,0,.5); }
+  .rk-tape div { display: flex; width: max-content; animation: rkTicker 30s linear infinite; }
+  .rk-tape span { font: 400 30px "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; padding: 8px 0; white-space: nowrap; }
+  .rk-tape span::after { content: "★"; margin: 0 22px; color: var(--brick); }
+  @keyframes rkTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  [dir="rtl"] .rk-tape div { animation-name: rkTickerR; } @keyframes rkTickerR { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  /* gig poster */
+  .rk-sec { max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) 20px; scroll-margin-top: 70px; }
+  .rk-h { margin: 0 0 28px; font-size: clamp(44px, 6vw, 76px); line-height: .9; color: #fff; text-transform: uppercase; }
+  .rk-h .rk-hand { font-size: .5em; line-height: 1.2; color: var(--fire); display: block; width: max-content; text-transform: none; transform: rotate(-2deg); margin-bottom: 14px; }
+  .rk-gig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 60px); align-items: center; }
+  .rk-poster { position: relative; background: var(--paper); color: #0B0908; padding: 34px 30px 30px; transform: rotate(-2deg); box-shadow: 10px 12px 0 rgba(0,0,0,.6); background-image: radial-gradient(rgba(0,0,0,.06) 1px, transparent 1px); background-size: 4px 4px; }
+  .rk-poster::before, .rk-poster::after { content: ""; position: absolute; top: -12px; width: 90px; height: 26px; background: rgba(255,240,200,.7); }
+  .rk-poster::before { inset-inline-start: 20px; transform: rotate(-8deg); } .rk-poster::after { inset-inline-end: 20px; transform: rotate(7deg); }
+  .rk-poster small { display: block; font: 400 20px "Bebas Neue", Impact, sans-serif; letter-spacing: .2em; color: var(--brick); }
+  .rk-poster b { display: block; font: 400 clamp(60px, 8vw, 104px) / .85 "Bebas Neue", Impact, sans-serif; color: #0B0908; }
+  .rk-poster b em { font-style: normal; color: var(--brick); }
+  .rk-poster ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; }
+  .rk-poster li { font-size: 19px; font-weight: 700; border-top: 2px dashed rgba(0,0,0,.35); padding-top: 8px; }
+  .rk-poster li bdi { font: 400 26px "Bebas Neue", Impact, sans-serif; letter-spacing: .05em; }
+  .rk-stamp { position: absolute; inset-inline-end: 18px; bottom: 22px; font: 400 26px "Permanent Marker", cursive; color: var(--brick); border: 3px solid var(--brick); padding: 4px 12px; transform: rotate(-12deg); opacity: .9; }
+  .rk-photo { position: relative; transform: rotate(2.5deg); }
+  .rk-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 10px solid #fff; border-bottom-width: 54px; box-shadow: 10px 12px 0 rgba(0,0,0,.6); }
+  .rk-photo figcaption { position: absolute; bottom: 12px; inset-inline: 0; text-align: center; color: #1a1a1a; font-size: 22px; }
+  /* about + polaroids */
+  .rk-about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 60px); align-items: start; }
+  .rk-about p { font-size: 18.5px; line-height: 1.75; color: #E6DED0; margin: 0 0 18px; }
+  .rk-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .rk-tags li { font: 400 22px "Bebas Neue", Impact, sans-serif; letter-spacing: .06em; padding: 6px 14px; border: 2px solid var(--fire); color: var(--fire); transform: rotate(-1deg); }
+  .rk-tags li:nth-child(even) { border-color: var(--volt); color: var(--volt); transform: rotate(1.5deg); }
+  .rk-pols { position: relative; min-height: 460px; }
+  .rk-pol { position: absolute; width: 62%; background: #fff; padding: 10px 10px 44px; box-shadow: 8px 10px 0 rgba(0,0,0,.6); }
+  .rk-pol img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; display: block; }
+  .rk-pol span { position: absolute; bottom: 10px; inset-inline: 0; text-align: center; color: #222; font: 400 20px "Permanent Marker", cursive; }
+  .rk-pol::before { content: ""; position: absolute; top: -12px; left: 35%; width: 80px; height: 24px; background: rgba(255,240,200,.75); transform: rotate(-4deg); }
+  .rk-pol:nth-child(1) { top: 0; inset-inline-start: 0; transform: rotate(-6deg); }
+  .rk-pol:nth-child(2) { top: 150px; inset-inline-end: 0; transform: rotate(5deg); }
+  /* VHS videos */
+  .rk .pl-sec { max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) 20px 0; }
+  .rk .pl-sec h2 { font: 400 clamp(44px, 6vw, 76px) / .9 "Bebas Neue", Impact, sans-serif; color: #fff; text-transform: uppercase; margin: 0 0 28px; }
+  .rk .pl-vid { border-radius: 4px; border: 3px solid #fff; box-shadow: 6px 6px 0 var(--brick); filter: contrast(1.05) saturate(1.1); }
+  .rk .pl-vid::after { content: "● REC"; position: absolute; top: 10px; inset-inline-start: 12px; color: #FF2B2B; font: 400 20px "Bebas Neue", Impact, sans-serif; letter-spacing: .1em; text-shadow: 0 0 6px rgba(255,0,0,.6); }
+  .rk .pl-vid span { background: var(--volt); color: #0B0908; border-radius: 0; transform: rotate(-4deg); }
+  .rk .pl-vid small { font: 400 18px "Bebas Neue", Impact, sans-serif; letter-spacing: .1em; }
+  .rk .pl-arrows button { background: #0B0908; color: #fff; border: 2px solid #fff; border-radius: 0; box-shadow: 3px 3px 0 var(--brick); }
+  .rk .pl-small { color: #9C9385; }
+  .rk .pl-vframe.ig, .rk .pl-vframe { background: #000; }
+  /* photos */
+  .rk .pl-mo-t img, .rk .pl-car-thumbs img { object-position: 50% 25%; }
+  .rk .pl-mosaic { border-radius: 0; border: 3px solid #fff; box-shadow: 10px 10px 0 var(--brick); }
+  .rk .pl-car { border-radius: 0; border: 3px solid #fff; }
+  .rk .pl-car-thumbs button[aria-current="true"] { outline-color: var(--volt); }
+  /* backstage pass */
+  .rk-visit { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 34px; align-items: stretch; }
+  .rk-pass { position: relative; background: linear-gradient(160deg, #1C1A18, #0F0E0D); border: 3px solid #fff; padding: 28px 24px 24px; box-shadow: 10px 10px 0 var(--fire); }
+  .rk-pass::before { content: ""; position: absolute; top: 14px; left: 50%; width: 56px; height: 12px; margin-left: -28px; border-radius: 999px; background: #0B0908; box-shadow: inset 0 0 0 2px #555; }
+  .rk-pass-h { text-align: center; margin: 14px 0 20px; }
+  .rk-pass-h b { display: block; font: 400 46px/.9 "Bebas Neue", Impact, sans-serif; color: var(--volt); letter-spacing: .06em; }
+  .rk-pass-h span { font: 400 18px "Permanent Marker", cursive; color: var(--fire); }
+  .rk-pass dl { margin: 0; display: grid; gap: 14px; }
+  .rk-pass dt { font: 400 17px "Bebas Neue", Impact, sans-serif; letter-spacing: .14em; color: #9C9385; }
+  .rk-pass dd { margin: 2px 0 0; font-size: 17px; color: #fff; }
+  .rk-pass dd a { color: #fff; }
+  .rk-pass .pl-follow { margin-top: 6px; }
+  .rk-pass .pl-follow a { border-radius: 0; border: 2px solid #fff; color: #fff; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .rk-pass .rk-btns { margin-top: 20px; }
+  .rk .pl-loc { position: relative; min-height: 380px; border: 3px solid #fff; box-shadow: 10px 10px 0 var(--brick); }
+  .rk .pl-loc iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.3) contrast(1.05); }
+  .rk-foot { background: #0F0E0D; border-top: 3px solid var(--brick); padding: 56px 0 90px; margin-top: 40px; }
+  .rk-foot .pl-more { padding-top: 0; }
+  .rk-foot .pl-more h2 { font: 400 46px "Bebas Neue", Impact, sans-serif; color: #fff; }
+  .rk-foot .plc, .rk-foot .plc-b b { color: #fff; }
+  .rk-foot .plc-kind, .rk-foot .plc-meta { color: rgba(255,255,255,.55); border-color: rgba(255,255,255,.12); }
+  .rk-foot .plc-hl { color: rgba(255,255,255,.78); }
+  .rk-foot .pl-note { color: rgba(255,255,255,.45); }
+  @media (max-width: 860px) {
+    .rk-intro { margin-top: 24px; padding-inline-end: 20px; }
+    .rk-heroband { position: relative; inset: auto; bottom: auto; width: 78%; margin: -40px auto 0; transform: rotate(3deg); }
+    .rk-gig, .rk-about, .rk-visit { grid-template-columns: 1fr; }
+    .rk-pols { min-height: 380px; }
+    .rk-tape span { font-size: 24px; }
+    .rk .pl-dock .btn-bloom { background: #16A34A; color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rk-tape div { animation: none; } }
   /* cards (index + "more"), magazine style */
   .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; }
   .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0; }
@@ -493,7 +604,8 @@ def cover(p, v, i, img):
     vid = v.split(":", 1)[1]
     if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "img", "places", "tt", vid + ".webp")):
         return "%splaces/tt/%s.webp" % (img, vid)
-    return "%splaces/%s-%d-s.webp" % (img, p["slug"], i % p["photos"])
+    g = gallery_list(p)
+    return "%splaces/%s-%s-s.webp" % (img, p["slug"], g[i % len(g)])
 
 
 def gallery_list(p):
@@ -589,7 +701,7 @@ JS = """<script>
   document.querySelectorAll(".pl-vid").forEach(function (b) {
     b.addEventListener("click", function () {
       var v = b.dataset.v, k = v.slice(0, 2), id = v.slice(3), f = document.createElement("iframe");
-      f.src = k === "yt" ? "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0" : k === "ig" ? "https://www.instagram.com/reel/" + id + "/embed/" : "https://www.tiktok.com/player/v1/" + id + "?music_info=1&description=1";
+      f.src = k === "yt" ? "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0" : k === "fb" ? "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent("https://www.facebook.com/reel/" + id) + "&show_text=false&autoplay=true&width=320" : k === "ig" ? "https://www.instagram.com/reel/" + id + "/embed/" : "https://www.tiktok.com/player/v1/" + id + "?music_info=1&description=1";
       f.className = "pl-vframe" + (k === "ig" ? " ig" : ""); f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label");
       b.replaceWith(f);
     });
@@ -712,8 +824,103 @@ def body_gf(p, lang, root, img, idx):
         "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
 
 
+def body_rock(p, lang, root, img, idx):
+    """Rock Island: a 90s rock club page (bricks, fire, gig poster, polaroids, VHS videos, backstage pass)."""
+    u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
+    tel = p["phone"].replace(" ", "")
+    alt = esc("%s, %s" % (p["name"], u["kind"][p["kind"]]))
+    hrs = '<bdi dir="ltr">%s</bdi>' % esc(p["hours"].replace("-", "–"))
+    hl = lambda k: esc(ex(lang, "hl", k))
+    genres = ["Live bands", "Pop", "Rock", "Country", "Reggae", "Funk", "Disco", hl("free_entry"), hl("cocktails"), hl("requests")]
+    tape = "".join("<span>%s</span>" % g for g in genres) * 2
+    phones = "<br>".join('<a href="tel:%s"><bdi dir="ltr">%s</bdi></a>' % (esc(x.replace(" ", "")), esc(x)) for x in (p["phone"], p.get("phone2")) if x)
+    others = [o for o in PLACES if o["slug"] != p["slug"]]
+    others.sort(key=lambda o: (o["cat"] != p["cat"]))
+    more = "".join(card(o, lang, "%s%s/" % (idx, o["slug"]), img) for o in others[:3])
+    links = [(p.get(k), nm) for k, nm in (("instagram", "Instagram"), ("tiktok", "TikTok"), ("youtube", "YouTube"), ("facebook", "Facebook"))]
+    soc = '<div class="pl-follow">%s</div>' % "".join('<a href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(h), nm) for h, nm in links if h)
+    ab, ap, an = ("→", "→", "←") if lang == "he" else ("←", "‹", "›")
+    pin = icon("pin").replace("<svg ", '<svg class="pl-pin" ')
+    ph = '<svg class="pl-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>'
+    return """<main id="main" class="pl rk">
+<link rel="stylesheet" href="%(fonts)sfonts/rock/rock.css">
+<header class="rk-hero">
+  <img src="%(img)splaces/%(slug)s-k-banner.webp" alt="%(alt)s" width="2000" height="878">
+  <figure class="rk-heroband" aria-hidden="true"><img src="%(img)splaces/%(slug)s-1.webp" alt=""><figcaption class="rk-hand">The band</figcaption></figure>
+  <div class="rk-top"><a class="rk-back" href="%(idx)s" onclick="if (document.referrer.indexOf(location.origin) === 0 &amp;&amp; history.length > 1) { history.back(); return false; }"><span aria-hidden="true">%(ab)s</span> %(back)s</a><span class="pl-tag">%(partner)s</span></div>
+</header>
+<div class="rk-intro">
+  <h1 class="rk-stencil">%(h_live)s</h1>
+  <p class="rk-scrawl rk-hand">%(free)s!</p>
+  <p class="rk-sub">%(kline)s · %(daily)s %(hrs)s</p>
+  <div class="rk-btns"><a class="rk-btn pl-call" href="tel:%(tel)s">%(ph)s %(call)s</a><a class="rk-btn" href="%(maps)s" target="_blank" rel="sponsored noopener">%(pin)s %(dir)s</a><a class="rk-btn" href="#videos">▶ %(s_videos)s</a></div>
+</div>
+<div class="rk-tape" aria-hidden="true"><div>%(tape)s</div></div>
+<section class="rk-sec" id="about">
+  <div class="rk-gig">
+    <div class="rk-poster">
+      <small>%(name)s · %(area)s</small>
+      <b>LIVE<br><em>%(daily)s</em></b>
+      <ul><li>%(l_hours)s: %(hrs)s</li><li>%(free)s</li><li>%(req)s</li><li>%(cock)s</li></ul>
+      <span class="rk-stamp">%(free_short)s</span>
+    </div>
+    <figure class="rk-photo"><img src="%(img)splaces/%(slug)s-1.webp" alt="%(alt)s" loading="lazy"><figcaption class="rk-hand">%(name)s</figcaption></figure>
+  </div>
+</section>
+<section class="rk-sec">
+  <h2 class="rk-h rk-stencil"><span class="rk-hand">%(s_about)s</span>%(name)s</h2>
+  <div class="rk-about">
+    <div><p>%(d1)s</p><p>%(d2)s</p><ul class="rk-tags">%(tags)s</ul></div>
+    <div class="rk-pols" aria-hidden="true">
+      <div class="rk-pol"><img src="%(img)splaces/%(slug)s-v-live-s.webp" alt="" loading="lazy"><span>Live!</span></div>
+      <div class="rk-pol"><img src="%(img)splaces/%(slug)s-k-band.webp" alt="" loading="lazy"><span>On stage</span></div>
+    </div>
+  </div>
+</section>
+%(videos)s
+<section class="rk-sec" id="photos"><h2 class="rk-h rk-stencil">%(s_photos)s</h2>%(gal)s</section>
+<section class="rk-sec" id="location">
+  <h2 class="rk-h rk-stencil">%(s_loc)s</h2>
+  <div class="rk-visit">
+    <div class="rk-pass">
+      <div class="rk-pass-h"><b>BACKSTAGE PASS</b><span class="rk-hand">%(name)s</span></div>
+      <dl>
+        <div><dt>%(l_hours)s</dt><dd>%(daily)s %(hrs)s</dd></div>
+        <div><dt>%(l_addr)s</dt><dd><bdi dir="ltr">%(address)s</bdi></dd></div>
+        <div><dt>%(l_phone)s</dt><dd>%(phones)s</dd></div>
+      </dl>
+      %(soc)s
+      <div class="rk-btns"><a class="rk-btn pl-call" href="tel:%(tel)s">%(ph)s %(call)s</a><a class="rk-btn" href="%(maps)s" target="_blank" rel="sponsored noopener">%(pin)s %(dir)s</a></div>
+    </div>
+    <div class="pl-loc on"><iframe src="%(embed)s" title="%(name)s – %(s_loc)s" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+<div class="rk-foot">
+  <section class="pl-more"><h2>%(s_more)s</h2><div class="plc-grid">%(more)s</div></section>
+  %(biz)s
+  <p class="pl-note">%(note)s</p>
+</div>
+<div class="pl-dock"><a class="btn btn-bloom pl-call" href="tel:%(tel)s">%(ph)s %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener">%(pin)s %(dir)s</a></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="%(s_photos)s"><img src="" alt="">
+  <button type="button" class="lb-x" aria-label="%(s_close)s">✕</button><button type="button" class="lb-p" aria-label="%(s_prev)s">%(ap)s</button><button type="button" class="lb-n" aria-label="%(s_next)s">%(an)s</button></div>
+</main>""" % {
+        "fonts": img[:-4], "img": img, "slug": p["slug"], "alt": alt, "idx": idx, "ab": ab, "ap": ap, "an": an, "back": esc(BACK.get(lang, "Back")),
+        "partner": esc(u["partner"]), "h_live": hl("live_band"), "free": hl("free_entry"), "free_short": hl("free_entry"),
+        "req": hl("requests"), "cock": hl("cocktails"), "kline": esc(kind_line), "daily": esc(u["daily"]), "hrs": hrs,
+        "tel": esc(tel), "ph": ph, "pin": pin, "call": esc(u["call"]), "maps": esc(maps(p)), "dir": esc(u["dir"]),
+        "s_videos": esc(ex(lang, "sec", "videos")), "tape": tape, "name": esc(p["name"]), "area": esc(area(p, lang)),
+        "l_hours": esc(u["hours"]), "s_about": esc(ex(lang, "sec", "about")), "d1": esc(d1), "d2": esc(d2),
+        "tags": "".join("<li>%s</li>" % hl(k) for k in p.get("hl", [])), "videos": videos(p, lang, img),
+        "s_photos": esc(ex(lang, "sec", "photos")), "gal": carousel(p, lang, img, alt), "s_loc": esc(ex(lang, "sec", "location")),
+        "l_addr": esc(u["address"]), "address": esc(p["address"]), "l_phone": esc(u["phone"]), "phones": phones, "soc": soc,
+        "embed": esc(map_embed(p, lang)), "s_more": esc(ex(lang, "sec", "more")), "more": more, "biz": biz_cta(lang, img[:-4]),
+        "note": esc(u["note"]), "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
+
+
 def body(p, lang, root, img, idx):
     """root = this language's home page, idx = this language's /places/ page (both relative)."""
+    if p["slug"] == "rock-island":
+        return body_rock(p, lang, root, img, idx)
     if p["slug"] in SKINS:
         return body_gf(p, lang, root, img, idx)
     u, (kind_line, d1, d2) = UI[lang], p["text"][lang]
