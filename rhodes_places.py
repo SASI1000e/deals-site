@@ -348,6 +348,26 @@ CSS = """
     .gf-soc { padding-inline-start: 0; }
     .gf .pl-dock .btn-bloom { background: var(--gold); color: #0A0A0A; border-color: var(--gold); }
   }
+  /* photo carousel */
+  .pl-car { position: relative; border-radius: 14px; overflow: hidden; background: #0d0d0d; }
+  .pl-car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+  .pl-car-track::-webkit-scrollbar { display: none; }
+  .pl-car-slide { position: relative; flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: center; border: 0; padding: 0; margin: 0; cursor: zoom-in; overflow: hidden; background: #0d0d0d; display: grid; place-items: center; }
+  .pl-car-bg { position: absolute; inset: -30px; background: center / cover no-repeat; filter: blur(28px) brightness(.55); transform: scale(1.1); }
+  .pl-car-slide img { position: relative; max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; display: block; }
+  .pl-car-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background .2s ease; }
+  .pl-car-nav:hover { background: rgba(0,0,0,.6); }
+  .pl-car-prev { left: 16px; } .pl-car-next { right: 16px; }
+  .pl-car-count { position: absolute; bottom: 14px; inset-inline-end: 16px; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-size: 13.5px; letter-spacing: .04em; }
+  .pl-car-thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: thin; }
+  .pl-car-thumbs button { flex: 0 0 96px; height: 64px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: pointer; opacity: .55; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .2s ease, outline-color .2s ease; background: #222; }
+  .pl-car-thumbs button:hover { opacity: .85; }
+  .pl-car-thumbs button[aria-current="true"] { opacity: 1; outline-color: var(--p-acc, #1565D8); }
+  .gf .pl-car-thumbs button[aria-current="true"] { outline-color: var(--gold); }
+  .pl-car-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pl-car-slide:focus-visible, .pl-car-nav:focus-visible, .pl-car-thumbs button:focus-visible { outline: 3px solid var(--p-acc, #1565D8); outline-offset: -3px; }
+  @media (max-width: 860px) { .pl-car-slide { aspect-ratio: 4 / 3; } .pl-car-nav { width: 40px; height: 40px; font-size: 22px; } .pl-car-prev { left: 10px; } .pl-car-next { right: 10px; } .pl-car-thumbs button { flex-basis: 72px; height: 50px; } }
+  @media (prefers-reduced-motion: reduce) { .pl-car-track { scroll-behavior: auto; } }
   /* cards (index + "more"), magazine style */
   .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; }
   .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0; }
@@ -459,6 +479,24 @@ def cover(p, v, i, img):
     return "%splaces/%s-%d-s.webp" % (img, p["slug"], i % p["photos"])
 
 
+def carousel(p, lang, img, alt):
+    """Photo carousel: one large photo on a blurred copy of itself, arrows, counter and thumbnails (swipe on phones)."""
+    n = p["photos"]
+    prev, nxt = ("→", "←") if lang == "he" else ("‹", "›")
+    slides = "".join(
+        '<button type="button" class="pl-car-slide" data-full="%splaces/%s-%d.webp" aria-label="%s %d / %d">'
+        '<span class="pl-car-bg" style="background-image:url(\'%splaces/%s-%d-s.webp\')"></span>'
+        '<img src="%splaces/%s-%d.webp" alt="%s" loading="%s"></button>'
+        % (img, p["slug"], i, esc(ex(lang, "sec", "view")), i + 1, n, img, p["slug"], i, img, p["slug"], i, alt, "eager" if i == 0 else "lazy")
+        for i in range(n))
+    thumbs = "".join('<button type="button" data-i="%d" aria-label="%d / %d"%s><img src="%splaces/%s-%d-s.webp" alt="" loading="lazy"></button>'
+                     % (i, i + 1, n, ' aria-current="true"' if i == 0 else "", img, p["slug"], i) for i in range(n))
+    return ('<div class="pl-car" data-car><div class="pl-car-track">%s</div>'
+            '<button type="button" class="pl-car-nav pl-car-prev" aria-label="%s">%s</button><button type="button" class="pl-car-nav pl-car-next" aria-label="%s">%s</button>'
+            '<span class="pl-car-count" aria-live="polite"><bdi dir="ltr">1 / %d</bdi></span></div><div class="pl-car-thumbs">%s</div>'
+            % (slides, esc(ex(lang, "sec", "prev")), prev, esc(ex(lang, "sec", "next")), nxt, n, thumbs))
+
+
 def videos(p, lang, img):
     """Videos behind a click: nothing loads from TikTok, YouTube or Instagram until the visitor presses play."""
     vids = p.get("videos") or []
@@ -488,7 +526,7 @@ def follow(p, lang):
 JS = """<script>
 (function () {
   // gallery lightbox
-  var btns = [].slice.call(document.querySelectorAll(".pl-gal button")), lb = document.getElementById("lb"), im = lb && lb.querySelector("img"), cur = 0, opener = null;
+  var btns = [].slice.call(document.querySelectorAll(".pl-car-slide")), lb = document.getElementById("lb"), im = lb && lb.querySelector("img"), cur = 0, opener = null;
   function show(i) { cur = (i + btns.length) % btns.length; im.src = btns[cur].dataset.full; im.alt = btns[cur].querySelector("img").alt; }
   function open(i) { opener = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-x").focus(); }
   function close() { lb.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); }
@@ -502,6 +540,19 @@ JS = """<script>
     var sx = null; lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener("touchend", function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
   }
+  // photo carousel
+  document.querySelectorAll("[data-car]").forEach(function (car) {
+    var track = car.querySelector(".pl-car-track"), slides = [].slice.call(track.children), count = car.querySelector(".pl-car-count bdi"),
+        thumbs = [].slice.call(car.nextElementSibling.querySelectorAll("button")), cur = 0;
+    var rtl = getComputedStyle(track).direction === "rtl", t0 = null, busy = false, bt = null;
+    function go(i) { i = (i + slides.length) % slides.length; cur = i; mark(i); busy = true; track.style.scrollSnapType = "none"; clearTimeout(bt); bt = setTimeout(function () { busy = false; track.style.scrollSnapType = ""; }, 900); track.scrollTo({ left: (rtl ? -1 : 1) * i * track.clientWidth, behavior: "smooth" }); }
+    function mark(i) { count.textContent = (i + 1) + " / " + slides.length; thumbs.forEach(function (t, k) { if (k === i) { t.setAttribute("aria-current", "true"); var bar = t.parentNode, tr = t.getBoundingClientRect(), br = bar.getBoundingClientRect(); if (tr.left < br.left || tr.right > br.right) bar.scrollBy({ left: tr.left - br.left - (br.width - tr.width) / 2, behavior: "smooth" }); } else t.removeAttribute("aria-current"); }); }
+    track.addEventListener("scroll", function () { clearTimeout(t0); t0 = setTimeout(function () { if (busy) return; var i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); if (i !== cur) { cur = i; mark(i); } }, 90); }, { passive: true });
+    car.querySelector(".pl-car-prev").addEventListener("click", function () { go(cur - 1); });
+    car.querySelector(".pl-car-next").addEventListener("click", function () { go(cur + 1); });
+    thumbs.forEach(function (t, k) { t.addEventListener("click", function () { go(k); }); });
+    car.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(cur + (rtl ? -1 : 1)); if (e.key === "ArrowLeft") go(cur + (rtl ? 1 : -1)); });
+  });
   // videos load only on play
   document.querySelectorAll(".pl-vid").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -557,8 +608,7 @@ def body_gf(p, lang, root, img, idx):
     cards = "".join('<article class="gf-card"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></article>'
                     % (img, p["slug"], spec_img[i] % n, esc(t), esc(t), esc(d)) for i, (t, d) in enumerate(sp[:3]))
     side = "".join('<a href="#specialties">%s</a>' % esc(t) for t, _ in sp[:3])
-    gal = "".join('<button type="button" data-full="%splaces/%s-%d.webp" aria-label="%s %d"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"></button>'
-                  % (img, p["slug"], i, esc(ex(lang, "sec", "view")), i + 1, img, p["slug"], i, alt) for i in range(n))
+    gal = carousel(p, lang, img, alt)
     others = [o for o in PLACES if o["slug"] != p["slug"]]
     others.sort(key=lambda o: (o["cat"] != p["cat"]))
     more = "".join(card(o, lang, "%s%s/" % (idx, o["slug"]), img) for o in others[:3])
@@ -595,7 +645,7 @@ def body_gf(p, lang, root, img, idx):
 %(videos)s
 <section class="gf-sec black" id="photos"><div class="gf-in">
   <div class="gf-h"><p class="gf-k">%(s_photos)s</p><h2>%(name_h)s</h2></div>
-  <div class="pl-gal">%(gal)s</div>
+  %(gal)s
 </div></section>
 <section class="gf-sec" id="location"><div class="gf-in">
   <div class="gf-h"><p class="gf-k">%(visit)s</p><h2>%(s_loc_h)s</h2></div>
@@ -638,8 +688,7 @@ def body(p, lang, root, img, idx):
     tel = p["phone"].replace(" ", "")
     n = p["photos"]
     alt = "%s, %s" % (p["name"], u["kind"][p["kind"]])
-    gal = "".join('<button type="button" data-full="%splaces/%s-%d.webp" aria-label="%s %d"><img src="%splaces/%s-%d-s.webp" alt="%s" loading="lazy"></button>'
-                  % (img, p["slug"], i, esc(ex(lang, "sec", "view")), i + 1, img, p["slug"], i, esc(alt)) for i in range(n))
+    gal = carousel(p, lang, img, esc(alt))
     hours = (esc(u["daily"]) + " · " if p.get("every_day", True) else "") + '<bdi dir="ltr">%s</bdi>' % esc(p["hours"].replace("-", "–"))
     hl = "".join("<li>%s</li>" % esc(ex(lang, "hl", k)) for k in p.get("hl", []))
     others = [o for o in PLACES if o["slug"] != p["slug"]]
@@ -666,7 +715,7 @@ def body(p, lang, root, img, idx):
 <div class="mg-body"><p>%(d2)s</p></div>
 %(wide)s
 %(videos)s
-<section class="pl-sec" id="photos"><h2>%(s_photos)s</h2><div class="pl-gal">%(gal)s</div></section>
+<section class="pl-sec" id="photos"><h2>%(s_photos)s</h2>%(gal)s</section>
 <section class="pl-sec" id="location"><h2>%(s_loc)s</h2>
   <div class="mg-info">
     <div class="mg-facts">
