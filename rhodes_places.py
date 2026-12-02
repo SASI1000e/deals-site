@@ -1011,12 +1011,41 @@ def biz_cta(lang, root):
             % (esc(ex(lang, "biz", "q")), esc(ex(lang, "biz", "t")), root, esc(ex(lang, "biz", "b"))))
 
 
+# MY WAY Rent a Car (sponsor) also gets a card on the Recommended page; it links to the car-rental page
+CAR = {"en": ("Car rental", "Rhodes Airport", "Free delivery · Many cars with no deposit · Unlimited km"),
+       "he": ("השכרת רכב", "שדה התעופה של רודוס", "משלוח חינם · רכבים רבים בלי פיקדון · קילומטרז' בלתי מוגבל"),
+       "de": ("Autovermietung", "Flughafen Rhodos", "Kostenlose Zustellung · Viele Autos ohne Kaution · Unbegrenzte Kilometer"),
+       "fr": ("Location de voitures", "Aéroport de Rhodes", "Livraison gratuite · Beaucoup de voitures sans caution · Kilométrage illimité"),
+       "it": ("Noleggio auto", "Aeroporto di Rodi", "Consegna gratuita · Molte auto senza deposito · Chilometri illimitati"),
+       "es": ("Alquiler de coches", "Aeropuerto de Rodas", "Entrega gratuita · Muchos coches sin fianza · Kilometraje ilimitado"),
+       "nl": ("Autoverhuur", "Luchthaven Rhodos", "Gratis bezorging · Veel auto's zonder borg · Onbeperkt kilometers"),
+       "sv": ("Biluthyrning", "Rhodos flygplats", "Gratis leverans · Många bilar utan deposition · Fria kilometer"),
+       "no": ("Bilutleie", "Rhodos lufthavn", "Gratis levering · Mange biler uten depositum · Fri kjørelengde"),
+       "da": ("Biludlejning", "Rhodos Lufthavn", "Gratis levering · Mange biler uden depositum · Fri kilometer"),
+       "fi": ("Autovuokraus", "Rodoksen lentoasema", "Ilmainen toimitus · Monia autoja ilman takuumaksua · Rajattomat kilometrit"),
+       "pl": ("Wynajem aut", "Lotnisko Rodos", "Bezpłatna dostawa · Wiele aut bez kaucji · Bez limitu kilometrów"),
+       "cs": ("Půjčovna aut", "Letiště Rhodos", "Přistavení zdarma · Mnoho aut bez kauce · Neomezené kilometry"),
+       "hu": ("Autóbérlés", "Rodoszi repülőtér", "Ingyenes kiszállítás · Sok autó kaució nélkül · Korlátlan kilométer"),
+       "el": ("Ενοικίαση αυτοκινήτων", "Αεροδρόμιο Ρόδου", "Δωρεάν παράδοση · Πολλά αυτοκίνητα χωρίς εγγύηση · Απεριόριστα χιλιόμετρα")}
+
+
+def car_card(lang, img):
+    u, c = UI[lang], CAR.get(lang, CAR["en"])
+    href = "../car-rental/" if lang == "en" or lang in RA.CAR_LANGS else "../../car-rental/"
+    return ('<a class="plc" href="%s" data-cat="car"><span class="plc-img"><img src="%splaces/myway-1-s.webp" alt="" loading="lazy" width="640" height="480">'
+            '<span class="pl-tag">%s</span><img class="plc-logo" src="%splaces/myway-logo.webp" alt="" width="52" height="52" style="object-fit:contain"></span>'
+            '<span class="plc-b"><b>MY WAY Rent a Car</b><span class="plc-kind">%s · %s</span><span class="plc-hl">%s</span>'
+            '<span class="plc-meta"><span>★ 4.8 Google</span><i aria-hidden="true">%s</i></span></span></a>'
+            % (href, img, esc(u["partner"]), img, esc(c[0]), esc(c[1]), esc(c[2]), "←" if lang == "he" else "→"))
+
+
 def index_body(lang, root, img):
     u = UI[lang]
     cats = [c for c in CATS if any(p["cat"] == c for p in PLACES)]
-    tabs = '<button type="button" aria-pressed="true" data-c="all">%s <small>%d</small></button>' % (esc(ex(lang, "cats", "all")), len(PLACES))
+    tabs = '<button type="button" aria-pressed="true" data-c="all">%s <small>%d</small></button>' % (esc(ex(lang, "cats", "all")), len(PLACES) + 1)
     tabs += "".join('<button type="button" aria-pressed="false" data-c="%s">%s <small>%d</small></button>' % (c, esc(ex(lang, "cats", c)), sum(p["cat"] == c for p in PLACES)) for c in cats)
-    grid = "".join(card(p, lang, "%s/" % p["slug"], img) for p in PLACES)
+    tabs += '<button type="button" aria-pressed="false" data-c="car">%s <small>1</small></button>' % esc(CAR.get(lang, CAR["en"])[0])
+    grid = "".join(card(p, lang, "%s/" % p["slug"], img) for p in PLACES) + car_card(lang, img)
     return """<main id="main" class="pli">
 <header class="pli-top">
   <div class="crumbs"><a href="%s">%s</a></div>
