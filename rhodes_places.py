@@ -22,20 +22,20 @@ PLACES = [
         "slug": "el-greco", "name": "El Greco", "area": "ialyssos", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant", "cat": "food",
         "hl": ["greek_food", "every_day", "local", "near_airport"],
         "address": "Ialisou 477, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 092867",
-        "hours": "10:00-23:30", "schema_hours": "Mo-Su 10:00-23:30",
+        "hours": "11:00-23:30", "schema_hours": "Mo-Su 11:00-23:30",
         "site": "https://el-greco-f2b33256.base44.app/", "photos": 8,
-        "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho",
+        "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho", "facebook": "https://www.facebook.com/profile.php?id=100057520865951",
         "videos": ["tt:7643549177967824150", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7700463297597820182", "tt:7696186338684570902", "tt:7683523578955844886"],
         "text": {
-            "en": ("A Greek restaurant in Ialyssos", "El Greco is a Greek restaurant on Ialisou Street in Ialyssos, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 10:00 to 23:30, so it works for a late breakfast, a long lunch or dinner."),
-            "he": ("מסעדה יוונית באיאליסוס", "El Greco היא מסעדה יוונית ברחוב איאליסו באיאליסוס, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים.", "פתוחה כל יום מ-10:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב."),
-            "de": ("Griechisches Restaurant in Ialyssos", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ialyssos, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region.", "Täglich von 10:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen."),
+            "en": ("A Greek restaurant in Ialyssos", "El Greco is a Greek restaurant on Ialisou Street in Ialyssos, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner."),
+            "he": ("מסעדה יוונית באיאליסוס", "El Greco היא מסעדה יוונית ברחוב איאליסו באיאליסוס, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב."),
+            "de": ("Griechisches Restaurant in Ialyssos", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ialyssos, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen."),
         },
     },
     {
         "slug": "rock-island", "name": "Rock Island", "area": "ialyssos", "type": "BarOrPub", "kind": "bar", "cat": "night",
         "hl": ["live_band", "free_entry", "requests", "cocktails"],
-        "address": "Leof. Iraklidon 80, Ialysos 851 01, Rhodes, Greece", "phone": "+30 693 9134061",
+        "address": "Leof. Iraklidon 80, Ialysos 851 01, Rhodes, Greece", "phone": "+30 693 9134061", "phone2": "+30 694 633 6700",
         "email": "rockislandrhodes@gmail.com", "hours": "18:00-01:30", "schema_hours": "Mo-Su 18:00-01:30",
         "site": "https://rock-island-e5afb895.base44.app/", "photos": 9,
         "instagram": "https://www.instagram.com/_rock___island/", "facebook": "https://www.facebook.com/profile.php?id=61575164305881",
@@ -63,13 +63,13 @@ PLACES = [
         "slug": "da-romeo", "name": "Da Romeo", "area": "ialyssos", "type": "Restaurant", "cuisine": ["Greek", "Italian", "Mexican"], "kind": "multi", "cat": "food",
         "hl": ["multi_cuisine", "vegan", "live_music", "all_day", "wheelchair", "cards"],
         "address": "Leof. Iraklidon 185, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 093344",
-        "hours": "10:00-23:30", "schema_hours": "Mo-Su 10:00-23:30",
-        "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "photos": 5,
+        "hours": "10:00-00:30", "schema_hours": "Mo-Su 10:00-00:30",
+        "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "facebook": "https://www.facebook.com/daromeo.rhodes/", "photos": 5,
         "videos": ["ig:DbjFI6lsOZ5", "ig:DZc6iPSsCqf", "ig:DZaOaNqs6py", "ig:DZaLO-bsr50"],
         "text": {
-            "en": ("Greek, Italian and Mexican restaurant in Ialyssos", "Da Romeo is a restaurant on Iraklidon Avenue in Ialyssos, on the west coast near Ixia, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options, a full bar and live music.", "Open every day from 10:00 to 23:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
-            "he": ("מסעדה יוונית, איטלקית ומקסיקנית באיאליסוס", "Da Romeo היא מסעדה בשדרות איראקלידון באיאליסוס, בחוף המערבי ליד איקסיה, עם מנות יווניות, איטלקיות ומקסיקניות בתפריט אחד, וגם גריל ומנות ים-תיכוניות. יש אפשרויות טבעוניות וללא גלוטן, בר מלא ומוזיקה חיה.", "פתוחה כל יום מ-10:00 עד 23:30, מארוחת בוקר ובראנץ' ועד ארוחת ערב ואוכל לשעות הלילה. המסעדה נגישה לכיסאות גלגלים ומקבלת כרטיסי אשראי."),
-            "de": ("Griechisch, italienisch und mexikanisch in Ialyssos", "Da Romeo ist ein Restaurant an der Iraklidon-Allee in Ialyssos, an der Westküste nahe Ixia, mit griechischen, italienischen und mexikanischen Gerichten auf einer Karte, dazu Grill- und Mittelmeerküche. Es gibt vegane und glutenfreie Optionen, eine volle Bar und Livemusik.", "Täglich von 10:00 bis 23:30 Uhr geöffnet – vom Frühstück und Brunch bis zum Abendessen und späten Snack. Das Restaurant ist rollstuhlgerecht und nimmt Kreditkarten."),
+            "en": ("Greek, Italian and Mexican restaurant in Ialyssos", "Da Romeo is a restaurant on Iraklidon Avenue in Ialyssos, on the west coast near Ixia, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options, a full bar and live music.", "Open every day from 10:00 to 00:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
+            "he": ("מסעדה יוונית, איטלקית ומקסיקנית באיאליסוס", "Da Romeo היא מסעדה בשדרות איראקלידון באיאליסוס, בחוף המערבי ליד איקסיה, עם מנות יווניות, איטלקיות ומקסיקניות בתפריט אחד, וגם גריל ומנות ים-תיכוניות. יש אפשרויות טבעוניות וללא גלוטן, בר מלא ומוזיקה חיה.", "פתוחה כל יום מ-10:00 עד 00:30, מארוחת בוקר ובראנץ' ועד ארוחת ערב ואוכל לשעות הלילה. המסעדה נגישה לכיסאות גלגלים ומקבלת כרטיסי אשראי."),
+            "de": ("Griechisch, italienisch und mexikanisch in Ialyssos", "Da Romeo ist ein Restaurant an der Iraklidon-Allee in Ialyssos, an der Westküste nahe Ixia, mit griechischen, italienischen und mexikanischen Gerichten auf einer Karte, dazu Grill- und Mittelmeerküche. Es gibt vegane und glutenfreie Optionen, eine volle Bar und Livemusik.", "Täglich von 10:00 bis 00:30 Uhr geöffnet – vom Frühstück und Brunch bis zum Abendessen und späten Snack. Das Restaurant ist rollstuhlgerecht und nimmt Kreditkarten."),
         },
     },
     {
@@ -647,7 +647,7 @@ def body(p, lang, root, img, idx):
     <div class="mg-facts">
       <div><b>%(l_hours)s</b><span>%(hours)s</span></div>
       <div><b>%(l_addr)s</b><span><bdi dir="ltr">%(address)s</bdi></span></div>
-      <div><b>%(l_phone)s</b><a href="tel:%(tel)s"><bdi dir="ltr">%(phone)s</bdi></a></div>
+      <div><b>%(l_phone)s</b><span>%(phones)s</span></div>
       %(follow)s
       <div class="pl-btns"><a class="pl-btn pl-btn-acc" href="tel:%(tel)s">📞 %(call)s</a><a class="pl-btn pl-btn-line" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a></div>
     </div>
@@ -666,6 +666,7 @@ def body(p, lang, root, img, idx):
         "kline": esc(kind_line), "hchips": "".join("<li>%s</li>" % esc(ex(lang, "hl", k)) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:2]),
         "vbtn": ('<a class="pl-btn-ghost" href="#videos">▶ %s</a>' % esc(ex(lang, "sec", "videos"))) if p.get("videos") else "",
         "vnav": ('<a href="#videos">%s</a>' % esc(ex(lang, "sec", "videos"))) if p.get("videos") else "",
+        "phones": " · ".join('<a href="tel:%s"><bdi dir="ltr">%s</bdi></a>' % (esc(x.replace(" ", "")), esc(x)) for x in (p["phone"], p.get("phone2")) if x),
         "s_hl": esc(ex(lang, "sec", "highlights")),
         "hlq": esc(" · ".join(ex(lang, "hl", k) for k in p.get("hl", []))),
         "pair": ('<div class="mg-pair"><img src="%splaces/%s-1.webp" alt="%s" loading="lazy"><img src="%splaces/%s-2.webp" alt="%s" loading="lazy"></div>' % (img, p["slug"], esc(alt), img, p["slug"], esc(alt))) if n >= 3 else "",
