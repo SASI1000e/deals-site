@@ -31,7 +31,9 @@ RT_HEAD = """<link rel="stylesheet" href="../fonts/fonts.css">
   .rt-brand { font-family: "Marcellus", "Times New Roman", serif; font-size: 21px; color: #fff; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .rt-brand img { width: 38px; height: 38px; border-radius: 50%; }
   .rt-bar nav { display: flex; gap: 2px; overflow: hidden; flex: 0 1 auto; min-width: 0; margin-inline-start: auto; }
-  @media (min-width: 1200px) { .rt-bar .rt-wrap { max-width: 1400px; } }
+  @media (min-width: 1200px) { .rt-bar .rt-wrap { max-width: 1600px; } }
+  .rt-bar.tight .rt-brand span { display: none; }
+  .rt-bar.tight nav a { padding: 6px 8px; font-size: 14.5px; }
   .rt-bar .more { position: relative; flex-shrink: 0; margin-inline-start: -14px; }
   .rt-bar .more[hidden] { display: none; }
   .rt-bar .more-i { display: none; font-size: 20px; line-height: 1; }
