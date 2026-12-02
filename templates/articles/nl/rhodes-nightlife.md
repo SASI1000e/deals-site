@@ -57,7 +57,7 @@ Rijd je 's avonds naar Lindos, plan dan een taxi terug of blijf er slapen. Zie o
 
 - **Pefkos:** ontspannen, gezinsvriendelijke bars, met quizavonden en Griekse avonden in de zomer.
 - **Ixia:** cocktailbars en restaurants aan zee aan de westkust, goed voor een drankje bij zonsondergang.
-- **Live rock in Ialyssos:** [Rock Island](/rhodes/places/rock-island/) (onze partner) heeft elke avond een liveband en gratis toegang.
+- **Live rock in Ixia:** [Rock Island](/rhodes/places/rock-island/) (onze partner) heeft elke avond een liveband en gratis toegang.
 - **Kiotari:** een paar rustige strandbars en visrestaurants aan zee in het zuiden.
 
 ## Bootfeesten

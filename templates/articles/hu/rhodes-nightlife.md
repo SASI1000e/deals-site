@@ -57,7 +57,7 @@ Aki autóval megy Lindoszba estére, annak érdemes taxival tervezni a hazautat,
 
 - **Pefkos:** laza, családbarát bárok, nyáron kvízestekkel és görög estekkel.
 - **Ixia:** koktélbárok és tengerparti éttermek a nyugati parton, ideálisak egy naplementés italhoz.
-- **Élő rockzene Ialyssosban:** a [Rock Island](/rhodes/places/rock-island/) (partnerünk) minden este élő zenekarral és ingyenes belépéssel várja a vendégeket.
+- **Élő rockzene Ixián:** a [Rock Island](/rhodes/places/rock-island/) (partnerünk) minden este élő zenekarral és ingyenes belépéssel várja a vendégeket.
 - **Kiotari:** néhány csendes strandbár és tengerparti halas taverna délen.
 
 ## Hajóbulik

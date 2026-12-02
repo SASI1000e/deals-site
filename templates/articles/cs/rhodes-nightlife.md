@@ -57,7 +57,7 @@ Pokud jedete do Lindu na večer autem, naplánujte si cestu domů taxíkem, nebo
 
 - **Pefkos:** pohodové bary vhodné i pro rodiny, v létě s kvízovými a řeckými večery.
 - **Ixia:** koktejlové bary a restaurace u moře na západním pobřeží, ideální na drink při západu slunce.
-- **Živý rock v Ialyssosu:** [Rock Island](/rhodes/places/rock-island/) (náš partner) má každý večer živou kapelu a vstup zdarma.
+- **Živý rock v Ixii:** [Rock Island](/rhodes/places/rock-island/) (náš partner) má každý večer živou kapelu a vstup zdarma.
 - **Kiotari:** pár klidných plážových barů a rybích taveren u moře na jihu.
 
 ## Párty na lodi

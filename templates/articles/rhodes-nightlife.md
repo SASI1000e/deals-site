@@ -57,7 +57,7 @@ If you're driving to Lindos for the evening, plan a taxi home, or stay over. See
 
 - **Pefkos:** relaxed, family-friendly bars, with quiz nights and Greek nights in summer.
 - **Ixia:** cocktail bars and seaside restaurants on the west coast, good for a sunset drink.
-- **Live rock in Ialyssos:** [Rock Island](/rhodes/places/rock-island/) (our partner) has a live band every night and free entry.
+- **Live rock in Ixia:** [Rock Island](/rhodes/places/rock-island/) (our partner) has a live band every night and free entry.
 - **Kiotari:** a few quiet beach bars and seafront fish tavernas in the south.
 
 ## Boat parties

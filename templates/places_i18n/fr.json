@@ -54,8 +54,8 @@
  },
  "places": {
   "el-greco": {
-   "title": "Un restaurant grec à Ialyssos",
-   "text1": "El Greco est un restaurant grec situé rue Ialisou à Ialyssos, sur la côte nord-ouest, à quelques minutes en voiture de la ville de Rhodes et de l’aéroport. La cuisine prépare des plats grecs traditionnels selon des recettes de famille, avec des produits locaux frais.",
+   "title": "Un restaurant grec à Ixia",
+   "text1": "El Greco est un restaurant grec situé rue Ialisou à Ixia, sur la côte nord-ouest, à quelques minutes en voiture de la ville de Rhodes et de l’aéroport. La cuisine prépare des plats grecs traditionnels selon des recettes de famille, avec des produits locaux frais.",
    "text2": "Ouvert tous les jours de 11:00 à 23:30 : idéal pour un brunch, un long déjeuner ou un dîner. Il y a de la musique et des danses grecques, et les clients participent au traditionnel bris d’assiettes.",
    "alts": [
     "Une table couverte de plats grecs chez El Greco",
@@ -66,8 +66,8 @@
    ]
   },
   "rock-island": {
-   "title": "Bar rock avec concerts à Ialyssos",
-   "text1": "Rock Island est un bar rock situé sur l’avenue Iraklidon, l’axe principal qui traverse Ialyssos et Ixia. Un groupe joue en live tous les soirs, des classiques des années 60 et 70 au rock actuel, et vous pouvez demander vos chansons préférées. L’entrée est gratuite et les boissons sont bien fraîches.",
+   "title": "Bar rock avec concerts à Ixia",
+   "text1": "Rock Island est un bar rock situé sur l’avenue Iraklidon, l’axe principal qui traverse Ixia. Un groupe joue en live tous les soirs, des classiques des années 60 et 70 au rock actuel, et vous pouvez demander vos chansons préférées. L’entrée est gratuite et les boissons sont bien fraîches.",
    "text2": "Ouvert tous les soirs de 18:00 à 01:30. Pour avoir une table, appelez à l’avance.",
    "alts": [
     "Concert sur la scène du Rock Island",
@@ -89,8 +89,8 @@
    ]
   },
   "da-romeo": {
-   "title": "Restaurant grec, italien et mexicain à Ialyssos",
-   "text1": "Da Romeo est un restaurant situé sur l’avenue Iraklidon à Ialyssos, sur la côte ouest près d’Ixia. Sa carte réunit des plats grecs, italiens et mexicains, ainsi que des grillades et des assiettes méditerranéennes. Vous y trouverez des options véganes et sans gluten, un bar complet et de la musique live.",
+   "title": "Restaurant grec, italien et mexicain à Ixia",
+   "text1": "Da Romeo est un restaurant situé sur l’avenue Iraklidon à Ixia, sur la côte ouest. Sa carte réunit des plats grecs, italiens et mexicains, ainsi que des grillades et des assiettes méditerranéennes. Vous y trouverez des options véganes et sans gluten et un bar complet.",
    "text2": "Ouvert tous les jours de 10:00 à 00:30, du petit-déjeuner et du brunch jusqu’au dîner et aux petites faims de fin de soirée. Le restaurant est accessible en fauteuil roulant et accepte les cartes bancaires.",
    "alts": [
     "Une table de plats grecs et italiens chez Da Romeo",

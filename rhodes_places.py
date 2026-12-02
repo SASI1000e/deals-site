@@ -19,7 +19,7 @@ AREA = {"ialyssos": {"en": "Ialyssos", "he": "איאליסוס", "de": "Ialyssos
 
 PLACES = [
     {
-        "slug": "el-greco", "name": "El Greco", "area": "ialyssos", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant", "cat": "food",
+        "slug": "el-greco", "name": "El Greco", "area": "ixia", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant", "cat": "food",
         "hl": ["greek_food", "dancing", "every_day", "local", "near_airport"],
         "address": "Ialisou 477, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 092867",
         "hours": "11:00-23:30", "schema_hours": "Mo-Su 11:00-23:30",
@@ -27,13 +27,13 @@ PLACES = [
         "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho", "facebook": "https://www.facebook.com/profile.php?id=100057520865951",
         "videos": ["tt:7670874007356378390", "tt:7668822919786646806", "tt:7665837371073629463", "tt:7683523578955844886", "tt:7663869720050830614", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7675439184441740546"], "pair": ["d1", "d2"],
         "text": {
-            "en": ("A Greek restaurant in Ialyssos", "El Greco is a Greek restaurant on Ialisou Street in Ialyssos, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
-            "he": ("מסעדה יוונית באיאליסוס", "El Greco היא מסעדה יוונית ברחוב איאליסו באיאליסוס, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
-            "de": ("Griechisches Restaurant in Ialyssos", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ialyssos, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen. Es gibt griechische Musik und Tanz, und die Gäste machen beim traditionellen Tellerzerschlagen mit."),
+            "en": ("A Greek restaurant in Ixia", "El Greco is a Greek restaurant on Ialisou Street in Ixia, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
+            "he": ("מסעדה יוונית באיקסיה", "El Greco היא מסעדה יוונית ברחוב איאליסו באיקסיה, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
+            "de": ("Griechisches Restaurant in Ixia", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ixia, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen. Es gibt griechische Musik und Tanz, und die Gäste machen beim traditionellen Tellerzerschlagen mit."),
         },
     },
     {
-        "slug": "rock-island", "name": "Rock Island", "area": "ialyssos", "type": "BarOrPub", "kind": "bar", "cat": "night",
+        "slug": "rock-island", "name": "Rock Island", "area": "ixia", "type": "BarOrPub", "kind": "bar", "cat": "night",
         "hl": ["live_band", "free_entry", "requests", "cocktails"],
         "address": "Leof. Iraklidon 80, Ialysos 851 01, Rhodes, Greece", "phone": "+30 693 9134061", "phone2": "+30 694 633 6700",
         "email": "rockislandrhodes@gmail.com", "hours": "18:00-01:30", "schema_hours": "Mo-Su 18:00-01:30",
@@ -42,9 +42,9 @@ PLACES = [
         "youtube": "https://www.youtube.com/@RockIslandRhodes",
         "videos": ["yt:v47vz3Sh0_s", "yt:gCjdA-zHFzg", "yt:cbAXBNcP46Q", "yt:SMSy5PDGs7g"],
         "text": {
-            "en": ("Live rock bar in Ialyssos", "Rock Island is a rock bar on Iraklidon Avenue, the main road through Ialyssos and Ixia. A live band plays every night, from 60s and 70s classics to modern rock, and you can ask for your favourite songs. Entry is free and the drinks are cold.", "Open every evening from 18:00 to 01:30. To get a table, call ahead."),
-            "he": ("בר רוק עם הופעות חיות באיאליסוס", "Rock Island הוא בר רוק בשדרות איראקלידון, הכביש הראשי של איאליסוס ואיקסיה. להקה חיה מנגנת כל ערב, מקלאסיקות של שנות ה-60 וה-70 ועד רוק עכשווי, ואפשר לבקש את השירים האהובים עליכם. הכניסה חופשית והמשקאות קרים.", "פתוח כל ערב מ-18:00 עד 01:30. כדי לקבל שולחן, התקשרו מראש."),
-            "de": ("Rockbar mit Livemusik in Ialyssos", "Rock Island ist eine Rockbar an der Iraklidon-Allee, der Hauptstraße durch Ialyssos und Ixia. Jeden Abend spielt eine Liveband – von Klassikern der 60er und 70er bis zu modernem Rock – und du kannst dir deine Lieblingssongs wünschen. Der Eintritt ist frei, die Getränke sind kalt.", "Jeden Abend von 18:00 bis 01:30 Uhr geöffnet. Für einen Tisch ruf vorher an."),
+            "en": ("Live rock bar in Ixia", "Rock Island is a rock bar on Iraklidon Avenue, the main road through Ixia. A live band plays every night, from 60s and 70s classics to modern rock, and you can ask for your favourite songs. Entry is free and the drinks are cold.", "Open every evening from 18:00 to 01:30. To get a table, call ahead."),
+            "he": ("בר רוק עם הופעות חיות באיקסיה", "Rock Island הוא בר רוק בשדרות איראקלידון, הכביש הראשי של איקסיה. להקה חיה מנגנת כל ערב, מקלאסיקות של שנות ה-60 וה-70 ועד רוק עכשווי, ואפשר לבקש את השירים האהובים עליכם. הכניסה חופשית והמשקאות קרים.", "פתוח כל ערב מ-18:00 עד 01:30. כדי לקבל שולחן, התקשרו מראש."),
+            "de": ("Rockbar mit Livemusik in Ixia", "Rock Island ist eine Rockbar an der Iraklidon-Allee, der Hauptstraße durch Ixia. Jeden Abend spielt eine Liveband – von Klassikern der 60er und 70er bis zu modernem Rock – und du kannst dir deine Lieblingssongs wünschen. Der Eintritt ist frei, die Getränke sind kalt.", "Jeden Abend von 18:00 bis 01:30 Uhr geöffnet. Für einen Tisch ruf vorher an."),
         },
     },
     {
@@ -60,16 +60,16 @@ PLACES = [
         },
     },
     {
-        "slug": "da-romeo", "name": "Da Romeo", "area": "ialyssos", "type": "Restaurant", "cuisine": ["Greek", "Italian", "Mexican"], "kind": "multi", "cat": "food",
-        "hl": ["multi_cuisine", "vegan", "live_music", "all_day", "wheelchair", "cards"],
+        "slug": "da-romeo", "name": "Da Romeo", "area": "ixia", "type": "Restaurant", "cuisine": ["Greek", "Italian", "Mexican"], "kind": "multi", "cat": "food",
+        "hl": ["multi_cuisine", "vegan", "all_day", "wheelchair", "cards"],
         "address": "Leof. Iraklidon 185, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 093344",
         "hours": "10:00-00:30", "schema_hours": "Mo-Su 10:00-00:30",
         "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "facebook": "https://www.facebook.com/daromeo.rhodes/", "photos": 5,
         "videos": ["ig:DbjFI6lsOZ5", "ig:DZc6iPSsCqf", "ig:DZaOaNqs6py", "ig:DZaLO-bsr50"],
         "text": {
-            "en": ("Greek, Italian and Mexican restaurant in Ialyssos", "Da Romeo is a restaurant on Iraklidon Avenue in Ialyssos, on the west coast near Ixia, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options, a full bar and live music.", "Open every day from 10:00 to 00:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
-            "he": ("מסעדה יוונית, איטלקית ומקסיקנית באיאליסוס", "Da Romeo היא מסעדה בשדרות איראקלידון באיאליסוס, בחוף המערבי ליד איקסיה, עם מנות יווניות, איטלקיות ומקסיקניות בתפריט אחד, וגם גריל ומנות ים-תיכוניות. יש אפשרויות טבעוניות וללא גלוטן, בר מלא ומוזיקה חיה.", "פתוחה כל יום מ-10:00 עד 00:30, מארוחת בוקר ובראנץ' ועד ארוחת ערב ואוכל לשעות הלילה. המסעדה נגישה לכיסאות גלגלים ומקבלת כרטיסי אשראי."),
-            "de": ("Griechisch, italienisch und mexikanisch in Ialyssos", "Da Romeo ist ein Restaurant an der Iraklidon-Allee in Ialyssos, an der Westküste nahe Ixia, mit griechischen, italienischen und mexikanischen Gerichten auf einer Karte, dazu Grill- und Mittelmeerküche. Es gibt vegane und glutenfreie Optionen, eine volle Bar und Livemusik.", "Täglich von 10:00 bis 00:30 Uhr geöffnet – vom Frühstück und Brunch bis zum Abendessen und späten Snack. Das Restaurant ist rollstuhlgerecht und nimmt Kreditkarten."),
+            "en": ("Greek, Italian and Mexican restaurant in Ixia", "Da Romeo is a restaurant on Iraklidon Avenue in Ixia, on the west coast, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options and a full bar.", "Open every day from 10:00 to 00:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
+            "he": ("מסעדה יוונית, איטלקית ומקסיקנית באיקסיה", "Da Romeo היא מסעדה בשדרות איראקלידון באיקסיה, בחוף המערבי, עם מנות יווניות, איטלקיות ומקסיקניות בתפריט אחד, וגם גריל ומנות ים-תיכוניות. יש אפשרויות טבעוניות וללא גלוטן ובר מלא.", "פתוחה כל יום מ-10:00 עד 00:30, מארוחת בוקר ובראנץ' ועד ארוחת ערב ואוכל לשעות הלילה. המסעדה נגישה לכיסאות גלגלים ומקבלת כרטיסי אשראי."),
+            "de": ("Griechisch, italienisch und mexikanisch in Ixia", "Da Romeo ist ein Restaurant an der Iraklidon-Allee in Ixia, an der Westküste, mit griechischen, italienischen und mexikanischen Gerichten auf einer Karte, dazu Grill- und Mittelmeerküche. Es gibt vegane und glutenfreie Optionen und eine volle Bar.", "Täglich von 10:00 bis 00:30 Uhr geöffnet – vom Frühstück und Brunch bis zum Abendessen und späten Snack. Das Restaurant ist rollstuhlgerecht und nimmt Kreditkarten."),
         },
     },
     {
