@@ -38,9 +38,17 @@ jobs:
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
         run: python fetch_fly.py
+      # keeps the photo lookups between runs, so each build only looks up new destinations
+      - name: Restore photo lookups from earlier runs
+        uses: actions/cache@v4
+        with:
+          path: cache/fly_images.json
+          key: fly-images-${{ github.run_id }}
+          restore-keys: fly-images-
       - name: Photos for new Getaways destinations (Wikimedia Commons)
         env:
           FLY_IMG_MAX: "40"
+          FLY_IMG_SECONDS: "60"
         run: python fetch_fly_images.py
       - name: Weather and sea conditions for "Rhodes today" (Open-Meteo)
         run: python fetch_today.py
