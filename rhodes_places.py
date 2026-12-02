@@ -577,6 +577,7 @@ CSS = """
     background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), rgba(10,25,45,.55) 60%); -webkit-backdrop-filter: blur(6px) saturate(1.6); backdrop-filter: blur(6px) saturate(1.6);
     box-shadow: 0 0 0 1px rgba(255,255,255,.55) inset, 0 0 16px -2px var(--c), 0 6px 14px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,1.5,.4,1); }
   .pcv-dot .core svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pcv-dot .core svg.brand { position: relative; z-index: 1; width: 100%; height: 100%; stroke: none; }
   .pcv-dot .core::before { content: ""; position: absolute; inset: -4px; border-radius: 50%;
     background: conic-gradient(from 0deg, var(--c), transparent 35%, #fff 50%, transparent 65%, var(--c));
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
@@ -634,6 +635,7 @@ CSS = """
   .pcv-vc-go:hover { background: #fff; }
   .pcv-vc-x { display: none; position: absolute; z-index: 4; top: 16px; inset-inline-end: 10px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 15px; cursor: pointer; }
   .pcv.vid-on .pcv-opa { display: none; }
+  .pcv.vid-on .pcv-sushi, .pcv.vid-on .pcv-dish, .pcv.vid-on .pcv-steam, .pcv.vid-on .pcv-snap { display: none; }   /* Da Romeo, Golden Fish, IXIA Beach: only the video, no photos around it */
   /* ouzo glass on the cover: ice bobs, bubbles rise, water pours in and the ouzo clouds (louche), drops run down the glass */
   .pcv-ouzo { position: absolute; z-index: 2; left: 62.2%; top: 49.6%; width: 2.9%; height: 12.2%; pointer-events: none; container-type: size; }
   .pcv-ouzo .ic { position: absolute; top: 25%; width: 34%; aspect-ratio: 1; border-radius: 18%; background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(214,236,250,.55) 60%, rgba(255,255,255,.8));
@@ -718,10 +720,50 @@ CSS = """
   .pcv-eq i { width: 3px; height: 30%; background: #fff; border-radius: 1px; animation: pcvEq .45s ease-in-out infinite alternate; }
   .pcv-eq i:nth-child(2) { animation-duration: .3s; } .pcv-eq i:nth-child(3) { animation-duration: .52s; } .pcv-eq i:nth-child(4) { animation-duration: .36s; } .pcv-eq i:nth-child(5) { animation-duration: .6s; }
   @keyframes pcvEq { to { height: 100%; } }
-  .pcv-note { left: 54.5%; top: 40%; font: 700 clamp(14px, 2vw, 30px)/1 serif; color: #fff; text-shadow: 0 0 10px #FF4FD8, 0 2px 6px rgba(0,0,0,.5); transition: none; }
+  /* Rock Island's own clips play on the TV itself, with a coloured equalizer over the bottom of the screen */
+  .pcv-tv.vid { left: auto; right: calc(46% + 30px); top: 50%; width: min(228px, calc((100cqh - 40px) * 9 / 16)); aspect-ratio: 9 / 16; padding: 5px; border-radius: 18px;
+    pointer-events: auto; cursor: pointer; transform: translateY(-50%) scale(.3) rotate(-2deg); transform-origin: 100% 50%; }   /* as big as the other video cards, upright so the clips show whole */
+  .pcv-tv.vid.in { transform: translateY(-50%) rotate(-2deg); }
+  .pcv-tv.vid .pcv-scr { border-radius: 13px; }
+  .pcv-tv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+  .pcv-tv video.on { opacity: 1; }
+  .pcv-tv.vid .pcv-scr img { display: none; }
+  .pcv-tv.vid .pcv-eq { left: 6%; right: 6%; bottom: 4%; height: 16%; gap: 2.5%; z-index: 2; container-type: size; }
+  .pcv-tv.vid .pcv-eq i { flex: 1; width: auto; height: 20%; border-radius: 0; opacity: .92; background: linear-gradient(to top, #22E36B 0 52%, #FFD93B 52% 78%, #FF2D55 78%) bottom / 100% 100cqh no-repeat;
+    -webkit-mask: repeating-linear-gradient(to top, #000 0 3px, transparent 3px 4px); mask: repeating-linear-gradient(to top, #000 0 3px, transparent 3px 4px); animation: pcvEq2 .9s ease-in-out infinite; }
+  .pcv-tv.vid .pcv-eq i:nth-child(3n+1) { animation-duration: .7s; } .pcv-tv.vid .pcv-eq i:nth-child(3n+2) { animation-duration: 1.1s; animation-delay: -.3s; }
+  .pcv-tv.vid .pcv-eq i:nth-child(4n) { animation-duration: .55s; animation-delay: -.2s; } .pcv-tv.vid .pcv-eq i:nth-child(5n) { animation-duration: .8s; animation-delay: -.5s; }
+  .pcv-tv.vid .pcv-eq i:nth-child(7n) { animation-duration: 1.3s; animation-delay: -.7s; }
+  @keyframes pcvEq2 { 0% { height: 15%; } 20% { height: 70%; } 40% { height: 35%; } 60% { height: 100%; } 80% { height: 45%; } 100% { height: 15%; } }
+  .pcv-note { left: 55%; top: 36%; font: 700 clamp(14px, 2vw, 30px)/1 serif; color: #fff; text-shadow: 0 0 10px #FF4FD8, 0 2px 6px rgba(0,0,0,.5); transition: none; }
   .pcv-note.in { animation: pcvNote 2.2s ease-out infinite; }
   .pcv-note.n2.in { animation-delay: .7s; } .pcv-note.n3.in { animation-delay: 1.4s; }
   @keyframes pcvNote { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 40%), -320%) scale(1.15) rotate(15deg); } }
+  /* MY WAY: the Fiat's headlights flash twice, like unlocking it with the remote, and a MY WAY key swings above it */
+  .pcv-hl { width: 3%; aspect-ratio: 1; transform: translate(-50%, -50%); mix-blend-mode: screen; }
+  .pcv-hl.h2 { width: 2.2%; }
+  .pcv-hl.in { opacity: 1; }
+  .pcv-hl::before { content: ""; position: absolute; inset: -180%; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, #fff 0 14%, #FFF8D8 22%, rgba(255,236,170,.75) 34%, rgba(255,225,140,.3) 52%, transparent 70%); }
+  .pcv-hl i { position: absolute; right: 50%; top: 50%; width: 1300%; height: 360%; opacity: 0; transform-origin: 100% 50%; transform: translateY(-50%) rotate(-10deg);
+    background: linear-gradient(to left, #FFFBE6, rgba(255,245,200,.55) 35%, transparent); clip-path: polygon(100% 44%, 0 0, 0 100%, 100% 56%); filter: blur(2px); }
+  .pcv-hl.in::before, .pcv-hl.in i { animation: pcvFlash 2.6s .55s infinite; }
+  @keyframes pcvFlash { 0%, 100% { opacity: 0; } 5% { opacity: 1; } 13% { opacity: 0; } 20% { opacity: 1; } 30% { opacity: 0; } }
+  .pcv-key { left: 46.6%; top: 17%; width: 3.1%; transform: translateY(-140%); transition: opacity .25s, transform .6s cubic-bezier(.3,1.5,.5,1); }
+  .pcv-key.in { opacity: 1; transform: none; }
+  .pcv-key .sw { position: relative; display: block; transform-origin: 50% 8%; }
+  .pcv-key.in .sw { animation: pcvSwing 2.6s ease-in-out .3s infinite; }
+  .pcv-key svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
+  .pcv-key .led { position: absolute; left: 50%; top: 47%; width: 14%; aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%); background: #3A1010; }
+  .pcv-key.in .led { animation: pcvLed 2.6s .55s infinite; }
+  .pcv-key .wv { position: absolute; right: 88%; top: 40%; width: 120%; height: 30%; }
+  .pcv-key .wv i { position: absolute; right: 0; top: 50%; width: 40%; aspect-ratio: 1; border: 2px solid transparent; border-left-color: rgba(255,255,255,.9); border-radius: 50%; transform: translate(0, -50%); opacity: 0; }
+  .pcv-key .wv i:nth-child(2) { width: 70%; right: -15%; } .pcv-key .wv i:nth-child(3) { width: 100%; right: -30%; }
+  .pcv-key.in .wv i { animation: pcvWave 2.6s .45s infinite; } .pcv-key.in .wv i:nth-child(2) { animation-delay: .5s; } .pcv-key.in .wv i:nth-child(3) { animation-delay: .55s; }
+  @keyframes pcvSwing { 0%, 100% { transform: rotate(9deg); } 50% { transform: rotate(-9deg); } }
+  @keyframes pcvLed { 0%, 100% { background: #3A1010; box-shadow: none; } 4%, 12%, 19%, 28% { background: #FF3B30; box-shadow: 0 0 8px 2px rgba(255,59,48,.8); } 14%, 17% { background: #3A1010; box-shadow: none; } }
+  @keyframes pcvWave { 0%, 100% { opacity: 0; } 6% { opacity: 1; } 16% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pcv-hl::before, .pcv-hl i, .pcv-key .sw, .pcv-key .led, .pcv-key .wv i { animation: none !important; } .pcv-hl.in::before { opacity: .8; } }
   /* El Greco: plates smashing + dancers */
   .pcv-smash.in, .pcv-steam.in { opacity: 1; }
   .pcv-kb { container-type: size; }
@@ -793,6 +835,44 @@ CSS = """
   .pcv-ball.in { opacity: 1; } .pcv-ball.in i { animation: pcvBounce 1.1s cubic-bezier(.3,0,.7,1) infinite alternate; }
   .pcv-ball::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -14%; height: 18%; border-radius: 50%; background: rgba(0,0,0,.25); filter: blur(2px); }
   @keyframes pcvBounce { from { transform: translateY(-160%) rotate(0); } to { transform: translateY(0) rotate(200deg); } }
+  /* tourists walking out of / into the old town gate, and a Greek captain by the boat */
+  .pcv-kb > .pcv-walk, .pcv-kb > .pcv-capt { position: absolute; z-index: 1; pointer-events: none; }
+  .pcv-walk { inset: 0; }
+  .pcv-walk .wk { position: absolute; height: 6.4cqh; aspect-ratio: 24 / 60; transform-origin: 50% 100%; opacity: 0; animation: var(--path) var(--dur) linear var(--del) infinite; }
+  .pcv-walk svg { display: block; width: 100%; height: 100%; animation: pcvBob .62s ease-in-out infinite; }
+  .pcv-walk .lf, .pcv-walk .lb, .pcv-walk .af, .pcv-walk .ab { transform-box: fill-box; transform-origin: 50% 0; animation: pcvStep .62s ease-in-out infinite alternate; }
+  .pcv-walk .lb, .pcv-walk .af { animation-direction: alternate-reverse; }
+  .pcv-walk .w1 { --path: pcvWalkOut; --dur: 15s; --del: 0s; }
+  .pcv-walk .w2 { --path: pcvWalkOut; --dur: 15s; --del: -7.5s; }
+  .pcv-walk .w2 svg { transform: scaleX(-1); }
+  .pcv-walk .w3 { --path: pcvWalkIn; --dur: 17s; --del: -3s; }
+  .pcv-walk .w3 svg { transform: scaleX(-1); }
+  .pcv-walk .w4 { --path: pcvWalkIn; --dur: 17s; --del: -11.5s; }
+  .pcv-walk .w4 svg { transform: scaleX(-1); }
+  @keyframes pcvStep { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+  @keyframes pcvBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3%; } }
+  /* out of the arch, down the cobbles towards the plates, then gone */
+  @keyframes pcvWalkOut {
+    0% { left: 70%; top: 44.8%; transform: translate(-50%, -100%) scale(.5); opacity: 0; }
+    7% { opacity: 1; }
+    55% { left: 68.8%; top: 48.4%; transform: translate(-50%, -100%) scale(.78); opacity: 1; }
+    82% { left: 67.6%; top: 51.2%; transform: translate(-50%, -100%) scale(.95); opacity: 1; }
+    90%, 100% { left: 67.2%; top: 52%; transform: translate(-50%, -100%) scale(1); opacity: 0; } }
+  /* from the right of the square up into the arch */
+  @keyframes pcvWalkIn {
+    0% { left: 72.6%; top: 50.4%; transform: translate(-50%, -100%) scale(.92); opacity: 0; }
+    8% { opacity: 1; }
+    50% { left: 71.4%; top: 47.8%; transform: translate(-50%, -100%) scale(.74); opacity: 1; }
+    86% { left: 70.5%; top: 45.2%; transform: translate(-50%, -100%) scale(.54); opacity: 1; }
+    94%, 100% { left: 70.3%; top: 44.6%; transform: translate(-50%, -100%) scale(.5); opacity: 0; } }
+  .pcv-capt { left: 24.6%; top: 79%; height: 23cqh; aspect-ratio: 70 / 140; transform: translate(-50%, -100%); }
+  .pcv-capt svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .pcv-capt .wave { transform-box: view-box; transform-origin: 52px 51px; animation: pcvWave 5s ease-in-out infinite; }
+  @keyframes pcvWave { 0%, 46%, 100% { transform: rotate(0); } 54% { transform: rotate(-14deg); } 62% { transform: rotate(10deg); } 70% { transform: rotate(-14deg); } 78% { transform: rotate(10deg); } 86% { transform: rotate(0); } }
+  .pcv-capt .puff { position: absolute; left: 69%; top: 27%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(1.5px); opacity: 0; animation: pcvPuff 3.6s ease-out infinite; }
+  .pcv-capt .puff:nth-of-type(2) { animation-delay: 1.2s; } .pcv-capt .puff:nth-of-type(3) { animation-delay: 2.4s; }
+  @keyframes pcvPuff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: .8; } 100% { transform: translate(60%, -340%) scale(1.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pcv-walk { display: none; } .pcv-capt .wave, .pcv-capt .puff { animation: none; } }
   .pcv-fx { position: absolute; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .25s, transform .55s cubic-bezier(.2,1.4,.4,1); }
   @media (prefers-reduced-motion: reduce) { .pcv-deer, .pcv-gull, .pcv-gull img, .pcv-fly, .pcv-fly img, .pcv-bf, .pcv-bf .wl, .pcv-bf .wr, .pcv-fx.in, .pcv-fx.in i, .pcv-fx.in img { animation: none !important; } .pcv-fly, .pcv-bf { display: none; } .pcv-fx { transition: opacity .2s; } }
   @media (prefers-reduced-motion: reduce) { .pcv-dot, .pcv-dot .core::before, .pcv-dot .core::after, .pcv-kb { animation: none; } .pcv-pop { transition: none; } }
@@ -1285,7 +1365,7 @@ TAB_ICON = {   # line icons for the filter tabs on the Recommended page
     "food": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-4 2.5-4 6v4h4"/>',
     "night": '<path d="M5 4h14l-7 8zM12 12v8M8 20h8"/>',
     "beach": '<path d="M3 11a9 9 0 0 1 18 0zM12 11v10M8 21h8"/>',
-    "car": '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1.5M17 19v1.5M5 11h14"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/>',
+    "car": '<path d="M5 16.5H3.5a.5.5 0 0 1-.5-.5v-3.1a1.4 1.4 0 0 1 .9-1.3l2.6-1L9 7.6A1.4 1.4 0 0 1 10 7h4.6a1.4 1.4 0 0 1 1.1.5l2.7 3.1 2 .6a1.4 1.4 0 0 1 1.1 1.3V16a.5.5 0 0 1-.5.5H19M9 16.5h6M6.5 10.6h12M12.3 7v3.6"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',   # side view: body, windows, two wheels
 }
 
 
@@ -1321,10 +1401,44 @@ COVER_PLACES = {   # guide spots: name per language (English if missing)
                               "no": "Gamlebyen", "pl": "Stare Miasto", "sv": "Gamla stan"},
 }
 # (key, x %, y %) on the 2:1 cover image; guides are keys of COVER_PLACES
-COVER_SPOTS = [("rhodes-7-day-itinerary", 12, 56), ("lindos-guide", 21, 21), ("myway", 43, 47), ("rock-island", 53.5, 41),
-               ("el-greco", 57.5, 64), ("da-romeo", 63, 57), ("rhodes-old-town-guide", 68, 26), ("golden-fish", 66, 73), ("ixia-beach", 76, 44)]
+COVER_SPOTS = [("rhodes-7-day-itinerary", 12, 56), ("lindos-guide", 21, 21), ("myway", 41, 46), ("rock-island", 54, 37),
+               ("el-greco", 56, 64), ("da-romeo", 68, 55), ("rhodes-old-town-guide", 68, 26), ("golden-fish", 74, 75), ("ixia-beach", 80, 38)]
 
 
+TOURIST_SVG = ('<svg viewBox="0 0 24 60" aria-hidden="true"><ellipse cx="12" cy="58" rx="7" ry="1.6" fill="rgba(40,25,10,.28)"/>'
+    '<g class="lb"><rect x="10.2" y="34" width="3.6" height="21" rx="1.8" fill="#C98E68"/><ellipse cx="13.2" cy="56" rx="3" ry="1.5" fill="#F4F1EA"/></g>'
+    '<rect x="3.6" y="17.5" width="6.4" height="12.5" rx="2.2" fill="var(--bp)"/>'
+    '<g class="ab"><rect x="10.6" y="18" width="2.8" height="13" rx="1.4" fill="#C98E68"/></g>'
+    '<path d="M8.4 17.5Q12 15 15.8 17.5L16.3 31.5H8z" fill="var(--sh)"/><rect x="8.2" y="30" width="8" height="7.2" rx="1.2" fill="var(--st)"/>'
+    '<g class="lf"><rect x="10.4" y="34.5" width="3.6" height="21" rx="1.8" fill="#E0A781"/><ellipse cx="13.4" cy="56.2" rx="3" ry="1.5" fill="#FFFFFF"/></g>'
+    '<g class="af"><rect x="11.4" y="18" width="2.8" height="13" rx="1.4" fill="#E0A781"/></g>'
+    '<rect x="11" y="13" width="3" height="4" fill="#E0A781"/><circle cx="13" cy="10.6" r="4.3" fill="#E9B48E"/><circle cx="16.6" cy="11.4" r=".6" fill="#3A2416"/>'
+    '<path d="M5.5 8.6Q13 6.2 20.5 8.6Q13 10 5.5 8.6z" fill="var(--hat)"/><path d="M8.6 8.2Q9 3.6 13 3.6Q17 3.6 17.4 8.2z" fill="var(--hat)"/><path d="M8.8 7.2H17.2" stroke="var(--band)" stroke-width="1.1"/></svg>')
+CAPTAIN_SVG = ('<svg viewBox="0 0 70 140" aria-hidden="true"><defs><linearGradient id="cpJ" x1="0" x2="1"><stop offset="0" stop-color="#25386A"/><stop offset=".55" stop-color="#1B2A52"/><stop offset="1" stop-color="#121D3C"/></linearGradient>'
+    '<linearGradient id="cpS" x1="0" x2="1"><stop offset="0" stop-color="#F1C29C"/><stop offset="1" stop-color="#D99A72"/></linearGradient></defs>'
+    '<ellipse cx="35" cy="135" rx="23" ry="4" fill="rgba(60,35,10,.32)"/>'
+    '<path d="M21 88L23 130H33L35 96L37 130H47L49 88z" fill="#1A2440"/><path d="M35 96V128" stroke="#0E1630" stroke-width="1"/>'
+    '<ellipse cx="27.5" cy="131" rx="7" ry="3" fill="#2A1A10"/><ellipse cx="42.5" cy="131" rx="7" ry="3" fill="#2A1A10"/>'
+    '<path d="M17 50Q35 41 53 50L56 93Q35 98 14 93z" fill="url(#cpJ)"/>'
+    '<path d="M29 46L35 66L41 46z" fill="#F6F4EE"/><path d="M30.4 50H39.6M31.6 54H38.4M32.8 58H37.2" stroke="#2F5FB3" stroke-width="1.6"/>'
+    '<path d="M29 46L35 66L27 58zM41 46L35 66L43 58z" fill="#2C4280"/>'
+    '<g fill="#E7B949"><circle cx="30" cy="71" r="1.6"/><circle cx="40" cy="71" r="1.6"/><circle cx="30" cy="80" r="1.6"/><circle cx="40" cy="80" r="1.6"/></g>'
+    '<path d="M18 51Q12 66 13 86" stroke="url(#cpJ)" stroke-width="8.5" stroke-linecap="round" fill="none"/><circle cx="13.2" cy="89" r="4" fill="url(#cpS)"/>'
+    '<g class="wave"><path d="M52 51Q60 42 63 29" stroke="#1F305C" stroke-width="8.5" stroke-linecap="round" fill="none"/>'
+    '<g fill="#E9B08A"><ellipse cx="63.6" cy="25.4" rx="4.4" ry="4.8"/><rect x="59.2" y="16.6" width="2.2" height="7.5" rx="1.1" transform="rotate(-14 60.3 20.3)"/><rect x="61.5" y="15" width="2.2" height="8.5" rx="1.1" transform="rotate(-5 62.6 19.2)"/>'
+    '<rect x="63.9" y="15" width="2.2" height="8.5" rx="1.1" transform="rotate(4 65 19.2)"/><rect x="66.1" y="16.6" width="2.1" height="7.6" rx="1.05" transform="rotate(13 67.1 20.4)"/><rect x="66.6" y="24" width="2.2" height="6" rx="1.1" transform="rotate(48 67.7 27)"/></g></g>'
+    '<rect x="31" y="38" width="8" height="8" fill="#D9A07A"/>'
+    '<circle cx="23.6" cy="31" r="2.6" fill="#E0A781"/><circle cx="46.4" cy="31" r="2.6" fill="#E0A781"/><circle cx="35" cy="30" r="11.4" fill="url(#cpS)"/>'
+    '<path d="M24 30Q23 50 35 52.5Q47 50 46 30Q44 37 40 38.5Q35 36.8 30 38.5Q26 37 24 30z" fill="#F3F1EC"/>'
+    '<path d="M28.6 37.4Q32 34.6 35 36.4Q38 34.6 41.4 37.4Q38 39.8 35 38.2Q32 39.8 28.6 37.4z" fill="#E6E3DC"/>'
+    '<path d="M35 29.5Q33.6 33.4 35.6 34" stroke="#B87856" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+    '<g fill="#2A1A12"><ellipse cx="30.6" cy="28.6" rx="1.2" ry="1.4"/><ellipse cx="39.4" cy="28.6" rx="1.2" ry="1.4"/></g>'
+    '<path d="M28 25.6Q30.6 24.2 33 25.4M37 25.4Q39.4 24.2 42 25.6" stroke="#E9E6DF" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    '<path d="M38.4 40.4L47 43.4" stroke="#5A3418" stroke-width="1.8" stroke-linecap="round"/><path d="M45.4 40.2H50.6L50 46.4Q48 47.6 46 46.4z" fill="#7A4622"/><ellipse cx="48" cy="40.4" rx="2.6" ry=".9" fill="#2A1608"/>'
+    '<path d="M21.6 23.4Q22.8 12 35 11.4Q47.2 12 48.4 23.4z" fill="#1C2A50"/><path d="M22.4 20Q35 17 47.6 20" stroke="#2C3E6E" stroke-width="1" fill="none"/>'
+    '<path d="M21.4 23.4H48.6V25.6H21.4z" fill="#141C34"/><path d="M22 25.4Q35 31.6 48 25.4Q46.6 23.8 35 26Q23.4 23.8 22 25.4z" fill="#0B0F1C"/>'
+    '<path d="M23 24.6Q35 22 47 24.6" stroke="#E7B949" stroke-width="1" fill="none"/><circle cx="35" cy="19.6" r="2.4" fill="#E7B949"/><path d="M35 18.2V21.2M33.7 20.2Q35 21.8 36.3 20.2" stroke="#1C2A50" stroke-width=".7" fill="none"/>'
+    '</svg>')
 BF_SVG = ('<svg viewBox="0 0 40 30" aria-hidden="true"><g class="wl"><path d="M20 15C13 3 3 1 2 9c-1 6 9 8 18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
           '<path d="M20 16c-7 1-13 5-11 10 2 4 9-2 11-10z" fill="#E36E12" stroke="#2B1A0C" stroke-width="1.5"/></g>'
           '<g class="wr"><path d="M20 15c7-12 17-14 18-6 1 6-9 8-18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
@@ -1349,10 +1463,16 @@ def cover_scene(img):
             '<span class="pcv-fly b"><img src="%scover-gull-a.webp" alt="" width="123" height="49"></span>'
             % (p, p, p, p)
             + "".join('<span class="pcv-bf %s">%s</span>' % (c, BF_SVG) for c in "abcd")
-            + '<span class="pcv-fx pcv-tv" data-for="rock-island"><span class="pcv-scr">%s</span><b class="pcv-live">● LIVE</b><span class="pcv-eq"><i></i><i></i><i></i><i></i><i></i></span></span>'
+            + '<span class="pcv-walk" aria-hidden="true">' + "".join('<span class="wk %s" style="%s">%s</span>' % (c, v, TOURIST_SVG) for c, v in (
+                ("w1", "--sh:#E8524A;--st:#F2EBDD;--bp:#3C6E9E;--hat:#E9D49A;--band:#C0392B"),
+                ("w2", "--sh:#3FA7C9;--st:#2E3A55;--bp:#D9862E;--hat:#F2E6C4;--band:#2E6FA8"),
+                ("w3", "--sh:#F4F1E8;--st:#6E8B5A;--bp:#B23A48;--hat:#D8B66C;--band:#3B2A1A"),
+                ("w4", "--sh:#F2B84B;--st:#3B4E7A;--bp:#5D7F3A;--hat:#F7F0DC;--band:#E8524A"))) + '</span>'
+            + '<span class="pcv-capt" aria-hidden="true">%s<i class="puff"></i><i class="puff"></i><i class="puff"></i></span>' % CAPTAIN_SVG
+            + '<span class="pcv-fx pcv-tv" data-for="rock-island"><span class="pcv-scr">%s</span><b class="pcv-live">● LIVE</b><span class="pcv-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>'
               % "".join('<img src="%srock-island-%s-s.webp" alt="" loading="lazy">' % (p, n) for n in (0, 2, 4, 3))
             + '<span class="pcv-fx pcv-note" data-for="rock-island">♪</span><span class="pcv-fx pcv-note n2" data-for="rock-island" style="left:56%;--dx:-60%">♫</span>'
-            + '<span class="pcv-fx pcv-note n3" data-for="rock-island" style="left:52.5%;top:44%">♪</span>'
+            + '<span class="pcv-fx pcv-note n3" data-for="rock-island" style="left:53%;top:40%">♪</span>'
             + '<span class="pcv-fx pcv-smash" data-for="el-greco">%s</span>' % "".join(
                 '<span class="pcv-sm" style="--sx:%s;--sy:%s;--ix:%s;--iy:%s;--del:%s"><i class="pl"></i><span class="burst"><b></b><s></s>%s</span></span>'
                 % (sx, sy, ix, iy, dl, "".join('<i style="--dx:%scqw;--up:%scqh;--down:%scqh;--r:%sdeg;clip-path:polygon(%s)"></i>' % sh for sh in SHARDS))
@@ -1365,6 +1485,8 @@ def cover_scene(img):
             + "".join('<span class="pcv-fx pcv-dish e%d" data-for="golden-fish" style="left:%s%%;top:%s%%;width:%s%%"><img src="%sgolden-fish-%d-s.webp" alt="" loading="lazy"></span>'
                       % (k + 1, x, y, w, p, n) for k, (n, x, y, w) in enumerate(((4, 32, 60, 8.5), (5, 35, 80, 7.5))))
             + "".join('<span class="pcv-fx pcv-lan l%d" data-for="golden-fish" style="left:%s%%"><i></i></span>' % (k + 1, x) for k, x in enumerate((45, 51, 57)))
+            + '<span class="pcv-fx pcv-hl" data-for="myway" style="left:44.6%;top:52%"><i></i></span><span class="pcv-fx pcv-hl h2" data-for="myway" style="left:38.2%;top:49.8%"><i></i></span>'
+            + '<span class="pcv-fx pcv-key" data-for="myway"><span class="sw"><svg viewBox="0 0 40 104" aria-hidden="true"><circle cx="20" cy="8" r="6" fill="none" stroke="#C9CFD8" stroke-width="2.6"/><rect x="5" y="15" width="30" height="20" rx="5" fill="#1D4FD6"/><text x="20" y="28.2" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="8" fill="#fff">MY WAY</text><rect x="9" y="38" width="22" height="30" rx="8" fill="#1B1E24"/><circle cx="15.5" cy="50" r="3.2" fill="#2C313A"/><circle cx="24.5" cy="50" r="3.2" fill="#2C313A"/><rect x="14" y="58" width="12" height="4" rx="2" fill="#2C313A"/><path d="M17 68h6v28l-3 5-3-3v-4l2-2-2-2v-3l2-2-2-2z" fill="#D5DAE1"/></svg><b class="led"></b><span class="wv"><i></i><i></i><i></i></span></span></span>'
             + '<span class="pcv-fx pcv-sun" data-for="ixia-beach"></span>'
             + "".join('<span class="pcv-fx pcv-pol pcv-snap s%d" data-for="ixia-beach"><img src="%sixia-beach-%d-s.webp" alt="" loading="lazy"><b>IXIA Beach</b></span>'
                       % (k + 1, p, n) for k, n in enumerate((0, 7, 2)))
@@ -1381,14 +1503,22 @@ COVER_REEL = {   # short photo reels shown in the preview card (files in img/pla
 }
 COVER_VIDEO = {   # spot -> short silent clips (img/places/vid/) made from the business's own videos and photos, shown in a vertical video card
     "el-greco": ["eg-smash-1", "eg-dance-1", "eg-smash-2", "eg-dance-2", "eg-dance-3"],
-    "myway": ["myway-promo"],   # 7s steady vertical film (608x1080) from two MY WAY drone videos: office from afar, logo, Fiat 500 cabrio, the fleet
+    "rock-island": ["ri-stage-1", "ri-crowd", "ri-stage-2", "ri-band", "ri-party"],   # from Rock Island's own Facebook reels
+    "da-romeo": ["dr-film"],   # one film from Da Romeo's own Instagram videos: the restaurant from across the street, the hall, happy guests, the food, guests again
+    "golden-fish": ["gf-front", "gf-sushi", "gf-dishes", "gf-decor", "gf-hall", "gf-guests"],   # from Golden Fish's own Facebook videos: the entrance, the food, then the atmosphere
+    "ixia-beach": ["ix-beach"],   # 7s of the beach from IXIA Beach's own Instagram video (no photos, no diners)
+    "myway": ["myway-promo"],   # 5s full-screen vertical film (608x1080) from two MY WAY drone videos: office from afar, Fiat 500 cabrio, the fleet
 }
-COVER_SIDE = {"rock-island": "right", "el-greco": "left", "da-romeo": "right", "golden-fish": "right", "ixia-beach": "left", "myway": "left"}
+COVER_TV = {"rock-island"}   # these play their clips on the TV in the cover picture, not in a separate card
+COVER_SIDE = {"rock-island": "right", "el-greco": "left", "da-romeo": "left", "golden-fish": "left", "ixia-beach": "left", "myway": "left"}
+COVER_BRAND = {   # a business's own brand mark in place of the generic icon (from its own website)
+    "myway": '<svg class="brand" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.85" fill="#0091FF"/><g transform="matrix(0.133519,0,0,0.133519,-2.52897,1.69683)" fill="#fff"><path d="M30.7,113.98C30.7,113.98 44.99,132.33 51.69,137.46C51.69,137.46 149.3,68.72 221.15,62.19L226.23,38.25C226.23,38.25 170.41,38.99 107.47,68.08C43.43,97.68 30.7,113.98 30.7,113.98"/><path d="M60.2,153.77C60.2,153.77 73.39,171.24 79.37,176C79.37,176 157.68,103.54 217.99,93.76L220.83,69.87C220.83,69.87 173.7,73.19 122.29,104.86C69.96,137.08 60.2,153.77 60.2,153.77"/></g></svg>',
+}
 COVER_ICON = {   # icons inside the holo rings
     "food": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-4 2.5-4 6v4h4"/></svg>',
     "night": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
     "beach": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 18 0zM12 11v10M8 21h8"/></svg>',
-    "car": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/></svg>',
+    "car": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5H3.5a.5.5 0 0 1-.5-.5v-3.1a1.4 1.4 0 0 1 .9-1.3l2.6-1L9 7.6A1.4 1.4 0 0 1 10 7h4.6a1.4 1.4 0 0 1 1.1.5l2.7 3.1 2 .6a1.4 1.4 0 0 1 1.1 1.3V16a.5.5 0 0 1-.5.5H19M9 16.5h6M6.5 10.6h12M12.3 7v3.6"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>',
     "guide": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
 }
 
@@ -1410,9 +1540,11 @@ def cover_html(lang, root, img):
             extra += ' data-reel="%s"' % "|".join(img + "places/" + x for x in COVER_REEL[k])
         if k in COVER_VIDEO:
             extra += ' data-vid="%s"' % "|".join("%splaces/vid/%s.mp4" % (img, x) for x in COVER_VIDEO[k])
+            if k in COVER_TV:
+                extra += ' data-tv="1"'
         dots.append('<a class="pcv-dot" href="%s" data-k="%s" data-t="%s"%s%s style="left:%s%%;top:%s%%;--n:%d"><span class="core">%s</span>'
                     '<span class="lab" dir="auto"><span class="nm">%s</span><span class="sub">%s</span></span></a>'
-                    % (href, k, t, extra, ' data-side="%s"' % side if side else "", x, y, n, COVER_ICON[t], esc(nm), esc(sub)))
+                    % (href, k, t, extra, ' data-side="%s"' % side if side else "", x, y, n, COVER_BRAND.get(k) or COVER_ICON[t], esc(nm), esc(sub)))
     return ('<section class="pcv" aria-label="%s" data-open="%s" data-read="%s"><div class="pcv-scroll"><div class="pcv-in"><div class="pcv-art"><div class="pcv-kb">'
             '<img src="%splaces/recommended-cover.webp" srcset="%splaces/recommended-cover-s.webp 1200w, %splaces/recommended-cover.webp 2048w" '
             'sizes="(max-width: 900px) 860px, 1460px" alt="" width="2048" height="1024" fetchpriority="high">%s</div></div></div></div>'
@@ -1432,7 +1564,22 @@ COVER_JS = r"""<script>
   var touch = matchMedia("(hover: none)").matches, cur = null, hideT = 0;
   var vc = cv.querySelector(".pcv-vc"), vs = vc.querySelector(".pcv-vc-scr"), vbars = vs.querySelector(".pcv-bars"), vgo = vc.querySelector(".pcv-vc-go"), vlist = [], vk = 0;
   var lite = navigator.connection && navigator.connection.saveData;
-  function el(d) { return d && d.dataset.vid && !lite ? vc : pop; }
+  var tv = cv.querySelector(".pcv-tv"), tvl = [], tvk = 0;
+  function el(d) { return !d || !d.dataset.vid || lite ? pop : d.dataset.tv && tv ? tv : vc; }
+  function tvOn(d) {   // the spot's clips play one after another on the TV in the picture
+    var s = tv.querySelector(".pcv-scr");
+    if (!tvl.length) tvl = d.dataset.vid.split("|").map(function (u, i) {
+      var v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "none"; v.dataset.src = u;
+      v.addEventListener("ended", function () { tvk = (i + 1) % tvl.length; tvPlay(); });
+      s.appendChild(v); return v;
+    });
+    tv.classList.add("vid"); tvPlay();
+  }
+  function tvPlay() {
+    tvl.forEach(function (v, i) { v.classList.toggle("on", i === tvk); if (i !== tvk) v.pause(); });
+    var v = tvl[tvk]; vload(v); v.currentTime = 0; v.play().catch(function () {}); if (tvl.length > 1) vload(tvl[(tvk + 1) % tvl.length]);
+  }
+  function tvStop() { tvl.forEach(function (v) { v.pause(); }); }
   function vidStop() { vlist.forEach(function (v) { v.pause(); }); }
   function vid(d) {
     if (vc._k !== d.dataset.k) {   // build the players for this spot (first one loads now, the next one just ahead of time)
@@ -1503,8 +1650,8 @@ COVER_JS = r"""<script>
     pb.querySelector("a").href = d.href;
   }
   function place(d) {
-    if (small.matches) return;
     var box = el(d);
+    if (small.matches || box === tv) return;
     if (box === vc) vc.style.width = cv.offsetHeight < 440 ? Math.round((cv.offsetHeight - 30) * 9 / 16) + "px" : "";
     var r = cv.getBoundingClientRect(), b = d.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
     var c = d.querySelector(".core").getBoundingClientRect(), side = d.dataset.side, left, top;
@@ -1528,14 +1675,16 @@ COVER_JS = r"""<script>
     if (cur) cur.classList.remove("act");
     cur = d; d.classList.add("act"); cv.classList.add("on", "seen");
     inn.style.setProperty("--x", d.style.left); inn.style.setProperty("--y", d.style.top);
-    if (el(d) === vc) { pop.classList.remove("show"); stopReel(); cv.classList.add("vid-on"); vid(d); vc.classList.add("show"); }
+    var box = el(d); if (box !== tv) tvStop();
+    if (box === vc) { pop.classList.remove("show"); stopReel(); cv.classList.add("vid-on"); vid(d); vc.classList.add("show"); }
+    else if (box === tv) { pop.classList.remove("show"); vc.classList.remove("show"); stopReel(); vidStop(); cv.classList.add("vid-on"); tvOn(d); }
     else { vc.classList.remove("show"); cv.classList.remove("vid-on"); vidStop(); fill(d); pop.classList.add("show"); }
     place(d);
     [].forEach.call(cv.querySelectorAll(".pcv-fx"), function (x) { x.classList.toggle("in", x.dataset.for === d.dataset.k); });
     if (small.matches) sc.scrollTo({ left: d.offsetLeft - sc.clientWidth / 2 + 40, behavior: "smooth" });
   }
   function hide() {
-    pop.classList.remove("show"); vc.classList.remove("show"); cv.classList.remove("on", "vid-on"); vidStop();
+    pop.classList.remove("show"); vc.classList.remove("show"); cv.classList.remove("on", "vid-on"); vidStop(); tvStop();
     [].forEach.call(cv.querySelectorAll(".pcv-fx.in"), function (x) { x.classList.remove("in"); });
     stopReel();
     if (cur) cur.classList.remove("act"); cur = null;
@@ -1543,17 +1692,18 @@ COVER_JS = r"""<script>
   function later() { clearTimeout(hideT); hideT = setTimeout(hide, 260); }
   cv.addEventListener("mouseover", function (e) {
     if (touch) return;
-    var d = e.target.closest(".pcv-dot"); if (d) { if (d !== cur) show(d); else clearTimeout(hideT); } else if (e.target.closest(".pcv-pop, .pcv-vc")) clearTimeout(hideT);
+    var d = e.target.closest(".pcv-dot"); if (d) { if (d !== cur) show(d); else clearTimeout(hideT); } else if (e.target.closest(".pcv-pop, .pcv-vc, .pcv-tv.vid")) clearTimeout(hideT);
   });
   cv.addEventListener("mouseout", function (e) {
     if (touch) return;
-    if (e.target.closest(".pcv-dot, .pcv-pop, .pcv-vc") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".pcv-dot, .pcv-pop, .pcv-vc"))) later();
+    if (e.target.closest(".pcv-dot, .pcv-pop, .pcv-vc, .pcv-tv.vid") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".pcv-dot, .pcv-pop, .pcv-vc, .pcv-tv.vid"))) later();
   });
   cv.addEventListener("focusin", function (e) { var d = e.target.closest(".pcv-dot"); if (d) show(d); });
   cv.addEventListener("click", function (e) {
     var d = e.target.closest(".pcv-dot");
     if (d && touch && cur !== d) { e.preventDefault(); show(d); return; }
     if (e.target.closest(".pcv-pop-x, .pcv-vc-x")) { hide(); return; }
+    if (cur && e.target.closest(".pcv-tv.vid")) { location.href = cur.href; return; }   // the TV opens the business page
     if (!d && !e.target.closest(".pcv-pop, .pcv-vc")) hide();
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) { var d = cur; hide(); d.focus(); } });
