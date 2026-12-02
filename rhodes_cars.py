@@ -76,7 +76,7 @@ def build_cars(css, site, site_dir, templates_dir):
     h = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", h)
     h = h.replace('<link rel="canonical" href="https://www.rhodesrentalcar.com/">', '<link rel="canonical" href="%s">' % url)
     h = h.replace('<meta property="og:url" content="https://www.rhodesrentalcar.com/">', '<meta property="og:url" content="%s">' % url)
-    h = h.replace('content="%sdrive-your-way-banner.webp"' % ASSETS, 'content="%s/media/rental/drive-your-way-banner.webp"' % site.rstrip("/"))
+    h = h.replace('content="%smyway-mercedes-beach.webp"' % ASSETS, 'content="%s/media/rental/myway-mercedes-beach.webp"' % site.rstrip("/"))
 
     # language menu points at MY WAY pages that aren't part of this site
     h = re.sub(r'\s*<details class="lang">.*?</details>', "", h, flags=re.S)
