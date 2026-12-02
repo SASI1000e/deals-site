@@ -20,16 +20,16 @@ AREA = {"ialyssos": {"en": "Ialyssos", "he": "איאליסוס", "de": "Ialyssos
 PLACES = [
     {
         "slug": "el-greco", "name": "El Greco", "area": "ialyssos", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant", "cat": "food",
-        "hl": ["greek_food", "every_day", "local", "near_airport"],
+        "hl": ["greek_food", "dancing", "every_day", "local", "near_airport"],
         "address": "Ialisou 477, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 092867",
         "hours": "11:00-23:30", "schema_hours": "Mo-Su 11:00-23:30",
         "site": "https://el-greco-f2b33256.base44.app/", "photos": 8,
         "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho", "facebook": "https://www.facebook.com/profile.php?id=100057520865951",
-        "videos": ["tt:7643549177967824150", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7700463297597820182", "tt:7696186338684570902", "tt:7683523578955844886"],
+        "videos": ["tt:7670874007356378390", "tt:7668822919786646806", "tt:7665837371073629463", "tt:7683523578955844886", "tt:7663869720050830614", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7675439184441740546"], "pair": ["d1", "d2"],
         "text": {
-            "en": ("A Greek restaurant in Ialyssos", "El Greco is a Greek restaurant on Ialisou Street in Ialyssos, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner."),
-            "he": ("מסעדה יוונית באיאליסוס", "El Greco היא מסעדה יוונית ברחוב איאליסו באיאליסוס, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב."),
-            "de": ("Griechisches Restaurant in Ialyssos", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ialyssos, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen."),
+            "en": ("A Greek restaurant in Ialyssos", "El Greco is a Greek restaurant on Ialisou Street in Ialyssos, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
+            "he": ("מסעדה יוונית באיאליסוס", "El Greco היא מסעדה יוונית ברחוב איאליסו באיאליסוס, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
+            "de": ("Griechisches Restaurant in Ialyssos", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ialyssos, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen. Es gibt griechische Musik und Tanz, und die Gäste machen beim traditionellen Tellerzerschlagen mit."),
         },
     },
     {
@@ -441,6 +441,14 @@ def card(p, lang, href, img):
                esc(p["hours"].replace("-", "–")), "←" if lang == "he" else "→"))
 
 
+def cover(p, v, i, img):
+    """The video's own cover (saved in img/places/tt/<id>.webp) if we have it, else one of the business's photos."""
+    vid = v.split(":", 1)[1]
+    if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "img", "places", "tt", vid + ".webp")):
+        return "%splaces/tt/%s.webp" % (img, vid)
+    return "%splaces/%s-%d-s.webp" % (img, p["slug"], i % p["photos"])
+
+
 def videos(p, lang, img):
     """Videos behind a click: nothing loads from TikTok, YouTube or Instagram until the visitor presses play."""
     vids = p.get("videos") or []
@@ -450,8 +458,8 @@ def videos(p, lang, img):
     kinds = {v.split(":")[0] for v in vids}
     wide = kinds == {"yt"}
     items = "".join(
-        '<button type="button" class="pl-vid" data-v="%s" style="background-image:url(\'%splaces/%s-%d-s.webp\')" aria-label="%s %d"><span aria-hidden="true">▶</span><small>%s</small></button>'
-        % (esc(v), img, p["slug"], i % p["photos"], esc(u["play"]), i + 1, PLATFORM[v.split(":")[0]]) for i, v in enumerate(vids))
+        '<button type="button" class="pl-vid" data-v="%s" style="background-image:url(\'%s\')" aria-label="%s %d"><span aria-hidden="true">▶</span><small>%s</small></button>'
+        % (esc(v), cover(p, v, i, img), esc(u["play"]), i + 1, PLATFORM[v.split(":")[0]]) for i, v in enumerate(vids))
     plat = " / ".join(PLATFORM[k] for k in sorted(kinds))
     arrows = ('<div class="pl-arrows"><button type="button" data-d="-1" aria-label="%s">%s</button><button type="button" data-d="1" aria-label="%s">%s</button></div>'
               % (esc(ex(lang, "sec", "prev")), "→" if lang == "he" else "‹", esc(ex(lang, "sec", "next")), "←" if lang == "he" else "›")) if len(vids) > 3 else ""
@@ -669,7 +677,7 @@ def body(p, lang, root, img, idx):
         "phones": " · ".join('<a href="tel:%s"><bdi dir="ltr">%s</bdi></a>' % (esc(x.replace(" ", "")), esc(x)) for x in (p["phone"], p.get("phone2")) if x),
         "s_hl": esc(ex(lang, "sec", "highlights")),
         "hlq": esc(" · ".join(ex(lang, "hl", k) for k in p.get("hl", []))),
-        "pair": ('<div class="mg-pair"><img src="%splaces/%s-1.webp" alt="%s" loading="lazy"><img src="%splaces/%s-2.webp" alt="%s" loading="lazy"></div>' % (img, p["slug"], esc(alt), img, p["slug"], esc(alt))) if n >= 3 else "",
+        "pair": ('<div class="mg-pair"><img src="%splaces/%s-%s.webp" alt="%s" loading="lazy"><img src="%splaces/%s-%s.webp" alt="%s" loading="lazy"></div>' % (img, p["slug"], (p.get("pair") or ["1", "2"])[0], esc(alt), img, p["slug"], (p.get("pair") or ["1", "2"])[1], esc(alt))) if n >= 3 else "",
         "wide": ('<figure class="mg-wide"><img src="%splaces/%s-3.webp" alt="%s" loading="lazy"></figure>' % (img, p["slug"], esc(alt))) if n >= 4 else "",
         "cls": (" dark" if THEMES.get(p["slug"], {}).get("dark") else "") + (" caps" if THEMES.get(p["slug"], {}).get("caps") else ""),
         "theme": THEMES.get(p["slug"], {}).get("v", ""), "alt": esc(alt),
