@@ -250,6 +250,7 @@ CSS = """
   main > .pl-biz { margin-left: 20px; margin-right: 20px; }
   @media (min-width: 1040px) { main > .pl-biz { margin-left: auto; margin-right: auto; } }
   .pl-note { max-width: 1040px; margin: 18px auto 0; padding: 0 20px 90px; font-size: 13px; color: var(--pmuted, var(--muted)); }
+  .pl-pin { width: 18px; height: 18px; flex-shrink: 0; vertical-align: -3px; }
   .pl-dock { display: none; }
   /* ---- Golden Fish: same look as the restaurant's own site ---- */
   .gf { --gold: #FBBF24; --gold-d: #D9A21B; --p-acc: #FBBF24; --p-acc-ink: #0A0A0A; background: #000; color: #fff; font-family: "Inter", var(--text); font-weight: 300; }
@@ -427,9 +428,9 @@ def maps(p):
     return "https://www.google.com/maps/search/?api=1&query=" + quote(p["name"] + ", " + p["address"])
 
 
-def map_embed(p):
+def map_embed(p, lang="en"):
     q = p.get("geo") or (p["name"] + ", " + p["address"])
-    return "https://maps.google.com/maps?q=" + quote(q) + "&z=16&output=embed"
+    return "https://maps.google.com/maps?q=" + quote(q) + "&z=16&hl=" + ("iw" if lang == "he" else lang) + "&output=embed"
 
 
 def area(p, lang):
@@ -596,7 +597,7 @@ def body_gf(p, lang, root, img, idx):
 <section class="gf-sec" id="location"><div class="gf-in">
   <div class="gf-h"><p class="gf-k">%(visit)s</p><h2>%(s_loc_h)s</h2></div>
   <div class="gf-visit">
-    <div class="pl-loc" style="background-image:url('%(img)splaces/%(slug)s-%(visit_i)d-s.webp')"><button type="button" class="gf-btn solid" data-map="%(embed)s">%(s_map)s</button></div>
+    <div class="pl-loc on"><iframe src="%(embed)s" title="%(name)s – %(s_loc)s" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <div class="gf-rows">
       <div class="gf-row"><i>%(i_pin)s</i><div><h3>%(l_addr)s</h3><p><bdi dir="ltr">%(address)s</bdi></p><a class="gold" href="%(maps)s" target="_blank" rel="sponsored noopener">%(dir)s</a></div></div>
       <div class="gf-row"><i>%(i_clock)s</i><div><h3>%(l_hours)s</h3><p>%(hours)s</p></div></div>
@@ -604,14 +605,13 @@ def body_gf(p, lang, root, img, idx):
       <div class="gf-soc">%(soc)s</div>
     </div>
   </div>
-  <p class="pl-small">%(s_mapnote)s</p>
 </div></section>
 <div class="gf-foot">
   <section class="pl-more"><h2>%(s_more)s</h2><div class="plc-grid">%(more)s</div></section>
   %(biz)s
   <p class="pl-note">%(note)s</p>
 </div>
-<div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a></div>
+<div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="%(s_photos)s"><img src="" alt="">
   <button type="button" class="lb-x" aria-label="%(s_close)s">✕</button><button type="button" class="lb-p" aria-label="%(s_prev)s">%(ap)s</button><button type="button" class="lb-n" aria-label="%(s_next)s">%(an)s</button></div>
 </main>""" % {
@@ -620,7 +620,7 @@ def body_gf(p, lang, root, img, idx):
         "kline": esc(kind_line), "hours": hours, "tel": esc(tel), "call": esc(u["call"]), "maps": esc(maps(p)), "dir": esc(u["dir"]),
         "spec_h": esc(sp[3]), "spec_h2": em_last(sp[3]), "side": side, "cards": cards, "band": cfg["band"] % n, "hero": cfg["hero"] % n, "visit_i": cfg["visit"] % n, "style": cfg["style"], "videos": videos(p, lang, img), "s_about": esc(ex(lang, "sec", "about")),
         "d1": esc(d1), "d2": esc(d2), "s_photos": esc(ex(lang, "sec", "photos")), "name_h": em_last(ex(lang, "sec", "photos")), "gal": gal,
-        "visit": esc(sp[4]), "s_loc_h": em_last(p["name"]), "embed": esc(map_embed(p)), "s_map": esc(ex(lang, "sec", "map")),
+        "visit": esc(sp[4]), "s_loc_h": em_last(p["name"]), "name": esc(p["name"]), "s_loc": esc(ex(lang, "sec", "location")), "embed": esc(map_embed(p, lang)), "s_map": esc(ex(lang, "sec", "map")),
         "i_pin": icon("pin"), "i_clock": icon("clock"), "i_phone": icon("phone"), "l_addr": esc(u["address"]), "address": esc(p["address"]),
         "l_hours": esc(u["hours"]), "l_phone": esc(u["phone"]), "phone": esc(p["phone"]), "soc": soc, "s_mapnote": esc(ex(lang, "sec", "mapnote")),
         "s_more": esc(ex(lang, "sec", "more")), "more": more, "biz": biz_cta(lang, img[:-4]), "note": esc(u["note"]),
@@ -671,16 +671,15 @@ def body(p, lang, root, img, idx):
       <div><b>%(l_addr)s</b><span><bdi dir="ltr">%(address)s</bdi></span></div>
       <div><b>%(l_phone)s</b><span>%(phones)s</span></div>
       %(follow)s
-      <div class="pl-btns"><a class="pl-btn pl-btn-acc" href="tel:%(tel)s">📞 %(call)s</a><a class="pl-btn pl-btn-line" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a></div>
+      <div class="pl-btns"><a class="pl-btn pl-btn-acc" href="tel:%(tel)s">📞 %(call)s</a><a class="pl-btn pl-btn-line" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
     </div>
-    <div class="pl-loc"><button type="button" class="pl-btn pl-btn-acc" data-map="%(embed)s">📍 %(s_map)s</button></div>
+    <div class="pl-loc on"><iframe src="%(embed)s" title="%(name)s – %(s_loc)s" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
-  <p class="pl-small">%(s_mapnote)s</p>
 </section>
 <section class="pl-more"><h2>%(s_more)s</h2><div class="plc-grid">%(more)s</div></section>
 %(biz)s
 <p class="pl-note">%(note)s</p>
-<div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener">🧭 %(dir)s</a></div>
+<div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="%(s_photos)s"><img src="" alt="">
   <button type="button" class="lb-x" aria-label="%(s_close)s">✕</button><button type="button" class="lb-p" aria-label="%(s_prev)s">%(ap)s</button><button type="button" class="lb-n" aria-label="%(s_next)s">%(an)s</button></div>
 </main>""" % {
@@ -702,7 +701,7 @@ def body(p, lang, root, img, idx):
         "home": esc(u["home"]), "places": esc(u["places"]), "partner": esc(u["partner"]), "name": esc(p["name"]), "kind": esc(u["kind"][p["kind"]]),
         "area": esc(area(p, lang)), "hours": hours, "hl": hl, "s_about": esc(ex(lang, "sec", "about")), "d1": esc(d1), "d2": esc(d2),
         "s_photos": esc(ex(lang, "sec", "photos")), "gal": gal, "videos": videos(p, lang, img), "s_loc": esc(ex(lang, "sec", "location")),
-        "embed": esc(map_embed(p)), "s_map": esc(ex(lang, "sec", "map")), "address": esc(p["address"]), "s_mapnote": esc(ex(lang, "sec", "mapnote")),
+        "embed": esc(map_embed(p, lang)), "s_map": esc(ex(lang, "sec", "map")), "address": esc(p["address"]), "s_mapnote": esc(ex(lang, "sec", "mapnote")),
         "l_hours": esc(u["hours"]), "l_phone": esc(u["phone"]), "l_addr": esc(u["address"]), "tel": esc(tel), "phone": esc(p["phone"]),
         "call": esc(u["call"]), "maps": esc(maps(p)), "dir": esc(u["dir"]), "follow": follow(p, lang), "s_more": esc(ex(lang, "sec", "more")), "more": more,
         "note": esc(u["note"]), "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
