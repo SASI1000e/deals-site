@@ -179,7 +179,7 @@ CSS = """
   .mg-top .crumbs a { color: var(--pmuted); }
   .mg-head { max-width: 820px; margin: 0 auto; padding: clamp(30px, 5vw, 56px) 20px 28px; text-align: center; }
   .mg-kicker { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 13.5px; font-weight: 700; letter-spacing: .04em; color: var(--p-acc); margin-bottom: 16px; }
-  .pl-tag { display: inline-block; background: var(--aegean, #0E2A47); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; border-radius: 999px; padding: 2px 8px; }
+  .pl-tag { display: inline-block; background: var(--aegean, #0E2A47); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .03em; line-height: 1.5; border-radius: 999px; padding: 1px 6px; }
   .mg-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 8vw, 92px); line-height: 1; margin: 0 0 16px; color: var(--pink); }
   .pl.caps .mg-head h1 { text-transform: uppercase; letter-spacing: .01em; }
   .mg-stand { font-family: var(--display); font-size: clamp(21px, 2.4vw, 27px); line-height: 1.35; color: #3A4350; margin: 0 auto 22px; max-width: 34ch; }
