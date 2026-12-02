@@ -25,7 +25,7 @@ PLACES = [
         "hours": "11:00-23:30", "schema_hours": "Mo-Su 11:00-23:30",
         "site": "https://el-greco-f2b33256.base44.app/", "photos": 8,
         "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho", "facebook": "https://www.facebook.com/profile.php?id=100057520865951",
-        "videos": ["tt:7670874007356378390", "tt:7668822919786646806", "tt:7665837371073629463", "tt:7683523578955844886", "tt:7663869720050830614", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7675439184441740546"], "pair": ["d1", "d2"],
+        "videos": ["tt:7670874007356378390", "tt:7668822919786646806", "tt:7665837371073629463", "tt:7683523578955844886", "tt:7663869720050830614", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7675439184441740546"], "pair": ["d1", "d2"], "gallery": ["d1", 0, "d2", 1, 2, 3, 4, 5, 6, 7],
         "text": {
             "en": ("A Greek restaurant in Ixia", "El Greco is a Greek restaurant on Ialisou Street in Ixia, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients. It is a family-run restaurant, with vegetarian, vegan and gluten-free options.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
             "he": ("מסעדה יוונית באיקסיה", "El Greco היא מסעדה יוונית ברחוב איאליסו באיקסיה, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים. זו מסעדה משפחתית, עם אפשרויות צמחוניות, טבעוניות וללא גלוטן.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
@@ -64,7 +64,7 @@ PLACES = [
         "hl": ["multi_cuisine", "vegan", "all_day", "wheelchair", "cards"],
         "address": "Leof. Iraklidon 185, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 093344",
         "hours": "10:00-00:30", "schema_hours": "Mo-Su 10:00-00:30",
-        "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "facebook": "https://www.facebook.com/daromeo.rhodes/", "photos": 5,
+        "site": "https://da-romeo-673de1f8.base44.app/", "instagram": "https://www.instagram.com/da_romeo_ixia_rhodes/", "facebook": "https://www.facebook.com/daromeo.rhodes/", "gallery": [1, 0, 2, 3, 4], "photos": 5,
         "videos": ["ig:DbjFI6lsOZ5", "ig:DZc6iPSsCqf", "ig:DZaOaNqs6py", "ig:DZaLO-bsr50"],
         "text": {
             "en": ("Greek, Italian and Mexican restaurant in Ixia", "Da Romeo is a restaurant on Iraklidon Avenue in Ixia, on the west coast, with Greek, Italian and Mexican dishes on one à la carte menu, plus grills and Mediterranean plates. There are vegan and gluten-free options and a full bar.", "Open every day from 10:00 to 00:30, from breakfast and brunch to dinner and late-night food. The restaurant is wheelchair accessible and takes credit cards."),
@@ -78,7 +78,7 @@ PLACES = [
         "address": "Ixia, Rhodes, Greece", "locality": "Ixia", "phone": "+30 2241 092878",
         "hours": "17:00-01:00", "schema_hours": "Mo-Su 17:00-01:00",
         "maps_url": "https://www.google.com/maps/place/Golden+Fish/@36.4185257,28.1787269,17z/data=!3m1!4b1!4m5!3m4!1s0x149563b84ea1da93:0xa11332534c8fc316!8m2!3d36.4186346!4d28.1808964",
-        "site": "https://golden-fish-9194ed50.base44.app/", "instagram": "https://www.instagram.com/golden_fish_rodos/", "facebook": "https://www.facebook.com/Goldenfishixiarodos", "photos": 10,
+        "site": "https://golden-fish-9194ed50.base44.app/", "instagram": "https://www.instagram.com/golden_fish_rodos/", "facebook": "https://www.facebook.com/Goldenfishixiarodos", "photos": 10, "gallery": [3, 1, 6, 2, 9, 0, 4, 5, 7, 8],
         "text": {
             "en": ("Chinese and sushi restaurant in Ixia", "Golden Fish is a Chinese restaurant in Ixia, on the north-west coast close to Rhodes Town, with a big choice of sushi alongside the Chinese kitchen. Sushi platters are made for sharing with family and friends, and the evening ends with the house cocktails.", "Open every day from 17:00 to 01:00. To book a table, call ahead."),
             "he": ("מסעדה סינית וסושי באיקסיה", "Golden Fish היא מסעדה סינית באיקסיה, בחוף הצפון-מערבי קרוב לעיר רודוס, עם מבחר גדול של סושי לצד המטבח הסיני. מגשי הסושי מתאימים לשיתוף עם המשפחה והחברים, ואת הערב סוגרים עם הקוקטיילים של הבית.", "פתוחה כל יום מ-17:00 עד 01:00. להזמנת שולחן, התקשרו מראש."),
@@ -352,6 +352,19 @@ CSS = """
     .gf-soc { padding-inline-start: 0; }
     .gf .pl-dock .btn-bloom { background: var(--gold); color: #0A0A0A; border-color: var(--gold); }
   }
+  /* desktop mosaic (carousel on phones) */
+  .pl-mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: clamp(380px, 38vw, 520px); border-radius: 14px; overflow: hidden; }
+  .pl-mo-t { position: relative; padding: 0; border: 0; margin: 0; cursor: zoom-in; overflow: hidden; background: #111; }
+  .pl-mo-t:first-child { grid-row: 1 / 3; }
+  .pl-mo-t img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, filter .3s ease; }
+  .pl-mo-t:hover img { transform: scale(1.04); filter: brightness(1.05); }
+  .pl-mo-t:focus-visible { outline: 3px solid var(--p-acc, #1565D8); outline-offset: -3px; }
+  .pl-mo-more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(0,0,0,.5); color: #fff; font-size: 26px; font-weight: 600; }
+  .pl-mo-more svg { width: 26px; height: 26px; }
+  .pl-mo-4 { grid-template-columns: 2fr 1fr 1fr; } .pl-mo-4 .pl-mo-t:nth-child(4) { grid-column: 2 / 4; }
+  .pl-mo-3 { grid-template-columns: 2fr 1fr; } .pl-mo-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; } .pl-mo-2 .pl-mo-t:first-child { grid-row: auto; }
+  .pl-carwrap { display: none; }
+  @media (max-width: 860px) { .pl-mosaic { display: none; } .pl-carwrap { display: block; } }
   /* photo carousel */
   .pl-car { position: relative; border-radius: 14px; overflow: hidden; background: #0d0d0d; }
   .pl-car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
@@ -483,21 +496,35 @@ def cover(p, v, i, img):
     return "%splaces/%s-%d-s.webp" % (img, p["slug"], i % p["photos"])
 
 
+def gallery_list(p):
+    """Photo order for the gallery: the business's strongest photo first (place key "gallery"), else 0..n-1."""
+    return [str(x) for x in p.get("gallery") or range(p["photos"])]
+
+
 def carousel(p, lang, img, alt):
-    """Photo carousel: one large photo on a blurred copy of itself, arrows, counter and thumbnails (swipe on phones)."""
-    n = p["photos"]
+    """Desktop: a mosaic (1 large + 4 small, '+N' opens the rest). Phone: a swipe carousel with arrows, counter and thumbnails.
+    Every photo opens full screen."""
+    g = gallery_list(p)
+    n = len(g)
     prev, nxt = ("→", "←") if lang == "he" else ("‹", "›")
+    view = esc(ex(lang, "sec", "view"))
+    tiles = "".join(
+        '<button type="button" class="pl-mo-t" data-i="%d" aria-label="%s %d / %d"><img src="%splaces/%s-%s%s.webp" alt="%s" loading="lazy">%s</button>'
+        % (i, view, i + 1, n, img, p["slug"], g[i], "" if i == 0 else "-s", alt,
+           ('<span class="pl-mo-more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><bdi dir="ltr">+%d</bdi></span>' % (n - 5)) if i == 4 and n > 5 else "")
+        for i in range(min(5, n)))
+    mosaic = '<div class="pl-mosaic pl-mo-%d">%s</div>' % (min(5, n), tiles)
     slides = "".join(
-        '<button type="button" class="pl-car-slide" data-full="%splaces/%s-%d.webp" aria-label="%s %d / %d">'
-        '<span class="pl-car-bg" style="background-image:url(\'%splaces/%s-%d-s.webp\')"></span>'
-        '<img src="%splaces/%s-%d.webp" alt="%s" loading="%s"></button>'
-        % (img, p["slug"], i, esc(ex(lang, "sec", "view")), i + 1, n, img, p["slug"], i, img, p["slug"], i, alt, "eager" if i == 0 else "lazy")
+        '<button type="button" class="pl-car-slide" data-full="%splaces/%s-%s.webp" aria-label="%s %d / %d">'
+        '<span class="pl-car-bg" style="background-image:url(\'%splaces/%s-%s-s.webp\')"></span>'
+        '<img src="%splaces/%s-%s.webp" alt="%s" loading="lazy"></button>'
+        % (img, p["slug"], g[i], view, i + 1, n, img, p["slug"], g[i], img, p["slug"], g[i], alt)
         for i in range(n))
-    thumbs = "".join('<button type="button" data-i="%d" aria-label="%d / %d"%s><img src="%splaces/%s-%d-s.webp" alt="" loading="lazy"></button>'
-                     % (i, i + 1, n, ' aria-current="true"' if i == 0 else "", img, p["slug"], i) for i in range(n))
-    return ('<div class="pl-car" data-car><div class="pl-car-track">%s</div>'
+    thumbs = "".join('<button type="button" data-i="%d" aria-label="%d / %d"%s><img src="%splaces/%s-%s-s.webp" alt="" loading="lazy"></button>'
+                     % (i, i + 1, n, ' aria-current="true"' if i == 0 else "", img, p["slug"], g[i]) for i in range(n))
+    return (mosaic + '<div class="pl-carwrap"><div class="pl-car" data-car><div class="pl-car-track">%s</div>'
             '<button type="button" class="pl-car-nav pl-car-prev" aria-label="%s">%s</button><button type="button" class="pl-car-nav pl-car-next" aria-label="%s">%s</button>'
-            '<span class="pl-car-count" aria-live="polite"><bdi dir="ltr">1 / %d</bdi></span></div><div class="pl-car-thumbs">%s</div>'
+            '<span class="pl-car-count" aria-live="polite"><bdi dir="ltr">1 / %d</bdi></span></div><div class="pl-car-thumbs">%s</div></div>'
             % (slides, esc(ex(lang, "sec", "prev")), prev, esc(ex(lang, "sec", "next")), nxt, n, thumbs))
 
 
@@ -535,6 +562,7 @@ JS = """<script>
   function open(i) { opener = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-x").focus(); }
   function close() { lb.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); }
   btns.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
+  document.querySelectorAll(".pl-mo-t").forEach(function (b) { b.addEventListener("click", function () { open(+b.dataset.i); }); });
   if (lb) {
     lb.querySelector(".lb-x").addEventListener("click", close);
     lb.querySelector(".lb-p").addEventListener("click", function () { show(cur - 1); });
