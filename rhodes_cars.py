@@ -168,7 +168,7 @@ def build_cars(css, site, site_dir, templates_dir):
 # ---------------- translated car rental pages: /<lang>/car-rental/ ----------------
 CAR_LANGS = ("he", "de")
 FOOT_TXT = {"he": "השכרת הרכב ב-Rhodes Travellers מסופקת על ידי חברת ההשכרה המקומית MY WAY Rent a Car.",
-            "de": "Die Autovermietung auf Rhodes Travellers bietet unser Partner MY WAY Rent a Car an."}
+            "de": "Die Autovermietung auf Rhodes Travellers bietet das lokale Unternehmen MY WAY Rent a Car an."}
 LANGNOTE = {"he": " (Customer language: Hebrew)", "de": " (Customer language: German)"}
 
 

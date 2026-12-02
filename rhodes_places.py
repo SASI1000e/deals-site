@@ -20,16 +20,16 @@ AREA = {"ialyssos": {"en": "Ialyssos", "he": "איאליסוס", "de": "Ialyssos
 PLACES = [
     {
         "slug": "el-greco", "name": "El Greco", "area": "ixia", "type": "Restaurant", "cuisine": "Greek", "kind": "restaurant", "cat": "food",
-        "hl": ["greek_food", "dancing", "family", "veg_gf", "every_day", "local", "near_airport"],
+        "hl": ["greek_food", "dancing", "family", "veg_gf", "every_day", "local"],
         "address": "Ialisou 477, Ialysos 851 01, Rhodes, Greece", "phone": "+30 2241 092867",
         "hours": "11:00-23:30", "schema_hours": "Mo-Su 11:00-23:30",
         "site": "https://el-greco-f2b33256.base44.app/", "photos": 8,
         "tiktok": "https://www.tiktok.com/@el.greco.ixia.rho", "facebook": "https://www.facebook.com/profile.php?id=100057520865951",
         "videos": ["tt:7670874007356378390", "tt:7668822919786646806", "tt:7665837371073629463", "tt:7683523578955844886", "tt:7663869720050830614", "tt:7639992228634479894", "tt:7527777637960387862", "tt:7675439184441740546"], "pair": ["d1", "d2"], "gallery": ["d1", 0, "d2", 1, 2, 3, 4, 5, 6, 7],
         "text": {
-            "en": ("A Greek restaurant in Ixia", "El Greco is a Greek restaurant on Ialisou Street in Ixia, on the north-west coast a short drive from Rhodes Town and the airport. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients. It is a family-run restaurant, with vegetarian, vegan and gluten-free options.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
-            "he": ("מסעדה יוונית באיקסיה", "El Greco היא מסעדה יוונית ברחוב איאליסו באיקסיה, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס ומשדה התעופה. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים. זו מסעדה משפחתית, עם אפשרויות צמחוניות, טבעוניות וללא גלוטן.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
-            "de": ("Griechisches Restaurant in Ixia", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ixia, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt und dem Flughafen entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region. Das Restaurant ist familiengeführt und bietet vegetarische, vegane und glutenfreie Optionen.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen. Es gibt griechische Musik und Tanz, und die Gäste machen beim traditionellen Tellerzerschlagen mit."),
+            "en": ("A Greek restaurant in Ixia", "El Greco is a Greek restaurant on Ialisou Street in Ixia, on the north-west coast a short drive from Rhodes Town. The kitchen cooks traditional Greek dishes from family recipes, with fresh local ingredients. It is a family-run restaurant. The menu has meat and seafood dishes, plus vegetarian, vegan and gluten-free options.", "Open every day from 11:00 to 23:30, so it works for a late breakfast, a long lunch or dinner. There is Greek music and dancing, and guests join in the traditional plate smashing."),
+            "he": ("מסעדה יוונית באיקסיה", "El Greco היא מסעדה יוונית ברחוב איאליסו באיקסיה, בחוף הצפון-מערבי, נסיעה קצרה מהעיר רודוס. המטבח מבשל מנות יווניות מסורתיות לפי מתכונים משפחתיים, עם חומרי גלם מקומיים טריים. זו מסעדה משפחתית. בתפריט יש מנות בשר ופירות ים, וגם אפשרויות צמחוניות, טבעוניות וללא גלוטן.", "פתוחה כל יום מ-11:00 עד 23:30, כך שהיא מתאימה לארוחת בוקר מאוחרת, לצהריים ארוכים או לארוחת ערב. יש מוזיקה יוונית וריקודים, והאורחים מצטרפים לשבירת הצלחות המסורתית."),
+            "de": ("Griechisches Restaurant in Ixia", "El Greco ist ein griechisches Restaurant in der Ialisou-Straße in Ixia, an der Nordwestküste, nur eine kurze Fahrt von Rhodos-Stadt entfernt. Die Küche kocht traditionelle griechische Gerichte nach Familienrezepten, mit frischen Zutaten aus der Region. Das Restaurant ist familiengeführt. Auf der Karte stehen Fleisch- und Meeresfrüchtegerichte sowie vegetarische, vegane und glutenfreie Optionen.", "Täglich von 11:00 bis 23:30 Uhr geöffnet – für ein spätes Frühstück, ein langes Mittagessen oder das Abendessen. Es gibt griechische Musik und Tanz, und die Gäste machen beim traditionellen Tellerzerschlagen mit."),
         },
     },
     {
@@ -556,6 +556,246 @@ CSS = """
     body:has(.pl-dock) .rt-a11y-btn { bottom: 84px !important; }
   }
   @media (prefers-reduced-motion: reduce) { .pl-gal img { transition: none; } }
+
+  /* Interactive cover on the Recommended page */
+  .pcv { position: relative; max-width: 1500px; margin: 8px auto 26px; padding: 0 20px; direction: ltr; }
+  .pcv-scroll { border-radius: 22px; overflow: hidden; box-shadow: 0 18px 50px -24px rgba(20,40,60,.45); }
+  .pcv-in { position: relative; aspect-ratio: 2 / 1; overflow: hidden; }
+  .pcv-art, .pcv-kb { position: absolute; inset: 0; }
+  .pcv-kb { animation: pcvKb 26s ease-in-out infinite alternate; transform-origin: 55% 55%; }
+  .pcv.on .pcv-kb { animation-play-state: paused; }
+  @keyframes pcvKb { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.07) translate(-1.2%, -.8%); } }
+  .pcv-kb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pcv-spot { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 0, transparent 9%, rgba(8,22,36,.42) 26%); }
+  .pcv.on .pcv-spot { opacity: 1; }
+  .pcv-dot { position: absolute; z-index: 5; --c: #22D3EE; transform: translate(-17px, -50%); display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: #fff;
+    animation: pcvIn .5s cubic-bezier(.2,.8,.3,1.3) both; animation-delay: calc(var(--n) * 90ms + 250ms); transition: opacity .25s; }
+  .pcv-dot[data-t="food"] { --c: #FFB547; } .pcv-dot[data-t="night"] { --c: #FF4FD8; } .pcv-dot[data-t="beach"] { --c: #22D3EE; }
+  .pcv-dot[data-t="car"] { --c: #7CFF6B; } .pcv-dot[data-t="guide"] { --c: #FFE066; }
+  .pcv-dot .core { position: relative; width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), rgba(10,25,45,.55) 60%); -webkit-backdrop-filter: blur(6px) saturate(1.6); backdrop-filter: blur(6px) saturate(1.6);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.55) inset, 0 0 16px -2px var(--c), 0 6px 14px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,1.5,.4,1); }
+  .pcv-dot .core svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pcv-dot .core::before { content: ""; position: absolute; inset: -4px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--c), transparent 35%, #fff 50%, transparent 65%, var(--c));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+    animation: pcvSpin 3.2s linear infinite; }
+  .pcv-dot .core::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--c); animation: pcvPing 2.6s ease-out infinite; }
+  .pcv-dot .lab { padding: 5px 10px; border-radius: 11px; font: 600 12px/1.15 var(--sans, system-ui); white-space: nowrap; background: rgba(8,20,38,.62);
+    -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5); border: 1px solid rgba(255,255,255,.28); box-shadow: 0 6px 16px rgba(0,0,0,.3); transition: border-color .3s, box-shadow .3s; }
+  .pcv-dot .sub { display: block; font-weight: 500; font-size: 10.5px; opacity: .85; max-height: 0; overflow: hidden; transition: max-height .3s; }
+  .pcv-dot:hover .core, .pcv-dot.act .core, .pcv-dot:focus-visible .core { transform: scale(1.16); }
+  .pcv-dot:hover .lab, .pcv-dot.act .lab, .pcv-dot:focus-visible .lab { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 20px -4px var(--c); }
+  .pcv-dot:hover .sub, .pcv-dot.act .sub, .pcv-dot:focus-visible .sub { max-height: 18px; }
+  .pcv-dot:focus-visible { outline: none; } .pcv-dot:focus-visible .core { outline: 3px solid #fff; outline-offset: 3px; }
+  .pcv-dot.act, .pcv-dot:hover { z-index: 6; }
+  .pcv.on .pcv-dot:not(.act) { opacity: .5; }
+  .pcv.vid-on .pcv-dot:not(.act) { opacity: 0; pointer-events: none; }   /* nothing covers the plate smashing while the El Greco video is open */
+  @keyframes pcvSpin { to { transform: rotate(360deg); } }
+  @keyframes pcvPing { 0% { transform: scale(.9); opacity: .9; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+  @keyframes pcvIn { from { opacity: 0; transform: translate(-17px, -50%) scale(.4); } }
+  .pcv-hint { position: absolute; z-index: 3; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(20,30,40,.72); color: #fff;
+    font: 500 14px/1 var(--sans, system-ui); padding: 9px 16px; border-radius: 99px; white-space: nowrap; pointer-events: none; transition: opacity .4s; backdrop-filter: blur(6px); }
+  .pcv.seen .pcv-hint { opacity: 0; }
+  .pcv-pop { position: absolute; z-index: 6; width: 268px; background: #fff; color: #1E2630; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 24px 60px -18px rgba(10,25,40,.55); opacity: 0; visibility: hidden; transform: translateY(8px) scale(.97);
+    transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.3,1.2), visibility 0s .25s; text-align: start; }
+  .pcv-pop.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.3,1.2); }
+  .pcv-pop-img { position: relative; height: 128px; background: #DDE6EA center / cover no-repeat; }
+  .pcv-pop-logo { position: absolute; z-index: 3; right: 10px; bottom: -18px; width: 40px; height: 40px; border-radius: 11px; background: #fff; object-fit: contain; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .pcv-pop-b { padding: 13px 15px 15px; display: grid; gap: 3px; }
+  .pcv-pop-b b { font: 400 21px/1.1 var(--display); padding-right: 40px; }
+  .pcv-pop-b span { font-size: 13px; color: #6A7280; }
+  .pcv-pop-b em { font-style: normal; font-size: 13px; color: #3A4350; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pcv-pop-b a { margin-top: 8px; justify-self: start; background: #1A8FB8; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 15px; border-radius: 99px; }
+  .pcv-reel { position: absolute; inset: 0; overflow: hidden; }
+  .pcv-reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; opacity: 0; transform: scale(1.14); transition: opacity .6s, transform 2.6s linear; }
+  .pcv-reel img.on { opacity: 1; transform: scale(1); }
+  .pcv-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.35), transparent 30%); }
+  .pcv-bars { position: absolute; z-index: 2; left: 8px; right: 8px; top: 8px; display: flex; gap: 3px; }
+  .pcv-bars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.4); overflow: hidden; }
+  .pcv-bars b { display: block; height: 100%; width: 0; background: #fff; }
+  .pcv-bars .done b { width: 100%; } .pcv-bars .run b { width: 100%; transition: width 1.8s linear; }
+  .pcv-pop-b a:hover { background: #12708F; }
+  .pcv-pop-x { display: none; }
+
+  /* video card: some spots open a short vertical video from the business instead of the photo preview */
+  .pcv-vc { position: absolute; z-index: 6; width: 228px; border-radius: 22px; overflow: hidden; background: #0E1A2B; box-shadow: 0 26px 56px -18px rgba(0,0,0,.65), 0 0 0 3px #fff;
+    opacity: 0; visibility: hidden; transform: translateY(8px) scale(.97); transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.3,1.2), visibility 0s .25s; }
+  .pcv-vc.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.3,1.2); }
+  .pcv-vc-scr { position: relative; aspect-ratio: 9 / 16; background: #0E1A2B center / cover no-repeat; }
+  .pcv-vc video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+  .pcv-vc video.on { opacity: 1; }
+  .pcv-vc-scr::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(rgba(0,0,0,.28), transparent 16%, transparent 70%, rgba(5,12,22,.7)); }
+  .pcv-vc .pcv-bars { z-index: 3; direction: ltr; }
+  .pcv-vc-go { position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; padding: 5px 11px; border-radius: 99px;
+    background: rgba(255,255,255,.94); color: #1F5FAD; font-weight: 700; font-size: 12px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+  .pcv-vc-go:hover { background: #fff; }
+  .pcv-vc-x { display: none; position: absolute; z-index: 4; top: 16px; inset-inline-end: 10px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 15px; cursor: pointer; }
+  .pcv.vid-on .pcv-opa { display: none; }
+  /* ouzo glass on the cover: ice bobs, bubbles rise, water pours in and the ouzo clouds (louche), drops run down the glass */
+  .pcv-ouzo { position: absolute; z-index: 2; left: 62.2%; top: 49.6%; width: 2.9%; height: 12.2%; pointer-events: none; container-type: size; }
+  .pcv-ouzo .ic { position: absolute; top: 25%; width: 34%; aspect-ratio: 1; border-radius: 18%; background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(214,236,250,.55) 60%, rgba(255,255,255,.8));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 1px 2px rgba(80,110,140,.35); animation: ozIce 3.2s ease-in-out infinite; }
+  .pcv-ouzo .ic.a { left: 14%; } .pcv-ouzo .ic.b { left: 50%; animation-delay: -1.6s; width: 30%; }
+  @keyframes ozIce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(5%) rotate(10deg); } }
+  .pcv-ouzo .bu { position: absolute; bottom: 10%; width: 7%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.35); opacity: 0; animation: ozBub 2.6s ease-in infinite; }
+  .pcv-ouzo .bu:nth-of-type(3) { left: 28%; } .pcv-ouzo .bu:nth-of-type(4) { left: 55%; animation-delay: -.9s; } .pcv-ouzo .bu:nth-of-type(5) { left: 74%; animation-delay: -1.7s; width: 5%; } .pcv-ouzo .bu:nth-of-type(6) { left: 40%; animation-delay: -2.2s; width: 5%; }
+  @keyframes ozBub { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-560%); } }
+  .pcv-ouzo .st { position: absolute; left: 46%; top: -60%; width: 8%; height: 0; border-radius: 99px; background: linear-gradient(rgba(220,240,255,.2), rgba(230,245,255,.95)); animation: ozPour 7s ease-in infinite; }
+  @keyframes ozPour { 0%, 55% { top: -60%; height: 0; opacity: 0; } 58% { opacity: 1; height: 30%; } 70% { top: -60%; height: 88%; opacity: 1; } 76% { top: 20%; height: 0; opacity: .6; } 77%, 100% { opacity: 0; height: 0; } }
+  .pcv-ouzo .cl { position: absolute; left: 8%; right: 8%; top: 30%; bottom: 8%; border-radius: 10% 10% 22% 22%; opacity: 0;
+    background: radial-gradient(circle at 50% 10%, #fff 0 18%, rgba(255,255,255,.75) 35%, rgba(248,246,236,0) 70%); animation: ozCloud 7s ease-out infinite; }
+  @keyframes ozCloud { 0%, 64% { opacity: 0; transform: scale(.3) rotate(0); } 72% { opacity: 1; } 92% { opacity: .9; transform: scale(1.15) rotate(160deg); } 100% { opacity: 0; transform: scale(1.2) rotate(200deg); } }
+  .pcv-ouzo .dr { position: absolute; width: 5%; height: 6%; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: rgba(255,255,255,.85); box-shadow: 0 0 2px rgba(120,160,200,.6); animation: ozDrip 5s ease-in infinite; }
+  .pcv-ouzo .dr.a { left: 4%; top: 22%; } .pcv-ouzo .dr.b { right: 6%; top: 34%; animation-delay: -2.5s; }
+  @keyframes ozDrip { 0%, 40% { transform: translateY(0); opacity: 0; } 45% { opacity: 1; } 95% { transform: translateY(900%); opacity: 1; } 100% { transform: translateY(900%); opacity: 0; } }
+  .pcv-ouzo .sh { position: absolute; inset: 2% 4%; overflow: hidden; border-radius: 6%; }
+  .pcv-ouzo .sh::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 35%; left: -60%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-14deg); animation: ozShine 4.5s ease-in-out infinite; }
+  @keyframes ozShine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  .pcv.vid-on .pcv-ouzo .st, .pcv.vid-on .pcv-ouzo .cl { animation-duration: 3.5s; }
+  @media (prefers-reduced-motion: reduce) { .pcv-ouzo * , .pcv-ouzo .sh::after { animation: none !important; } }
+  @media (max-width: 900px) {
+    .pcv { padding: 0; margin: 4px 0 22px; }
+    .pcv-scroll { border-radius: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pcv-scroll::-webkit-scrollbar { display: none; }
+    .pcv-in { height: min(62svh, 430px); aspect-ratio: auto; width: calc(min(62svh, 430px) * 2); }
+    .pcv-dot { transform: translate(-15px, -50%); } .pcv-dot .core { width: 30px; height: 30px; } .pcv-dot .lab { display: none; } .pcv-dot.act .lab { display: block; }
+    .pcv-pop { position: fixed; z-index: 100000; left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; display: grid; grid-template-columns: 112px 1fr; }
+    .pcv-pop-img { height: auto; min-height: 140px; }
+    .pcv-pop-logo { right: auto; left: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 9px; }
+    .pcv-pop-b { padding: 14px 40px 14px 14px; }
+    .pcv-pop-b b { font-size: 21px; }
+    .pcv-pop-b em { display: none; }
+    .pcv-pop-x { display: block; position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #F1EEE8; font-size: 18px; color: #3A4350; cursor: pointer; }
+    .pcv-vc { position: fixed; z-index: 100000; left: 50% !important; top: auto !important; bottom: 12px; width: min(228px, calc((100svh - 40px) * 9 / 16)); transform: translate(-50%, 20px); }
+    .pcv-vc.show { transform: translate(-50%, 0); } .pcv-vc-x { display: block; }
+  }
+
+  /* living scene: deer, gulls, butterflies */
+  .pcv-kb > .pcv-deer, .pcv-kb > .pcv-gull, .pcv-kb > .pcv-fly, .pcv-kb > .pcv-bf { position: absolute; z-index: 1; pointer-events: none; }
+  .pcv-deer { left: 86.08%; top: 3.906%; width: 7.715%; transform-origin: 50% 97%; animation: pcvDeer 9s ease-in-out infinite; }
+  .pcv-deer img, .pcv-gull img, .pcv-fly img { display: block; width: 100%; height: auto; }
+  @keyframes pcvDeer { 0%, 52%, 100% { transform: rotate(0); } 60%, 68% { transform: rotate(-2.4deg); } 76% { transform: rotate(.9deg); } 84% { transform: rotate(0); } }
+  .pcv-gull { left: 76.66%; top: 3.32%; width: 6.006%; animation: pcvSoarX 11s ease-in-out infinite alternate; }
+  .pcv-gull img { animation: pcvSoarY 7s ease-in-out infinite alternate; }
+  @keyframes pcvSoarX { to { transform: translateX(-140%); } }
+  @keyframes pcvSoarY { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(70%) rotate(5deg); } }
+  .pcv-fly { left: -6%; top: 8%; width: 3.4%; animation: pcvCross 38s linear infinite; }
+  .pcv-fly.b { top: 15%; width: 2.3%; animation-duration: 52s; animation-delay: -30s; }
+  .pcv-fly img { animation: pcvFlap .55s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+  @keyframes pcvCross { 0% { transform: translate(0, 0); } 50% { transform: translate(1600%, 60%); } 100% { transform: translate(3300%, -20%); } }
+  @keyframes pcvFlap { to { transform: scaleY(.6) translateY(6%); } }
+  .pcv-bf { width: 2.3%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+  .pcv-bf svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .pcv-bf .wl, .pcv-bf .wr { transform-box: fill-box; animation: pcvWing .22s ease-in-out infinite alternate; }
+  .pcv-bf .wl { transform-origin: right center; } .pcv-bf .wr { transform-origin: left center; }
+  @keyframes pcvWing { to { transform: scaleX(.25); } }
+  .pcv-bf.a { left: 15%; top: 38%; animation: pcvBfA 15s ease-in-out infinite; }
+  .pcv-bf.b { left: 22%; top: 62%; animation: pcvBfB 12s ease-in-out infinite; }
+  .pcv-bf.c { left: 9%; top: 72%; width: 1.9%; animation: pcvBfA 18s ease-in-out infinite reverse; }
+  .pcv-bf.d { left: 30%; top: 20%; width: 1.8%; animation: pcvBfB 16s ease-in-out infinite reverse; animation-delay: -6s; }
+  @keyframes pcvBfA { 0%, 100% { transform: translate(0, 0) rotate(-10deg); } 25% { transform: translate(320%, -180%) rotate(15deg); } 50% { transform: translate(560%, 90%) rotate(-5deg); } 75% { transform: translate(220%, 260%) rotate(20deg); } }
+  @keyframes pcvBfB { 0%, 100% { transform: translate(0, 0) rotate(8deg); } 30% { transform: translate(-300%, -240%) rotate(-12deg); } 60% { transform: translate(260%, -120%) rotate(10deg); } 80% { transform: translate(120%, 140%) rotate(-6deg); } }
+  /* pictures that appear when a business is chosen */
+
+  /* Rock Island: live TV */
+  .pcv-tv { left: 33%; top: 3%; width: 17%; aspect-ratio: 4 / 3; padding: .45%; border-radius: 10px; background: #121212;
+    box-shadow: 0 0 0 2px #2b2b2b, 0 0 34px -4px #FF2D55, 0 18px 30px -12px rgba(0,0,0,.6); transform: translateY(40%) scale(.3) rotate(-4deg); transform-origin: 90% 100%; }
+  .pcv-tv.in { opacity: 1; transform: rotate(-4deg); }
+  .pcv-scr { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 6px; background: #000; }
+  .pcv-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: pcvCut4 6s linear infinite paused; }
+  .pcv-scr::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); pointer-events: none; }
+  .pcv-fx.in .pcv-scr img { animation-play-state: running; }
+  .pcv-scr img:nth-child(2) { animation-delay: 1.5s; } .pcv-scr img:nth-child(3) { animation-delay: 3s; } .pcv-scr img:nth-child(4) { animation-delay: 4.5s; }
+  .pcv-scr.c3 img { animation-name: pcvCut3; animation-duration: 4.5s; }
+  @keyframes pcvCut4 { 0% { opacity: 0; transform: scale(1.14); } 3% { opacity: 1; } 25% { opacity: 1; transform: scale(1); } 28%, 100% { opacity: 0; } }
+  @keyframes pcvCut3 { 0% { opacity: 0; transform: scale(1.12); } 4% { opacity: 1; } 33% { opacity: 1; transform: scale(1); } 37%, 100% { opacity: 0; } }
+  .pcv-live { position: absolute; left: 7%; top: 8%; background: #E0112B; color: #fff; font: 800 clamp(7px, .75vw, 11px)/1 var(--sans, system-ui); letter-spacing: .08em; padding: 3px 6px; border-radius: 3px; animation: pcvBlink 1s steps(2) infinite; }
+  @keyframes pcvBlink { 50% { opacity: .55; } }
+  .pcv-eq { position: absolute; right: 7%; bottom: 8%; height: 20%; display: flex; gap: 2px; align-items: flex-end; }
+  .pcv-eq i { width: 3px; height: 30%; background: #fff; border-radius: 1px; animation: pcvEq .45s ease-in-out infinite alternate; }
+  .pcv-eq i:nth-child(2) { animation-duration: .3s; } .pcv-eq i:nth-child(3) { animation-duration: .52s; } .pcv-eq i:nth-child(4) { animation-duration: .36s; } .pcv-eq i:nth-child(5) { animation-duration: .6s; }
+  @keyframes pcvEq { to { height: 100%; } }
+  .pcv-note { left: 54.5%; top: 40%; font: 700 clamp(14px, 2vw, 30px)/1 serif; color: #fff; text-shadow: 0 0 10px #FF4FD8, 0 2px 6px rgba(0,0,0,.5); transition: none; }
+  .pcv-note.in { animation: pcvNote 2.2s ease-out infinite; }
+  .pcv-note.n2.in { animation-delay: .7s; } .pcv-note.n3.in { animation-delay: 1.4s; }
+  @keyframes pcvNote { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 40%), -320%) scale(1.15) rotate(15deg); } }
+  /* El Greco: plates smashing + dancers */
+  .pcv-smash.in, .pcv-steam.in { opacity: 1; }
+  .pcv-kb { container-type: size; }
+  .pcv-smash { left: 0; top: 0; width: 100%; height: 100%; transition: opacity .2s; }
+  .pcv-sm .pl { position: absolute; left: var(--sx); top: var(--sy); width: 3.4cqw; aspect-ratio: 1; margin: -1.7cqw 0 0 -1.7cqw; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, #fff 0 46%, #E6ECF2 47% 55%, #2D6CB5 56% 61%, #fff 62%); box-shadow: 0 .4cqw .9cqw rgba(0,0,0,.35); }
+  .pcv-smash.in .pl { animation: pcvPlate 2.4s cubic-bezier(.3,.1,.6,1) infinite; animation-delay: var(--del); }
+  @keyframes pcvPlate { 0% { opacity: 0; left: var(--sx); top: var(--sy); transform: rotate(0) scaleY(.35); } 4% { opacity: 1; }
+    22% { left: calc((var(--sx) + var(--ix)) / 2); top: calc(var(--sy) - 15%); transform: rotate(260deg) scaleY(.85); }
+    39% { opacity: 1; left: var(--ix); top: var(--iy); transform: rotate(540deg) scaleY(.4); } 40%, 100% { opacity: 0; left: var(--ix); top: var(--iy); } }
+  .pcv-sm .burst { position: absolute; left: var(--ix); top: var(--iy); width: 0; height: 0; }
+  .pcv-sm .burst i { position: absolute; width: 1.5cqw; height: 1.05cqw; margin: -.5cqw 0 0 -.75cqw; opacity: 0;
+    background: linear-gradient(160deg, #fff 0 60%, #2D6CB5 60% 70%, #F2F5F8 70%); filter: drop-shadow(0 .15cqw .2cqw rgba(0,0,0,.4)); }
+  .pcv-smash.in .burst i { animation: pcvShard2 2.4s cubic-bezier(.15,.6,.35,1) infinite; animation-delay: var(--del); }
+  @keyframes pcvShard2 { 0%, 39% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); } 40% { opacity: 1; transform: translate(0, 0) scale(.8); }
+    58% { transform: translate(var(--dx), var(--up)) rotate(calc(var(--r) * .55)) scale(1); } 88% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(var(--dx) * 1.45), var(--down)) rotate(var(--r)) scale(.9); } }
+  .pcv-sm .burst b { position: absolute; width: 8cqw; height: 4cqw; margin: -2cqw 0 0 -4cqw; border-radius: 50%; opacity: 0;
+    background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,250,235,.5) 55%, rgba(255,255,255,0)); }
+  .pcv-smash.in .burst b { animation: pcvDust 2.4s ease-out infinite; animation-delay: var(--del); }
+  @keyframes pcvDust { 0%, 39% { opacity: 0; transform: scale(.2); } 41% { opacity: .95; } 72%, 100% { opacity: 0; transform: scale(1.8); } }
+  .pcv-sm .burst s { position: absolute; width: 5cqw; height: 5cqw; margin: -2.5cqw 0 0 -2.5cqw; opacity: 0;
+    background: conic-gradient(from 10deg, #fff 0 4deg, transparent 4deg 40deg, #fff 40deg 43deg, transparent 43deg 95deg, #fff 95deg 99deg, transparent 99deg 150deg, #fff 150deg 153deg, transparent 153deg 220deg, #fff 220deg 224deg, transparent 224deg 290deg, #fff 290deg 293deg, transparent 293deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 30%, #000 45%, transparent 100%); mask: radial-gradient(closest-side, transparent 30%, #000 45%, transparent 100%); }
+  .pcv-smash.in .burst s { animation: pcvFlash 2.4s ease-out infinite; animation-delay: var(--del); }
+  @keyframes pcvFlash { 0%, 39% { opacity: 0; transform: scale(.3) rotate(0); } 41% { opacity: 1; } 55%, 100% { opacity: 0; transform: scale(1.4) rotate(20deg); } }
+  .pcv-opa.in { opacity: 1; animation: pcvOpa2 1.2s ease-out infinite; }
+  @keyframes pcvOpa2 { 0%, 74% { transform: scale(1) rotate(-8deg); } 80% { transform: scale(1.35) rotate(-3deg); } 92%, 100% { transform: scale(1) rotate(-8deg); } }
+  .pcv-opa { left: 50.5%; top: 30%; font: 400 clamp(20px, 3.4vw, 50px)/1 var(--display); color: #fff; text-shadow: 0 0 2px #B8860B, 0 3px 0 #B8860B, 0 8px 18px rgba(0,0,0,.45); transform: scale(.2) rotate(-14deg); }
+  .pcv-pol { background: #fff; padding: .5% .5% 2.3%; border-radius: 3px; box-shadow: 0 14px 30px -10px rgba(0,0,0,.55); transform-origin: 50% 100%; }
+  .pcv-pol .pcv-scr { border-radius: 1px; }
+  .pcv-pol b { position: absolute; left: 0; right: 0; bottom: 0; height: 2.3em; display: grid; place-items: center; font: 700 clamp(7px, .85vw, 13px)/1 var(--sans, system-ui); color: #1E2630; }
+  /* Da Romeo: three cuisines on plates */
+  .pcv-dish { aspect-ratio: 1; border-radius: 50%; padding: .45%; background: #fff; box-shadow: 0 14px 26px -10px rgba(0,0,0,.6), inset 0 -4px 0 rgba(0,0,0,.06); transform: translateY(120%) scale(.2); }
+  .pcv-dish img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .pcv-dish.in { opacity: 1; transform: none; }
+  .pcv-dish.e2 { transition-delay: .1s; } .pcv-dish.e3 { transition-delay: .2s; }
+  .pcv-steam { left: 54.6%; top: 4%; width: 3%; height: 9%; }
+  .pcv-steam i { position: absolute; bottom: 0; width: 22%; height: 100%; border-radius: 50%; border-left: 2px solid rgba(255,255,255,.8); filter: blur(1px); opacity: 0; }
+  .pcv-steam i:nth-child(1) { left: 0; } .pcv-steam i:nth-child(2) { left: 38%; } .pcv-steam i:nth-child(3) { left: 76%; }
+  .pcv-steam.in i { animation: pcvSteam 2s ease-out infinite; } .pcv-steam.in i:nth-child(2) { animation-delay: .6s; } .pcv-steam.in i:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes pcvSteam { 0% { opacity: 0; transform: translateY(40%) scaleY(.6); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-50%) scaleY(1.1) skewX(10deg); } }
+  /* Golden Fish: sushi, dishes, lanterns */
+  .pcv-sushi { left: 43%; top: 63%; width: 17%; transform: translateY(-60%) scale(.5); }
+  .pcv-sushi::before { content: ""; position: absolute; left: -6%; right: -6%; top: 18%; bottom: -10%; border-radius: 50%; background: #fff; box-shadow: 0 16px 26px -10px rgba(0,0,0,.55), inset 0 -6px 0 rgba(0,0,0,.06); }
+  .pcv-sushi img { position: relative; display: block; width: 100%; height: auto; }
+  .pcv-sushi.in { opacity: 1; transform: none; }
+  .pcv-lan { top: -1%; width: 2.4%; aspect-ratio: 3 / 4; transform: translateY(-120%); transform-origin: 50% -60%; }
+  .pcv-lan::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 120%; background: rgba(60,30,10,.8); }
+  .pcv-lan i { position: absolute; inset: 0; border-radius: 45%; background: radial-gradient(circle at 50% 40%, #FFB35C, #E0251B 55%, #8E0E0B); box-shadow: 0 0 24px 4px rgba(255,90,40,.55);
+    border-top: 3px solid #D4A21A; border-bottom: 3px solid #D4A21A; }
+  .pcv-lan.in { opacity: 1; transform: none; animation: pcvSwing 2.6s ease-in-out infinite alternate; }
+  .pcv-lan.l2 { transition-delay: .12s; } .pcv-lan.l2.in { animation-delay: -.8s; } .pcv-lan.l3 { transition-delay: .24s; } .pcv-lan.l3.in { animation-delay: -1.6s; }
+  @keyframes pcvSwing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  /* IXIA Beach: sun, photos, beach ball */
+  .pcv-sun { left: 64%; top: 14%; width: 23%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen; transform: scale(.4);
+    background: repeating-conic-gradient(rgba(255,226,140,.6) 0 7deg, transparent 7deg 20deg);
+    -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 100%); mask: radial-gradient(closest-side, #000 20%, transparent 100%); }
+  .pcv-sun.in { opacity: 1; transform: scale(1); animation: pcvSpin 24s linear infinite; }
+  .pcv-snap { width: 11%; aspect-ratio: 4 / 3.5; }
+  .pcv-snap .pcv-scr { height: 86%; }
+  .pcv-snap img { display: block; width: 100%; height: 86%; object-fit: cover; }
+  .pcv-snap.s1 { left: 83%; top: 20%; transform: translateX(60%) scale(.3) rotate(0); } .pcv-snap.s1.in { opacity: 1; transform: rotate(-8deg); }
+  .pcv-snap.s2 { left: 87.5%; top: 44%; transform: translateX(60%) scale(.3) rotate(0); transition-delay: .12s; } .pcv-snap.s2.in { opacity: 1; transform: rotate(5deg); }
+  .pcv-snap.s3 { left: 82%; top: 63%; transform: translateX(60%) scale(.3) rotate(0); transition-delay: .24s; } .pcv-snap.s3.in { opacity: 1; transform: rotate(-3deg); }
+  .pcv-ball { left: 74%; top: 80%; width: 3.4%; aspect-ratio: 1; }
+  .pcv-ball i { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset -4px -5px 8px rgba(0,0,0,.25), 0 4px 6px rgba(0,0,0,.2);
+    background: radial-gradient(circle at 50% 50%, #fff 0 14%, transparent 15%), conic-gradient(#E8402B 0 60deg, #fff 0 120deg, #F5B800 0 180deg, #fff 0 240deg, #1E88E5 0 300deg, #fff 0); }
+  .pcv-ball.in { opacity: 1; } .pcv-ball.in i { animation: pcvBounce 1.1s cubic-bezier(.3,0,.7,1) infinite alternate; }
+  .pcv-ball::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -14%; height: 18%; border-radius: 50%; background: rgba(0,0,0,.25); filter: blur(2px); }
+  @keyframes pcvBounce { from { transform: translateY(-160%) rotate(0); } to { transform: translateY(0) rotate(200deg); } }
+  .pcv-fx { position: absolute; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .25s, transform .55s cubic-bezier(.2,1.4,.4,1); }
+  @media (prefers-reduced-motion: reduce) { .pcv-deer, .pcv-gull, .pcv-gull img, .pcv-fly, .pcv-fly img, .pcv-bf, .pcv-bf .wl, .pcv-bf .wr, .pcv-fx.in, .pcv-fx.in i, .pcv-fx.in img { animation: none !important; } .pcv-fly, .pcv-bf { display: none; } .pcv-fx { transition: opacity .2s; } }
+  @media (prefers-reduced-motion: reduce) { .pcv-dot, .pcv-dot .core::before, .pcv-dot .core::after, .pcv-kb { animation: none; } .pcv-pop { transition: none; } }
 """
 
 
@@ -599,11 +839,11 @@ def area(p, lang):
 def card(p, lang, href, img):
     u = UI[lang]
     hl = " · ".join(esc(ex(lang, "hl", k)) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:3])
-    return ('<a class="plc" href="%s" data-cat="%s"><span class="plc-img"><img src="%splaces/%s-1-s.webp" alt="" loading="lazy" width="640" height="480">'
+    return ('<a class="plc" href="%s" data-cat="%s" data-k="%s"><span class="plc-img"><img src="%splaces/%s-1-s.webp" alt="" loading="lazy" width="640" height="480">'
             '<span class="pl-tag">%s</span><img class="plc-logo" src="%splaces/%s-logo.webp" alt="" width="52" height="52"></span>'
             '<span class="plc-b"><b>%s</b><span class="plc-kind">%s · %s</span><span class="plc-hl">%s</span>'
             '<span class="plc-meta"><span>🕒 <bdi dir="ltr">%s</bdi></span><i aria-hidden="true">%s</i></span></span></a>'
-            % (esc(href), p["cat"], img, p["slug"], esc(u["partner"]), img, p["slug"], esc(p["name"]), esc(u["kind"][p["kind"]]), esc(area(p, lang)), hl,
+            % (esc(href), p["cat"], p["slug"], img, p["slug"], esc(u["partner"]), img, p["slug"], esc(p["name"]), esc(u["kind"][p["kind"]]), esc(area(p, lang)), hl,
                esc(p["hours"].replace("-", "–")), "←" if lang == "he" else "→"))
 
 
@@ -1033,7 +1273,7 @@ CAR = {"en": ("Car rental", "Rhodes Airport", "Free delivery · Many cars with n
 def car_card(lang, img):
     u, c = UI[lang], CAR.get(lang, CAR["en"])
     href = "../car-rental/" if lang == "en" or lang in RA.CAR_LANGS else "../../car-rental/"
-    return ('<a class="plc" href="%s" data-cat="car"><span class="plc-img"><img src="%splaces/myway-1-s.webp" alt="" loading="lazy" width="640" height="480">'
+    return ('<a class="plc" href="%s" data-cat="car" data-k="myway"><span class="plc-img"><img src="%splaces/myway-1-s.webp" alt="" loading="lazy" width="640" height="480">'
             '<span class="pl-tag">%s</span><img class="plc-logo" src="%splaces/myway-logo.webp" alt="" width="52" height="52" style="object-fit:contain"></span>'
             '<span class="plc-b"><b>MY WAY Rent a Car</b><span class="plc-kind">%s · %s</span><span class="plc-hl">%s</span>'
             '<span class="plc-meta"><span>★ 4.8 Google</span><i aria-hidden="true">%s</i></span></span></a>'
@@ -1054,6 +1294,277 @@ def tab_icon(k):
             'stroke-linecap="round" stroke-linejoin="round">%s</svg>' % TAB_ICON[k])
 
 
+COVER_UI = {   # hint on the cover, button in the preview, label for guide spots
+    "en": ("Hover or tap a spot to explore", "Open page", "Guide", "Read the guide"),
+    "he": ("העבירו את העכבר או הקישו על נקודה", "לעמוד העסק", "מדריך", "לקריאת המדריך"),
+    "de": ("Fahre über einen Punkt oder tippe ihn an", "Seite öffnen", "Reiseführer", "Zum Reiseführer"),
+    "cs": ("Najeďte nebo klepněte na bod", "Otevřít stránku", "Průvodce", "Číst průvodce"),
+    "da": ("Hold musen over eller tryk på et punkt", "Åbn siden", "Guide", "Læs guiden"),
+    "el": ("Περάστε ή πατήστε ένα σημείο", "Άνοιγμα σελίδας", "Οδηγός", "Διαβάστε τον οδηγό"),
+    "es": ("Pasa o toca un punto para descubrir", "Abrir página", "Guía", "Leer la guía"),
+    "fi": ("Vie hiiri tai napauta kohtaa", "Avaa sivu", "Opas", "Lue opas"),
+    "fr": ("Survolez ou touchez un point", "Ouvrir la page", "Guide", "Lire le guide"),
+    "hu": ("Vidd fölé az egeret vagy koppints egy pontra", "Oldal megnyitása", "Útikalauz", "Útikalauz olvasása"),
+    "it": ("Passa o tocca un punto per scoprire", "Apri la pagina", "Guida", "Leggi la guida"),
+    "nl": ("Beweeg over of tik op een punt", "Pagina openen", "Gids", "Lees de gids"),
+    "no": ("Hold over eller trykk på et punkt", "Åpne siden", "Guide", "Les guiden"),
+    "pl": ("Najedź lub dotknij punktu", "Otwórz stronę", "Przewodnik", "Czytaj przewodnik"),
+    "sv": ("Hovra eller tryck på en punkt", "Öppna sidan", "Guide", "Läs guiden"),
+}
+COVER_PLACES = {   # guide spots: name per language (English if missing)
+    "lindos-guide": {"en": "Lindos", "he": "לינדוס", "el": "Λίνδος"},
+    "rhodes-7-day-itinerary": {"en": "Butterfly Valley", "he": "עמק הפרפרים", "de": "Schmetterlingstal", "cs": "Údolí motýlů", "da": "Sommerfugledalen",
+                               "el": "Κοιλάδα των Πεταλούδων", "es": "Valle de las Mariposas", "fi": "Perhoslaakso", "fr": "Vallée des Papillons",
+                               "hu": "Pillangó-völgy", "it": "Valle delle Farfalle", "nl": "Vlindervallei", "no": "Sommerfugldalen", "pl": "Dolina Motyli", "sv": "Fjärilsdalen"},
+    "rhodes-old-town-guide": {"en": "Old Town", "he": "העיר העתיקה", "de": "Altstadt", "cs": "Staré město", "da": "Gamlebyen", "el": "Παλιά Πόλη",
+                              "es": "Casco antiguo", "fi": "Vanhakaupunki", "fr": "Vieille ville", "hu": "Óváros", "it": "Città vecchia", "nl": "Oude stad",
+                              "no": "Gamlebyen", "pl": "Stare Miasto", "sv": "Gamla stan"},
+}
+# (key, x %, y %) on the 2:1 cover image; guides are keys of COVER_PLACES
+COVER_SPOTS = [("rhodes-7-day-itinerary", 12, 56), ("lindos-guide", 21, 21), ("myway", 43, 47), ("rock-island", 53.5, 41),
+               ("el-greco", 57.5, 64), ("da-romeo", 63, 57), ("rhodes-old-town-guide", 68, 26), ("golden-fish", 66, 73), ("ixia-beach", 76, 44)]
+
+
+BF_SVG = ('<svg viewBox="0 0 40 30" aria-hidden="true"><g class="wl"><path d="M20 15C13 3 3 1 2 9c-1 6 9 8 18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
+          '<path d="M20 16c-7 1-13 5-11 10 2 4 9-2 11-10z" fill="#E36E12" stroke="#2B1A0C" stroke-width="1.5"/></g>'
+          '<g class="wr"><path d="M20 15c7-12 17-14 18-6 1 6-9 8-18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
+          '<path d="M20 16c7 1 13 5 11 10-2 4-9-2-11-10z" fill="#E36E12" stroke="#2B1A0C" stroke-width="1.5"/></g>'
+          '<ellipse cx="20" cy="16" rx="1.2" ry="6.5" fill="#2B1A0C"/></svg>')
+
+SHARDS = [   # (dx cqw, up cqh, down cqh, rotation, clip-path) for each smashed plate
+    (-3.2, -7, 4, -280, "0 0,100% 25%,45% 100%"), (2.8, -8.5, 3, 320, "10% 0,100% 0,60% 100%"), (-1.4, -10, 5, 220, "0 20%,100% 0,80% 100%"),
+    (4, -5.5, 5.5, -340, "0 0,100% 50%,0 100%"), (.8, -11, 3.5, 400, "30% 0,100% 100%,0 70%"), (-4.4, -4.5, 6, 260, "0 0,90% 10%,50% 100%"),
+    (2, -6.5, 6.5, -220, "0 30%,100% 0,70% 100%"), (-.6, -8, 2.5, -400, "20% 0,100% 60%,0 100%"), (3.4, -3.5, 4.5, 180, "0 0,100% 40%,30% 100%"),
+    (-2.4, -6, 6.5, 300, "15% 0,100% 20%,55% 100%"), (1.4, -9.5, 7, -260, "0 10%,100% 0,40% 100%"),
+]
+SMASH = [("58.6%", "46%", "67.5%", "63%", "0s"), ("58.4%", "45%", "70.5%", "56%", "1.2s")]   # stack -> landing spot, delay
+
+
+def cover_scene(img):
+    p = img + "places/"
+    return ('<i class="pcv-spot"></i>'
+            '<span class="pcv-deer"><img src="%scover-deer.webp" alt="" width="158" height="226"></span>'
+            '<span class="pcv-gull"><img src="%scover-gull-a.webp" alt="" width="123" height="49"></span>'
+            '<span class="pcv-fly"><img src="%scover-gull-a.webp" alt="" width="123" height="49"></span>'
+            '<span class="pcv-fly b"><img src="%scover-gull-a.webp" alt="" width="123" height="49"></span>'
+            % (p, p, p, p)
+            + "".join('<span class="pcv-bf %s">%s</span>' % (c, BF_SVG) for c in "abcd")
+            + '<span class="pcv-fx pcv-tv" data-for="rock-island"><span class="pcv-scr">%s</span><b class="pcv-live">● LIVE</b><span class="pcv-eq"><i></i><i></i><i></i><i></i><i></i></span></span>'
+              % "".join('<img src="%srock-island-%s-s.webp" alt="" loading="lazy">' % (p, n) for n in (0, 2, 4, 3))
+            + '<span class="pcv-fx pcv-note" data-for="rock-island">♪</span><span class="pcv-fx pcv-note n2" data-for="rock-island" style="left:56%;--dx:-60%">♫</span>'
+            + '<span class="pcv-fx pcv-note n3" data-for="rock-island" style="left:52.5%;top:44%">♪</span>'
+            + '<span class="pcv-fx pcv-smash" data-for="el-greco">%s</span>' % "".join(
+                '<span class="pcv-sm" style="--sx:%s;--sy:%s;--ix:%s;--iy:%s;--del:%s"><i class="pl"></i><span class="burst"><b></b><s></s>%s</span></span>'
+                % (sx, sy, ix, iy, dl, "".join('<i style="--dx:%scqw;--up:%scqh;--down:%scqh;--r:%sdeg;clip-path:polygon(%s)"></i>' % sh for sh in SHARDS))
+                for sx, sy, ix, iy, dl in SMASH)
+            + '<span class="pcv-fx pcv-opa" data-for="el-greco">Opa!</span>'
+            + "".join('<span class="pcv-fx pcv-dish e%d" data-for="da-romeo" style="left:%s%%;top:%s%%;width:%s%%"><img src="%sda-romeo-%d-s.webp" alt="" loading="lazy"></span>'
+                      % (k + 1, x, y, w, p, n) for k, (n, x, y, w) in enumerate(((0, 44, 15, 9), (1, 52.5, 8, 10.5), (3, 62, 13, 9))))
+            + '<span class="pcv-fx pcv-steam" data-for="da-romeo"><i></i><i></i><i></i></span>'
+            + '<span class="pcv-fx pcv-sushi" data-for="golden-fish"><img src="%scover-sushi.webp" alt="" loading="lazy" width="520" height="283"></span>' % p
+            + "".join('<span class="pcv-fx pcv-dish e%d" data-for="golden-fish" style="left:%s%%;top:%s%%;width:%s%%"><img src="%sgolden-fish-%d-s.webp" alt="" loading="lazy"></span>'
+                      % (k + 1, x, y, w, p, n) for k, (n, x, y, w) in enumerate(((4, 32, 60, 8.5), (5, 35, 80, 7.5))))
+            + "".join('<span class="pcv-fx pcv-lan l%d" data-for="golden-fish" style="left:%s%%"><i></i></span>' % (k + 1, x) for k, x in enumerate((45, 51, 57)))
+            + '<span class="pcv-fx pcv-sun" data-for="ixia-beach"></span>'
+            + "".join('<span class="pcv-fx pcv-pol pcv-snap s%d" data-for="ixia-beach"><img src="%sixia-beach-%d-s.webp" alt="" loading="lazy"><b>IXIA Beach</b></span>'
+                      % (k + 1, p, n) for k, n in enumerate((0, 7, 2)))
+            + '<span class="pcv-fx pcv-ball" data-for="ixia-beach"><i></i></span>'
+            + '<span class="pcv-ouzo" aria-hidden="true"><span class="sh"></span><span class="cl"></span><i class="bu"></i><i class="bu"></i><i class="bu"></i><i class="bu"></i>'
+              '<span class="ic a"></span><span class="ic b"></span><span class="st"></span><span class="dr a"></span><span class="dr b"></span></span>')
+
+COVER_REEL = {   # short photo reels shown in the preview card (files in img/places/)
+    "el-greco": ["tt/7668822919786646806.webp", "el-greco-d1-s.webp", "tt/7670874007356378390.webp", "el-greco-d2-s.webp", "tt/7663869720050830614.webp", "el-greco-1-s.webp"],
+    "rock-island": ["rock-island-0-s.webp", "rock-island-2-s.webp", "rock-island-4-s.webp", "rock-island-3-s.webp", "rock-island-1-s.webp"],
+    "da-romeo": ["da-romeo-1-s.webp", "da-romeo-0-s.webp", "da-romeo-2-s.webp", "da-romeo-3-s.webp", "da-romeo-4-s.webp"],
+    "golden-fish": ["golden-fish-1-s.webp", "golden-fish-3-s.webp", "golden-fish-4-s.webp", "golden-fish-7-s.webp", "golden-fish-6-s.webp"],
+    "ixia-beach": ["ixia-beach-0-s.webp", "ixia-beach-1-s.webp", "ixia-beach-7-s.webp", "ixia-beach-2-s.webp", "ixia-beach-6-s.webp"],
+}
+COVER_VIDEO = {   # spot -> short silent clips (img/places/vid/) made from the business's own videos and photos, shown in a vertical video card
+    "el-greco": ["eg-smash-1", "eg-dance-1", "eg-smash-2", "eg-dance-2", "eg-dance-3"],
+    "myway": ["myway-promo"],   # 7s steady vertical film (608x1080) from two MY WAY drone videos: office from afar, logo, Fiat 500 cabrio, the fleet
+}
+COVER_SIDE = {"rock-island": "right", "el-greco": "left", "da-romeo": "right", "golden-fish": "right", "ixia-beach": "left", "myway": "left"}
+COVER_ICON = {   # icons inside the holo rings
+    "food": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-4 2.5-4 6v4h4"/></svg>',
+    "night": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+    "beach": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 18 0zM12 11v10M8 21h8"/></svg>',
+    "car": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/></svg>',
+    "guide": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+}
+
+
+def cover_html(lang, root, img):
+    hint, open_t, guide_t, read_t = COVER_UI.get(lang, COVER_UI["en"])
+    names = dict((p["slug"], p["name"]) for p in PLACES)
+    names["myway"] = "MY WAY Rent a Car"
+    kinds = dict((p["slug"], (p["cat"], UI[lang]["kind"][p["kind"]])) for p in PLACES)
+    kinds["myway"] = ("car", CAR.get(lang, CAR["en"])[0])
+    dots = []
+    for n, (k, x, y) in enumerate(COVER_SPOTS):
+        if k in COVER_PLACES:
+            nm, t, sub, href, extra = COVER_PLACES[k].get(lang, COVER_PLACES[k]["en"]), "guide", guide_t, "%sguides/%s/" % (root, k), ' data-guide="%s"' % esc(guide_t)
+        else:
+            nm, (t, sub), href, extra = names[k], kinds[k], "#", ""
+        side = COVER_SIDE.get(k)
+        if k in COVER_REEL:
+            extra += ' data-reel="%s"' % "|".join(img + "places/" + x for x in COVER_REEL[k])
+        if k in COVER_VIDEO:
+            extra += ' data-vid="%s"' % "|".join("%splaces/vid/%s.mp4" % (img, x) for x in COVER_VIDEO[k])
+        dots.append('<a class="pcv-dot" href="%s" data-k="%s" data-t="%s"%s%s style="left:%s%%;top:%s%%;--n:%d"><span class="core">%s</span>'
+                    '<span class="lab" dir="auto"><span class="nm">%s</span><span class="sub">%s</span></span></a>'
+                    % (href, k, t, extra, ' data-side="%s"' % side if side else "", x, y, n, COVER_ICON[t], esc(nm), esc(sub)))
+    return ('<section class="pcv" aria-label="%s" data-open="%s" data-read="%s"><div class="pcv-scroll"><div class="pcv-in"><div class="pcv-art"><div class="pcv-kb">'
+            '<img src="%splaces/recommended-cover.webp" srcset="%splaces/recommended-cover-s.webp 1200w, %splaces/recommended-cover.webp 2048w" '
+            'sizes="(max-width: 900px) 860px, 1460px" alt="" width="2048" height="1024" fetchpriority="high">%s</div></div></div></div>'
+            '<span class="pcv-hint">%s</span>'
+            '<div class="pcv-pop" aria-live="polite"><div class="pcv-pop-img"><img class="pcv-pop-logo" alt=""></div><div class="pcv-pop-b"><b></b><span></span><em></em><a href="#"></a></div>'
+            '<button type="button" class="pcv-pop-x" aria-label="Close">✕</button></div>'
+            '<div class="pcv-vc" role="dialog"><div class="pcv-vc-scr"><div class="pcv-bars"></div><button type="button" class="pcv-vc-x" aria-label="Close">✕</button>'
+            '<a class="pcv-vc-go" href="#"></a></div></div></section>'
+            % (esc(hint), esc(open_t), esc(read_t), img, img, img, cover_scene(img) + "".join(dots), esc(hint)))
+
+
+COVER_JS = r"""<script>
+(function () {
+  var cv = document.querySelector(".pcv"); if (!cv) return;
+  var inn = cv.querySelector(".pcv-in"), sc = cv.querySelector(".pcv-scroll"), pop = cv.querySelector(".pcv-pop"), cover = inn.querySelector(".pcv-kb > img");
+  var pi = pop.querySelector(".pcv-pop-img"), logo = pi.querySelector(".pcv-pop-logo"), pb = pop.querySelector(".pcv-pop-b");
+  var touch = matchMedia("(hover: none)").matches, cur = null, hideT = 0;
+  var vc = cv.querySelector(".pcv-vc"), vs = vc.querySelector(".pcv-vc-scr"), vbars = vs.querySelector(".pcv-bars"), vgo = vc.querySelector(".pcv-vc-go"), vlist = [], vk = 0;
+  var lite = navigator.connection && navigator.connection.saveData;
+  function el(d) { return d && d.dataset.vid && !lite ? vc : pop; }
+  function vidStop() { vlist.forEach(function (v) { v.pause(); }); }
+  function vid(d) {
+    if (vc._k !== d.dataset.k) {   // build the players for this spot (first one loads now, the next one just ahead of time)
+      vidStop(); [].forEach.call(vs.querySelectorAll("video"), function (v) { v.remove(); }); vbars.innerHTML = "";
+      vc._k = d.dataset.k; vk = 0;
+      var urls = d.dataset.vid.split("|"); vbars.style.display = urls.length > 1 ? "" : "none";   // a single film: no story bars, it just loops
+      vlist = urls.map(function (u, i) {
+        var v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "none"; v.dataset.src = u;
+        vs.insertBefore(v, vbars); vbars.appendChild(document.createElement("i")).appendChild(document.createElement("b"));
+        v.addEventListener("timeupdate", function () { if (i === vk && v.duration) vbars.children[i].firstChild.style.width = v.currentTime / v.duration * 100 + "%"; });
+        v.addEventListener("ended", function () { vk = (i + 1) % vlist.length; vplay(); });
+        return v;
+      });
+      var c = d._c, im = c && c.querySelector(".plc-img img"); vs.style.backgroundImage = im ? "url('" + im.currentSrc + "')" : "";
+      vc.setAttribute("aria-label", c ? c.querySelector("b").textContent : d.querySelector(".nm").textContent);
+    }
+    vgo.textContent = cv.dataset.open; vgo.href = d.href;
+    vplay();
+  }
+  function vload(v) { if (v && !v.src) { v.src = v.dataset.src; v.preload = "auto"; } }
+  function vplay() {
+    vlist.forEach(function (v, i) { v.classList.toggle("on", i === vk); if (i !== vk) v.pause(); });
+    [].forEach.call(vbars.children, function (b, i) { b.firstChild.style.width = i < vk ? "100%" : "0"; });
+    var v = vlist[vk]; vload(v); v.currentTime = 0; v.play().catch(function () {}); vload(vlist[(vk + 1) % vlist.length]);
+  }
+  var small = matchMedia("(max-width: 900px)");
+  if (small.matches) requestAnimationFrame(function () { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) * 0.5; });
+  [].forEach.call(cv.querySelectorAll(".pcv-dot"), function (d) {
+    if (d.dataset.guide) return;
+    var c = document.querySelector('#plc [data-k="' + d.dataset.k + '"]'); if (!c) { d.remove(); return; }
+    d.href = c.getAttribute("href"); d._c = c;
+  });
+  var reelT = 0;
+  function stopReel() { clearInterval(reelT); var r = pi.querySelector(".pcv-reel"); if (r) r.remove(); var b = pi.querySelector(".pcv-bars"); if (b) b.remove(); }
+  function reel(list) {
+    var box = document.createElement("div"), bars = document.createElement("div"), n = list.length, k = -1;
+    box.className = "pcv-reel"; bars.className = "pcv-bars";
+    list.forEach(function (u) { var im = new Image(); im.src = u; im.alt = ""; box.appendChild(im); bars.appendChild(document.createElement("i")).appendChild(document.createElement("b")); });
+    pi.insertBefore(box, logo); pi.insertBefore(bars, logo);
+    function step() {
+      k = (k + 1) % n;
+      [].forEach.call(box.children, function (im, i) { im.classList.toggle("on", i === k); });
+      [].forEach.call(bars.children, function (b, i) { b.className = i < k ? "done" : ""; });
+      var cur = bars.children[k]; void cur.offsetWidth; cur.className = "run";
+    }
+    step(); reelT = setInterval(step, 1800);
+  }
+  function fill(d) {
+    var c = d._c;
+    stopReel();
+    if (d.dataset.reel) reel(d.dataset.reel.split("|"));
+    if (c) {
+      pi.style.backgroundImage = "url('" + c.querySelector(".plc-img img").currentSrc + "')"; pi.style.backgroundPosition = "center"; pi.style.backgroundSize = "cover";
+      logo.src = c.querySelector(".plc-logo").src; logo.style.display = "";
+      pb.querySelector("b").textContent = c.querySelector("b").textContent;
+      pb.querySelector("span").textContent = c.querySelector(".plc-kind").textContent;
+      pb.querySelector("em").textContent = c.querySelector(".plc-hl").textContent;
+      pb.querySelector("a").textContent = cv.dataset.open;
+    } else {
+      var x = parseFloat(d.style.left), y = parseFloat(d.style.top);
+      pi.style.backgroundImage = "url('" + cover.currentSrc + "')"; pi.style.backgroundSize = "520% auto"; pi.style.backgroundPosition = x + "% " + y + "%";
+      logo.style.display = "none";
+      pb.querySelector("b").textContent = d.querySelector(".nm").textContent;
+      pb.querySelector("span").textContent = d.dataset.guide;
+      pb.querySelector("em").textContent = "";
+      pb.querySelector("a").textContent = cv.dataset.read;
+    }
+    pb.querySelector("a").href = d.href;
+  }
+  function place(d) {
+    if (small.matches) return;
+    var box = el(d);
+    if (box === vc) vc.style.width = cv.offsetHeight < 440 ? Math.round((cv.offsetHeight - 30) * 9 / 16) + "px" : "";
+    var r = cv.getBoundingClientRect(), b = d.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    var c = d.querySelector(".core").getBoundingClientRect(), side = d.dataset.side, left, top;
+    if (side) {
+      left = side === "left" ? c.left - r.left - w - 22 : b.right - r.left + 18;
+      top = Math.min(Math.max(c.top - r.top + c.height / 2 - h / 2, 12), Math.max(12, r.height - h - 12));
+    } else {
+      left = b.left - r.left - 10;
+      top = b.top - r.top > h + 30 ? b.top - r.top - h - 14 : b.bottom - r.top + 14;
+    }
+    if (box === vc) {   // the video card sits near the middle of the cover, but never over the spot and its name
+      var lb = d.querySelector(".lab").getBoundingClientRect(), x0 = Math.min(b.left, c.left, lb.width ? lb.left : c.left) - r.left, x1 = Math.max(b.right, c.right, lb.right) - r.left;
+      left = (r.width - w) / 2; top = Math.max(12, (r.height - h) / 2);
+      if (left < x1 + 18 && left + w > x0 - 18) left = side === "right" ? x1 + 18 : x0 - w - 18;
+    }   // the video card sits in the middle of the cover
+    left = Math.min(Math.max(left, 12), r.width - w - 12);
+    box.style.left = left + "px"; box.style.top = top + "px";
+  }
+  function show(d) {
+    clearTimeout(hideT);
+    if (cur) cur.classList.remove("act");
+    cur = d; d.classList.add("act"); cv.classList.add("on", "seen");
+    inn.style.setProperty("--x", d.style.left); inn.style.setProperty("--y", d.style.top);
+    if (el(d) === vc) { pop.classList.remove("show"); stopReel(); cv.classList.add("vid-on"); vid(d); vc.classList.add("show"); }
+    else { vc.classList.remove("show"); cv.classList.remove("vid-on"); vidStop(); fill(d); pop.classList.add("show"); }
+    place(d);
+    [].forEach.call(cv.querySelectorAll(".pcv-fx"), function (x) { x.classList.toggle("in", x.dataset.for === d.dataset.k); });
+    if (small.matches) sc.scrollTo({ left: d.offsetLeft - sc.clientWidth / 2 + 40, behavior: "smooth" });
+  }
+  function hide() {
+    pop.classList.remove("show"); vc.classList.remove("show"); cv.classList.remove("on", "vid-on"); vidStop();
+    [].forEach.call(cv.querySelectorAll(".pcv-fx.in"), function (x) { x.classList.remove("in"); });
+    stopReel();
+    if (cur) cur.classList.remove("act"); cur = null;
+  }
+  function later() { clearTimeout(hideT); hideT = setTimeout(hide, 260); }
+  cv.addEventListener("mouseover", function (e) {
+    if (touch) return;
+    var d = e.target.closest(".pcv-dot"); if (d) { if (d !== cur) show(d); else clearTimeout(hideT); } else if (e.target.closest(".pcv-pop, .pcv-vc")) clearTimeout(hideT);
+  });
+  cv.addEventListener("mouseout", function (e) {
+    if (touch) return;
+    if (e.target.closest(".pcv-dot, .pcv-pop, .pcv-vc") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".pcv-dot, .pcv-pop, .pcv-vc"))) later();
+  });
+  cv.addEventListener("focusin", function (e) { var d = e.target.closest(".pcv-dot"); if (d) show(d); });
+  cv.addEventListener("click", function (e) {
+    var d = e.target.closest(".pcv-dot");
+    if (d && touch && cur !== d) { e.preventDefault(); show(d); return; }
+    if (e.target.closest(".pcv-pop-x, .pcv-vc-x")) { hide(); return; }
+    if (!d && !e.target.closest(".pcv-pop, .pcv-vc")) hide();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) { var d = cur; hide(); d.focus(); } });
+  document.addEventListener("click", function (e) { if (cur && !cv.contains(e.target)) hide(); });
+  var ready = 0; setTimeout(function () { ready = 1; }, 600);
+  sc.addEventListener("scroll", function () { if (ready) cv.classList.add("seen"); if (cur && !small.matches) hide(); }, { passive: true });
+  addEventListener("resize", function () { if (cur) place(cur); });
+})();
+</script>"""
+
+
 def index_body(lang, root, img):
     u = UI[lang]
     cats = [c for c in CATS if any(p["cat"] == c for p in PLACES)]
@@ -1067,6 +1578,7 @@ def index_body(lang, root, img):
   <h1>%s</h1>
   <p>%s</p>
 </header>
+%s
 <div class="wrap" style="padding-bottom:40px">
   <div class="pli-tabs" role="group" aria-label="%s">%s</div>
   <div class="plc-grid" id="plc">%s</div>
@@ -1084,7 +1596,8 @@ def index_body(lang, root, img):
   var h = location.hash.slice(1); if (h && tabs.querySelector('[data-c="' + h + '"]')) pick(h);
 })();
 </script>
-</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), esc(u["places"]), tabs, grid, biz_cta(lang, img[:-4]), esc(u["note"]))
+%s
+</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), cover_html(lang, root, img), esc(u["places"]), tabs, grid, biz_cta(lang, img[:-4]), esc(u["note"]), COVER_JS)
 
 
 def schema(p, url, lang, site):
