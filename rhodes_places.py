@@ -393,9 +393,9 @@ CSS = """
   .rk-stencil { font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif; font-weight: 400; letter-spacing: .02em; }
   [dir="rtl"] .rk-stencil { font-family: "Bebas Neue", var(--text); font-weight: 800; }
   .rk-hero { position: relative; background: #000; }
-  .rk-hero > img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; }
+  .rk-hero > img { display: block; width: 100%; height: min(56vw, 56svh); object-fit: cover; object-position: center 38%; }
   .rk-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, rgba(11,9,8,0), #0B0908); pointer-events: none; }
-  .rk-heroband { position: absolute; z-index: 1; inset-inline-end: max(20px, calc((100% - 1180px) / 2)); bottom: -210px; width: min(30%, 380px); margin: 0; background: #fff; padding: 10px 10px 46px; transform: rotate(4deg); box-shadow: 10px 12px 0 rgba(0,0,0,.65); }
+  .rk-heroband { position: absolute; z-index: 1; inset-inline-end: max(20px, calc((100% - 1180px) / 2)); bottom: -150px; width: min(22%, 300px); margin: 0; background: #fff; padding: 10px 10px 46px; transform: rotate(4deg); box-shadow: 10px 12px 0 rgba(0,0,0,.65); }
   .rk-heroband img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
   .rk-heroband figcaption { position: absolute; bottom: 10px; inset-inline: 0; text-align: center; color: #1a1a1a; font-size: 22px; }
   .rk-heroband::before { content: ""; position: absolute; top: -12px; left: 40%; width: 90px; height: 24px; background: rgba(255,240,200,.75); transform: rotate(-5deg); }
@@ -403,10 +403,10 @@ CSS = """
   .rk-back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; background: #0B0908; color: #fff; border: 2px solid #fff; font: 700 14px var(--text); text-decoration: none; text-transform: uppercase; letter-spacing: .06em; box-shadow: 4px 4px 0 var(--brick); }
   .rk-back:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--brick); }
   .rk-top .pl-tag { background: var(--volt); color: #0B0908; border-radius: 0; font-weight: 800; transform: rotate(-3deg); }
-  .rk-intro { position: relative; z-index: 2; max-width: 1180px; margin: -110px auto 0; padding: 0 20px 34px; padding-inline-end: calc(min(30%, 380px) + 40px); min-height: 230px; }
-  .rk-intro h1 { margin: 0; font-size: clamp(58px, 10vw, 132px); line-height: .86; color: #fff; text-shadow: 4px 4px 0 var(--brick), 8px 8px 0 #000; text-transform: uppercase; }
-  .rk-scrawl { display: inline-block; margin: 14px 0 0; font-size: clamp(24px, 3.4vw, 40px); color: var(--volt); transform: rotate(-4deg); text-shadow: 2px 2px 0 #000; }
-  .rk-sub { margin: 16px 0 22px; font-size: 18px; color: #D9D1C3; max-width: 52ch; }
+  .rk-intro { position: relative; z-index: 2; max-width: 1180px; margin: -64px auto 0; padding: 0 20px 26px; padding-inline-end: calc(min(22%, 300px) + 50px); }
+  .rk-intro h1 { margin: 0; font-size: clamp(46px, min(6.4vw, 10svh), 100px); line-height: .9; color: #fff; text-shadow: 4px 4px 0 var(--brick), 8px 8px 0 #000; text-transform: uppercase; }
+  .rk-scrawl { display: inline-block; margin: 8px 0 0; font-size: clamp(22px, min(2.8vw, 4.4svh), 36px); color: var(--volt); transform: rotate(-4deg); text-shadow: 2px 2px 0 #000; }
+  .rk-sub { margin: 8px 0 16px; font-size: 18px; color: #D9D1C3; max-width: 52ch; }
   .rk-btns { display: flex; flex-wrap: wrap; gap: 14px; }
   .rk-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border: 3px solid #fff; background: #0B0908; color: #fff; font: 400 22px "Bebas Neue", Impact, sans-serif; letter-spacing: .08em; text-decoration: none; box-shadow: 5px 5px 0 var(--fire); transition: transform .15s ease, box-shadow .15s ease; }
   .rk-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--fire); }
@@ -488,8 +488,15 @@ CSS = """
   .rk-foot .plc-hl { color: rgba(255,255,255,.78); }
   .rk-foot .pl-note { color: rgba(255,255,255,.45); }
   @media (max-width: 860px) {
-    .rk-intro { margin-top: 24px; padding-inline-end: 20px; }
-    .rk-heroband { position: relative; inset: auto; bottom: auto; width: 78%; margin: -40px auto 0; transform: rotate(3deg); }
+    .rk-hero > img { height: auto; aspect-ratio: 2000 / 878; }
+    .rk-intro { margin-top: 0; padding-top: 14px; padding-inline-end: calc(40% + 20px); min-height: 0; }
+    .rk-intro h1 { font-size: clamp(36px, 10.5vw, 64px); }
+    .rk-sub { font-size: 15px; }
+    .rk-btns { gap: 10px; margin-inline-end: calc(-40% - 0px); }
+    .rk-btn { padding: 10px 14px; font-size: 19px; }
+    .rk-heroband { inset-inline-end: 14px; bottom: -150px; width: 38%; padding: 6px 6px 28px; box-shadow: 6px 7px 0 rgba(0,0,0,.65); }
+    .rk-heroband figcaption { font-size: 15px; bottom: 5px; }
+    .rk-heroband::before { width: 54px; height: 16px; top: -8px; }
     .rk-gig, .rk-about, .rk-visit { grid-template-columns: 1fr; }
     .rk-pols { min-height: 380px; }
     .rk-tape span { font-size: 24px; }
