@@ -250,6 +250,9 @@ CSS = """
   main > .pl-biz { margin-left: 20px; margin-right: 20px; }
   @media (min-width: 1040px) { main > .pl-biz { margin-left: auto; margin-right: auto; } }
   .pl-note { max-width: 1040px; margin: 18px auto 0; padding: 0 20px 90px; font-size: 13px; color: var(--pmuted, var(--muted)); }
+  .pl .pl-call, .pl .pl-dock .pl-call, .gf .gf-btn.pl-call { background: #16A34A !important; border-color: #16A34A !important; color: #fff !important; }
+  .pl .pl-call:hover, .gf .gf-btn.pl-call:hover { background: #128A3E !important; border-color: #128A3E !important; color: #fff !important; }
+  .gf-btn .pl-pin { width: 16px; height: 16px; }
   .pl-pin { width: 18px; height: 18px; flex-shrink: 0; vertical-align: -3px; }
   .pl-dock { display: none; }
   /* ---- Golden Fish: same look as the restaurant's own site ---- */
@@ -576,7 +579,7 @@ def body_gf(p, lang, root, img, idx):
       <p class="gf-k">%(area)s · %(place)s</p>
       <h1>%(n1)s <em>%(n2)s</em></h1>
       <p class="gf-lede">%(kline)s. %(hours)s</p>
-      <div class="gf-btns"><a class="gf-btn" href="tel:%(tel)s">%(call)s</a><a class="gf-btn" href="%(maps)s" target="_blank" rel="sponsored noopener">%(dir)s</a></div>
+      <div class="gf-btns"><a class="gf-btn pl-call" href="tel:%(tel)s"><svg class="pl-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> %(call)s</a><a class="gf-btn" href="%(maps)s" target="_blank" rel="sponsored noopener">%(dir)s</a></div>
     </div>
     <nav class="gf-side" aria-label="%(spec_h)s"><small>%(spec_h)s</small>%(side)s</nav>
   </div>
@@ -611,7 +614,7 @@ def body_gf(p, lang, root, img, idx):
   %(biz)s
   <p class="pl-note">%(note)s</p>
 </div>
-<div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
+<div class="pl-dock"><a class="btn btn-bloom pl-call" href="tel:%(tel)s"><svg class="pl-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="%(s_photos)s"><img src="" alt="">
   <button type="button" class="lb-x" aria-label="%(s_close)s">✕</button><button type="button" class="lb-p" aria-label="%(s_prev)s">%(ap)s</button><button type="button" class="lb-n" aria-label="%(s_next)s">%(an)s</button></div>
 </main>""" % {
@@ -671,7 +674,7 @@ def body(p, lang, root, img, idx):
       <div><b>%(l_addr)s</b><span><bdi dir="ltr">%(address)s</bdi></span></div>
       <div><b>%(l_phone)s</b><span>%(phones)s</span></div>
       %(follow)s
-      <div class="pl-btns"><a class="pl-btn pl-btn-acc" href="tel:%(tel)s">📞 %(call)s</a><a class="pl-btn pl-btn-line" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
+      <div class="pl-btns"><a class="pl-btn pl-call" href="tel:%(tel)s"><svg class="pl-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> %(call)s</a><a class="pl-btn pl-btn-line" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
     </div>
     <div class="pl-loc on"><iframe src="%(embed)s" title="%(name)s – %(s_loc)s" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
@@ -679,7 +682,7 @@ def body(p, lang, root, img, idx):
 <section class="pl-more"><h2>%(s_more)s</h2><div class="plc-grid">%(more)s</div></section>
 %(biz)s
 <p class="pl-note">%(note)s</p>
-<div class="pl-dock"><a class="btn btn-bloom" href="tel:%(tel)s">📞 %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
+<div class="pl-dock"><a class="btn btn-bloom pl-call" href="tel:%(tel)s"><svg class="pl-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg> %(call)s</a><a class="btn btn-dock2" href="%(maps)s" target="_blank" rel="sponsored noopener"><svg class="pl-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> %(dir)s</a></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="%(s_photos)s"><img src="" alt="">
   <button type="button" class="lb-x" aria-label="%(s_close)s">✕</button><button type="button" class="lb-p" aria-label="%(s_prev)s">%(ap)s</button><button type="button" class="lb-n" aria-label="%(s_next)s">%(an)s</button></div>
 </main>""" % {
