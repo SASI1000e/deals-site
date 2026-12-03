@@ -633,6 +633,11 @@ CSS = """
   .pcv-vc-go { position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; padding: 5px 11px; border-radius: 99px;
     background: rgba(255,255,255,.94); color: #1F5FAD; font-weight: 700; font-size: 12px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
   .pcv-vc-go:hover { background: #fff; }
+  .pcv-vc-scr > img.pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; transform-origin: var(--o, 50% 50%); }
+  .pcv-vc-scr > img.pic.on { opacity: 1; animation: pcvKen 6s ease-out both; }
+  @keyframes pcvKen { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+  .pcv-vc-cr { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 42px; font: 500 9px/1.2 var(--sans, system-ui); color: rgba(255,255,255,.78); text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .pcv-vc-cr:empty { display: none; }
   .pcv-vc-x { display: none; position: absolute; z-index: 4; top: 16px; inset-inline-end: 10px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 15px; cursor: pointer; }
   .pcv.vid-on .pcv-opa { display: none; }
   .pcv.vid-on .pcv-sushi, .pcv.vid-on .pcv-dish, .pcv.vid-on .pcv-steam, .pcv.vid-on .pcv-snap { display: none; }   /* Da Romeo, Golden Fish, IXIA Beach: only the video, no photos around it */
@@ -1473,6 +1478,11 @@ COVER_VIDEO = {   # spot -> short silent clips (img/places/vid/) made from the b
     "ixia-beach": ["ix-beach"],   # 7s of the beach from IXIA Beach's own Instagram video (no photos, no diners)
     "myway": ["myway-promo"],   # 5s full-screen vertical film (608x1080) from two MY WAY drone videos: office from afar, Fiat 500 cabrio, the fleet
 }
+COVER_PICS = {   # guide spots: real photos of the place (already on the site, with their credits) in the same tall card as the businesses; x = horizontal focus %
+    "lindos-guide": [("hero-lindos-1600-800.webp", "Giles Laurent, CC BY-SA 4.0", 72), ("acropolis-800.webp", "Bernard Gagnon, CC BY-SA 3.0", 60), ("lindos-800.webp", "Ввласенко, CC BY-SA 3.0", 19)],
+    "rhodes-old-town-guide": [("knights-800.webp", "Julian Lupyan, CC0", 36), ("walls-800.webp", "dronepicr, CC BY 2.0", 55)],
+    "rhodes-7-day-itinerary": [("petaloudes-800.webp", "INDALOMANIA, CC BY-SA 3.0", 40)],
+}
 COVER_TV = {"rock-island"}   # these play their clips on the TV in the cover picture, not in a separate card
 COVER_SIDE = {"rock-island": "right", "el-greco": "left", "da-romeo": "left", "golden-fish": "left", "ixia-beach": "left", "myway": "left"}
 COVER_BRAND = {   # a business's own brand mark in place of the generic icon (from its own website)
@@ -1502,6 +1512,8 @@ def cover_html(lang, root, img):
         side = COVER_SIDE.get(k)
         if k in COVER_REEL:
             extra += ' data-reel="%s"' % "|".join(img + "places/" + x for x in COVER_REEL[k])
+        if k in COVER_PICS:
+            extra += ' data-pics="%s"' % esc("|".join("%s%s~%s~%s" % (img, f, c, x) for f, c, x in COVER_PICS[k]))
         if k in COVER_VIDEO:
             extra += ' data-vid="%s"' % "|".join("%splaces/vid/%s.mp4" % (img, x) for x in COVER_VIDEO[k])
             if k in COVER_TV:
@@ -1516,7 +1528,7 @@ def cover_html(lang, root, img):
             '<div class="pcv-pop" aria-live="polite"><div class="pcv-pop-img"><img class="pcv-pop-logo" alt=""></div><div class="pcv-pop-b"><b></b><span></span><em></em><a href="#"></a></div>'
             '<button type="button" class="pcv-pop-x" aria-label="Close">✕</button></div>'
             '<div class="pcv-vc" role="dialog"><div class="pcv-vc-scr"><div class="pcv-bars"></div><button type="button" class="pcv-vc-x" aria-label="Close">✕</button>'
-            '<a class="pcv-vc-go" href="#"></a></div></div></section>'
+            '<a class="pcv-vc-go" href="#"></a><small class="pcv-vc-cr"></small></div></div></section>'
             % (esc(hint), esc(open_t), esc(read_t), img, img, img, cover_scene(img) + "".join(dots), esc(hint)))
 
 
@@ -1529,7 +1541,29 @@ COVER_JS = r"""<script>
   var vc = cv.querySelector(".pcv-vc"), vs = vc.querySelector(".pcv-vc-scr"), vbars = vs.querySelector(".pcv-bars"), vgo = vc.querySelector(".pcv-vc-go"), vlist = [], vk = 0;
   var lite = navigator.connection && navigator.connection.saveData;
   var tv = cv.querySelector(".pcv-tv"), tvl = [], tvk = 0;
-  function el(d) { return !d || !d.dataset.vid || lite ? pop : d.dataset.tv && tv ? tv : vc; }
+  function el(d) { return !d ? pop : d.dataset.pics ? vc : !d.dataset.vid || lite ? pop : d.dataset.tv && tv ? tv : vc; }
+  var picT = 0, vcr = vc.querySelector(".pcv-vc-cr");
+  function picStop() { clearInterval(picT); }
+  function pics(d) {   // a guide spot: its photos one after another with a slow zoom, credit under each
+    vidStop(); picStop();
+    if (vc._k !== d.dataset.k) {
+      [].forEach.call(vs.querySelectorAll("video, img.pic"), function (v) { v.remove(); }); vbars.innerHTML = ""; vlist = [];
+      vc._k = d.dataset.k;
+      vc._p = d.dataset.pics.split("|").map(function (x) { var q = x.split("~"), im = new Image(); im.className = "pic"; im.alt = ""; im.src = q[0]; im.dataset.cr = q[1]; im.style.objectPosition = q[2] + "% 50%"; im.style.setProperty("--o", q[2] + "% 50%"); vs.insertBefore(im, vbars); vbars.appendChild(document.createElement("i")).appendChild(document.createElement("b")); return im; });
+      vbars.style.display = vc._p.length > 1 ? "" : "none";
+    }
+    vs.style.backgroundImage = ""; vc.setAttribute("aria-label", d.querySelector(".nm").textContent);
+    vgo.textContent = cv.dataset.read; vgo.href = d.href;
+    var n = vc._p.length, k = -1;
+    function step() {
+      k = (k + 1) % n;
+      vc._p.forEach(function (im, i) { im.classList.remove("on"); if (i === k) { void im.offsetWidth; im.classList.add("on"); } });
+      [].forEach.call(vbars.children, function (b, i) { b.firstChild.style.transition = "none"; b.firstChild.style.width = i < k ? "100%" : "0"; });
+      var b = vbars.children[k]; if (b) { void b.offsetWidth; b.firstChild.style.transition = "width 3.6s linear"; b.firstChild.style.width = "100%"; }
+      vcr.textContent = "© " + vc._p[k].dataset.cr;
+    }
+    step(); if (n > 1) picT = setInterval(step, 3600);
+  }
   function tvOn(d) {   // the spot's clips play one after another on the TV in the picture
     var s = tv.querySelector(".pcv-scr");
     if (!tvl.length) tvl = d.dataset.vid.split("|").map(function (u, i) {
@@ -1547,7 +1581,7 @@ COVER_JS = r"""<script>
   function vidStop() { vlist.forEach(function (v) { v.pause(); }); }
   function vid(d) {
     if (vc._k !== d.dataset.k) {   // build the players for this spot (first one loads now, the next one just ahead of time)
-      vidStop(); [].forEach.call(vs.querySelectorAll("video"), function (v) { v.remove(); }); vbars.innerHTML = "";
+      vidStop(); picStop(); [].forEach.call(vs.querySelectorAll("video, img.pic"), function (v) { v.remove(); }); vbars.innerHTML = ""; vcr.textContent = "";
       vc._k = d.dataset.k; vk = 0;
       var urls = d.dataset.vid.split("|"); vbars.style.display = urls.length > 1 ? "" : "none";   // a single film: no story bars, it just loops
       vlist = urls.map(function (u, i) {
@@ -1640,7 +1674,7 @@ COVER_JS = r"""<script>
     cur = d; d.classList.add("act"); cv.classList.add("on", "seen");
     inn.style.setProperty("--x", d.style.left); inn.style.setProperty("--y", d.style.top);
     var box = el(d); if (box !== tv) tvStop();
-    if (box === vc) { pop.classList.remove("show"); stopReel(); cv.classList.add("vid-on"); vid(d); vc.classList.add("show"); }
+    if (box === vc) { pop.classList.remove("show"); stopReel(); cv.classList.add("vid-on"); if (d.dataset.pics) pics(d); else { picStop(); vid(d); } vc.classList.add("show"); }
     else if (box === tv) { pop.classList.remove("show"); vc.classList.remove("show"); stopReel(); vidStop(); cv.classList.add("vid-on"); tvOn(d); }
     else { vc.classList.remove("show"); cv.classList.remove("vid-on"); vidStop(); fill(d); pop.classList.add("show"); }
     place(d);
@@ -1648,7 +1682,7 @@ COVER_JS = r"""<script>
     if (small.matches) sc.scrollTo({ left: d.offsetLeft - sc.clientWidth / 2 + 40, behavior: "smooth" });
   }
   function hide() {
-    pop.classList.remove("show"); vc.classList.remove("show"); cv.classList.remove("on", "vid-on"); vidStop(); tvStop();
+    pop.classList.remove("show"); vc.classList.remove("show"); cv.classList.remove("on", "vid-on"); vidStop(); tvStop(); picStop();
     [].forEach.call(cv.querySelectorAll(".pcv-fx.in"), function (x) { x.classList.remove("in"); });
     stopReel();
     if (cur) cur.classList.remove("act"); cur = null;
