@@ -652,13 +652,17 @@ el: {
   "use strict";
   if (window.__nikos) return; window.__nikos = 1;
   var me = document.currentScript, BASE = me ? me.src.replace(/nikos\.js.*$/, "") : "/";
-  var LANG = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
-  if (!STR[LANG]) LANG = "en";
-  var RTL = LANG === "he", ROOT = BASE + (LANG === "en" ? "" : LANG + "/"), WA = "306996846590";
+  // chat language: the page language, unless the visitor picked another one in the chat on a page in this language
+  var PAGE = (document.documentElement.lang || "en").slice(0, 2).toLowerCase(), LANG = PAGE, RTL, ROOT, SUB, WA = "306996846590";
+  function setLang(l) { LANG = STR[l] ? l : "en"; RTL = LANG === "he"; ROOT = BASE + (LANG === "en" ? "" : LANG + "/"); SUB = "captain" + (LANG === "en" ? "" : "-" + LANG); }
+  var saved = ""; try { saved = (localStorage.getItem("nk-lang") || "").split(":"); } catch (e) {}
+  setLang(saved[1] === PAGE && STR[saved[0]] ? saved[0] : PAGE);
+  var LNAME = { en: "English", he: "עברית", de: "Deutsch", fr: "Français", it: "Italiano", es: "Español", nl: "Nederlands", sv: "Svenska", no: "Norsk", da: "Dansk", fi: "Suomi", pl: "Polski", cs: "Čeština", hu: "Magyar", el: "Ελληνικά" };
+  var LWORD = { en: "Language", he: "שפה", de: "Sprache", fr: "Langue", it: "Lingua", es: "Idioma", nl: "Taal", sv: "Språk", no: "Språk", da: "Sprog", fi: "Kieli", pl: "Język", cs: "Jazyk", hu: "Nyelv", el: "Γλώσσα" };
+  var HIDE = { en: "Hide the captain", he: "להסתיר את הקפטן", de: "Kapitän ausblenden", fr: "Masquer le capitaine", it: "Nascondi il capitano", es: "Ocultar al capitán", nl: "Kapitein verbergen", sv: "Dölj kaptenen", no: "Skjul kapteinen", da: "Skjul kaptajnen", fi: "Piilota kapteeni", pl: "Ukryj kapitana", cs: "Skrýt kapitána", hu: "Kapitány elrejtése", el: "Απόκρυψη καπετάνιου" };
   function t(k, v) { var s = (STR[LANG] && STR[LANG][k] != null) ? STR[LANG][k] : STR.en[k]; if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function qs(o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(o[k]); }).join("&"); }
-  var SUB = "captain" + (LANG === "en" ? "" : "-" + LANG);
   var GYGL = { de: "de-de", fr: "fr-fr", it: "it-it", es: "es-es", nl: "nl-nl", sv: "sv-se", no: "no-no", da: "da-dk", fi: "fi-fi", pl: "pl-pl", cs: "cs-cz", hu: "hu-hu", el: "el-gr", he: "he-il" };
   var EXPD = { de: "www.expedia.de", fr: "www.expedia.fr", it: "www.expedia.it", es: "www.expedia.es", nl: "www.expedia.nl", sv: "www.expedia.se", no: "www.expedia.no", da: "www.expedia.dk", fi: "www.expedia.fi" };
   function tp(trs, p, c, u) { return "https://tp.media/r?" + qs({ campaign_id: c, marker: "312658", p: p, sub_id: SUB, trs: trs, u: u }); }
@@ -719,8 +723,13 @@ el: {
   ];
 
   var CSS = "#nk-cap,#nk-panel{font-family:inherit;-webkit-font-smoothing:antialiased}" +
-    "#nk-cap{position:fixed;right:14px;bottom:0;z-index:9990;border:0;background:none;padding:0;margin:0;cursor:pointer;display:flex;align-items:flex-end;gap:6px;direction:ltr}" +
-    "#nk-cap .f{--h:210px;display:block;width:calc(var(--h)*.38);height:var(--h);background:url(" + BASE + "img/nikos-sprite.webp) 0 0/calc(var(--h)*1.9) var(--h) no-repeat;filter:drop-shadow(0 8px 10px rgba(0,20,35,.4));transform-origin:bottom center;animation:nkbob 3.2s ease-in-out infinite}" +
+    "#nk-w{--h:210px;position:fixed;right:14px;bottom:0;z-index:9990;direction:ltr}#nk-w.open #nk-hide{display:none}" +
+    "#nk-cap{position:relative;border:0;background:none;padding:0;margin:0;cursor:pointer;display:flex;align-items:flex-end;gap:6px;direction:ltr}" +
+    "#nk-hide{position:absolute;right:calc(var(--h) * .19 - 13px);bottom:calc(var(--h) + 4px);width:26px;height:26px;padding:0;border:2px solid #fff;border-radius:50%;background:#14263b;color:#fff;font:700 13px/1 sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,20,35,.35);opacity:.9}" +
+    "#nk-hide::before{content:'';position:absolute;inset:-9px}#nk-hide:hover{opacity:1;background:#d6336c}" +
+    "#nk-cap .fc{display:none;width:58px;height:58px;border-radius:50%;background:#dcf0f4 url(" + BASE + "img/nikos-face.webp) center/cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,20,35,.4)}" +
+    "#nk-w.min{bottom:18px}#nk-w.min .f,#nk-w.min .s,#nk-w.min #nk-hide{display:none}#nk-w.min .fc{display:block}" +
+    "#nk-cap .f{display:block;width:calc(var(--h)*.38);height:var(--h);background:url(" + BASE + "img/nikos-sprite.webp) 0 0/calc(var(--h)*1.9) var(--h) no-repeat;filter:drop-shadow(0 8px 10px rgba(0,20,35,.4));transform-origin:bottom center;animation:nkbob 3.2s ease-in-out infinite}" +
     "#nk-cap .f[data-p='1']{background-position:calc(var(--h)*-.38) 0;transform:scaleX(-1)}#nk-cap .f[data-p='2']{background-position:calc(var(--h)*-.76) 0}#nk-cap .f[data-p='3']{background-position:calc(var(--h)*-1.14) 0}#nk-cap .f[data-p='4']{background-position:calc(var(--h)*-1.52) 0}" +
     "#nk-cap.open .f{animation:none}#nk-cap .f.hop{animation:nkhop .45s ease}" +
     "@keyframes nkbob{0%,100%{translate:0 0}50%{translate:0 -4px}}@keyframes nkhop{40%{translate:0 -8px}}" +
@@ -733,7 +742,11 @@ el: {
     "#nk-panel .hd{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#14263b;color:#fff}" +
     "#nk-panel .av{flex:none;width:44px;height:44px;border-radius:50%;background:#dcf0f4 url(" + BASE + "img/nikos-face.webp) center/cover;border:2px solid #fff}" +
     "#nk-panel .hd b{display:block;font-size:19px;font-weight:600}#nk-panel .hd small{display:block;font-size:13px;opacity:.8}" +
-    "#nk-panel .x{margin-inline-start:auto;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}" +
+    "#nk-panel .hd{gap:10px}#nk-panel .hd>div{min-width:0}#nk-panel .hd b{white-space:nowrap}#nk-panel .hd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    "#nk-panel .ls{margin-inline-start:auto;flex:none;position:relative;display:flex;align-items:center}#nk-panel .ls svg{position:absolute;inset-inline-start:9px;pointer-events:none}" +
+    "#nk-panel .ls select{appearance:none;-webkit-appearance:none;height:36px;max-width:114px;padding:0 12px;padding-inline-start:30px;border:1px solid rgba(255,255,255,.35);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:14px;cursor:pointer}" +
+    "#nk-panel .ls select option{color:#12313f;background:#fff}" +
+    "#nk-panel .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}" +
     "#nk-panel .lg{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}" +
     "#nk-panel .m{display:flex;gap:8px;align-items:flex-end;max-width:94%;animation:nkpop .35s both}" +
     "#nk-panel .m .av{width:30px;height:30px;border-width:1px}" +
@@ -758,11 +771,13 @@ el: {
     "#nk-panel form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#d6336c;color:#fff;cursor:pointer;display:grid;place-items:center}" +
     "#nk-panel .fn{font-size:12px;color:#62788a;padding:0 14px 10px;margin:0}" +
     "#nk-panel :focus-visible,#nk-cap:focus-visible{outline:3px solid #d6336c;outline-offset:2px}" +
-    "@media (max-width:640px){#nk-cap{right:6px;bottom:calc(66px + env(safe-area-inset-bottom))}#nk-cap .f{--h:118px}#nk-cap .s{margin-bottom:84px;max-width:170px;font-size:14px}#nk-cap.open{display:none}" +
+    "@media (max-width:640px){#nk-w.open{display:none}#nk-w{--h:104px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom))}#nk-w.min{right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}" +
+    "#nk-cap .s{margin-bottom:58px;max-width:178px;padding:8px 11px;font-size:13px}#nk-cap .fc{width:50px;height:50px}" +
+    "#nk-panel .hd{gap:9px;padding:10px 12px}#nk-panel .av{width:38px;height:38px}#nk-panel .hd b{font-size:17px}#nk-panel .ls select{max-width:110px;padding-inline-end:8px}" +
     "#nk-panel{inset:0;width:auto;height:auto;border-radius:0;right:0;bottom:0}#nk-panel[hidden]{transform:translateY(30px)}}" +
     "@media (prefers-reduced-motion:reduce){#nk-cap .f,#nk-cap .s,#nk-panel .m{animation:none!important}#nk-panel{transition:none}}";
 
-  var cap, fig, panel, lg, busy = Promise.resolve(), poseT = 0, plan = null, greeted = false;
+  var gen = 0, wrap, cap, hide, fig, panel, lg, busy = Promise.resolve(), poseT = 0, plan = null, greeted = false;
   var ARROW = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2h8v8M12 2 3 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   function cards(c) { return c && c.length ? '<div class="cd">' + c.map(function (x) { return '<a class="lk" href="' + esc(x.u) + '" target="_blank" rel="noopener sponsored"><i class="' + x.c + '">' + esc(t(x.k)) + "</i><span>" + esc(x.t) + "</span>" + ARROW + "</a>"; }).join("") + "</div>" : ""; }
   function add(html, mine) { var m = document.createElement("div"); m.className = "m" + (mine ? " me" : ""); m.innerHTML = (mine ? "" : '<span class="av"></span>') + '<div class="b">' + html + "</div>"; lg.appendChild(m); lg.scrollTop = lg.scrollHeight; return m; }
@@ -770,7 +785,7 @@ el: {
   function say(html, delay, p) {
     busy = busy.then(function () { return new Promise(function (r) {
       var ty = add("<i></i><i></i><i></i>"); ty.classList.add("ty"); pose(2);
-      setTimeout(function () { ty.remove(); add(html); pose(p != null ? p : (/class="cd"/.test(html) ? 1 : 0), p === 4 ? 0 : 7000); r(); }, delay || 700);
+      var g = gen; setTimeout(function () { ty.remove(); if (g !== gen) { r(); return; } add(html); pose(p != null ? p : (/class="cd"/.test(html) ? 1 : 0), p === 4 ? 0 : 7000); r(); }, delay || 700);
     }); });
   }
   function msg(h, txt, c, p) { say((h ? "<h4>" + esc(h) + "</h4>" : "") + "<p>" + esc(txt) + "</p>" + cards(c), 700, p); }
@@ -807,31 +822,58 @@ el: {
   function topic(k) { if (k.id === "plan") { startPlan(); return; } msg(t("h_" + k.id), t("x_" + k.id), k.c()); }
 
   function open(on) {
-    panel.hidden = !on; cap.classList.toggle("open", on); cap.setAttribute("aria-expanded", on ? "true" : "false");
+    panel.hidden = !on; cap.classList.toggle("open", on); wrap.classList.toggle("open", on); cap.setAttribute("aria-expanded", on ? "true" : "false");
     if (on && !greeted) { greeted = true; say("<h4>" + esc(t("gh")) + "</h4><p>" + esc(t("gt")) + "</p>" + opts([["plan", t("pb")], ["ask", t("ab")]]), 500); }
     if (on) setTimeout(function () { var i = panel.querySelector("input"); if (i && matchMedia("(min-width:641px)").matches) i.focus({ preventScroll: true }); }, 350);
     else cap.focus({ preventScroll: true });
     try { sessionStorage.setItem("nk-seen", "1"); } catch (e) {}
   }
-  function init() {
-    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
-    cap = document.createElement("button"); cap.type = "button"; cap.id = "nk-cap"; cap.setAttribute("aria-label", t("op")); cap.setAttribute("aria-expanded", "false"); cap.setAttribute("aria-controls", "nk-panel");
-    cap.innerHTML = '<span class="s" dir="' + (RTL ? "rtl" : "ltr") + '"><b>' + esc(t("b1")) + "</b>" + esc(t("b2")) + '</span><span class="f" data-p="0"></span>';
-    fig = cap.querySelector(".f");
-    try { if (sessionStorage.getItem("nk-seen")) cap.classList.add("quiet"); } catch (e) {}
-    setTimeout(function () { cap.classList.add("quiet"); }, 14000);
-    panel = document.createElement("section"); panel.id = "nk-panel"; panel.hidden = true; panel.setAttribute("aria-label", t("op")); panel.setAttribute("dir", RTL ? "rtl" : "ltr"); panel.setAttribute("lang", LANG);
-    panel.innerHTML = '<div class="hd"><span class="av"></span><div><b>Kapetan Nikos</b><small>' + esc(t("sub")) + '</small></div><button class="x" type="button" aria-label="' + esc(t("cl")) + '">✕</button></div>' +
+  function render() {   // (re)draw everything that has words in it, in the current chat language
+    cap.setAttribute("aria-label", t("op")); hide.setAttribute("aria-label", HIDE[LANG] || HIDE.en); hide.title = HIDE[LANG] || HIDE.en;
+    cap.querySelector(".s").setAttribute("dir", RTL ? "rtl" : "ltr"); cap.querySelector(".s").innerHTML = "<b>" + esc(t("b1")) + "</b>" + esc(t("b2"));
+    panel.setAttribute("aria-label", t("op")); panel.setAttribute("dir", RTL ? "rtl" : "ltr"); panel.setAttribute("lang", LANG);
+    panel.innerHTML = '<div class="hd"><span class="av"></span><div><b>Kapetan Nikos</b><small>' + esc(t("sub")) + '</small></div>' +
+      '<label class="ls"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><select aria-label="' + esc(LWORD[LANG] || LWORD.en) + '">' +
+      Object.keys(LNAME).map(function (c) { return '<option value="' + c + '"' + (c === LANG ? " selected" : "") + ' lang="' + c + '">' + LNAME[c] + "</option>"; }).join("") + "</select></label>" +
+      '<button class="x" type="button" aria-label="' + esc(t("cl")) + '">✕</button></div>' +
       '<div class="lg" aria-live="polite"></div><div class="ch">' + [["plan", t("pb")]].concat(["beach", "boat", "car", "old", "lindos", "stay", "kids", "food", "air"].map(function (id) { return [id, t("h_" + id)]; })).map(function (c) { return '<button type="button" data-k="' + c[0] + '">' + esc(c[1]) + "</button>"; }).join("") + "</div>" +
       '<form><input type="text" autocomplete="off" placeholder="' + esc(t("ph")) + '" aria-label="' + esc(t("ph")) + '"><button type="submit" aria-label="' + esc(t("snd")) + '"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-7z" fill="currentColor"/></svg></button></form><p class="fn">' + esc(t("fine")) + "</p>";
     lg = panel.querySelector(".lg");
-    document.body.appendChild(panel); document.body.appendChild(cap);
+  }
+  function lift() {   // on phones, stand just above the page's own bottom buttons (if they are showing)
+    var top = innerHeight;
+    if (innerWidth <= 640) [].forEach.call(document.querySelectorAll(".dock.show,.pl-dock"), function (d) { var r = d.getBoundingClientRect(); if (r.height && r.top < innerHeight && getComputedStyle(d).display !== "none") top = Math.min(top, r.top); });
+    wrap.style.bottom = top < innerHeight ? (innerHeight - top + 8) + "px" : "";
+  }
+  function init() {
+    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+    wrap = document.createElement("div"); wrap.id = "nk-w";
+    cap = document.createElement("button"); cap.type = "button"; cap.id = "nk-cap"; cap.setAttribute("aria-expanded", "false"); cap.setAttribute("aria-controls", "nk-panel");
+    cap.innerHTML = '<span class="s"></span><span class="f" data-p="0"></span><span class="fc"></span>';
+    hide = document.createElement("button"); hide.type = "button"; hide.id = "nk-hide"; hide.innerHTML = '<span aria-hidden="true">✕</span>';
+    fig = cap.querySelector(".f");
+    try { if (sessionStorage.getItem("nk-seen")) cap.classList.add("quiet"); if (localStorage.getItem("nk-min")) wrap.classList.add("min"); } catch (e) {}
+    setTimeout(function () { cap.classList.add("quiet"); }, innerWidth <= 640 ? 9000 : 14000);
+    panel = document.createElement("section"); panel.id = "nk-panel"; panel.hidden = true;
+    render();
+    wrap.appendChild(cap); wrap.appendChild(hide);
+    document.body.appendChild(panel); document.body.appendChild(wrap);
     cap.addEventListener("click", function () { open(panel.hidden); });
-    panel.querySelector(".x").addEventListener("click", function () { open(false); });
+    hide.addEventListener("click", function () { wrap.classList.add("min"); cap.classList.add("quiet"); try { localStorage.setItem("nk-min", "1"); } catch (e) {} cap.focus({ preventScroll: true }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) open(false); });
-    panel.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); var i = panel.querySelector("input"), q = i.value.trim(); if (!q) return; i.value = ""; plan = null; add(esc(q), true); answer(q); });
-    panel.querySelector(".ch").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; plan = null; add(esc(b.textContent), true); for (var i = 0; i < KB.length; i++) if (KB[i].id === b.getAttribute("data-k")) topic(KB[i]); });
-    lg.addEventListener("click", function (e) {
+    var raf = 0; function relift() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; lift(); }); }
+    addEventListener("scroll", relift, { passive: true }); addEventListener("resize", relift); setTimeout(lift, 600);
+    panel.addEventListener("change", function (e) {
+      if (e.target.tagName !== "SELECT") return;
+      setLang(e.target.value); try { localStorage.setItem("nk-lang", LANG + ":" + PAGE); } catch (x) {}
+      gen++; busy = Promise.resolve(); plan = null; greeted = false; render(); open(true);
+      var s = panel.querySelector(".ls select"); if (s) s.focus({ preventScroll: true });
+    });
+    panel.addEventListener("submit", function (e) { e.preventDefault(); var i = panel.querySelector("input"), q = i.value.trim(); if (!q) return; i.value = ""; plan = null; add(esc(q), true); answer(q); });
+    panel.addEventListener("click", function (e) {
+      if (e.target.closest(".x")) { open(false); return; }
+      var c = e.target.closest(".ch button");
+      if (c) { plan = null; add(esc(c.textContent), true); for (var i = 0; i < KB.length; i++) if (KB[i].id === c.getAttribute("data-k")) topic(KB[i]); return; }
       var b = e.target.closest(".o"); if (!b) return; var box = b.closest(".op"); if (box.classList.contains("used")) return;
       var v = b.getAttribute("data-v");
       if (!plan && (v === "plan" || v === "ask")) { box.classList.add("used"); add(esc(b.textContent), true); if (v === "plan") startPlan(); else say("<p>" + esc(t("ag")) + "</p>", 500); return; }
