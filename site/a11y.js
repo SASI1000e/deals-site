@@ -93,3 +93,5 @@
   apply();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
+
+(function(){var s=document.currentScript;if(!s||!s.src||document.getElementById("nk-js"))return;var n=document.createElement("script");n.id="nk-js";n.src=s.src.replace(/a11y\.js.*$/,"nikos.js?v=1");n.defer=true;document.head.appendChild(n);})();
