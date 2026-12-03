@@ -566,6 +566,15 @@
     .bar .wrap { gap: 10px; }
   }
   @media (min-width: 641px) { .dock { display: none !important; } footer { padding-bottom: 56px; } }
+  /* mobile fixes: bigger tap targets, readable tags, dock button visible on the dark footer */
+  .dock .btn-dock2 { box-shadow: inset 0 0 0 2px rgba(255,255,255,.85), 0 10px 30px rgba(8,28,50,.35); }
+  @media (max-width: 640px) {
+    .place-card .more-links { gap: 0 16px; }
+    .place-card .more-links a, .dish-map { display: inline-flex; align-items: center; min-height: 44px; }
+    .region .tags button { min-height: 40px; }
+    .legal-links a, footer .langs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
+    .pl-card .pl-tag, .pl-tag { font-size: 11px; padding: 2px 8px; }
+  }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 <script src="{ROOT}a11y.js?v=5" defer></script>
