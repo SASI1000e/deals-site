@@ -151,6 +151,28 @@ if os.path.isdir(_DIR):
             EX[_fn[6:-5]] = json.load(open(os.path.join(_DIR, _fn), encoding="utf-8"))
 
 
+# shorter subtitle on the Recommended page (replaces index_lede from the extra_<lang>.json files)
+INDEX_LEDE = {
+    "en": "Where to eat, drink and relax on Rhodes – with photos, videos and directions.",
+    "he": "איפה לאכול, לשתות ולהירגע ברודוס – עם תמונות, סרטונים והוראות הגעה.",
+    "de": "Wo man auf Rhodos isst, trinkt und entspannt – mit Fotos, Videos und Wegbeschreibung.",
+    "fr": "Où manger, boire et se détendre à Rhodes – avec photos, vidéos et itinéraires.",
+    "it": "Dove mangiare, bere e rilassarsi a Rodi – con foto, video e indicazioni.",
+    "es": "Dónde comer, beber y relajarse en Rodas – con fotos, vídeos y cómo llegar.",
+    "nl": "Waar je op Rhodos eet, drinkt en ontspant – met foto's, video's en routebeschrijving.",
+    "sv": "Var du äter, dricker och kopplar av på Rhodos – med bilder, videor och vägbeskrivning.",
+    "no": "Hvor du spiser, drikker og slapper av på Rhodos – med bilder, videoer og veibeskrivelse.",
+    "da": "Hvor du spiser, drikker og slapper af på Rhodos – med billeder, videoer og rutevejledning.",
+    "fi": "Missä syödä, juoda ja rentoutua Rodoksella – kuvat, videot ja reittiohjeet.",
+    "pl": "Gdzie zjeść, wypić i odpocząć na Rodos – ze zdjęciami, filmami i wskazówkami dojazdu.",
+    "cs": "Kde se najíst, napít a odpočinout si na Rhodu – s fotkami, videi a navigací.",
+    "hu": "Hol egyél, igyál és pihenj Rodoszon – fotókkal, videókkal és útvonaltervvel.",
+    "el": "Πού να φάτε, να πιείτε και να χαλαρώσετε στη Ρόδο – με φωτογραφίες, βίντεο και οδηγίες."
+}
+for _l, _t in INDEX_LEDE.items():
+    EX.setdefault(_l, {})["index_lede"] = _t
+
+
 def ex(lang, *keys):
     """A label in this language, falling back to English."""
     for d in (EX.get(lang, {}), EX.get("en", {})):
@@ -681,7 +703,7 @@ CSS = """
   @media (max-width: 900px) {
     .pcv { padding: 0; margin: 4px 0 22px; }
     .pcv-scroll { border-radius: 0; overflow: hidden; }   /* the whole picture fits the screen width: nothing to scroll */
-    .pcv-in { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+    .pcv-in { width: 125%; margin-left: -6.25%; height: auto; aspect-ratio: 2 / 1; }   /* a bigger picture: shows 5%–85% of it, where all the spots are */
     .pcv-dot { transform: translate(-12px, -50%); } .pcv-dot .core { width: 24px; height: 24px; } .pcv-dot .core svg { width: 12px; height: 12px; } .pcv-dot .lab { display: none; } .pcv-dot.act .lab { display: block; }
     .pcv-hint { font-size: 12px; padding: 6px 12px; bottom: 8px; }
     .pcv-pop { position: fixed; z-index: 100000; left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; display: grid; grid-template-columns: 112px 1fr; }
@@ -1505,9 +1527,7 @@ COVER_PICS = {   # guide spots: real photos of the place (already on the site, w
 }
 COVER_TV = {"rock-island"}   # these play their clips on the TV in the cover picture, not in a separate card
 COVER_SIDE = {"rock-island": "right", "el-greco": "left", "da-romeo": "left", "golden-fish": "left", "ixia-beach": "left", "myway": "left"}
-COVER_BRAND = {   # a business's own brand mark in place of the generic icon (from its own website)
-    "myway": '<svg class="brand" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.85" fill="#0091FF"/><g transform="matrix(0.133519,0,0,0.133519,-2.52897,1.69683)" fill="#fff"><path d="M30.7,113.98C30.7,113.98 44.99,132.33 51.69,137.46C51.69,137.46 149.3,68.72 221.15,62.19L226.23,38.25C226.23,38.25 170.41,38.99 107.47,68.08C43.43,97.68 30.7,113.98 30.7,113.98"/><path d="M60.2,153.77C60.2,153.77 73.39,171.24 79.37,176C79.37,176 157.68,103.54 217.99,93.76L220.83,69.87C220.83,69.87 173.7,73.19 122.29,104.86C69.96,137.08 60.2,153.77 60.2,153.77"/></g></svg>',
-}
+COVER_BRAND = {}   # a business's own brand mark in place of the generic icon (MY WAY uses the car icon)
 COVER_ICON = {   # icons inside the holo rings
     "food": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 0-4 2.5-4 6v4h4"/></svg>',
     "night": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
