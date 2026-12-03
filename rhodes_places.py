@@ -585,10 +585,10 @@ CSS = """
   .pcv-dot .core::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--c); animation: pcvPing 2.6s ease-out infinite; }
   .pcv-dot .lab { padding: 5px 10px; border-radius: 11px; font: 600 12px/1.15 var(--sans, system-ui); white-space: nowrap; background: rgba(8,20,38,.62);
     -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5); border: 1px solid rgba(255,255,255,.28); box-shadow: 0 6px 16px rgba(0,0,0,.3); transition: border-color .3s, box-shadow .3s; }
-  .pcv-dot .sub { display: block; font-weight: 500; font-size: 10.5px; opacity: .85; max-height: 0; overflow: hidden; transition: max-height .3s; }
+  .pcv-dot .sub { display: block; font-weight: 500; font-size: 10.5px; opacity: .85; max-height: 0; max-width: 0; overflow: hidden; transition: max-height .3s, max-width .3s; }
   .pcv-dot:hover .core, .pcv-dot.act .core, .pcv-dot:focus-visible .core { transform: scale(1.16); }
   .pcv-dot:hover .lab, .pcv-dot.act .lab, .pcv-dot:focus-visible .lab { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 20px -4px var(--c); }
-  .pcv-dot:hover .sub, .pcv-dot.act .sub, .pcv-dot:focus-visible .sub { max-height: 18px; }
+  .pcv-dot:hover .sub, .pcv-dot.act .sub, .pcv-dot:focus-visible .sub { max-height: 18px; max-width: 260px; }
   .pcv-dot:focus-visible { outline: none; } .pcv-dot:focus-visible .core { outline: 3px solid #fff; outline-offset: 3px; }
   .pcv-dot.act, .pcv-dot:hover { z-index: 6; }
   .pcv.on .pcv-dot:not(.act) { opacity: .5; }
@@ -838,7 +838,7 @@ CSS = """
   /* tourists walking into the old town through the gate, and a Greek captain by the boat */
   .pcv-kb > .pcv-walk, .pcv-kb > .pcv-capt { position: absolute; z-index: 1; pointer-events: none; }
   .pcv-walk { inset: 0; }
-  .pcv-walk .wk { position: absolute; height: 6.8cqh; transform-origin: 50% 100%; opacity: 0; animation: var(--path) var(--dur) linear var(--del) infinite; }
+  .pcv-walk .wk { position: absolute; height: 8.6cqh; transform-origin: 50% 100%; opacity: 0; animation: var(--path) var(--dur) linear var(--del) infinite; }
   .pcv-walk .wk::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -3%; height: 7%; border-radius: 50%; background: rgba(60,40,20,.35); filter: blur(1.5px); z-index: -1; }
   .pcv-walk .wk i { display: block; height: 100%; transform: scaleX(var(--face, -1)); background: 0 0 / 400% 100% no-repeat; animation: pcvSteps .9s steps(4) infinite, pcvBob .45s ease-in-out infinite; }
   .pcv-walk .w1 { --path: pcvWalkInL; --dur: 15s; --del: 0s; --face: 1; }
@@ -864,14 +864,16 @@ CSS = """
     50% { left: 71.4%; top: 47.8%; transform: translate(-50%, -100%) scale(.74); opacity: 1; }
     86% { left: 70.5%; top: 45.2%; transform: translate(-50%, -100%) scale(.54); opacity: 1; }
     95%, 100% { left: 70.2%; top: 44.4%; transform: translate(-50%, -100%) scale(.44); opacity: 0; } }
-  .pcv-capt { left: 24.6%; top: 79%; height: 23cqh; aspect-ratio: 70 / 140; transform: translate(-50%, -100%); }
-  .pcv-capt svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .pcv-capt .wave { transform-box: view-box; transform-origin: 52px 51px; animation: pcvWave 5s ease-in-out infinite; }
-  @keyframes pcvWave { 0%, 46%, 100% { transform: rotate(0); } 54% { transform: rotate(-14deg); } 62% { transform: rotate(10deg); } 70% { transform: rotate(-14deg); } 78% { transform: rotate(10deg); } 86% { transform: rotate(0); } }
-  .pcv-capt .puff { position: absolute; left: 69%; top: 27%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(1.5px); opacity: 0; animation: pcvPuff 3.6s ease-out infinite; }
+  .pcv-capt { left: 24.6%; top: 79.5%; height: 23cqh; aspect-ratio: .4722; transform: translate(-50%, -100%); }
+  .pcv-capt::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -1.5%; height: 4%; border-radius: 50%; background: rgba(60,40,20,.35); filter: blur(2px); z-index: -1; }
+  .pcv-capt .fig { position: absolute; inset: 0; background: 0 0 / 400% 100% no-repeat; animation: pcvWave 6s infinite; }
+  @keyframes pcvWave { 0%, 44% { background-position-x: 0; } 48% { background-position-x: 33.333%; } 54% { background-position-x: 66.667%; } 60% { background-position-x: 100%; }
+    66% { background-position-x: 66.667%; } 72% { background-position-x: 100%; } 78% { background-position-x: 66.667%; } 84% { background-position-x: 33.333%; } 90%, 100% { background-position-x: 0; } }
+  .pcv-capt .fig { animation-timing-function: step-end; }
+  .pcv-capt .puff { position: absolute; left: 38%; top: 17%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(1.5px); opacity: 0; animation: pcvPuff 3.6s ease-out infinite; }
   .pcv-capt .puff:nth-of-type(2) { animation-delay: 1.2s; } .pcv-capt .puff:nth-of-type(3) { animation-delay: 2.4s; }
-  @keyframes pcvPuff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: .8; } 100% { transform: translate(60%, -340%) scale(1.8); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .pcv-walk { display: none; } .pcv-capt .wave, .pcv-capt .puff { animation: none; } }
+  @keyframes pcvPuff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: .7; } 100% { transform: translate(-80%, -320%) scale(1.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pcv-walk { display: none; } .pcv-capt .fig, .pcv-capt .puff { animation: none; } }
   .pcv-fx { position: absolute; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .25s, transform .55s cubic-bezier(.2,1.4,.4,1); }
   @media (prefers-reduced-motion: reduce) { .pcv-deer, .pcv-gull, .pcv-gull img, .pcv-fly, .pcv-fly img, .pcv-bf, .pcv-bf .wl, .pcv-bf .wr, .pcv-fx.in, .pcv-fx.in i, .pcv-fx.in img { animation: none !important; } .pcv-fly, .pcv-bf { display: none; } .pcv-fx { transition: opacity .2s; } }
   @media (prefers-reduced-motion: reduce) { .pcv-dot, .pcv-dot .core::before, .pcv-dot .core::after, .pcv-kb { animation: none; } .pcv-pop { transition: none; } }
@@ -1404,31 +1406,6 @@ COVER_SPOTS = [("rhodes-7-day-itinerary", 12, 56), ("lindos-guide", 21, 21), ("m
                ("el-greco", 56, 64), ("da-romeo", 68, 55), ("rhodes-old-town-guide", 68, 26), ("golden-fish", 74, 75), ("ixia-beach", 80, 38)]
 
 
-CAPTAIN_SVG = ('<svg viewBox="0 0 70 140" aria-hidden="true"><defs><linearGradient id="cpJ" x1="0" x2="1"><stop offset="0" stop-color="#25386A"/><stop offset=".55" stop-color="#1B2A52"/><stop offset="1" stop-color="#121D3C"/></linearGradient>'
-    '<linearGradient id="cpS" x1="0" x2="1"><stop offset="0" stop-color="#F1C29C"/><stop offset="1" stop-color="#D99A72"/></linearGradient></defs>'
-    '<ellipse cx="35" cy="135" rx="23" ry="4" fill="rgba(60,35,10,.32)"/>'
-    '<path d="M21 88L23 130H33L35 96L37 130H47L49 88z" fill="#1A2440"/><path d="M35 96V128" stroke="#0E1630" stroke-width="1"/>'
-    '<ellipse cx="27.5" cy="131" rx="7" ry="3" fill="#2A1A10"/><ellipse cx="42.5" cy="131" rx="7" ry="3" fill="#2A1A10"/>'
-    '<path d="M17 50Q35 41 53 50L56 93Q35 98 14 93z" fill="url(#cpJ)"/>'
-    '<path d="M29 46L35 66L41 46z" fill="#F6F4EE"/><path d="M30.4 50H39.6M31.6 54H38.4M32.8 58H37.2" stroke="#2F5FB3" stroke-width="1.6"/>'
-    '<path d="M29 46L35 66L27 58zM41 46L35 66L43 58z" fill="#2C4280"/>'
-    '<g fill="#E7B949"><circle cx="30" cy="71" r="1.6"/><circle cx="40" cy="71" r="1.6"/><circle cx="30" cy="80" r="1.6"/><circle cx="40" cy="80" r="1.6"/></g>'
-    '<path d="M18 51Q12 66 13 86" stroke="url(#cpJ)" stroke-width="8.5" stroke-linecap="round" fill="none"/><circle cx="13.2" cy="89" r="4" fill="url(#cpS)"/>'
-    '<g class="wave"><path d="M52 51Q60 42 63 29" stroke="#1F305C" stroke-width="8.5" stroke-linecap="round" fill="none"/>'
-    '<g fill="#E9B08A"><ellipse cx="63.6" cy="25.4" rx="4.4" ry="4.8"/><rect x="59.2" y="16.6" width="2.2" height="7.5" rx="1.1" transform="rotate(-14 60.3 20.3)"/><rect x="61.5" y="15" width="2.2" height="8.5" rx="1.1" transform="rotate(-5 62.6 19.2)"/>'
-    '<rect x="63.9" y="15" width="2.2" height="8.5" rx="1.1" transform="rotate(4 65 19.2)"/><rect x="66.1" y="16.6" width="2.1" height="7.6" rx="1.05" transform="rotate(13 67.1 20.4)"/><rect x="66.6" y="24" width="2.2" height="6" rx="1.1" transform="rotate(48 67.7 27)"/></g></g>'
-    '<rect x="31" y="38" width="8" height="8" fill="#D9A07A"/>'
-    '<circle cx="23.6" cy="31" r="2.6" fill="#E0A781"/><circle cx="46.4" cy="31" r="2.6" fill="#E0A781"/><circle cx="35" cy="30" r="11.4" fill="url(#cpS)"/>'
-    '<path d="M24 30Q23 50 35 52.5Q47 50 46 30Q44 37 40 38.5Q35 36.8 30 38.5Q26 37 24 30z" fill="#F3F1EC"/>'
-    '<path d="M28.6 37.4Q32 34.6 35 36.4Q38 34.6 41.4 37.4Q38 39.8 35 38.2Q32 39.8 28.6 37.4z" fill="#E6E3DC"/>'
-    '<path d="M35 29.5Q33.6 33.4 35.6 34" stroke="#B87856" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
-    '<g fill="#2A1A12"><ellipse cx="30.6" cy="28.6" rx="1.2" ry="1.4"/><ellipse cx="39.4" cy="28.6" rx="1.2" ry="1.4"/></g>'
-    '<path d="M28 25.6Q30.6 24.2 33 25.4M37 25.4Q39.4 24.2 42 25.6" stroke="#E9E6DF" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-    '<path d="M38.4 40.4L47 43.4" stroke="#5A3418" stroke-width="1.8" stroke-linecap="round"/><path d="M45.4 40.2H50.6L50 46.4Q48 47.6 46 46.4z" fill="#7A4622"/><ellipse cx="48" cy="40.4" rx="2.6" ry=".9" fill="#2A1608"/>'
-    '<path d="M21.6 23.4Q22.8 12 35 11.4Q47.2 12 48.4 23.4z" fill="#1C2A50"/><path d="M22.4 20Q35 17 47.6 20" stroke="#2C3E6E" stroke-width="1" fill="none"/>'
-    '<path d="M21.4 23.4H48.6V25.6H21.4z" fill="#141C34"/><path d="M22 25.4Q35 31.6 48 25.4Q46.6 23.8 35 26Q23.4 23.8 22 25.4z" fill="#0B0F1C"/>'
-    '<path d="M23 24.6Q35 22 47 24.6" stroke="#E7B949" stroke-width="1" fill="none"/><circle cx="35" cy="19.6" r="2.4" fill="#E7B949"/><path d="M35 18.2V21.2M33.7 20.2Q35 21.8 36.3 20.2" stroke="#1C2A50" stroke-width=".7" fill="none"/>'
-    '</svg>')
 BF_SVG = ('<svg viewBox="0 0 40 30" aria-hidden="true"><g class="wl"><path d="M20 15C13 3 3 1 2 9c-1 6 9 8 18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
           '<path d="M20 16c-7 1-13 5-11 10 2 4 9-2 11-10z" fill="#E36E12" stroke="#2B1A0C" stroke-width="1.5"/></g>'
           '<g class="wr"><path d="M20 15c7-12 17-14 18-6 1 6-9 8-18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
@@ -1455,7 +1432,7 @@ def cover_scene(img):
             + "".join('<span class="pcv-bf %s">%s</span>' % (c, BF_SVG) for c in "abcd")
             + '<span class="pcv-walk" aria-hidden="true">' + "".join('<span class="wk w%d"><i style="background-image:url(%scover-tw-%d.webp);aspect-ratio:%s"></i></span>' % (k + 1, p, n, r)
                 for k, (n, r) in enumerate(((1, ".6"), (3, ".57"), (2, ".555"), (4, ".46")))) + '</span>'
-            + '<span class="pcv-capt" aria-hidden="true">%s<i class="puff"></i><i class="puff"></i><i class="puff"></i></span>' % CAPTAIN_SVG
+            + '<span class="pcv-capt" aria-hidden="true"><i class="fig" style="background-image:url(%scover-captain.webp)"></i><i class="puff"></i><i class="puff"></i><i class="puff"></i></span>' % p
             + '<span class="pcv-fx pcv-tv" data-for="rock-island"><span class="pcv-scr">%s</span><b class="pcv-live">● LIVE</b><span class="pcv-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>'
               % "".join('<img src="%srock-island-%s-s.webp" alt="" loading="lazy">' % (p, n) for n in (0, 2, 4, 3))
             + '<span class="pcv-fx pcv-note" data-for="rock-island">♪</span><span class="pcv-fx pcv-note n2" data-for="rock-island" style="left:56%;--dx:-60%">♫</span>'

@@ -997,10 +997,10 @@
   .pcv-dot .core::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--c); animation: pcvPing 2.6s ease-out infinite; }
   .pcv-dot .lab { padding: 5px 10px; border-radius: 11px; font: 600 12px/1.15 var(--sans, system-ui); white-space: nowrap; background: rgba(8,20,38,.62);
     -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5); border: 1px solid rgba(255,255,255,.28); box-shadow: 0 6px 16px rgba(0,0,0,.3); transition: border-color .3s, box-shadow .3s; }
-  .pcv-dot .sub { display: block; font-weight: 500; font-size: 10.5px; opacity: .85; max-height: 0; overflow: hidden; transition: max-height .3s; }
+  .pcv-dot .sub { display: block; font-weight: 500; font-size: 10.5px; opacity: .85; max-height: 0; max-width: 0; overflow: hidden; transition: max-height .3s, max-width .3s; }
   .pcv-dot:hover .core, .pcv-dot.act .core, .pcv-dot:focus-visible .core { transform: scale(1.16); }
   .pcv-dot:hover .lab, .pcv-dot.act .lab, .pcv-dot:focus-visible .lab { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 20px -4px var(--c); }
-  .pcv-dot:hover .sub, .pcv-dot.act .sub, .pcv-dot:focus-visible .sub { max-height: 18px; }
+  .pcv-dot:hover .sub, .pcv-dot.act .sub, .pcv-dot:focus-visible .sub { max-height: 18px; max-width: 260px; }
   .pcv-dot:focus-visible { outline: none; } .pcv-dot:focus-visible .core { outline: 3px solid #fff; outline-offset: 3px; }
   .pcv-dot.act, .pcv-dot:hover { z-index: 6; }
   .pcv.on .pcv-dot:not(.act) { opacity: .5; }
@@ -1250,7 +1250,7 @@
   /* tourists walking into the old town through the gate, and a Greek captain by the boat */
   .pcv-kb > .pcv-walk, .pcv-kb > .pcv-capt { position: absolute; z-index: 1; pointer-events: none; }
   .pcv-walk { inset: 0; }
-  .pcv-walk .wk { position: absolute; height: 6.8cqh; transform-origin: 50% 100%; opacity: 0; animation: var(--path) var(--dur) linear var(--del) infinite; }
+  .pcv-walk .wk { position: absolute; height: 8.6cqh; transform-origin: 50% 100%; opacity: 0; animation: var(--path) var(--dur) linear var(--del) infinite; }
   .pcv-walk .wk::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -3%; height: 7%; border-radius: 50%; background: rgba(60,40,20,.35); filter: blur(1.5px); z-index: -1; }
   .pcv-walk .wk i { display: block; height: 100%; transform: scaleX(var(--face, -1)); background: 0 0 / 400% 100% no-repeat; animation: pcvSteps .9s steps(4) infinite, pcvBob .45s ease-in-out infinite; }
   .pcv-walk .w1 { --path: pcvWalkInL; --dur: 15s; --del: 0s; --face: 1; }
@@ -1276,14 +1276,16 @@
     50% { left: 71.4%; top: 47.8%; transform: translate(-50%, -100%) scale(.74); opacity: 1; }
     86% { left: 70.5%; top: 45.2%; transform: translate(-50%, -100%) scale(.54); opacity: 1; }
     95%, 100% { left: 70.2%; top: 44.4%; transform: translate(-50%, -100%) scale(.44); opacity: 0; } }
-  .pcv-capt { left: 24.6%; top: 79%; height: 23cqh; aspect-ratio: 70 / 140; transform: translate(-50%, -100%); }
-  .pcv-capt svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .pcv-capt .wave { transform-box: view-box; transform-origin: 52px 51px; animation: pcvWave 5s ease-in-out infinite; }
-  @keyframes pcvWave { 0%, 46%, 100% { transform: rotate(0); } 54% { transform: rotate(-14deg); } 62% { transform: rotate(10deg); } 70% { transform: rotate(-14deg); } 78% { transform: rotate(10deg); } 86% { transform: rotate(0); } }
-  .pcv-capt .puff { position: absolute; left: 69%; top: 27%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(1.5px); opacity: 0; animation: pcvPuff 3.6s ease-out infinite; }
+  .pcv-capt { left: 24.6%; top: 79.5%; height: 23cqh; aspect-ratio: .4722; transform: translate(-50%, -100%); }
+  .pcv-capt::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -1.5%; height: 4%; border-radius: 50%; background: rgba(60,40,20,.35); filter: blur(2px); z-index: -1; }
+  .pcv-capt .fig { position: absolute; inset: 0; background: 0 0 / 400% 100% no-repeat; animation: pcvWave 6s infinite; }
+  @keyframes pcvWave { 0%, 44% { background-position-x: 0; } 48% { background-position-x: 33.333%; } 54% { background-position-x: 66.667%; } 60% { background-position-x: 100%; }
+    66% { background-position-x: 66.667%; } 72% { background-position-x: 100%; } 78% { background-position-x: 66.667%; } 84% { background-position-x: 33.333%; } 90%, 100% { background-position-x: 0; } }
+  .pcv-capt .fig { animation-timing-function: step-end; }
+  .pcv-capt .puff { position: absolute; left: 38%; top: 17%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(1.5px); opacity: 0; animation: pcvPuff 3.6s ease-out infinite; }
   .pcv-capt .puff:nth-of-type(2) { animation-delay: 1.2s; } .pcv-capt .puff:nth-of-type(3) { animation-delay: 2.4s; }
-  @keyframes pcvPuff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: .8; } 100% { transform: translate(60%, -340%) scale(1.8); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .pcv-walk { display: none; } .pcv-capt .wave, .pcv-capt .puff { animation: none; } }
+  @keyframes pcvPuff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: .7; } 100% { transform: translate(-80%, -320%) scale(1.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pcv-walk { display: none; } .pcv-capt .fig, .pcv-capt .puff { animation: none; } }
   .pcv-fx { position: absolute; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .25s, transform .55s cubic-bezier(.2,1.4,.4,1); }
   @media (prefers-reduced-motion: reduce) { .pcv-deer, .pcv-gull, .pcv-gull img, .pcv-fly, .pcv-fly img, .pcv-bf, .pcv-bf .wl, .pcv-bf .wr, .pcv-fx.in, .pcv-fx.in i, .pcv-fx.in img { animation: none !important; } .pcv-fly, .pcv-bf { display: none; } .pcv-fx { transition: opacity .2s; } }
   @media (prefers-reduced-motion: reduce) { .pcv-dot, .pcv-dot .core::before, .pcv-dot .core::after, .pcv-kb { animation: none; } .pcv-pop { transition: none; } }
