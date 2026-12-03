@@ -744,6 +744,8 @@
   .gf-foot .pl-more { padding-top: 0; max-width: 1240px; }
   .gf-foot .pl-more h2 { color: #fff; font-family: "Inter", var(--text); font-weight: 300; }
   .gf-foot .plc, .gf-foot .plc-b b { color: #fff; }
+  .gf-foot .plc, .rk-foot .plc { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); box-shadow: none; }
+  .gf-foot .plc-hl i, .rk-foot .plc-hl i, .gf-foot .plc-go, .rk-foot .plc-go { background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); }
   .gf-foot .plc-kind, .gf-foot .plc-meta { color: rgba(255,255,255,.55); border-color: rgba(255,255,255,.1); }
   .gf-foot .plc-hl { color: rgba(255,255,255,.75); }
   .gf-foot .plc-meta i { color: var(--gold); }
@@ -916,23 +918,36 @@
   }
   @media (prefers-reduced-motion: reduce) { .rk-tape div { animation: none; } }
   /* cards (index + "more"), magazine style */
-  .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; }
-  .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0; }
+  .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+  .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0;
+    background: #fff; border: 1px solid rgba(30,38,48,.07); border-radius: 22px; padding: 8px; box-shadow: 0 1px 2px rgba(20,30,45,.05);
+    transition: transform .3s cubic-bezier(.2,.8,.3,1), box-shadow .3s, border-color .3s; }
+  .plc:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -22px rgba(14,42,71,.4); border-color: rgba(30,38,48,.1); }
+  .plc:focus-visible { outline: 3px solid var(--aegean, #0E2A47); outline-offset: 3px; }
   @media (max-width: 960px) { .plc { flex-basis: calc((100% - 22px) / 2); } }
   @media (max-width: 600px) { .plc { flex-basis: 100%; } }
   .plc[hidden] { display: none; }
-  .plc-img { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #E6E1D8; }
-  .plc-img > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-  .plc:hover .plc-img > img:first-child { transform: scale(1.04); }
-  .plc-img .pl-tag { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(14,42,71,.85); }
-  .plc-img .plc-logo { position: absolute; bottom: 12px; inset-inline-start: 12px; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-  .plc-b { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; flex: 1; }
-  .plc-b b { font-family: var(--display); font-weight: 400; font-size: 27px; line-height: 1.1; color: #1E2630; }
-  .plc:hover .plc-b b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .plc-kind { font-size: 15px; color: #6A7280; }
-  .plc-hl { font-size: 14.5px; color: #3A4350; line-height: 1.5; }
-  .plc-meta { margin-top: auto; padding-top: 10px; border-top: 1px solid #E6E1D8; font-size: 14px; color: #6A7280; display: flex; justify-content: space-between; gap: 10px; }
-  .plc-meta i { font-style: normal; font-weight: 700; color: #1E2630; }
+  .plc-img { position: relative; display: block; aspect-ratio: 16 / 11; border-radius: 15px; overflow: hidden; background: #E6E1D8; }
+  .plc-img > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.3,1); }
+  .plc:hover .plc-img > img:first-child { transform: scale(1.05); }
+  .plc-img .pl-tag { position: absolute; top: 10px; inset-inline-start: 10px; background: rgba(255,255,255,.9); color: #1E2630; font-size: 10.5px; font-weight: 600; letter-spacing: .01em;
+    padding: 3px 9px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .plc-b { display: flex; flex-direction: column; gap: 12px; padding: 14px 10px 8px; flex: 1; }
+  .plc-hd { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .plc-b .plc-logo { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px rgba(30,38,48,.1), 0 3px 8px rgba(20,30,45,.12); }
+  .plc-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .plc-b b { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.1; color: #1E2630; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plc-kind { font-size: 13.5px; color: #6A7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plc-hl { display: flex; flex-wrap: wrap; gap: 6px; }
+  .plc-hl i { font-style: normal; font-size: 12.5px; line-height: 1; color: #3A4350; background: #F3F0EA; border-radius: 99px; padding: 7px 10px; }
+  .plc-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid #EFEAE2; font-size: 13.5px; color: #4A5260; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .plc-h { display: inline-flex; align-items: center; gap: 6px; }
+  .plc-h svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+  .plc-go { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #F3F0EA; color: #1E2630; transition: background .25s, color .25s, transform .25s; }
+  .plc-go svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  [dir="rtl"] .plc-go svg { transform: scaleX(-1); }
+  .plc:hover .plc-go { background: var(--aegean, #0E2A47); color: #fff; transform: translateX(2px); }
+  [dir="rtl"] .plc:hover .plc-go { transform: translateX(-2px); }
   /* index page */
   .pli { background: #FBF9F5; color: #1E2630; }
   .pli-top { max-width: 820px; margin: 0 auto; padding: clamp(36px, 6vw, 64px) 20px 8px; text-align: center; }
@@ -1425,7 +1440,7 @@
   </div>
 </section>
 <div class="rk-foot">
-  <section class="pl-more"><h2>More recommended places</h2><div class="plc-grid"><a class="plc" href="../el-greco/" data-cat="food" data-k="el-greco"><span class="plc-img"><img src="../../img/places/el-greco-1-s.webp" alt="" loading="lazy" width="640" height="480"><span class="pl-tag">Sponsored</span><img class="plc-logo" src="../../img/places/el-greco-logo.webp" alt="" width="52" height="52"></span><span class="plc-b"><b>El Greco</b><span class="plc-kind">Greek restaurant · Ixia</span><span class="plc-hl">Greek cuisine · Greek dancing &amp; plate smashing · Family-run</span><span class="plc-meta"><span>🕒 <bdi dir="ltr">11:00–23:30</bdi></span><i aria-hidden="true">→</i></span></span></a><a class="plc" href="../ixia-beach/" data-cat="beach" data-k="ixia-beach"><span class="plc-img"><img src="../../img/places/ixia-beach-1-s.webp" alt="" loading="lazy" width="640" height="480"><span class="pl-tag">Sponsored</span><img class="plc-logo" src="../../img/places/ixia-beach-logo.webp" alt="" width="52" height="52"></span><span class="plc-b"><b>IXIA Beach</b><span class="plc-kind">Beach bar &amp; restaurant · Ixia</span><span class="plc-hl">Right on the beach · Sunbeds &amp; umbrellas · Coffee &amp; snacks</span><span class="plc-meta"><span>🕒 <bdi dir="ltr">09:00–18:30</bdi></span><i aria-hidden="true">→</i></span></span></a><a class="plc" href="../da-romeo/" data-cat="food" data-k="da-romeo"><span class="plc-img"><img src="../../img/places/da-romeo-1-s.webp" alt="" loading="lazy" width="640" height="480"><span class="pl-tag">Sponsored</span><img class="plc-logo" src="../../img/places/da-romeo-logo.webp" alt="" width="52" height="52"></span><span class="plc-b"><b>Da Romeo</b><span class="plc-kind">Greek, Italian &amp; Mexican · Ixia</span><span class="plc-hl">Greek, Italian &amp; Mexican · Vegan &amp; gluten-free options · Wheelchair accessible</span><span class="plc-meta"><span>🕒 <bdi dir="ltr">10:00–00:30</bdi></span><i aria-hidden="true">→</i></span></span></a></div></section>
+  <section class="pl-more"><h2>More recommended places</h2><div class="plc-grid"><a class="plc" href="../el-greco/" data-cat="food" data-k="el-greco"><span class="plc-img"><img src="../../img/places/el-greco-1-s.webp" alt="" loading="lazy" width="640" height="480"><span class="pl-tag">Sponsored</span></span><span class="plc-b"><span class="plc-hd"><img class="plc-logo" src="../../img/places/el-greco-logo.webp" alt="" width="44" height="44"><span class="plc-t"><b>El Greco</b><span class="plc-kind">Greek restaurant · Ixia</span></span></span><span class="plc-hl"><i>Greek cuisine</i><i>Greek dancing &amp; plate smashing</i><i>Family-run</i></span><span class="plc-meta"><span class="plc-h"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><bdi dir="ltr">11:00–23:30</bdi></span><i class="plc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span></a><a class="plc" href="../ixia-beach/" data-cat="beach" data-k="ixia-beach"><span class="plc-img"><img src="../../img/places/ixia-beach-1-s.webp" alt="" loading="lazy" width="640" height="480"><span class="pl-tag">Sponsored</span></span><span class="plc-b"><span class="plc-hd"><img class="plc-logo" src="../../img/places/ixia-beach-logo.webp" alt="" width="44" height="44"><span class="plc-t"><b>IXIA Beach</b><span class="plc-kind">Beach bar &amp; restaurant · Ixia</span></span></span><span class="plc-hl"><i>Right on the beach</i><i>Sunbeds &amp; umbrellas</i><i>Coffee &amp; snacks</i></span><span class="plc-meta"><span class="plc-h"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><bdi dir="ltr">09:00–18:30</bdi></span><i class="plc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span></a><a class="plc" href="../da-romeo/" data-cat="food" data-k="da-romeo"><span class="plc-img"><img src="../../img/places/da-romeo-1-s.webp" alt="" loading="lazy" width="640" height="480"><span class="pl-tag">Sponsored</span></span><span class="plc-b"><span class="plc-hd"><img class="plc-logo" src="../../img/places/da-romeo-logo.webp" alt="" width="44" height="44"><span class="plc-t"><b>Da Romeo</b><span class="plc-kind">Greek, Italian &amp; Mexican · Ixia</span></span></span><span class="plc-hl"><i>Greek, Italian &amp; Mexican</i><i>Vegan &amp; gluten-free options</i><i>Wheelchair accessible</i></span><span class="plc-meta"><span class="plc-h"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><bdi dir="ltr">10:00–00:30</bdi></span><i class="plc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span></a></div></section>
   <aside class="pl-biz"><div><b>Own a business in Rhodes?</b><span>Get featured here and in our Rhodes Travellers Facebook groups (127,000+ members).</span></div><a class="btn btn-bloom" href="../../partner/#contact">Advertise with us</a></aside>
   <p class="pl-note">Sponsored: a business that works with Rhodes Travellers. Opening hours can change, especially outside the summer season, so call ahead.</p>
 </div>

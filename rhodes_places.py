@@ -332,6 +332,8 @@ CSS = """
   .gf-foot .pl-more { padding-top: 0; max-width: 1240px; }
   .gf-foot .pl-more h2 { color: #fff; font-family: "Inter", var(--text); font-weight: 300; }
   .gf-foot .plc, .gf-foot .plc-b b { color: #fff; }
+  .gf-foot .plc, .rk-foot .plc { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); box-shadow: none; }
+  .gf-foot .plc-hl i, .rk-foot .plc-hl i, .gf-foot .plc-go, .rk-foot .plc-go { background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); }
   .gf-foot .plc-kind, .gf-foot .plc-meta { color: rgba(255,255,255,.55); border-color: rgba(255,255,255,.1); }
   .gf-foot .plc-hl { color: rgba(255,255,255,.75); }
   .gf-foot .plc-meta i { color: var(--gold); }
@@ -504,23 +506,36 @@ CSS = """
   }
   @media (prefers-reduced-motion: reduce) { .rk-tape div { animation: none; } }
   /* cards (index + "more"), magazine style */
-  .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; }
-  .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0; }
+  .plc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+  .plc { display: flex; flex-direction: column; text-decoration: none; color: #1E2630; flex: 0 1 calc((100% - 44px) / 3); min-width: 0;
+    background: #fff; border: 1px solid rgba(30,38,48,.07); border-radius: 22px; padding: 8px; box-shadow: 0 1px 2px rgba(20,30,45,.05);
+    transition: transform .3s cubic-bezier(.2,.8,.3,1), box-shadow .3s, border-color .3s; }
+  .plc:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -22px rgba(14,42,71,.4); border-color: rgba(30,38,48,.1); }
+  .plc:focus-visible { outline: 3px solid var(--aegean, #0E2A47); outline-offset: 3px; }
   @media (max-width: 960px) { .plc { flex-basis: calc((100% - 22px) / 2); } }
   @media (max-width: 600px) { .plc { flex-basis: 100%; } }
   .plc[hidden] { display: none; }
-  .plc-img { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #E6E1D8; }
-  .plc-img > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-  .plc:hover .plc-img > img:first-child { transform: scale(1.04); }
-  .plc-img .pl-tag { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(14,42,71,.85); }
-  .plc-img .plc-logo { position: absolute; bottom: 12px; inset-inline-start: 12px; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-  .plc-b { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; flex: 1; }
-  .plc-b b { font-family: var(--display); font-weight: 400; font-size: 27px; line-height: 1.1; color: #1E2630; }
-  .plc:hover .plc-b b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  .plc-kind { font-size: 15px; color: #6A7280; }
-  .plc-hl { font-size: 14.5px; color: #3A4350; line-height: 1.5; }
-  .plc-meta { margin-top: auto; padding-top: 10px; border-top: 1px solid #E6E1D8; font-size: 14px; color: #6A7280; display: flex; justify-content: space-between; gap: 10px; }
-  .plc-meta i { font-style: normal; font-weight: 700; color: #1E2630; }
+  .plc-img { position: relative; display: block; aspect-ratio: 16 / 11; border-radius: 15px; overflow: hidden; background: #E6E1D8; }
+  .plc-img > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.3,1); }
+  .plc:hover .plc-img > img:first-child { transform: scale(1.05); }
+  .plc-img .pl-tag { position: absolute; top: 10px; inset-inline-start: 10px; background: rgba(255,255,255,.9); color: #1E2630; font-size: 10.5px; font-weight: 600; letter-spacing: .01em;
+    padding: 3px 9px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .plc-b { display: flex; flex-direction: column; gap: 12px; padding: 14px 10px 8px; flex: 1; }
+  .plc-hd { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .plc-b .plc-logo { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px rgba(30,38,48,.1), 0 3px 8px rgba(20,30,45,.12); }
+  .plc-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .plc-b b { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.1; color: #1E2630; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plc-kind { font-size: 13.5px; color: #6A7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plc-hl { display: flex; flex-wrap: wrap; gap: 6px; }
+  .plc-hl i { font-style: normal; font-size: 12.5px; line-height: 1; color: #3A4350; background: #F3F0EA; border-radius: 99px; padding: 7px 10px; }
+  .plc-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid #EFEAE2; font-size: 13.5px; color: #4A5260; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .plc-h { display: inline-flex; align-items: center; gap: 6px; }
+  .plc-h svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+  .plc-go { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #F3F0EA; color: #1E2630; transition: background .25s, color .25s, transform .25s; }
+  .plc-go svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  [dir="rtl"] .plc-go svg { transform: scaleX(-1); }
+  .plc:hover .plc-go { background: var(--aegean, #0E2A47); color: #fff; transform: translateX(2px); }
+  [dir="rtl"] .plc:hover .plc-go { transform: translateX(-2px); }
   /* index page */
   .pli { background: #FBF9F5; color: #1E2630; }
   .pli-top { max-width: 820px; margin: 0 auto; padding: clamp(36px, 6vw, 64px) 20px 8px; text-align: center; }
@@ -922,15 +937,23 @@ def area(p, lang):
     return AREA[p["area"]].get(lang, AREA[p["area"]]["en"])
 
 
+PLC_CLOCK = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+PLC_STAR = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'
+
+
+def plc_html(href, cat, k, img_src, tag, logo_src, logo_fit, name, kind, chips, meta):
+    return ('<a class="plc" href="%s" data-cat="%s" data-k="%s"><span class="plc-img"><img src="%s" alt="" loading="lazy" width="640" height="480"><span class="pl-tag">%s</span></span>'
+            '<span class="plc-b"><span class="plc-hd"><img class="plc-logo" src="%s" alt="" width="44" height="44"%s><span class="plc-t"><b>%s</b><span class="plc-kind">%s</span></span></span>'
+            '<span class="plc-hl">%s</span><span class="plc-meta"><span class="plc-h">%s</span><i class="plc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span></a>'
+            % (href, cat, k, img_src, tag, logo_src, ' style="object-fit:contain"' if logo_fit else "", name, kind, "".join("<i>%s</i>" % c for c in chips), meta))
+
+
 def card(p, lang, href, img):
     u = UI[lang]
-    hl = " · ".join(esc(ex(lang, "hl", k)) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:3])
-    return ('<a class="plc" href="%s" data-cat="%s" data-k="%s"><span class="plc-img"><img src="%splaces/%s-1-s.webp" alt="" loading="lazy" width="640" height="480">'
-            '<span class="pl-tag">%s</span><img class="plc-logo" src="%splaces/%s-logo.webp" alt="" width="52" height="52"></span>'
-            '<span class="plc-b"><b>%s</b><span class="plc-kind">%s · %s</span><span class="plc-hl">%s</span>'
-            '<span class="plc-meta"><span>🕒 <bdi dir="ltr">%s</bdi></span><i aria-hidden="true">%s</i></span></span></a>'
-            % (esc(href), p["cat"], p["slug"], img, p["slug"], esc(u["partner"]), img, p["slug"], esc(p["name"]), esc(u["kind"][p["kind"]]), esc(area(p, lang)), hl,
-               esc(p["hours"].replace("-", "–")), "←" if lang == "he" else "→"))
+    chips = [esc(ex(lang, "hl", k)) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:3]]
+    return plc_html(esc(href), p["cat"], p["slug"], "%splaces/%s-1-s.webp" % (img, p["slug"]), esc(u["partner"]), "%splaces/%s-logo.webp" % (img, p["slug"]), False,
+                    esc(p["name"]), "%s · %s" % (esc(u["kind"][p["kind"]]), esc(area(p, lang))), chips,
+                    PLC_CLOCK + '<bdi dir="ltr">%s</bdi>' % esc(p["hours"].replace("-", "–")))
 
 
 def cover(p, v, i, img):
@@ -1359,11 +1382,8 @@ CAR = {"en": ("Car rental", "Rhodes Airport", "Free delivery · Many cars with n
 def car_card(lang, img):
     u, c = UI[lang], CAR.get(lang, CAR["en"])
     href = "../car-rental/" if lang == "en" or lang in RA.CAR_LANGS else "../../car-rental/"
-    return ('<a class="plc" href="%s" data-cat="car" data-k="myway"><span class="plc-img"><img src="%splaces/myway-1-s.webp" alt="" loading="lazy" width="640" height="480">'
-            '<span class="pl-tag">%s</span><img class="plc-logo" src="%splaces/myway-logo.webp" alt="" width="52" height="52" style="object-fit:contain"></span>'
-            '<span class="plc-b"><b>MY WAY Rent a Car</b><span class="plc-kind">%s · %s</span><span class="plc-hl">%s</span>'
-            '<span class="plc-meta"><span>★ 4.8 Google</span><i aria-hidden="true">%s</i></span></span></a>'
-            % (href, img, esc(u["partner"]), img, esc(c[0]), esc(c[1]), esc(c[2]), "←" if lang == "he" else "→"))
+    return plc_html(href, "car", "myway", img + "places/myway-1-s.webp", esc(u["partner"]), img + "places/myway-logo.webp", True,
+                    "MY WAY Rent a Car", "%s · %s" % (esc(c[0]), esc(c[1])), [esc(x) for x in c[2].split(" · ")], PLC_STAR + "4.8 Google")
 
 
 TAB_ICON = {   # line icons for the filter tabs on the Recommended page
@@ -1634,7 +1654,7 @@ COVER_JS = r"""<script>
       logo.src = c.querySelector(".plc-logo").src; logo.style.display = "";
       pb.querySelector("b").textContent = c.querySelector("b").textContent;
       pb.querySelector("span").textContent = c.querySelector(".plc-kind").textContent;
-      pb.querySelector("em").textContent = c.querySelector(".plc-hl").textContent;
+      pb.querySelector("em").textContent = [].map.call(c.querySelectorAll(".plc-hl i"), function (x) { return x.textContent; }).join(" · ");
       pb.querySelector("a").textContent = cv.dataset.open;
     } else {
       var x = parseFloat(d.style.left), y = parseFloat(d.style.top);
