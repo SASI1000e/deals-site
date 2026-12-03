@@ -51,7 +51,7 @@
     ".rt-a11y-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}" +
     ".rt-a11y-foot a{color:#0B5C8E;font-weight:600}" +
     ".rt-a11y-foot button{font:600 14px system-ui,Arial,sans-serif;background:none;border:0;color:#13202F;text-decoration:underline;cursor:pointer;padding:6px}" +
-    "@media (max-width:640px){.rt-a11y-btn{bottom:84px;width:50px;height:50px}.rt-a11y-panel{bottom:140px}}";
+    "@media (max-width:640px){.rt-a11y-btn{left:8px;bottom:calc(76px + env(safe-area-inset-bottom));width:42px;height:42px;border-width:2px;opacity:.85}.rt-a11y-btn svg{width:26px;height:26px}.rt-a11y-panel{bottom:128px}}";
   document.head.appendChild(css);
 
   var panel = null;
