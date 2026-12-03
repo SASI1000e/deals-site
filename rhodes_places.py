@@ -906,16 +906,12 @@ CSS = """
     50% { left: 71.4%; top: 47.8%; transform: translate(-50%, -100%) scale(.74); opacity: 1; }
     86% { left: 70.5%; top: 45.2%; transform: translate(-50%, -100%) scale(.54); opacity: 1; }
     95%, 100% { left: 70.2%; top: 44.4%; transform: translate(-50%, -100%) scale(.44); opacity: 0; } }
-  .pcv-capt { left: 24.6%; top: 79.5%; height: 23cqh; aspect-ratio: .4722; transform: translate(-50%, -100%); }
-  .pcv-capt::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -1.5%; height: 4%; border-radius: 50%; background: rgba(60,40,20,.35); filter: blur(2px); z-index: -1; }
-  .pcv-capt .fig { position: absolute; inset: 0; background: 0 0 / 400% 100% no-repeat; animation: pcvWave 6s infinite; }
-  @keyframes pcvWave { 0%, 44% { background-position-x: 0; } 48% { background-position-x: 33.333%; } 54% { background-position-x: 66.667%; } 60% { background-position-x: 100%; }
-    66% { background-position-x: 66.667%; } 72% { background-position-x: 100%; } 78% { background-position-x: 66.667%; } 84% { background-position-x: 33.333%; } 90%, 100% { background-position-x: 0; } }
-  .pcv-capt .fig { animation-timing-function: step-end; }
-  .pcv-capt .puff { position: absolute; left: 38%; top: 17%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(1.5px); opacity: 0; animation: pcvPuff 3.6s ease-out infinite; }
-  .pcv-capt .puff:nth-of-type(2) { animation-delay: 1.2s; } .pcv-capt .puff:nth-of-type(3) { animation-delay: 2.4s; }
-  @keyframes pcvPuff { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: .7; } 100% { transform: translate(-80%, -320%) scale(1.8); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .pcv-walk { display: none; } .pcv-capt .fig, .pcv-capt .puff { animation: none; } }
+  .pcv-kb > .pcv-capt { left: 24.6%; top: 79.5%; height: 25cqh; aspect-ratio: .38; transform: translate(-50%, -100%); pointer-events: auto; cursor: pointer; }
+  .pcv-capt::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -1%; height: 4%; border-radius: 50%; background: rgba(60,40,20,.35); filter: blur(2px); z-index: -1; }
+  .pcv-capt .fig { position: absolute; inset: 0; background: 0 0 / 500% 100% no-repeat; animation: pcvWave 9s infinite step-end; }
+  /* Kapetan Nikos: waves, gives a thumbs-up, points at the island, waves again */
+  @keyframes pcvWave { 0%, 55% { background-position-x: 0; } 56%, 70% { background-position-x: 100%; } 71%, 86% { background-position-x: 25%; } 87%, 100% { background-position-x: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pcv-walk { display: none; } .pcv-capt .fig { animation: none; } }
   .pcv-fx { position: absolute; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .25s, transform .55s cubic-bezier(.2,1.4,.4,1); }
   @media (prefers-reduced-motion: reduce) { .pcv-deer, .pcv-gull, .pcv-gull img, .pcv-fly, .pcv-fly img, .pcv-bf, .pcv-bf .wl, .pcv-bf .wr, .pcv-fx.in, .pcv-fx.in i, .pcv-fx.in img { animation: none !important; } .pcv-fly, .pcv-bf { display: none; } .pcv-fx { transition: opacity .2s; } }
   @media (prefers-reduced-motion: reduce) { .pcv-dot, .pcv-dot .core::before, .pcv-dot .core::after, .pcv-kb { animation: none; } .pcv-pop { transition: none; } }
@@ -1479,7 +1475,7 @@ def cover_scene(img):
             + "".join('<span class="pcv-bf %s">%s</span>' % (c, BF_SVG) for c in "abcd")
             + '<span class="pcv-walk" aria-hidden="true">' + "".join('<span class="wk w%d"><i style="background-image:url(%scover-tw-%d.webp);aspect-ratio:%s"></i></span>' % (k + 1, p, n, r)
                 for k, (n, r) in enumerate(((1, ".6"), (3, ".57"), (2, ".555"), (4, ".46")))) + '</span>'
-            + '<span class="pcv-capt" aria-hidden="true"><i class="fig" style="background-image:url(%scover-captain.webp)"></i><i class="puff"></i><i class="puff"></i><i class="puff"></i></span>' % p
+            + '<span class="pcv-capt" aria-hidden="true" onclick="var b=document.getElementById(\'nk-cap\');if(b)b.click()"><i class="fig" style="background-image:url(%snikos-sprite.webp)"></i></span>' % img
             + '<span class="pcv-fx pcv-tv" data-for="rock-island"><span class="pcv-scr">%s</span><b class="pcv-live">● LIVE</b><span class="pcv-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>'
               % "".join('<img src="%srock-island-%s-s.webp" alt="" loading="lazy">' % (p, n) for n in (0, 2, 4, 3))
             + '<span class="pcv-fx pcv-note" data-for="rock-island">♪</span><span class="pcv-fx pcv-note n2" data-for="rock-island" style="left:56%;--dx:-60%">♫</span>'
