@@ -167,7 +167,11 @@ def md_to_html(body, slug, lang="en"):
 
     def box(kind, arg, label):
         if kind == "tours":
-            url = "https://www.getyourguide.com/" + (L["gyg"] if he else "") + "s/?" + urlencode({"q": arg, "partner_id": "UFE9XFV", "cmp": sub})
+            tracking = {"partner_id": "UFE9XFV", "cmp": sub}
+            if re.fullmatch(r"https://www\.getyourguide\.com/(?:[a-z]{2}-[a-z]{2}/)?[a-z0-9-]+/[-a-z0-9]+-t[0-9]+/", arg):
+                url = arg + "?" + urlencode(tracking)
+            else:
+                url = "https://www.getyourguide.com/" + (L["gyg"] if he else "") + "s/?" + urlencode({"q": arg, **tracking})
         elif kind == "hotels":
             url = tp(PROG["hotels"], "https://" + (L.get("exp", "www.expedia.com") if he else "www.expedia.com") + "/Hotel-Search?" + urlencode({"destination": arg, "adults": "2"}), sub)
         elif kind == "transfer":
