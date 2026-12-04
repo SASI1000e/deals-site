@@ -94,4 +94,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
 
-(function(){if(document.getElementById("nk-js"))return;var s=document.currentScript||document.querySelector("script[src*=\"a11y.js\"]");var n=document.createElement("script");n.id="nk-js";n.src=s&&s.src?new URL("nikos.js?v=4",s.src).href:"/nikos.js?v=4";n.async=false;n.onerror=function(){document.documentElement.setAttribute("data-nikos-error",n.src)};(document.head||document.documentElement).appendChild(n);})();
+(function(){var s=document.currentScript;if(!s||!s.src||document.getElementById("nk-js"))return;var n=document.createElement("script");n.id="nk-js";n.src=s.src.replace(/a11y\.js.*$/,"nikos.js?v=2");n.defer=true;document.head.appendChild(n);})();

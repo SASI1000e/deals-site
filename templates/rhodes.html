@@ -577,7 +577,7 @@
   }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
-<script src="{ROOT}a11y.js?v=6" defer></script>
+<script src="{ROOT}a11y.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to main content</a>
@@ -711,7 +711,203 @@
         <p class="fly-note" id="f-note"></p>
       </div>
       <div class="f-res" id="f-res" hidden aria-live="polite">
-        <h3 id="f-res-h"></…4769 tokens truncated….com/groups/691281086357454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><span data-i18n="s122">Join the group on Facebook</span></a></p>
+        <h3 id="f-res-h"></h3>
+        <p class="f-res-msg" id="f-res-msg" hidden></p>
+        <p class="f-chg" id="f-res-chg" hidden></p>
+        <div class="f-cards" id="f-cards"></div>
+        <a class="btn f-all" id="f-all" href="#" target="_blank" rel="sponsored noopener"></a>
+        <p class="fly-note" id="f-res-note"></p>
+      </div>
+      <div class="fly-near" id="f-near"></div>
+    </div>
+    <p class="fly-guide"><a href="{ROOT}flights/" data-k="fly_guide">Flights to Rhodes guide: direct routes, airport and getting to your hotel</a></p>
+  </section>
+
+  <!-- ISLAND GUIDE -->
+  <section class="section wrap" id="guide">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="s038">The island guide</h2>
+        <p data-i18n="s039">Rhodes is about 80 km long, and each coast has a different character. Tap a place on the map to see what's there.</p>
+      </div>
+    </div>
+    <div class="island">
+      <div class="map">
+        <div class="layers" id="layers" role="group" aria-label="Show on the map" data-i18n-aria="r05">
+          <button type="button" aria-pressed="true" data-l="all" data-i18n="s040">Everything</button>
+          <button type="button" aria-pressed="false" data-l="beach"><i style="background:var(--sea)"></i><span data-i18n="s041">Beaches</span></button>
+          <button type="button" aria-pressed="false" data-l="sight"><i style="background:var(--stone)"></i><span data-i18n="s042">Sights</span></button>
+          <button type="button" aria-pressed="false" data-l="stay"><i style="background:var(--pin)"></i><span data-i18n="s043">Places to stay</span></button>
+          <button type="button" aria-pressed="false" data-l="trip"><i style="background:var(--bloom)"></i><span data-i18n="s044">Boat trips</span></button>
+        </div>
+        <div class="map-frame">
+          <svg id="map-svg" viewBox="0 0 386.5 636" role="group" aria-label="Map of Rhodes, Symi and the Turkish coast. Select a place to see what's there." data-i18n-aria="r06"></svg>
+          <div class="map-ctl">
+            <button type="button" id="z-in" aria-label="Zoom in" data-i18n-aria="r07">+</button>
+            <button type="button" id="z-out" aria-label="Zoom out" data-i18n-aria="r08">&minus;</button>
+            <button type="button" class="reset" id="z-reset" data-i18n="s046">Whole island</button>
+          </div>
+          <span class="map-hint" id="map-hint" data-i18n="s047">Tap a pin. Drag to move.</span>
+        </div>
+        <div class="place-card" id="place" aria-live="polite"></div>
+      </div>
+
+      <div class="regions">
+        <article class="region">
+          <h3 data-i18n="s048">Rhodes Town and the north</h3>
+          <p data-i18n="s049">The walled Old Town is a UNESCO World Heritage site and one of the best-preserved medieval towns in Europe: the Street of the Knights, the Palace of the Grand Master, and lanes that are lovely after dark. Day boats to Symi and the east coast leave from Mandraki harbour, just outside the walls.</p>
+          <div class="tags"><button data-pin="town" data-i18n="s050">Rhodes Town</button><button data-pin="ixia" data-i18n="s051">Ixia and Ialyssos</button><button data-pin="kallithea" data-i18n="s052">Kallithea Springs</button></div>
+        </article>
+        <article class="region">
+          <h3 data-i18n="s053">The east coast</h3>
+          <p data-i18n="s054">Sheltered from the summer wind, so the sea is usually calm. Faliraki is the lively resort; Anthony Quinn Bay and Ladiko are small coves with clear water for snorkelling; Kolymbia and Tsambika are quieter, with long sandy beaches.</p>
+          <div class="tags"><button data-pin="faliraki" data-i18n="s055">Faliraki</button><button data-pin="aq" data-i18n="s056">Anthony Quinn Bay</button><button data-pin="kolymbia" data-i18n="s057">Kolymbia</button><button data-pin="tsambika" data-i18n="s058">Tsambika</button><button data-pin="waterpark" data-k="pl_waterpark">Faliraki Water Park</button></div>
+        </article>
+        <article class="region">
+          <h3 data-i18n="s059">Lindos and the south-east</h3>
+          <p data-i18n="s060">A white village under a clifftop acropolis, with St Paul's Bay below. It gets very busy at midday in summer: go early in the morning, or stay overnight and have it to yourself in the evening. Pefkos next door is smaller and slower.</p>
+          <div class="tags"><button data-pin="lindos" data-i18n="s061">Lindos</button><button data-pin="pefkos" data-i18n="s062">Pefkos</button></div>
+        </article>
+        <article class="region">
+          <h3 data-i18n="s063">The wild south</h3>
+          <p data-i18n="s064">Far fewer people, empty beaches and small villages. At Prasonisi a sandbar joins the island to an islet, with the Aegean on one side and the Mediterranean on the other. It's one of the best kitesurfing spots in Europe.</p>
+          <div class="tags"><button data-pin="prasonisi" data-i18n="s065">Prasonisi</button></div>
+        </article>
+        <article class="region">
+          <h3 data-i18n="s066">The west coast and the green interior</h3>
+          <p data-i18n="s067">The meltemi wind blows here in July and August, which makes Ixia a windsurfing base. Inland are pine forests, the Valley of the Butterflies, the ancient city of Kamiros and the castle of Monolithos on its rock, one of the island's best sunset spots.</p>
+          <div class="tags"><button data-pin="petaloudes" data-i18n="s068">Valley of the Butterflies</button><button data-pin="kamiros" data-i18n="s069">Ancient Kamiros</button><button data-pin="monolithos" data-i18n="s070">Monolithos</button><button data-pin="embonas" data-k="pl_embonas">Embonas</button></div>
+        </article>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="section wrap" id="tips">
+    <div class="section-head"><div><h2 data-i18n="s071">Practical tips</h2></div></div>
+    <div class="practical">
+      <div class="tip"><h3 data-i18n="s072">Getting from the airport</h3><p data-i18n="s073">Diagoras airport (RHO) is about 20 to 25 minutes from Rhodes Town and about an hour from Lindos. Taxis queue outside, but in high season a pre-booked transfer saves the wait.</p></div>
+      <div class="tip"><h3 data-i18n="s074">Getting around</h3><p data-i18n="s075">KTEL buses run down the east coast to Lindos; RODA buses cover Rhodes Town and the west coast. To see the south and the interior, you'll want your own wheels.</p></div>
+      <div class="tip"><h3 data-i18n="s076">Money</h3><p data-i18n="s077">Greece uses the euro. Cards are widely accepted, but carry some cash for small tavernas, beach sunbeds and village kiosks.</p></div>
+      <div class="tip"><h3 data-i18n="s078">Plugs and power</h3><p data-i18n="s079">Type C and F sockets (the two-pin European kind), 230 V. UK and US visitors need an adapter.</p></div>
+      <div class="tip"><h3 data-i18n="s080">The sun and the wind</h3><p data-i18n="s081">July and August regularly pass 32°C. Plan walks for the morning, and choose the east coast on windy days, since the west takes the meltemi.</p></div>
+      <div class="tip"><h3 data-i18n="s082">Tipping</h3><p data-i18n="s083">Not expected, but appreciated. Rounding up, or about 5 to 10% for good service at dinner, is normal.</p></div>
+    </div>
+
+  </section>
+
+  <section class="section wrap" id="beaches">
+    <div class="section-head"><div><h2 data-i18n="s084">Beaches by mood</h2></div></div>
+    <div class="beaches">
+      <article class="beach"><img src="img/aqbay.jpg" loading="lazy" width="900" height="675" alt="Turquoise water in the rocky cove of Anthony Quinn Bay" data-i18n-alt="a02"><div><small data-i18n="s085">For snorkelling</small><h3 data-i18n="s086">Anthony Quinn Bay</h3><p data-i18n="s087">A small, rocky cove with very clear water, just south of Faliraki. Arrive early, because sunbeds go fast.</p></div></article>
+      <article class="beach"><img src="img/tsambika.jpg" loading="lazy" width="900" height="600" alt="Aerial view of the long sandy Tsambika beach below a hill with a monastery" data-i18n-alt="a03"><div><small data-i18n="s088">For families</small><h3 data-i18n="s089">Tsambika</h3><p data-i18n="s090">A long, sandy beach with a shallow entry and soft sand. Climb to the monastery on the hill for the view.</p></div></article>
+      <article class="beach"><img src="img/prasonisi.jpg" loading="lazy" width="900" height="660" alt="The sandbar at Prasonisi joining Rhodes to a small islet, with kitesurfers" data-i18n-alt="a04"><div><small data-i18n="s091">For wind and wild views</small><h3 data-i18n="s092">Prasonisi</h3><p data-i18n="s093">The island's southern tip: flat water on one side for beginners, waves on the other. A long drive, and worth it.</p></div></article>
+    </div>
+
+  </section>
+
+  <section class="section wrap" id="food">
+    <div class="section-head"><div><h2 data-i18n="s094">What to eat</h2><p data-i18n="s095">Beyond gyros and Greek salad, look out for these on menus.</p></div></div>
+    <div class="food-layout">
+      <div>
+    <div class="food">
+      <div class="dish"><b data-i18n="s096">Pitaroudia</b><span data-i18n="s097">Crisp chickpea and tomato fritters, a Rhodes speciality.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rhodes%20Old%20Town%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_old">Rhodes Old Town</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s098">Melekouni</b><span data-i18n="s099">A sesame and honey bar, traditionally made for weddings.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rhodes%20Old%20Town%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_old">Rhodes Old Town</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s100">Fresh fish by the kilo</b><span data-i18n="s101">Priced by weight in harbour tavernas. Ask to see it before it's cooked.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kamiros%20Skala%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_kam">Kamiros Skala harbour</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s102">Souma</b><span data-i18n="s103">The local grape spirit. Strong, and usually offered after dinner.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Siana%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_sia">Siana village</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s104">Wine from Embonas</b><span data-i18n="s105">The island's wine villages sit on the slopes of Mount Attavyros.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Embonas%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_emb">Embonas village</span> · <span data-k="food_dir">Directions</span></a></div>
+      <div class="dish"><b data-i18n="s106">Loukoumades</b><span data-i18n="s107">Small honey-soaked doughnuts, the classic dessert.</span><a class="dish-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rhodes%20Old%20Town%2C%20Rhodes%2C%20Greece" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span data-k="food_w_old">Rhodes Old Town</span> · <span data-k="food_dir">Directions</span></a></div>
+    </div>
+    <p class="food-car"><span data-k="food_car">Siana, Embonas and Kamiros Skala are on the west side of the island, about an hour from Rhodes Town and easiest to reach by car.</span> <a href="{ROOT}car-rental/" data-k="car_hero">Rent a car in Rhodes</a></p>
+      </div>
+      <div class="food-map" aria-hidden="true"><svg id="food-map" viewBox="18 252 298 368"></svg></div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <!-- ITINERARIES -->
+  <section class="section wrap" id="plans">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="s108">Itineraries</h2>
+        <p data-i18n="s109">A day-by-day plan you can follow or mix and match. Longer trips build on the shorter ones.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Trip length" data-i18n-aria="r09">
+        <button role="tab" aria-selected="true" data-days="3" data-i18n="s110">3 days</button>
+        <button role="tab" aria-selected="false" data-days="5" data-i18n="s111">5 days</button>
+        <button role="tab" aria-selected="false" data-days="7" data-i18n="s112">7 days</button>
+      </div>
+    </div>
+    <div role="tabpanel" aria-label="Itinerary"><ol class="days" id="days"></ol></div>
+  </section>
+
+  <!-- STAY -->
+  <section class="section wrap" id="stay">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="s113">Where to stay</h2>
+        <p data-i18n="s114">Choose the area first, then the hotel. Add your dates to see live prices.</p>
+      </div>
+    </div>
+    <div class="hguides">
+      <a class="hguide" href="{ROOT}guides/rhodes-adults-only-hotels/"><img src="{ROOT}img/hero-lindos-1600.jpg" alt="" loading="lazy" width="1600" height="727"><span><b data-k="hg_a">Adults-only hotels</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-all-inclusive-hotels/"><img src="{ROOT}img/tsambika.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_b">All-inclusive hotels</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-hotels-with-water-parks/"><img src="{ROOT}img/aqbay.jpg" alt="" loading="lazy" width="1400" height="1050"><span><b data-k="hg_c">Hotels with water parks</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-luxury-hotels/"><img src="{ROOT}img/lindos.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_d">Luxury hotels</b><small data-k="hg_more">See the guide</small></span></a>
+    </div>
+    <div class="dates">
+      <label><span data-i18n="s115">Check-in</span> <input type="date" id="checkin"></label>
+      <label><span data-i18n="s116">Check-out</span> <input type="date" id="checkout"></label>
+      <small id="dates-note" data-i18n="s117">Optional</small>
+    </div>
+    <div class="areas" id="areas"></div>
+  </section>
+
+  <!-- ARRIVE -->
+  <section class="section wrap" id="arrive">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="s118">Land and get going</h2>
+        <p data-i18n="s119">What's worth sorting before you fly.</p>
+      </div>
+    </div>
+    <a class="car-feature" href="{ROOT}car-rental/">
+      <div class="cf-text">
+        <small data-k="car_k">Recommended car rental</small>
+        <h3>MY WAY Rent a Car</h3>
+        <p data-k="car_d">Local cars delivered free to Rhodes Airport or your hotel. Many with no deposit and unlimited kilometres, and you book on WhatsApp with a real person.</p>
+        <span class="btn btn-bloom"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg><span data-k="car_go">See the cars</span></span>
+      </div>
+      <img src="{ROOT}media/rental/cut/yaris-cross.webp" width="720" height="450" loading="lazy" alt="">
+    </a>
+    <div class="arrive" id="services"></div>
+  </section>
+
+  <!-- GUIDES -->
+
+  <!-- FAQ -->
+  <section class="section wrap" id="faq">
+    <div class="section-head"><div><h2 data-i18n="s120">Questions we get every day</h2></div></div>
+    <div class="faq" id="faq-list"></div>
+  </section>
+  <!-- WORK WITH US -->
+  <section class="section wrap" id="advertise">
+    <div class="work">
+      <div>
+        <h2 data-k="work_title">Advertise or partner with us</h2>
+        <p data-k="work_text">Promote your hotel, tour, restaurant or service to more than 135,000 people who love Rhodes, in our Facebook groups and on this website. We offer sponsored posts, featured listings and long-term partnerships.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch"><a class="btn btn-line" style="justify-content:center" href="{ROOT}partner/" data-k="work_more">See advertising options</a><a class="btn btn-bloom" style="flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center" href="mailto:info@rhodestravelers.com?subject=Advertising%20%2F%20partnership%20-%20Rhodes%20Travellers"><span data-k="work_btn">Email us</span>&nbsp;<bdi dir="ltr">info@rhodestravelers.com</bdi></a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-160.webp" width="88" height="88" alt="Rhodes Travellers logo" data-i18n-alt="a05" style="border-radius:50%;margin-bottom:14px">
+    <h2>Rhodes Travellers</h2>
+    <p><span data-i18n="s121">The Rhodes Travellers group has more than 127,000 members who love Rhodes. Join the conversation, ask questions and share your photos.</span> </p>
+    <p><a class="fb-btn" href="https://www.facebook.com/groups/691281086357454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><span data-i18n="s122">Join the group on Facebook</span></a></p>
     <p data-i18n="s123">Some links on this page are affiliate links. If you book through them we may earn a small commission, at no extra cost to you. It helps keep the group running. Prices, availability and cancellation terms are set by each provider. Weather figures are typical averages, not forecasts.</p>
     <p><span data-k="work_title">Advertise or partner with us</span> &middot; <a href="mailto:info@rhodestravelers.com" style="color:#fff"><bdi dir="ltr">info@rhodestravelers.com</bdi></a></p>
     <p class="legal-links"><a href="{ROOT}about/">About</a> · <a href="{ROOT}privacy/">Privacy</a> · <a href="{ROOT}terms/">Terms</a> · <a href="{ROOT}accessibility/">Accessibility</a> · <a href="{ROOT}partner/">Advertise with us</a></p>

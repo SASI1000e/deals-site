@@ -252,19 +252,6 @@ def md_to_html(body, slug, lang="en"):
             flush(); continue
         if mbox and mbox.group(1) in BOX_ICON:
             flush(); out.append(box(mbox.group(1), (mbox.group(2) or "").strip(), (mbox.group(3) or "").strip())); continue
-        if mbox and mbox.group(1) == "image":
-            flush()
-            filename = (mbox.group(2) or "").strip()
-            alt = (mbox.group(3) or "").strip()
-            credit = PHOTO_CREDITS.get(filename)
-            if credit and alt:
-                prefix = "../../../" if he else "../../"
-                caption = L.get("photo", "Photo") if he else "Photo"
-                via = L.get("via", "via Wikimedia Commons") if he else "via Wikimedia Commons"
-                out.append('<figure class="guide-photo"><img src="%simg/%s" alt="%s" loading="lazy" width="1280" height="720"><figcaption>%s: <a href="https://commons.wikimedia.org/wiki/File:%s" target="_blank" rel="noopener">%s</a>, %s, %s</figcaption></figure>' % (prefix, esc(filename), esc(alt), esc(caption), esc(credit[2]), esc(credit[0]), esc(credit[1]), esc(via)))
-            else:
-                raise ValueError("Unknown or uncredited guide image: " + filename)
-            continue
         if s.startswith("## "):
             flush(); title = s[3:].strip()
             in_faq = title.lower() in FAQ_TITLES; cur_q = None
@@ -296,10 +283,6 @@ def md_to_html(body, slug, lang="en"):
 
 
 ARTICLE_CSS = """
-  .guide-photo { margin: 24px 0 30px; }
-  .guide-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
-  .guide-photo figcaption { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.45; }
-  .guide-photo figcaption a { color: inherit; }
   .cmp { margin: 22px 0 30px; overflow-x: auto; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
   .cmp table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .cmp th, .cmp td { padding: 12px 14px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -400,7 +383,7 @@ def _shell(css, title, desc, canonical, head_extra, body, root):
 <link rel="apple-touch-icon" href="%simg/apple-touch-icon.png">
 %s
 <style>%s%s</style>
-<script src="%sa11y.js?v=6" defer></script>
+<script src="%sa11y.js?v=5" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 </head>
 <body>

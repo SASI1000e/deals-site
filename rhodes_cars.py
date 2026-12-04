@@ -143,9 +143,6 @@ def build_cars(css, site, site_dir, templates_dir):
     h = h.replace('<header class="top">', RT_BAR + '<header class="top">', 1)
     h = h.replace("</footer>", "</footer>\n" + RT_FOOT, 1)
     h = h.replace("</body>", BEACON + "\n</body>", 1)
-    # Load the Rhodes Travellers AI guide on the MY WAY landing page too.
-    # The relative path is adjusted by localize() for the Hebrew/German copies.
-    h = h.replace("</head>", '<script src="../a11y.js?v=6" defer></script>\n</head>', 1)
 
     langs = [l for l in CAR_LANGS if os.path.exists(os.path.join(templates_dir, "myway_i18n", l + ".json"))]
     alts = '<link rel="alternate" hreflang="en" href="%s">\n' % url + "".join(
