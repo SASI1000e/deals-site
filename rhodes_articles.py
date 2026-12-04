@@ -375,8 +375,29 @@ def guide_cards(articles, link_prefix, img_root, exclude=None, limit=None):
 NAV_JS = '<script>\n/* top menu: keep it on one row; links that don\'t fit go into "More" */\n(function () {\n  var MORE = { en: "More", he: "עוד", de: "Mehr", fr: "Plus", it: "Altro", es: "Más", nl: "Meer", sv: "Mer", no: "Mer", da: "Mere", fi: "Lisää", pl: "Więcej", cs: "Více", hu: "Több", el: "Περισσότερα" };\n  var nav = document.querySelector(".bar nav"), wrap = document.querySelector(".more"), btn = wrap.querySelector("button"), menu = document.getElementById("more-menu"), bar = nav.closest("header");\n  wrap.querySelector(".more-t").textContent = MORE[(document.documentElement.lang || "en").slice(0, 2)] || MORE.en;\n  var all = [].slice.call(nav.querySelectorAll("a"));\n  function fit() {\n    all.forEach(function (a) { nav.appendChild(a); });\n    wrap.hidden = true; bar.classList.remove(\"tight\");\n    if (window.innerWidth <= 640) { wrap.hidden = false; all.forEach(function (a) { menu.appendChild(a); }); wrap.classList.toggle("has-current", false); return; }\n    bar.classList.remove(\"tight\");\n    if (nav.scrollWidth <= nav.clientWidth + 1) return;\n    bar.classList.add(\"tight\");\n    if (nav.scrollWidth <= nav.clientWidth + 1) return;\n    wrap.hidden = false;\n    for (var i = all.length - 1; i >= 0 && nav.scrollWidth > nav.clientWidth + 1; i--) menu.insertBefore(all[i], menu.firstChild);\n    wrap.classList.toggle("has-current", !!menu.querySelector(\'[aria-current="true"]\'));\n  }\n  function open(v) { menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); }\n  btn.addEventListener("click", function () { open(menu.hidden); if (!menu.hidden) { var f = menu.querySelector("a"); f && f.focus(); } });\n  menu.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });\n  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) open(false); });\n  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); } });\n  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { open(false); fit(); }, 100); });\n  fit(); window.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);\n})();\n</script>'
 
 
-def page_shell(css, title, desc, canonical, head_extra, body, root):
+def guide_language_picker(lang, slug=None):
+    languages = ["en"] + _langs_of(slug)
+    if len(languages) < 2:
+        return ""
+    path = "guides/" + (slug + "/" if slug else "")
+    options = []
+    for code in languages:
+        prefix = "/" if code == "en" else "/" + code + "/"
+        name = "English" if code == "en" else LOC[code]["name"]
+        options.append('<option value="%s" lang="%s"%s>%s</option>' % (
+            esc(prefix + path), esc(code), " selected" if code == lang else "", esc(name)))
+    labels = {"en": "Language", "he": "שפה", "de": "Sprache", "fr": "Langue",
+              "it": "Lingua", "es": "Idioma", "nl": "Taal", "sv": "Språk", "no": "Språk",
+              "da": "Sprog", "fi": "Kieli", "pl": "Język", "cs": "Jazyk", "hu": "Nyelv", "el": "Γλώσσα"}
+    return ('<label class="lang"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+            '<select aria-label="%s" onchange="location.assign(this.value)">%s</select></label>'
+            % (esc(labels[lang]), "".join(options)))
+
+
+def page_shell(css, title, desc, canonical, head_extra, body, root, picker=""):
     h = _shell(css, title, desc, canonical, head_extra, body, root).replace("</body>", NAV_JS + "\n</body>", 1)
+    if picker:
+        h = h.replace('<a class="fb"', picker + '\n    <a class="fb"', 1)
     # "Recommended" tab (partner places) after Guides
     return h.replace('<a href="%sguides/">Guides</a>' % root, '<a href="%sguides/">Guides</a><a href="%splaces/">Recommended</a>' % (root, root), 1)
 
@@ -517,7 +538,7 @@ def build_articles(articles, css, site, rh_dir):
               guide_cards(articles, "../", "../../", exclude=a["slug"], limit=3))
         out = os.path.join(rh_dir, "guides", a["slug"])
         os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell(css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body, "../../"))
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell(css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body, "../../", guide_language_picker("en", a["slug"])))
 
     # guides index
     title = "Rhodes travel guides"
@@ -534,7 +555,7 @@ def build_articles(articles, css, site, rh_dir):
 </main>""" % guide_cards(articles, "", "../")
     gdir = os.path.join(rh_dir, "guides")
     os.makedirs(gdir, exist_ok=True)
-    shell = page_shell(css, title + " | Rhodes Travellers", desc, base, _alts(site, None, [l for l in LANG_SLUGS if LANG_SLUGS[l]]) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body, "../")
+    shell = page_shell(css, title + " | Rhodes Travellers", desc, base, _alts(site, None, [l for l in LANG_SLUGS if LANG_SLUGS[l]]) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body, "../", guide_language_picker("en"))
     open(os.path.join(gdir, "index.html"), "w", encoding="utf-8").write(shell)
     return [base] + [base + a["slug"] + "/" for a in articles]
 
@@ -556,10 +577,10 @@ def car_box_for(lang):
     return box
 
 
-def page_shell_loc(lang, css, title, desc, canonical, head_extra, body):
+def page_shell_loc(lang, css, title, desc, canonical, head_extra, body, picker=""):
     """The English shell, translated, for a page under /<lang>/guides/... (three levels deep)."""
     L, r = LOC[lang], "../../../"
-    h = page_shell(css, title, desc, canonical, head_extra, body, r)
+    h = page_shell(css, title, desc, canonical, head_extra, body, r, picker)
     n, g = L["nav"], L["legal"]
     nav_en = ('<nav aria-label="Sections"><a href="{r}">Trip planner</a><a href="{r}guides/">Guides</a><a href="{r}places/">Recommended</a><a href="{r}flights/">Flights</a>'
               '<a href="{r}fly/">Getaways</a><a href="{r}car-rental/">Car rental</a><a href="{r}#do">Things to do</a></nav>').format(r=r)
@@ -641,7 +662,7 @@ def build_articles_loc(lang, articles_l, css, site, rh_dir):
               credit, body_html, car_box, T["more"], guide_cards(articles_l, "../", "../../../", exclude=a["slug"], limit=3))
         out = os.path.join(rh_dir, lang, "guides", a["slug"])
         os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell_loc(lang, css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body))
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell_loc(lang, css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body, guide_language_picker(lang, a["slug"])))
 
     # guides index (one level higher, so fix the relative paths)
     lst = {"@context": "https://schema.org", "@type": "ItemList", "name": T["index_title"],
@@ -657,7 +678,7 @@ def build_articles_loc(lang, articles_l, css, site, rh_dir):
     gdir = os.path.join(rh_dir, lang, "guides")
     os.makedirs(gdir, exist_ok=True)
     page = page_shell_loc(lang, css, T["index_title"] + " | Rhodes Travellers", T["index_desc"], base,
-                          _alts(site, None, _langs_of(None)) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body)
+                          _alts(site, None, _langs_of(None)) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body, guide_language_picker(lang))
     page = page.replace('"../../../', '"../../')   # index is at /<lang>/guides/, two levels deep
     open(os.path.join(gdir, "index.html"), "w", encoding="utf-8").write(page)
     return [base] + [base + a["slug"] + "/" for a in articles_l]
