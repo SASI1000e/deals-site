@@ -307,6 +307,7 @@ def build():
         1,
     )
     tour = add_mandraki_gallery(tour)
+    tour = add_nikos_english_narration(tour)
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
     guide_urls.append(site + "/guides/rhodes-immersive-360/")
@@ -478,6 +479,31 @@ for (const [id, direction] of [['harbor-photo-prev', -1], ['harbor-photo-next', 
     tour = tour.replace("if (harbor) pano.removeAttribute('src');",
                         "if (harbor) {\n    showHarborPhoto(0);\n    pano.removeAttribute('src');\n  }", 1)
     return tour
+
+
+def add_nikos_english_narration(tour):
+    with open(os.path.join(ROOT_DIR, "templates", "nikos-tour-en.json"), encoding="utf-8") as fh:
+        recordings = json.load(fh)
+
+    def update_tracks(match):
+        languages = json.loads(match[2])
+        english = languages["en"]
+        if len(recordings["stations"]) != len(english["captions"]):
+            raise ValueError("English narration must cover every tour stop")
+        english["audio"] = recordings["stations"]
+        return match[1] + json.dumps(languages, ensure_ascii=False, separators=(",", ":"))
+
+    def update_welcome(match):
+        welcome = json.loads(match[1])
+        welcome["en"] = "data:audio/mpeg;base64," + recordings["welcome"]
+        return "const welcomeTracks = " + json.dumps(welcome, separators=(",", ":")) + ";"
+
+    tour, tracks_updated = re.subn(r'(<script id="clips" type="application/json">)([^\n]+)(?=</script>)',
+                                   update_tracks, tour, count=1)
+    tour, welcome_updated = re.subn(r'const welcomeTracks = ({[^\n]+});', update_welcome, tour, count=1)
+    if not tracks_updated or not welcome_updated:
+        raise ValueError("English narration could not be attached to the tour")
+    return tour.replace("function canNarrate() {\n", "function canNarrate() {\n  if (lang === 'en') return false;\n", 1)
 
 
 if __name__ == "__main__":
