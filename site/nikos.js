@@ -1,4 +1,4 @@
-Warning: truncated output (original token count: 37628)
+Warning: truncated output (original token count: 37607)
 Total output lines: 903
 
 /* Kapetan Nikos – the Rhodes Travellers guide. Plain script, no third-party service.
@@ -332,7 +332,7 @@ sv: {
   t_beach: "Båttur med badstopp", t_symi: "Dagsutflykt till Symi", t_lindosb: "Båttur till Lindos", t_sunset: "Solnedgångskryssning", t_walk: "Stadsvandring i gamla stan", t_water: "Biljetter till vattenparken", t_butter: "Tur till Fjärilarnas dal", t_jeep: "Jeepsafari", t_dive: "Dykning",
   h_beach: "Bästa stränderna", x_beach: "För klart vatten åker du österut: Anthony Quinn Bay, Tsambika och Sankt Paulus bukt i Lindos. För vind och vågor: Prasonisi längst i söder.",
   h_boat: "Båtturer", x_boat: "Klassikern är en dagsutflykt till Symi. Lindos med båt och en solnedgångskryssning är också toppen – eller hyr en privat båt.",
-  h_car: "Hyra bil", x_car: "Med bil är det enklast att se söder …7628 tokens truncated…olymbia i Ixia dla spokojniejszych plaż.",
+  h_car: "Hyra bil", x_car: "Med bil är det enklast att se söder …7607 tokens truncated…dos dla historii i restauracji, Faliraki dla życia nocnego, Lindos dla romantyków, Kolymbia i Ixia dla spokojniejszych plaż.",
   h_kids: "Z dziećmi", x_kids: "Płytkie piaszczyste plaże jak Tsambika, aquapark w Faliraki i dzień na łodzi – to hity u dzieci.",
   h_night: "Życie nocne", x_night: "Faliraki to imprezowe miasto; na Starym Mieście i w Mandraki są spokojne bary. Nasze bary partnerskie są na stronie Polecane.",
   h_food: "Gdzie zjeść", x_food: "Oto restauracje i bary plażowe, z którymi współpracujemy – ze zdjęciami, godzinami otwarcia i dojazdem.",
@@ -691,14 +691,14 @@ el: {
     cap.innerHTML = '<span class="s"></span><span class="f" data-p="0"></span><span class="fc"></span>';
     hide = document.createElement("button"); hide.type = "button"; hide.id = "nk-hide"; hide.innerHTML = '<span aria-hidden="true">✕</span>';
     fig = cap.querySelector(".f");
-    try { if (sessionStorage.getItem("nk-seen")) cap.classList.add("quiet"); if (localStorage.getItem("nk-min")) wrap.classList.add("min"); } catch (e) {}
+    try { if (sessionStorage.getItem("nk-seen")) cap.classList.add("quiet"); localStorage.removeItem("nk-min"); } catch (e) {}
     setTimeout(function () { cap.classList.add("quiet"); }, innerWidth <= 640 ? 9000 : 14000);
     panel = document.createElement("section"); panel.id = "nk-panel"; panel.hidden = true;
     render();
     wrap.appendChild(cap); wrap.appendChild(hide);
     document.body.appendChild(panel); document.body.appendChild(wrap);
     cap.addEventListener("click", function () { open(panel.hidden); });
-    hide.addEventListener("click", function () { wrap.classList.add("min"); cap.classList.add("quiet"); try { localStorage.setItem("nk-min", "1"); } catch (e) {} cap.focus({ preventScroll: true }); });
+    hide.addEventListener("click", function () { wrap.classList.add("min"); cap.classList.add("quiet"); cap.focus({ preventScroll: true }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) open(false); });
     var raf = 0; function relift() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; lift(); }); }
     addEventListener("scroll", relift, { passive: true }); addEventListener("resize", relift); setTimeout(lift, 600);
