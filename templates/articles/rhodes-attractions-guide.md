@@ -24,6 +24,8 @@ For a day-by-day plan, see our [Rhodes 7-day itinerary](/rhodes/guides/rhodes-7-
 
 ## Rhodes Town and the Old Town
 
+[[image: walls.jpg | Medieval defensive walls around Rhodes Old Town]]
+
 The medieval Old Town is the island's essential history stop. Walk along the Street of the Knights, visit the Palace of the Grand Master, explore the lanes and moat, then continue to Mandraki harbour. A guided walk is useful if you want the stories behind the walls; independent visitors can also explore at their own pace.
 
 [[tours: Rhodes Old Town walking tour | Compare Old Town walking tours]]
@@ -35,6 +37,8 @@ For an easy evening, book a sunset sail from Mandraki or the marina. Some cruise
 [[tours: Rhodes sunset cruise | See sunset cruises]]
 
 ## Lindos and the east coast
+
+[[image: acropolis.jpg | Lindos Acropolis overlooking the village and coastline]]
 
 Lindos combines a whitewashed village, the Acropolis on the hill and St Paul's Bay below. You can visit by bus, rental car or boat. A cruise from Rhodes Town is a good fit if you want to avoid driving and combine village time with swimming stops. If you are already staying nearby, look for a short glass-bottom boat from Pallas Beach or a local boat trip around the bays.
 
@@ -48,6 +52,8 @@ Read the [Lindos guide](/rhodes/guides/lindos-guide/) and [best beaches guide](/
 
 ## Symi and other island day trips
 
+[[image: symi.jpg | Colourful neoclassical houses around Symi harbour]]
+
 Symi is one of the most popular full-day trips from Rhodes. Excursion boats usually depart from Rhodes Town in the morning and leave time to explore the harbour. Some itineraries add Panormitis Monastery; others stay in Symi Town, so check what is included and how long you have ashore.
 
 [[tours: Symi day trip from Rhodes | Compare Symi day trips]]
@@ -57,6 +63,8 @@ For a quieter alternative, look into Halki trips from Kamiros Skala. Marmaris in
 Our [Symi day trip guide](/rhodes/guides/symi-day-trip-from-rhodes/) explains the options and practical details.
 
 ## Nature, villages and adventure
+
+[[image: petaloudes.jpg | Shaded walking path in the Valley of the Butterflies on Rhodes]]
 
 The Valley of the Butterflies is a shaded woodland walk that is especially known for the summer months. Seven Springs offers a short nature stop, while the west of Rhodes has mountain villages, wineries and viewpoints around Embonas and Mount Attavyros. The south feels wilder: Prasonisi is known for its long drive, sandbar and wind and water sports.
 

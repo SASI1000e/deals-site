@@ -24,6 +24,8 @@ Einen Tagesplan findest du in unserem [7-Tage-Plan für Rhodos](/rhodes/guides/r
 
 ## Rhodos-Stadt und die Altstadt
 
+[[image: walls.jpg | Historische Stadtmauern der Altstadt von Rhodos]]
+
 Die mittelalterliche Altstadt ist der wichtigste Geschichtsstopp der Insel. Geh die Ritterstraße entlang, besuche den Großmeisterpalast, erkunde Gassen und Wassergraben und geh anschließend zum Mandraki-Hafen. Eine Führung zu Fuß lohnt sich, wenn du die Geschichten hinter den Mauern hören möchtest; du kannst die Altstadt aber auch selbstständig im eigenen Tempo erkunden.
 
 [[tours: Rhodes Old Town walking tour | Altstadtführungen vergleichen]]
@@ -35,6 +37,8 @@ Für einen unkomplizierten Abend kannst du eine Sonnenuntergangsfahrt ab Mandrak
 [[tours: Rhodes sunset cruise | Sonnenuntergangsfahrten ansehen]]
 
 ## Lindos und die Ostküste
+
+[[image: acropolis.jpg | Die Akropolis von Lindos über dem Dorf und der Küste]]
 
 Lindos verbindet ein weißes Dorf, die Akropolis auf dem Hügel und die Paulsbucht darunter. Du kommst mit dem Bus, Mietwagen oder Boot hin. Eine Fahrt ab Rhodos-Stadt ist ideal, wenn du nicht selbst fahren möchtest und Dorfzeit mit Badestopps verbinden willst. Wenn du schon in der Nähe wohnst, such nach einer kurzen Glasbodenbootfahrt ab Pallas-Strand oder einer lokalen Bootstour um die Buchten.
 
@@ -48,6 +52,8 @@ Lies vor der Auswahl unseren [Lindos-Guide](/rhodes/guides/lindos-guide/) und de
 
 ## Symi und Tagesausflüge zu anderen Inseln
 
+[[image: symi.jpg | Farbenfrohe neoklassizistische Häuser am Hafen von Symi]]
+
 Symi ist einer der beliebtesten Tagesausflüge ab Rhodos. Ausflugsboote fahren gewöhnlich morgens in Rhodos-Stadt ab und lassen Zeit, den Hafen zu erkunden. Manche Routen schließen das Kloster Panormitis ein; andere bleiben in Symi-Stadt. Prüfe also, was enthalten ist und wie viel Zeit du an Land hast.
 
 [[tours: Symi day trip from Rhodes | Symi-Tagesausflüge vergleichen]]
@@ -57,6 +63,8 @@ Als ruhigere Alternative kommen Ausflüge nach Chalki ab Kamiros Skala infrage. 
 Unser [Guide zum Tagesausflug nach Symi](/rhodes/guides/symi-day-trip-from-rhodes/) erklärt die Möglichkeiten und praktischen Details.
 
 ## Natur, Dörfer und Abenteuer
+
+[[image: petaloudes.jpg | Schattiger Spazierweg im Schmetterlingstal auf Rhodos]]
 
 Das Tal der Schmetterlinge ist ein schattiger Waldweg, der vor allem in den Sommermonaten bekannt ist. Die Sieben Quellen eignen sich für einen kurzen Naturstopp. Im Westen von Rhodos liegen Bergdörfer, Weingüter und Aussichtspunkte rund um Embonas und den Berg Attavyros. Der Süden wirkt wilder: Prasonisi ist für die lange Anfahrt, die Sandbank und Wind- und Wassersport bekannt.
 
