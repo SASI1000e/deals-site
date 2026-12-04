@@ -296,6 +296,7 @@ def build():
     # Remove the disabled language picker generated before the tour's own picker was recognized.
     tour = re.sub(r'<label class="lang"><span class="sr" id="page-lang-label">.*?</label>(?=</header>)',
                   "", tour, count=1, flags=re.S)
+    tour = add_mandraki_gallery(tour)
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
     guide_urls.append(site + "/guides/rhodes-immersive-360/")
@@ -401,6 +402,72 @@ def add_google_analytics(site_dir, ga_id):
                     fh.write(h2)
                 n += 1
     return n
+
+
+def add_mandraki_gallery(tour):
+    """Add two licensed photo angles to the existing harbor scene."""
+    if 'id="harbor-photo-prev"' in tour:
+        return tour
+    controls = """
+    <style>
+      #harbor-photo button{position:absolute;z-index:2;top:50%;transform:translateY(-50%);
+        min-width:44px;min-height:44px;padding:.4rem;background:#071c2bea;font-size:1.4rem}
+      #harbor-photo-prev{left:.55rem}
+      #harbor-photo-next{right:.55rem}
+    </style>
+    <button id="harbor-photo-prev" type="button" aria-label="Previous photo">‹</button>
+    <button id="harbor-photo-next" type="button" aria-label="Next photo">›</button>
+    """
+    tour = tour.replace("</figcaption></figure><iframe id=\"pano\"",
+                        "</figcaption>" + controls + "</figure><iframe id=\"pano\"", 1)
+    script = """
+const harborFigure = byId('harbor-photo');
+const harborImage = harborFigure.querySelector('img');
+const harborCredit = harborFigure.querySelector('figcaption a');
+const commonsFiles = 'https://commons.wikimedia.org/wiki/File:';
+const commonsThumbs = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const harborPhotos = [
+  {src:harborImage.src, credit:harborCredit.href, author:harborCredit.textContent,
+   en:'Mandraki Harbour waterfront', he:'נמל מנדרקי'},
+  {src:commonsThumbs + '0/0b/Medieval_windmills_%289451874269%29.jpg/960px-Medieval_windmills_%289451874269%29.jpg',
+   credit:commonsFiles + 'Medieval_windmills_%289451874269%29.jpg', author:'Jorge Láscar · CC BY 2.0',
+   en:'The windmills of Mandraki', he:'טחנות הרוח של מנדרקי'},
+  {src:commonsThumbs + '1/1a/FortAgiosNikolaosRhodes.jpg/960px-FortAgiosNikolaosRhodes.jpg',
+   credit:commonsFiles + 'FortAgiosNikolaosRhodes.jpg', author:'Böhringer Friedrich · CC BY-SA 2.5',
+   en:'Fort of Saint Nicholas', he:'מבצר ניקולאוס הקדוש'}
+];
+let harborPhoto = 0;
+function showHarborPhoto(index) {
+  harborPhoto = (index + harborPhotos.length) % harborPhotos.length;
+  const photo = harborPhotos[harborPhoto];
+  if (harborImage.src !== photo.src) harborImage.src = photo.src;
+  harborImage.alt = lang === 'he' ? photo.he : photo.en;
+  harborCredit.href = photo.credit;
+  harborCredit.textContent = photo.author;
+}
+function labelHarborGallery() {
+  const hebrew = lang === 'he';
+  byId('harbor-photo-prev').setAttribute('aria-label', hebrew ? 'התמונה הקודמת' : 'Previous photo');
+  byId('harbor-photo-next').setAttribute('aria-label', hebrew ? 'התמונה הבאה' : 'Next photo');
+  showHarborPhoto(harborPhoto);
+  return (hebrew ? 'תמונה ' : 'Photo ') + (harborPhoto + 1) + ' / ' + harborPhotos.length;
+}
+for (const [id, direction] of [['harbor-photo-prev', -1], ['harbor-photo-next', 1]]) {
+  byId(id).onclick = () => {
+    showHarborPhoto(harborPhoto + direction);
+    setLabels();
+  };
+}
+"""
+    tour = tour.replace("function setLabels() {", script + "\nfunction setLabels() {", 1)
+    tour = tour.replace("const harbor = stations[step].harbor;",
+                        "const harbor = stations[step].harbor;\n"
+                        "  const galleryStatus = labelHarborGallery();\n"
+                        "  if (harbor && !audioFailed) byId('status').textContent = galleryStatus;", 1)
+    tour = tour.replace("cc + ' · ' + drag;", "cc + ' · ' + (harbor ? galleryStatus : drag);", 1)
+    tour = tour.replace("if (harbor) pano.removeAttribute('src');",
+                        "if (harbor) {\n    showHarborPhoto(0);\n    pano.removeAttribute('src');\n  }", 1)
+    return tour
 
 
 if __name__ == "__main__":
