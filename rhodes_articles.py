@@ -598,7 +598,7 @@ def build_articles(articles, css, site, rh_dir):
   <h1>Rhodes travel guides</h1>
   <p class="lede">Straight answers to the questions asked every day in the Rhodes Travellers group.</p>
 </div></div>
-<section class="related" style="margin-top:36px">%s</section>
+<section class="related" style="margin-top:36px">%s%s</section>
 </main>""" % (guide_filter_bar("en"), guide_cards(articles, "", "../"))
     gdir = os.path.join(rh_dir, "guides")
     os.makedirs(gdir, exist_ok=True)
@@ -720,8 +720,8 @@ def build_articles_loc(lang, articles_l, css, site, rh_dir):
   <h1>%s</h1>
   <p class="lede">%s</p>
 </div></div>
-<section class="related" style="margin-top:36px">%s%s</section>
-</main>""" % (T["home"], T["index_title"], T["index_lede"], guide_filter_bar(lang), guide_cards(articles_l, "", "../../"))
+<section class="related" style="margin-top:36px">%s</section>
+</main>""" % (T["home"], T["index_title"], T["index_lede"], guide_cards(articles_l, "", "../../"))
     gdir = os.path.join(rh_dir, lang, "guides")
     os.makedirs(gdir, exist_ok=True)
     page = page_shell_loc(lang, css, T["index_title"] + " | Rhodes Travellers", T["index_desc"], base,
