@@ -89,6 +89,37 @@ def build():
     tpl = open(os.path.join(ROOT_DIR, "templates", "rhodes.html"), encoding="utf-8").read()
     en = json.load(open(os.path.join(I18N, "en.json"), encoding="utf-8"))
     articles = RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles"))
+    # Load the site's existing guide UI translations so new articles can be
+    # rendered consistently in every locale already offered by the website.
+    for code, language_name in LANGS:
+        if code in RA.LOC:
+            continue
+        ui_path = os.path.join(ROOT_DIR, "templates", "articles", code, "guide_ui.json")
+        i18n_path = os.path.join(I18N, code + ".json")
+        if not (os.path.isfile(ui_path) and os.path.isfile(i18n_path)):
+            continue
+        ui = json.load(open(ui_path, encoding="utf-8"))
+        page_i18n = json.load(open(i18n_path, encoding="utf-8"))
+        st = page_i18n.get("static", {})
+        ui.update({
+            "name": language_name, "dir": "ltr", "gyg": GYG_LOC.get(code, "") + ("/" if GYG_LOC.get(code) else ""),
+            "og_locale": OG_LOCALE.get(code, code), "exp": EXP_DOM.get(code, "www.expedia.com"),
+            "skip": "Skip to main content", "brand_aria": "Rhodes Travellers – home",
+            "nav_aria": page_i18n.get("lang_label", "Sections"),
+            "nav": (ui.get("home", "Trip planner"), ui.get("guides", "Guides"), ui["box_label"]["flights"],
+                    page_i18n.get("fly_nav", "Getaways"), page_i18n.get("carrental_nav", "Car rental"), st.get("s003", "Things to do")),
+            "legal": ("About", "Privacy", "Terms", "Accessibility", "Advertise with us"),
+            "own_a11y": False, "fb": "Rhodes Travellers on Facebook", "logo_alt": "Rhodes Travellers logo",
+            "group": st.get("s121", "Join the Rhodes Travellers community."),
+            "join": st.get("s122", "Join the group on Facebook"),
+            "advertise": "Advertise or partner with us (hotels, tours, restaurants, services): ",
+            "affiliate": "Some links on this page are partner links. We may earn a commission at no extra cost to you.",
+            "head_extra": "", "style": "",
+        })
+        RA.LOC[code] = ui
+    RA.FAQ_TITLES = tuple(dict.fromkeys(
+        list(RA.FAQ_TITLES) + ["vanlige spørsmål", "najczęstsze pytania"] + [str(loc.get("faq", "")).lower() for loc in RA.LOC.values() if loc.get("faq")]
+    ))
     FIRST = ["rhodes-airport-car-rental", "rhodes-all-inclusive-hotels", "rhodes-luxury-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "driving-and-parking-in-rhodes", "rhodes-boat-trips", "rhodes-private-boat-hire", "where-to-stay-in-rhodes", "rhodes-scenic-drives"]
     articles.sort(key=lambda x: FIRST.index(x["slug"]) if x["slug"] in FIRST else len(FIRST))
     # translated guides (templates/articles/<lang>/<same slug>.md), in the same order as the English ones
