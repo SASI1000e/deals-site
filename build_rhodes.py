@@ -204,6 +204,22 @@ def build():
             h = re.sub(r'((?:srcset|imagesrcset)="[^"]*")', lambda m: re.sub(r'(?<![./\w])img/', '../img/', m.group(1)), h)
             h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/').replace('href="fonts/', 'href="../fonts/')
 
+        beach_guides = {
+            "aqbay": "anthony-quinn-bay-beach-guide",
+            "tsambika": "tsambika-beach-guide",
+            "prasonisi": "prasonisi-beach-guide",
+        }
+        for image_name, slug in beach_guides.items():
+            if slug not in order:
+                continue
+            localized = slug in RA.LANG_SLUGS.get(lang, ())
+            href = ("" if localized else root) + "guides/" + slug + "/"
+            label = "למדריך החוף" if lang == "he" else "Read the beach guide"
+            label_lang = "he" if lang == "he" else "en"
+            pattern = r'(<article class="beach"><img src="(?:\.\./)?img/' + image_name + r'\.jpg"[^\n]*?</p>)(</div></article>)'
+            link = '<p><a href="%s" lang="%s">%s</a></p>' % (esc(href), label_lang, esc(label))
+            h = re.sub(pattern, lambda m: m[1] + link + m[2], h, count=1)
+
         # GetYourGuide links in the HTML itself (crawlers and no-JS visitors see the real destination)
         h = re.sub(r'data-gyg="([^"]+)" href="#"', lambda m: 'data-gyg="%s" href="%s" target="_blank" rel="sponsored noopener"' % (m.group(1), esc(gyg(html.unescape(m.group(1))))), h)
 
