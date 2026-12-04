@@ -259,7 +259,9 @@ def md_to_html(body, slug, lang="en"):
             credit = PHOTO_CREDITS.get(filename)
             if credit and alt:
                 prefix = "../../../" if he else "../../"
-                out.append('<figure class="guide-photo"><img src="%simg/%s" alt="%s" loading="lazy" width="1280" height="720"><figcaption>%s: <a href="https://commons.wikimedia.org/wiki/File:%s" target="_blank" rel="noopener">%s</a>, %s, via Wikimedia Commons</figcaption></figure>' % (prefix, esc(filename), esc(alt), "Foto" if lang == "de" else "Photo" if lang != "he" else "צילום", esc(credit[2]), esc(credit[0]), esc(credit[1])))
+                caption = L.get("photo", "Photo") if he else "Photo"
+                via = L.get("via", "via Wikimedia Commons") if he else "via Wikimedia Commons"
+                out.append('<figure class="guide-photo"><img src="%simg/%s" alt="%s" loading="lazy" width="1280" height="720"><figcaption>%s: <a href="https://commons.wikimedia.org/wiki/File:%s" target="_blank" rel="noopener">%s</a>, %s, %s</figcaption></figure>' % (prefix, esc(filename), esc(alt), esc(caption), esc(credit[2]), esc(credit[0]), esc(credit[1]), esc(via)))
             else:
                 raise ValueError("Unknown or uncredited guide image: " + filename)
             continue

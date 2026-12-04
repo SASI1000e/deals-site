@@ -94,6 +94,10 @@ Prüfe auf der Aktivitätsseite Öffnungszeiten, Alters- oder Größenbeschränk
 
 Einige Links auf dieser Seite sind Affiliate-Links. Wenn du darüber buchst, erhalten wir eventuell eine kleine Provision, ohne Mehrkosten für dich. Verfügbarkeit, Preise und Stornobedingungen legt der jeweilige Anbieter fest.
 
+## Rhodos mit dem Mietwagen erkunden
+
+Für Strände, Bergdörfer und den Süden oder Westen der Insel macht ein Mietwagen die Tagesplanung oft einfacher. MY WAY Rent a Car ist unser lokaler Mietwagenpartner und liefert kostenlos zum Flughafen oder Hotel. Fahrzeuge vergleichen und die aktuellen Bedingungen auf unserer [Mietwagenseite für Rhodos](/rhodes/car-rental/) prüfen.
+
 ## Häufige Fragen
 
 ### Welche Touren auf Rhodos sind für den ersten Besuch am besten?

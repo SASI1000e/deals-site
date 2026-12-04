@@ -94,6 +94,10 @@ Check opening dates, age or height restrictions, pickup arrangements and cancell
 
 Some links on this page are affiliate links. If you book through them, we may earn a small commission at no extra cost to you. Availability, prices and cancellation terms are set by each provider.
 
+## Exploring Rhodes by car
+
+For beaches, mountain villages and the south or west coast, a car can make the day much easier to plan. MY WAY Rent a Car is our local rental partner, with free delivery to the airport or your hotel. Compare vehicles and check the current terms on our [Rhodes car-rental page](/rhodes/car-rental/).
+
 ## FAQ
 
 ### What are the best tours in Rhodes for a first visit?
