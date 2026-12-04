@@ -111,7 +111,7 @@ def add_missing_language_pickers(site_dir, template, labels):
         for lang, file in translations.items():
             page = file.read_text(encoding="utf-8")
             header = re.search(r'<header\b[^>]*>.*?</header>', page, re.I | re.S)
-            if header and re.search(r'<(?:label|details)\b[^>]*class=["\']lang["\']|<select\b[^>]*id=["\']lang["\']', header[0]):
+            if header and re.search(r'<(?:label|details)\b[^>]*class=["\']lang["\']|<select\b[^>]*id=["\'](?:lang|language)["\']', header[0]):
                 continue
             options = []
             for code, name in LANGS:
@@ -290,6 +290,14 @@ def build():
     guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
     for l, lst in articles_loc.items():
         guide_urls += RA.build_articles_loc(l, lst, css, site, RH_DIR)
+    tour_path = os.path.join(RH_DIR, "guides", "rhodes-immersive-360", "index.html")
+    with open(tour_path, encoding="utf-8") as fh:
+        tour = fh.read()
+    # Remove the disabled language picker generated before the tour's own picker was recognized.
+    tour = re.sub(r'<label class="lang"><span class="sr" id="page-lang-label">.*?</label>(?=</header>)',
+                  "", tour, count=1, flags=re.S)
+    with open(tour_path, "w", encoding="utf-8") as fh:
+        fh.write(tour)
     guide_urls.append(site + "/guides/rhodes-immersive-360/")
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
