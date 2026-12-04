@@ -296,6 +296,16 @@ def build():
     # Remove the disabled language picker generated before the tour's own picker was recognized.
     tour = re.sub(r'<label class="lang"><span class="sr" id="page-lang-label">.*?</label>(?=</header>)',
                   "", tour, count=1, flags=re.S)
+    # Open stop 3 facing the mosque and derive the street-map pin from this panorama.
+    tour = tour.replace(
+        'https://www.google.com/maps/embed?pb=!4v1796318597338!6m8!1m7!'
+        '1sCAoSF0NJSE0wb2dLRUlDQWdJRFo4YnF1a3dF!2m2!1d36.44424197643546!'
+        '2d28.22476123129946!3f0!4f0!5f0", "x": 30, "y": 56',
+        'https://www.google.com/maps/embed?pb=!4v1796418022952!6m8!1m7!'
+        '1sCAoSHENJQUJJaEFEeWNLejZoTFNPbWY4REpVQUJmbXA.!2m2!1d36.44402277685182!'
+        '2d28.22426649198691!3f38.24936721055235!4f15!5f0.4", "x": 25, "y": 59',
+        1,
+    )
     tour = add_mandraki_gallery(tour)
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
