@@ -83,6 +83,63 @@ def page_url(site, lang):
     return site + "/" + ("" if lang == "en" else lang + "/")
 
 
+def add_missing_language_pickers(site_dir, template, labels):
+    """Group published pages by route, and link only translations present in the build."""
+    from pathlib import Path
+
+    root = Path(site_dir)
+    names = dict(LANGS)
+    routes = {}
+    for file in root.rglob("*.html"):
+        relative = file.relative_to(root)
+        if relative.parts[0] == "rhodes":
+            continue
+        page = file.read_text(encoding="utf-8")
+        language = re.search(r'<html\b[^>]*\blang=["\']([\w-]+)', page, re.I)
+        if not language or re.search(r'<meta\b[^>]*http-equiv=["\']refresh', page, re.I):
+            continue
+        lang = language[1].lower().split("-")[0]
+        if lang not in names:
+            continue
+        parts = relative.parts
+        route = parts[1:] if parts[0] == lang else parts
+        routes.setdefault(route, {})[lang] = file
+
+    control = re.search(r'<label class="lang">.*?</label>', template, re.S).group()
+    count = 0
+    for translations in routes.values():
+        for lang, file in translations.items():
+            page = file.read_text(encoding="utf-8")
+            header = re.search(r'<header\b[^>]*>.*?</header>', page, re.I | re.S)
+            if header and re.search(r'<(?:label|details)\b[^>]*class=["\']lang["\']|<select\b[^>]*id=["\']lang["\']', header[0]):
+                continue
+            options = []
+            for code, name in LANGS:
+                if code in translations:
+                    dest = translations[code].relative_to(root).as_posix()
+                    url = "/" + dest.removesuffix("index.html") if dest.split("/")[-1] == "index.html" else "/" + dest
+                    options.append('<option value="%s" lang="%s"%s>%s</option>' % (
+                        esc(url), code, " selected" if lang == code else "", esc(name)))
+            picker = control.replace('lang-label', 'page-lang-label').replace('>Language<', '>%s<' % esc(labels[lang]))
+            picker = picker.replace('id="lang"', 'onchange="location.assign(this.value)"' if len(options) > 1 else "disabled")
+            picker = picker.replace('</select>', ''.join(options) + '</select>')
+            if header and re.search(r'<a class="(?:rt-)?fb"', header[0]):
+                pos = header.start() + re.search(r'<a class="(?:rt-)?fb"', header[0]).start()
+            elif header:
+                pos = header.end() - len('</header>')
+            else:
+                body = re.search(r'<body\b[^>]*>', page, re.I)
+                if not body:
+                    continue
+                pos = body.end()
+            page = page[:pos] + picker + page[pos:]
+            if not header or 'class="bar"' not in header[0].split(">", 1)[0]:
+                page = page.replace('</head>', '<style>.lang{display:inline-flex;align-items:center;gap:5px;flex:none}.lang select{font:inherit;max-width:9em;border-radius:1em;padding:4px 8px}.lang .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head>', 1)
+            file.write_text(page, encoding="utf-8")
+            count += 1
+    print("Added language pickers to %d pages" % count)
+
+
 def build():
     cfg = json.load(open(os.path.join(ROOT_DIR, "config.json"), encoding="utf-8"))
     site = cfg.get("site_url", "https://sasi1000e.github.io/deals-site").rstrip("/")
@@ -109,6 +166,7 @@ def build():
     alternates = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
     alternates += '\n<link rel="alternate" hreflang="x-default" href="%s">' % page_url(site, "en")
 
+    language_labels = {}
     for lang, _ in LANGS:
         T = json.load(open(os.path.join(I18N, lang + ".json"), encoding="utf-8")) if lang != "en" else en
         def get(key):
@@ -135,6 +193,7 @@ def build():
         h = re.sub(r'(<(\w+)\b[^>]*\sdata-k="(\w+)"[^>]*>)([^<]*)(</\2>)', lambda m: m.group(1) + esc(get(m.group(3))) + m.group(5), h)
         h = re.sub(r'alt="[^"]*" data-i18n-alt="(\w+)"', lambda m: 'alt="%s" data-i18n-alt="%s"' % (esc(st(m.group(1))), m.group(1)), h)
         h = re.sub(r'aria-label="[^"]*" data-i18n-aria="(\w+)"', lambda m: 'aria-label="%s" data-i18n-aria="%s"' % (esc(st(m.group(1))), m.group(1)), h)
+        language_labels[lang] = get("lang_label")
         h = h.replace('<span class="sr" id="lang-label">Language</span>', '<span class="sr" id="lang-label">%s</span>' % esc(get("lang_label")))
 
         if lang == "he":
@@ -298,6 +357,7 @@ def build():
     L += ["", "## Community and contact", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, "- Advertising and business partnerships: info@rhodestravelers.com", ""]
     with open(os.path.join(SITE_DIR, "llms.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
+    add_missing_language_pickers(SITE_DIR, tpl, language_labels)
     import rhodes_img
     rhodes_img.optimize(SITE_DIR)
     ga = add_google_analytics(SITE_DIR, cfg.get("ga_measurement_id", ""))
