@@ -365,11 +365,58 @@ ARTICLE_CSS = """
 """
 
 
+def guide_category(slug):
+    value = slug.lower()
+    if any(word in value for word in ("beach", "swim", "water-park")):
+        return "beaches"
+    if any(word in value for word in ("boat", "symi", "excursion", "tour")):
+        return "tours"
+    if any(word in value for word in ("stay", "hotel", "resort", "accommodation")):
+        return "stay"
+    if any(word in value for word in ("drive", "transport", "airport", "car", "bus")):
+        return "getting-around"
+    return "places"
+
+
 def guide_cards(articles, link_prefix, img_root, exclude=None, limit=None):
     items = [a for a in articles if a["slug"] != exclude][:limit]
     return '<div class="guide-cards">%s</div>' % "".join(
-        '<a class="guide-card" href="%s%s/"><img src="%simg/%s" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></a>'
-        % (link_prefix, a["slug"], img_root, esc(a.get("image", "lindos.jpg")), esc(a.get("image_alt", "")), esc(a["title"]), esc(a["description"])) for a in items)
+        '<a class="guide-card" data-guide-category="%s" href="%s%s/"><img src="%simg/%s" alt="%s" loading="lazy"><div><h3>%s</h3><p>%s</p></div></a>'
+        % (guide_category(a["slug"]), link_prefix, a["slug"], img_root, esc(a.get("image", "lindos.jpg")),
+           esc(a.get("image_alt", "")), esc(a["title"]), esc(a["description"])) for a in items)
+
+
+GUIDE_FILTERS = {
+    "en": ["All guides", "Beaches", "Tours and boat trips", "Where to stay", "Getting around", "Places and itineraries"],
+    "he": ["כל המדריכים", "חופים", "סיורים והפלגות", "איפה לישון", "תחבורה והתניידות", "מקומות ומסלולים"],
+    "de": ["Alle Guides", "Strände", "Touren und Bootsausflüge", "Unterkünfte", "Anreise und Verkehr", "Orte und Routen"],
+    "fr": ["Tous les guides", "Plages", "Excursions et bateaux", "Où séjourner", "Transports", "Lieux et itinéraires"],
+    "it": ["Tutte le guide", "Spiagge", "Tour e gite in barca", "Dove alloggiare", "Come spostarsi", "Luoghi e itinerari"],
+    "es": ["Todas las guías", "Playas", "Excursiones y barcos", "Dónde alojarse", "Cómo desplazarse", "Lugares e itinerarios"],
+    "nl": ["Alle gidsen", "Stranden", "Tours en boottochten", "Waar verblijven", "Vervoer", "Plaatsen en routes"],
+    "sv": ["Alla guider", "Stränder", "Utflykter och båtturer", "Boende", "Ta sig runt", "Platser och resrutter"],
+    "no": ["Alle guider", "Strender", "Turer og båtturer", "Overnatting", "Transport", "Steder og reiseruter"],
+    "da": ["Alle guides", "Strande", "Ture og bådture", "Overnatning", "Transport", "Steder og ruter"],
+    "fi": ["Kaikki oppaat", "Rannat", "Retket ja veneretket", "Majoitus", "Liikkuminen", "Paikat ja reitit"],
+    "pl": ["Wszystkie poradniki", "Plaże", "Wycieczki i rejsy", "Noclegi", "Transport", "Miejsca i trasy"],
+    "cs": ["Všichni průvodci", "Pláže", "Výlety a plavby", "Ubytování", "Doprava", "Místa a trasy"],
+    "hu": ["Összes útmutató", "Strandok", "Túrák és hajókirándulások", "Szállás", "Közlekedés", "Helyek és útvonalak"],
+    "el": ["Όλοι οι οδηγοί", "Παραλίες", "Εκδρομές και κρουαζιέρες", "Διαμονή", "Μετακινήσεις", "Μέρη και διαδρομές"],
+}
+
+
+def guide_filter_bar(lang):
+    labels = GUIDE_FILTERS.get(lang, GUIDE_FILTERS["en"])
+    keys = ["all", "beaches", "tours", "stay", "getting-around", "places"]
+    buttons = "".join('<button type="button" data-guide-filter="%s" aria-pressed="%s">%s</button>' %
+                      (key, "true" if key == "all" else "false", esc(label))
+                      for key, label in zip(keys, labels))
+    return ('<nav class="guide-filters" aria-label="%s">%s</nav>'
+            '<style>.guide-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.guide-filters button{font:600 14px var(--text);color:var(--sea);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}.guide-filters button[aria-pressed="true"]{color:#fff;background:var(--sea);border-color:var(--sea)}.guide-card[hidden]{display:none}</style>'
+            '<script>(function(){var nav=document.querySelector(".guide-filters");if(!nav)return;nav.addEventListener("click",function(e){var b=e.target.closest("[data-guide-filter]");if(!b)return;nav.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});document.querySelectorAll(".guide-card[data-guide-category]").forEach(function(c){c.hidden=b.dataset.guideFilter!=="all"&&c.dataset.guideCategory!==b.dataset.guideFilter})})})()</script>'
+            % (esc(labels[0]), buttons))
+
+
 
 
 NAV_JS = '<script>\n/* top menu: keep it on one row; links that don\'t fit go into "More" */\n(function () {\n  var MORE = { en: "More", he: "עוד", de: "Mehr", fr: "Plus", it: "Altro", es: "Más", nl: "Meer", sv: "Mer", no: "Mer", da: "Mere", fi: "Lisää", pl: "Więcej", cs: "Více", hu: "Több", el: "Περισσότερα" };\n  var nav = document.querySelector(".bar nav"), wrap = document.querySelector(".more"), btn = wrap.querySelector("button"), menu = document.getElementById("more-menu"), bar = nav.closest("header");\n  wrap.querySelector(".more-t").textContent = MORE[(document.documentElement.lang || "en").slice(0, 2)] || MORE.en;\n  var all = [].slice.call(nav.querySelectorAll("a"));\n  function fit() {\n    all.forEach(function (a) { nav.appendChild(a); });\n    wrap.hidden = true; bar.classList.remove(\"tight\");\n    if (window.innerWidth <= 640) { wrap.hidden = false; all.forEach(function (a) { menu.appendChild(a); }); wrap.classList.toggle("has-current", false); return; }\n    bar.classList.remove(\"tight\");\n    if (nav.scrollWidth <= nav.clientWidth + 1) return;\n    bar.classList.add(\"tight\");\n    if (nav.scrollWidth <= nav.clientWidth + 1) return;\n    wrap.hidden = false;\n    for (var i = all.length - 1; i >= 0 && nav.scrollWidth > nav.clientWidth + 1; i--) menu.insertBefore(all[i], menu.firstChild);\n    wrap.classList.toggle("has-current", !!menu.querySelector(\'[aria-current="true"]\'));\n  }\n  function open(v) { menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); }\n  btn.addEventListener("click", function () { open(menu.hidden); if (!menu.hidden) { var f = menu.querySelector("a"); f && f.focus(); } });\n  menu.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });\n  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) open(false); });\n  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); } });\n  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { open(false); fit(); }, 100); });\n  fit(); window.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);\n})();\n</script>'
@@ -552,7 +599,7 @@ def build_articles(articles, css, site, rh_dir):
   <p class="lede">Straight answers to the questions asked every day in the Rhodes Travellers group.</p>
 </div></div>
 <section class="related" style="margin-top:36px">%s</section>
-</main>""" % guide_cards(articles, "", "../")
+</main>""" % (guide_filter_bar("en"), guide_cards(articles, "", "../"))
     gdir = os.path.join(rh_dir, "guides")
     os.makedirs(gdir, exist_ok=True)
     shell = page_shell(css, title + " | Rhodes Travellers", desc, base, _alts(site, None, [l for l in LANG_SLUGS if LANG_SLUGS[l]]) + '<script type="application/ld+json">%s</script>' % json.dumps(lst, ensure_ascii=False), body, "../", guide_language_picker("en"))
@@ -673,8 +720,8 @@ def build_articles_loc(lang, articles_l, css, site, rh_dir):
   <h1>%s</h1>
   <p class="lede">%s</p>
 </div></div>
-<section class="related" style="margin-top:36px">%s</section>
-</main>""" % (T["home"], T["index_title"], T["index_lede"], guide_cards(articles_l, "", "../../"))
+<section class="related" style="margin-top:36px">%s%s</section>
+</main>""" % (T["home"], T["index_title"], T["index_lede"], guide_filter_bar(lang), guide_cards(articles_l, "", "../../"))
     gdir = os.path.join(rh_dir, lang, "guides")
     os.makedirs(gdir, exist_ok=True)
     page = page_shell_loc(lang, css, T["index_title"] + " | Rhodes Travellers", T["index_desc"], base,
