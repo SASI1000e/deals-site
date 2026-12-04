@@ -286,6 +286,10 @@
   .place-card { margin-top: 12px; background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(8,28,50,.08); }
   .place-card img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
   .place-card .pc { padding: 14px 16px 16px; }
+  .place-card .pc-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; }
+  .place-card .pc-language { display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-size:14px; }
+  .pc-language select { font:inherit; color:inherit; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px; min-height:36px; }
+  .place-card { scroll-margin-top:72px; }
   .place-card .tag { font-size: 12.5px; font-weight: 700; color: var(--c, var(--sea)); }
   .place-card h3 { margin: 2px 0 4px; font-size: 20px; }
   .place-card p { margin: 0; font-size: 15px; color: var(--muted); }
@@ -1212,7 +1216,23 @@
       box.textContent = ""; box.style.setProperty("--c", CAT[p.cats[0]]);
       if (p.img) { var im = el("img"); im.src = ROOT + "img/" + p.img.replace(/\.jpg$/, "-800.webp"); im.onerror = function () { this.onerror = null; this.src = ROOT + "img/" + p.img; }; im.alt = ""; box.appendChild(im); }
       var pc = el("div", "pc");
-      pc.appendChild(el("span", "tag", p.cats.map(function (c) { return get("cat_" + c); }).join(", ")));
+      var head = el("div", "pc-head");
+      head.appendChild(el("span", "tag", p.cats.map(function (c) { return get("cat_" + c); }).join(", ")));
+      var languageLabel = el("label", "pc-language", get("lang_label"));
+      var languageSelect = el("select");
+      LANGS.forEach(function (language) {
+        languageSelect.add(new Option(language[1], language[0], false, language[0] === LANG));
+      });
+      languageSelect.addEventListener("change", function () {
+        var destination = new URL(langUrl(languageSelect.value), location.href);
+        destination.searchParams.set("place", k);
+        destination.hash = "place";
+        store("rhodes-lang", languageSelect.value);
+        location.assign(destination.href);
+      });
+      languageLabel.appendChild(languageSelect);
+      head.appendChild(languageLabel);
+      pc.appendChild(head);
       pc.appendChild(el("h3", null, p.txt.n));
       pc.appendChild(el("p", null, p.txt.d));
       if (k !== "airport" && k !== "symi" && k !== "marmaris") pc.appendChild(el("div", "dist", f(get("drive"), { min: driveMin(p.ll) })));
@@ -1534,7 +1554,10 @@
     /* ---------- start ---------- */
     apply();
     renderTours();
-    select("lindos", false);
+    var requestedPlace = params.get("place");
+    var restorePlace = Object.prototype.hasOwnProperty.call(PLACES, requestedPlace);
+    select(restorePlace ? requestedPlace : "lindos", restorePlace);
+    if (restorePlace && location.hash === "#place") placeCard.scrollIntoView({block: "start"});
   }
 })();
 </script>
