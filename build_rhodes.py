@@ -198,7 +198,7 @@ def build():
 
         if lang == "he":
             h = h.replace('href="{ROOT}accessibility/">Accessibility</a>', 'href="accessibility/">הצהרת נגישות</a>', 1)
-        h = h.replace("{ROOT}", root)
+        h = h.replace("{ROOT}", root).replace("{TOUR_LANG}", lang)
         # asset paths for language sub-folders
         if root:
             h = re.sub(r'((?:srcset|imagesrcset)="[^"]*")', lambda m: re.sub(r'(?<![./\w])img/', '../img/', m.group(1)), h)
@@ -290,6 +290,7 @@ def build():
     guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
     for l, lst in articles_loc.items():
         guide_urls += RA.build_articles_loc(l, lst, css, site, RH_DIR)
+    guide_urls.append(site + "/guides/rhodes-immersive-360/")
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
     guide_urls += RP.build_partner(css, site, SITE_DIR)
