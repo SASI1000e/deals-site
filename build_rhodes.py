@@ -380,6 +380,7 @@ def build():
     if "stations.splice(4, " not in tour:
         tour = add_nikos_english_narration(tour)
     tour = add_tour_extra_stops(tour)
+    tour = add_old_town_stops(tour)
     tour = tour.replace(
         "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'he';",
         "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'en';",
@@ -1154,6 +1155,64 @@ def add_tour_extra_stops(tour):
     if not changed:
         raise ValueError("The Mandraki station was not found")
     return tour
+
+
+OLD_TOWN_EXTRA_LABELS = {row[0]: row[1:] for row in (line.split("|") for line in """
+en|Hippocrates Square|This is Hippocrates Square. Look for the fountain and the stone staircase. Socrates Street leads from here into the heart of the Old Town.|Marine Gate|We're outside the Marine Gate. Look up at the round towers framing the arch. Walk through the gate and you'll be back near Hippocrates Square.
+he|כיכר היפוקרטס|זו כיכר היפוקרטס. חפשו את המזרקה ואת מדרגות האבן. רחוב סוקרטס יוצא מכאן אל לב העיר העתיקה.|שער הים|אנחנו מחוץ לשער הים. הביטו במגדלים העגולים שמשני צדי הקשת. מעבר בשער יחזיר אתכם לאזור כיכר היפוקרטס.
+el|Πλατεία Ιπποκράτους|Αυτή είναι η πλατεία Ιπποκράτους. Αναζητήστε το σιντριβάνι και την πέτρινη σκάλα. Η οδός Σωκράτους οδηγεί από εδώ στην καρδιά της Παλιάς Πόλης.|Θαλασσινή Πύλη|Είμαστε έξω από τη Θαλασσινή Πύλη. Κοιτάξτε τους στρογγυλούς πύργους γύρω από την αψίδα. Περνώντας την πύλη, θα βρεθείτε ξανά κοντά στην πλατεία Ιπποκράτους.
+fr|Place Hippocrate|Voici la place Hippocrate. Repérez la fontaine et l’escalier en pierre. La rue Socrate mène d’ici au cœur de la vieille ville.|Porte Marine|Nous sommes devant la porte Marine. Levez les yeux vers les tours rondes qui encadrent l’arche. En passant sous la porte, vous retrouverez les abords de la place Hippocrate.
+de|Hippokratesplatz|Das ist der Hippokratesplatz. Suchen Sie den Brunnen und die Steintreppe. Von hier führt die Sokratesstraße ins Herz der Altstadt.|Meerestor|Wir stehen vor dem Meerestor. Blicken Sie zu den runden Türmen neben dem Torbogen hinauf. Durch das Tor gelangen Sie wieder in die Nähe des Hippokratesplatzes.
+it|Piazza Ippocrate|Questa è piazza Ippocrate. Cercate la fontana e la scalinata in pietra. Da qui, via Socrate conduce nel cuore della città vecchia.|Porta Marina|Siamo davanti a Porta Marina. Alzate lo sguardo verso le torri rotonde ai lati dell’arco. Attraversando la porta tornerete nei pressi di piazza Ippocrate.
+es|Plaza de Hipócrates|Esta es la plaza de Hipócrates. Buscad la fuente y la escalera de piedra. Desde aquí, la calle Sócrates lleva al corazón del casco antiguo.|Puerta Marina|Estamos frente a la Puerta Marina. Mirad las torres redondas que enmarcan el arco. Al cruzar la puerta volveréis a las inmediaciones de la plaza de Hipócrates.
+nl|Hippocratesplein|Dit is het Hippocratesplein. Zoek de fontein en de stenen trap. Vanaf hier loopt de Sokratesstraat naar het hart van de oude stad.|Zeepoort|We staan voor de Zeepoort. Kijk omhoog naar de ronde torens naast de boog. Als je door de poort loopt, kom je weer in de buurt van het Hippocratesplein.
+pl|Plac Hipokratesa|To plac Hipokratesa. Poszukaj fontanny i kamiennych schodów. Ulica Sokratesa prowadzi stąd do serca starego miasta.|Brama Morska|Jesteśmy przed Bramą Morską. Spójrz na okrągłe wieże po obu stronach łuku. Przechodząc przez bramę, wrócisz w okolice placu Hipokratesa.
+cs|Hippokratovo náměstí|Toto je Hippokratovo náměstí. Najděte fontánu a kamenné schodiště. Sokratova ulice odtud vede do srdce starého města.|Mořská brána|Stojíme před Mořskou bránou. Podívejte se na kulaté věže kolem oblouku. Když branou projdete, vrátíte se do blízkosti Hippokratova náměstí.
+hu|Hippokratész tér|Ez a Hippokratész tér. Keresd meg a szökőkutat és a kőlépcsőt. Innen vezet a Szókratész utca az óváros szívébe.|Tengeri kapu|A Tengeri kapu előtt állunk. Nézz fel a boltívet közrefogó kerek tornyokra. A kapun át visszajutsz a Hippokratész tér közelébe.
+sv|Hippokratestorget|Det här är Hippokratestorget. Leta efter fontänen och stentrappan. Sokratesgatan leder härifrån in i hjärtat av gamla stan.|Havsporten|Vi står utanför Havsporten. Titta upp på de runda tornen som ramar in valvet. Genom porten kommer du tillbaka till området vid Hippokratestorget.
+da|Hippokratespladsen|Dette er Hippokratespladsen. Find springvandet og stentrappen. Sokratesgaden fører herfra ind i hjertet af den gamle by.|Havporten|Vi står uden for Havporten. Kig op på de runde tårne omkring buen. Går du gennem porten, kommer du tilbage i nærheden af Hippokratespladsen.
+no|Hippokratesplassen|Dette er Hippokratesplassen. Se etter fontenen og steintrappen. Sokratesgaten går herfra inn i hjertet av gamlebyen.|Sjøporten|Vi står utenfor Sjøporten. Se opp på de runde tårnene som rammer inn buen. Går du gjennom porten, kommer du tilbake i nærheten av Hippokratesplassen.
+fi|Hippokrateen aukio|Tämä on Hippokrateen aukio. Etsi suihkulähde ja kiviportaat. Sokrateenkatu johtaa täältä vanhankaupungin sydämeen.|Meriportti|Olemme Meriportin ulkopuolella. Katso kaarta reunustavia pyöreitä torneja. Kun kuljet portista, palaat Hippokrateen aukion lähelle.
+""".strip().splitlines())}
+
+
+OLD_TOWN_EXTRA_STOPS = (
+    (6, {"embed": "https://www.google.com/maps/embed?pb=!4v1796494962998!6m8!1m7!"
+                  "1sCAoSFkNJSE0wb2dLRUlDQWdJRDJqNE9DTmc.!2m2!1d36.44368578225175!"
+                  "2d28.22835313522087!3f240!4f0!5f0.4", "x": 72, "y": 72}),
+    (8, {"embed": "https://www.google.com/maps/embed?pb=!4v1796494971029!6m8!1m7!"
+                  "1sCAoSF0NJSE0wb2dLRUlDQWdJQ2U0YTNDNEFF!2m2!1d36.44411629258061!"
+                  "2d28.22842157975559!3f193!4f10!5f0.4", "x": 75, "y": 59}),
+)
+
+
+def add_old_town_stops(tour):
+    if "stations.splice(6, 0, " in tour:
+        return tour
+    with open(os.path.join(ROOT_DIR, "templates", "nikos-tour-en-old-town.json"), encoding="utf-8") as fh:
+        recordings = json.load(fh)
+    if len(recordings) != len(OLD_TOWN_EXTRA_STOPS) or not all(recordings):
+        raise ValueError("English narration is missing for the new Old Town stops")
+
+    def extend_clips(match):
+        languages = json.loads(match[2])
+        for lang, clips in languages.items():
+            labels = OLD_TOWN_EXTRA_LABELS[lang]
+            for i, (index, _) in enumerate(OLD_TOWN_EXTRA_STOPS):
+                title, caption = labels[i * 2:i * 2 + 2]
+                clips["titles"].insert(index, title)
+                clips["captions"].insert(index, caption)
+                clips["audio"].insert(index, recordings[i] if lang == "en" else None)
+        return match[1] + json.dumps(languages, ensure_ascii=False, separators=(",", ":"))
+
+    tour, changed = re.subn(r'(<script id="clips" type="application/json">)([^\n]+)(?=</script>)',
+                            extend_clips, tour, count=1)
+    marker = "const content = JSON.parse(document.getElementById('clips').textContent);"
+    if not changed or marker not in tour:
+        raise ValueError("The immersive tour clip markup was not found")
+    stations = "".join(f"stations.splice({index}, 0, {json.dumps(station)});\n"
+                       for index, station in OLD_TOWN_EXTRA_STOPS)
+    return tour.replace(marker, stations + marker, 1)
 
 
 if __name__ == "__main__":
