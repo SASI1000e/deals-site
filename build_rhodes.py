@@ -324,6 +324,8 @@ def build():
     )
     tour = add_mandraki_gallery(tour)
     tour = add_nikos_english_narration(tour)
+    if 'id="tour-mobile-layout"' not in tour:
+        tour = tour.replace("</head>", TOUR_MOBILE_LAYOUT + "</head>", 1)
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
     guide_urls.append(site + "/guides/rhodes-immersive-360/")
@@ -520,6 +522,57 @@ def add_nikos_english_narration(tour):
     if not tracks_updated or not welcome_updated:
         raise ValueError("English narration could not be attached to the tour")
     return tour.replace("function canNarrate() {\n", "function canNarrate() {\n  if (lang === 'en') return false;\n", 1)
+
+
+TOUR_MOBILE_LAYOUT = """
+<style id="tour-mobile-layout">
+@media (max-width: 650px), (max-height: 520px) and (pointer: coarse) {
+  #tour{height:auto;min-height:100dvh;overflow:visible;grid-template-rows:auto minmax(52dvh,1fr) auto}
+  #tour:fullscreen{overflow:auto;max-height:100dvh}
+  #tour > header,#tour > footer {
+    padding-inline:max(.65rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  }
+  #tour > header{display:grid;gap:.35rem;padding-top:max(.45rem,env(safe-area-inset-top))}
+  #tour .brand small{font-size:.62rem}
+  #tour .brand strong{font-size:clamp(1.1rem,5vw,1.4rem);margin-top:.12rem}
+  #tour > header .controls{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) repeat(3,auto);
+    gap:.25rem;width:100%
+  }
+  #tour > header .controls > *{min-height:44px;min-width:0;padding:.3rem;text-align:center;font-size:.75rem}
+  #tour > header .controls > select{text-overflow:ellipsis}
+  #cc,#mapToggle,#full{min-inline-size:36px}
+  #intro h2{font-size:clamp(1.85rem,9vw,3rem);margin:.35rem 0 .65rem}
+  #intro > div{padding-bottom:1.5rem}
+  #intro button{min-height:44px}
+  #tour > footer{
+    grid-template-columns:minmax(0,1fr) auto;gap:.35rem .55rem;
+    padding-bottom:max(.5rem,env(safe-area-inset-bottom))
+  }
+  #tour > footer h1{font-size:clamp(1rem,4.5vw,1.32rem);line-height:1.15}
+  #tour > footer .controls{grid-column:2;grid-row:1;justify-content:end;max-width:44vw}
+  #prev,#next,#route button{min-height:44px}
+  #prev,#next{padding:.25rem .42rem;max-width:21vw;overflow-wrap:anywhere}
+  #route{grid-column:1/-1;grid-row:2;min-width:0;gap:.4rem;overscroll-behavior-x:contain}
+  #route button{font-size:.78rem;padding-inline:.65rem}
+  #transport{grid-column:1/-1;grid-row:3;gap:.5rem}
+  #seek{flex:1;width:auto;min-width:0;min-height:24px;margin:0}
+  #offers{grid-column:1/-1;grid-row:4;justify-content:space-between;gap:.25rem .5rem}
+  #offers > div{flex:1 1 7rem}
+  #offers strong{font-size:.76rem}
+  #activity{max-width:64%;line-height:1.2;min-height:36px;display:inline-flex;align-items:center}
+  #narrator{bottom:1.3rem;padding:.35rem .55rem;gap:.15rem .4rem;max-width:none;
+    grid-template-columns:32px minmax(0,1fr) auto;align-items:center}
+  #narrator .captain-photo{width:30px;height:30px;grid-row:1}
+  #narrator .welcome{grid-column:3;font-size:.67rem;max-width:44vw;margin:0;min-height:34px}
+  #caption{grid-column:1/-1;line-height:1.35;font-size:.78rem;max-height:5.4em;
+    overflow:auto;overscroll-behavior:contain;pointer-events:auto}
+  #retry{inset:auto .55rem .2rem auto;min-width:36px;min-height:36px}
+  #map{top:.45rem;width:min(285px,calc(100% - 1rem));z-index:4}
+  #harbor-photo figcaption{max-width:calc(100% - 1rem);font-size:.7rem}
+}
+</style>
+"""
 
 
 if __name__ == "__main__":
