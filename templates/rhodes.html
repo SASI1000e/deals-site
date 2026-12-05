@@ -938,10 +938,9 @@
     var q = p.toString();
     return ROOT + (code === "en" ? "./" : code + "/") + (q ? "?" + q : "") + location.hash;
   }
-  // The English page sends visitors to their language: ?lang=xx, a saved choice, or the browser language.
+  // English is the default. Respect an explicit URL or a language the visitor selected.
   if (LANG === "en") {
     var want = norm(params.get("lang")) || norm(store("rhodes-lang"));
-    if (!want && !params.get("lang")) { var nl = navigator.languages || [navigator.language]; for (var i = 0; i < nl.length && !want; i++) want = norm(nl[i]); }
     if (want && want !== "en" && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) { location.replace(langUrl(want)); return; }
   }
   var INTL = LANG === "no" ? "nb" : LANG;
