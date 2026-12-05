@@ -734,7 +734,7 @@ el: {
     "#nk-cap.open .f{animation:none}#nk-cap .f.hop{animation:nkhop .45s ease}" +
     "@keyframes nkbob{0%,100%{translate:0 0}50%{translate:0 -4px}}@keyframes nkhop{40%{translate:0 -8px}}" +
     "#nk-cap .s{margin-bottom:150px;max-width:220px;background:#fff;color:#12313f;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px rgba(0,25,40,.3);font-size:15px;line-height:1.4;text-align:start;animation:nkpop .5s 1.2s both}" +
-    "#nk-cap .s b{display:block;font-weight:700}#nk-cap.open .s,#nk-cap.quiet .s{display:none}" +
+    "#nk-cap .s b{display:block;font-weight:700}#nk-cap.open .s,#nk-cap.quiet .s,#nk-cap.wait .s{display:none}" +
     "@keyframes nkpop{from{opacity:0;transform:translateY(8px) scale(.95)}}" +
     "#nk-panel{position:fixed;right:104px;bottom:16px;z-index:9991;width:390px;height:min(640px,calc(100vh - 40px));display:flex;flex-direction:column;background:#fbf7ee;color:#12313f;border-radius:20px;box-shadow:0 24px 60px rgba(0,20,35,.45);overflow:hidden;font-size:16px;line-height:1.5;transform-origin:bottom right;transition:opacity .3s,transform .3s}" +
     "#nk-panel[hidden]{display:flex;opacity:0;transform:scale(.85) translateY(20px);pointer-events:none;visibility:hidden}" +
@@ -853,7 +853,11 @@ el: {
     hide = document.createElement("button"); hide.type = "button"; hide.id = "nk-hide"; hide.innerHTML = '<span aria-hidden="true">✕</span>';
     fig = cap.querySelector(".f");
     try { if (sessionStorage.getItem("nk-seen")) cap.classList.add("quiet"); if (localStorage.getItem("nk-min")) wrap.classList.add("min"); } catch (e) {}
-    setTimeout(function () { cap.classList.add("quiet"); }, innerWidth <= 640 ? 9000 : 14000);
+    if (innerWidth <= 640 && !cap.classList.contains("quiet")) {   // phones: say hello only after the first screen, so the bubble never covers the page's opening
+      cap.classList.add("wait");
+      var hello = function () { if (scrollY < innerHeight * .8) return; removeEventListener("scroll", hello); cap.classList.remove("wait"); try { sessionStorage.setItem("nk-seen", "1"); } catch (e) {} setTimeout(function () { cap.classList.add("quiet"); }, 7000); };
+      addEventListener("scroll", hello, { passive: true });
+    } else setTimeout(function () { cap.classList.add("quiet"); }, 14000);
     panel = document.createElement("section"); panel.id = "nk-panel"; panel.hidden = true;
     render();
     wrap.appendChild(cap); wrap.appendChild(hide);
