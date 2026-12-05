@@ -410,6 +410,7 @@ def build():
         )
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
+    polish_tour_pages(site)
     guide_urls.extend([site + "/guides/rhodes-immersive-360/",
                        site + "/guides/lindos-immersive-360/"])
     guide_urls += RL.build_legal(css, site, SITE_DIR)
@@ -580,6 +581,132 @@ for (const [id, direction] of [['harbor-photo-prev', -1], ['harbor-photo-next', 
     tour = tour.replace("if (harbor) pano.removeAttribute('src');",
                         "if (harbor) {\n    showHarborPhoto(0);\n    pano.removeAttribute('src');\n  }", 1)
     return tour
+
+
+# --- 360 tour pages: light pages (media in files), share tags, and Lindos tied into the site ---
+TOUR_PAGES = {
+    "rhodes-immersive-360": {
+        "title": "Rhodes Immersive 360° – Old Town virtual tour with Kapetan Nikos",
+        "desc": "Walk Rhodes Old Town in 13 real 360° panoramas, from d'Amboise Gate and the Street of the Knights to Mandraki and Elli Beach, narrated by Kapetan Nikos.",
+        "image": "img/knights.jpg"},
+    "lindos-immersive-360": {
+        "title": "Lindos Immersive 360° – virtual tour of Lindos, Rhodes",
+        "desc": "Explore Lindos in seven real 360° panoramas: St Paul's Bay, the village, the Church of Panagia, the Acropolis and the beaches, with an English audio guide.",
+        "image": "img/lindos.jpg"},
+}
+MEDIA_EXT = {"audio/mpeg": "mp3", "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png"}
+
+
+def externalize_media(page, out_dir, url_dir):
+    """Move base64 recordings and pictures out of the page into files that load only when needed."""
+    import base64
+    import hashlib
+
+    def save(b64, ext):
+        data = base64.b64decode(b64)
+        name = hashlib.sha1(data).hexdigest()[:12] + "." + ext
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.join(out_dir, name)
+        if not os.path.exists(path):
+            with open(path, "wb") as fh:
+                fh.write(data)
+        return url_dir + name
+
+    page = re.sub(r"data:(audio/mpeg|image/webp|image/jpeg|image/png);base64,([A-Za-z0-9+/=]+)",
+                  lambda m: save(m[2], MEDIA_EXT[m[1]]), page)
+
+    def bare(m):   # narration clips kept as bare base64 (the player adds the data: prefix itself)
+        import base64 as b
+        head = b.b64decode(m[1][:16] + "=" * (-len(m[1][:16]) % 4))
+        return '"' + save(m[1], "mp3") + '"' if head[:3] == b"ID3" or head[:1] == b"\xff" else m[0]
+    page, n = re.subn(r'"([A-Za-z0-9+/]{400,}={0,2})"', bare, page)
+    old = "audio.src = 'data:audio/mpeg;base64,' + selected.audio[step]"
+    if old in page:
+        page = page.replace(old, "audio.src = selected.audio[step]")
+    elif n and "data:audio/mpeg;base64,' +" in page:
+        raise ValueError("tour player still expects base64 clips")
+    return page
+
+
+def share_tags(page, site, slug):
+    meta = TOUR_PAGES[slug]
+    url = "%s/guides/%s/" % (site, slug)
+    tags = []
+    if 'name="description"' not in page:
+        tags.append('<meta name="description" content="%s">' % esc(meta["desc"]))
+    if 'rel="canonical"' not in page:
+        tags.append('<link rel="canonical" href="%s">' % url)
+    if 'property="og:image"' not in page:
+        tags += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Rhodes Travellers">',
+                 '<meta property="og:title" content="%s">' % esc(meta["title"]), '<meta property="og:description" content="%s">' % esc(meta["desc"]),
+                 '<meta property="og:url" content="%s">' % url, '<meta property="og:image" content="%s/%s">' % (site, meta["image"]),
+                 '<meta name="twitter:card" content="summary_large_image">', '<link rel="icon" href="/img/favicon-64.png">']
+    return page.replace("</head>", "\n".join(tags) + "\n</head>", 1) if tags else page
+
+
+LINDOS_TOP = """<header class="rt-top"><a class="rt-home" href="/"><img src="/img/logo-160.webp" alt="" width="32" height="32">Rhodes Travellers</a>
+<nav aria-label="Rhodes Travellers"><a href="/guides/rhodes-immersive-360/">Old Town 360°</a><a href="/guides/lindos-guide/">Lindos guide</a><a href="/car-rental/">Rent a car</a><a href="/guides/">Guides</a></nav></header>
+<div class="rt-title"><h1>Lindos Immersive 360°</h1></div>"""
+
+LINDOS_CSS = """<style id="rt-lindos-site">
+.rt-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;background:#0d2f4c;color:#fff;padding:.55rem clamp(.8rem,3vw,3rem);border:0}
+.rt-top a{color:#fff;text-decoration:none;font-weight:650;font-size:.9rem}.rt-home{display:flex;align-items:center;gap:.5rem;font-size:1rem!important}.rt-home img{border-radius:50%}
+.rt-top nav{display:flex;gap:.25rem .9rem;flex-wrap:wrap}.rt-top nav a{opacity:.88}.rt-top nav a:hover{opacity:1;text-decoration:underline}
+.rt-title{padding:.7rem clamp(.8rem,3vw,3rem) .2rem;max-width:1440px;margin:auto}
+.rt-book{max-width:1440px;margin:1.2rem auto 0;padding:0 clamp(.7rem,2vw,1.2rem)}.rt-book h2{margin-bottom:.3rem}.rt-book>p{margin:.1rem 0 .8rem;color:#4d6573}
+.rt-book ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem}
+.rt-book a{display:flex;flex-direction:column;gap:.2rem;height:100%;padding:.9rem 1rem;border:1px solid var(--line);border-radius:1rem;background:var(--light);text-decoration:none;color:var(--ink)}
+.rt-book a:hover{border-color:var(--sea);box-shadow:0 6px 20px #0c304518}.rt-book b{font-size:1.02rem}.rt-book small{color:#4d6573}.rt-book i{font-style:normal;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--sea)}
+@media(max-width:650px){.rt-top nav{width:100%;justify-content:space-between}.rt-title h1{font-size:1.35rem}.rt-book{padding:0 .7rem}}
+</style>"""
+
+
+def lindos_booking(site):
+    sub = "lindos-360"
+    gyg = lambda q: "https://www.getyourguide.com/s/?" + urlencode({"q": q, "partner_id": "UFE9XFV", "cmp": sub})
+    hotels = tp(EXPEDIA, "https://www.expedia.com/Hotel-Search?" + urlencode({"destination": "Lindos, Rhodes, Greece", "adults": "2"}), sub)
+    cards = [("Boat trip", "Rhodes Town to Lindos by boat", "A day on the water with swim stops on the east coast.", gyg("Rhodes boat trip to Lindos"), True),
+             ("Guided tour", "Lindos and the Acropolis with a guide", "Skip the guesswork: transport, the village and the Acropolis in one day.", gyg("Lindos Acropolis guided tour"), True),
+             ("Stay", "Hotels in Lindos", "Wake up under the Acropolis and have the beaches before the day crowds.", hotels, True),
+             ("Car rental", "Rent a car with MY WAY", "Free delivery, many cars with no deposit. Book on WhatsApp.", "/car-rental/", False),
+             ("Guide", "Lindos guide: parking, beaches, timing", "When to go, where to park and what to skip.", "/guides/lindos-guide/", False)]
+    lis = "".join('<li><a href="%s"%s><i>%s</i><b>%s</b><small>%s</small></a></li>'
+                  % (esc(u), ' target="_blank" rel="sponsored noopener"' if ext else "", esc(k), esc(t), esc(d)) for k, t, d, u, ext in cards)
+    return ('<section class="rt-book" aria-labelledby="rt-book-h"><h2 id="rt-book-h">Plan your day in Lindos</h2>'
+            '<p>Seen enough on screen? These are the ways our group members get there.</p><ul>%s</ul></section>\n' % lis)
+
+
+def polish_tour_pages(site):
+    for slug in TOUR_PAGES:
+        folder = os.path.join(RH_DIR, "guides", slug)
+        path = os.path.join(folder, "index.html")
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            page = fh.read()
+        if slug == "rhodes-immersive-360":   # English is the default language now (the player switches it if needed)
+            page = page.replace('<html lang="he" dir="rtl">', '<html lang="en" dir="ltr">', 1)
+        if slug == "lindos-immersive-360":
+            page = page.replace("| Rhodes Travelers", "| Rhodes Travellers")
+            if 'class="rt-top"' not in page:
+                page = re.sub(r'<header><h1>Lindos Immersive 360°</h1><a href="https://rhodestravelers.com/">Rhodes Travel+ers</a></header>',
+                              lambda m: LINDOS_TOP, page, count=1)
+                page = page.replace("</head>", LINDOS_CSS + "</head>", 1)
+                page = page.replace("<footer>", lindos_booking(site) + "<footer>", 1)
+
+            def stops(m):   # open on the real photo sphere above St Paul's Bay, not the road behind it
+                data = json.loads(m[2])
+                first = data[0]
+                if first.get("pano") == "xPqbhfddC1oqLy9izh2ysg":
+                    first.update({"pano": "CAoSF0NJSE0wb2dLRUlDQWdJRE9wXzNRbFFF", "lat": 36.0871048, "lon": 28.088309, "heading": 20,
+                                  "credit": "Erik · Google Maps",
+                                  "embed": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE9wXzNRbFFF!2m2!1d36.0871048!2d28.088309!3f20!4f-18!5f0.4"})
+                return m[1] + json.dumps(data, ensure_ascii=False) + m[3]
+            page = re.sub(r'(<script id="stops" type="application/json">)(.*?)(</script>)', stops, page, count=1, flags=re.S)
+        page = share_tags(page, site, slug)
+        page = externalize_media(page, os.path.join(folder, "media"), "/guides/%s/media/" % slug)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(page)
 
 
 def add_nikos_english_narration(tour):
