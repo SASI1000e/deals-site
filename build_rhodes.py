@@ -561,30 +561,89 @@ TOUR_MOBILE_LAYOUT = """
 """
 
 
+# Each row starts with the language code. Descriptions follow the order of the
+# seven additional beaches and the three featured beach cards.
+BEACH_LABELS = {row[0]: row[1:] for row in (line.split("|") for line in """
+en|10 recommended beaches in Rhodes|More beaches to explore|Directions|Beach guide|Affiliate link|Compare more beaches|Faliraki snorkelling cruise|Lindos cruise with swim stops|Beginner kitesurf lessons
+he|10 חופים מומלצים ברודוס|עוד חופים שכדאי להכיר|ניווט לחוף|למדריך החוף|קישור שותפים|השוו בין חופי רודוס|שיט שנורקל מפליראקי|שיט ללינדוס עם עצירות שחייה|שיעורי קייטסרף למתחילים
+de|10 empfehlenswerte Strände auf Rhodos|Weitere Strände entdecken|Route|Strandführer|Partnerlink|Weitere Strände vergleichen|Schnorchelfahrt ab Faliraki|Bootsfahrt nach Lindos mit Badestopps|Kitesurfkurse für Anfänger
+fr|10 plages à découvrir à Rhodes|D’autres plages à découvrir|Itinéraire|Guide de la plage|Lien affilié|Comparer les plages|Sortie snorkeling depuis Faliraki|Croisière à Lindos avec baignades|Cours de kitesurf pour débutants
+it|10 spiagge consigliate a Rodi|Altre spiagge da scoprire|Indicazioni|Guida alla spiaggia|Link di affiliazione|Confronta le spiagge|Snorkeling in barca da Faliraki|Crociera a Lindos con soste per nuotare|Lezioni di kitesurf per principianti
+es|10 playas recomendadas en Rodas|Más playas para descubrir|Cómo llegar|Guía de la playa|Enlace de afiliado|Compara más playas|Crucero de snorkel desde Faliraki|Crucero a Lindos con paradas para nadar|Clases de kitesurf para principiantes
+el|10 προτεινόμενες παραλίες στη Ρόδο|Περισσότερες παραλίες για εξερεύνηση|Οδηγίες|Οδηγός παραλίας|Σύνδεσμος συνεργάτη|Συγκρίνετε τις παραλίες|Κρουαζιέρα για σνόρκελινγκ από το Φαληράκι|Κρουαζιέρα στη Λίνδο με στάσεις για μπάνιο|Μαθήματα kitesurf για αρχάριους
+nl|10 aanbevolen stranden op Rhodos|Meer stranden om te ontdekken|Route|Strandgids|Partnerlink|Vergelijk meer stranden|Snorkeltocht vanuit Faliraki|Boottocht naar Lindos met zwemstops|Kitesurflessen voor beginners
+sv|10 rekommenderade stränder på Rhodos|Fler stränder att upptäcka|Vägbeskrivning|Strandguide|Annonslänk|Jämför fler stränder|Snorkeltur från Faliraki|Båttur till Lindos med badstopp|Kitesurflektioner för nybörjare
+da|10 anbefalede strande på Rhodos|Flere strande at opdage|Rutevejledning|Strandguide|Partnerlink|Sammenlign flere strande|Snorkeltur fra Faliraki|Bådtur til Lindos med badestop|Kitesurflektioner for begyndere
+no|10 anbefalte strender på Rhodos|Flere strender å utforske|Veibeskrivelse|Strandguide|Annonselenke|Sammenlign flere strender|Snorkletur fra Faliraki|Båttur til Lindos med badestopp|Kitesurfkurs for nybegynnere
+fi|10 suositeltua rantaa Rodoksella|Lisää rantoja tutustuttavaksi|Reittiohjeet|Rantaopas|Kumppanilinkki|Vertaile saaren rantoja|Snorklausretki Falirakista|Risteily Lindokseen uintipysähdyksin|Leijalautailutunteja aloittelijoille
+pl|10 polecanych plaż na Rodos|Odkryj kolejne plaże|Dojazd|Przewodnik po plaży|Link partnerski|Porównaj plaże|Rejs ze snorkelingiem z Faliraki|Rejs do Lindos z przerwami na kąpiel|Lekcje kitesurfingu dla początkujących
+cs|10 doporučených pláží na Rhodu|Objevte další pláže|Trasa|Průvodce pláží|Partnerský odkaz|Porovnejte další pláže|Plavba se šnorchlováním z Faliraki|Plavba do Lindosu se zastávkami na koupání|Lekce kitesurfingu pro začátečníky
+hu|10 ajánlott strand Rodoszon|Fedezz fel további strandokat|Útvonal|Strandkalauz|Partnerlink|Hasonlítsd össze a strandokat|Sznorkeltúra Falirakiból|Hajóút Lindoszba fürdőmegállókkal|Kitesurfórák kezdőknek
+""".strip().splitlines())}
+BEACH_DESCRIPTIONS = {row[0]: row[1:] for row in (line.split("|") for line in """
+en|A city beach near the Aquarium for a swim between sightseeing stops.|A long resort beach for cafés, sunbeds and water sports.|A small cove near Anthony Quinn Bay, with sand and rocks.|A rocky cove and historic spa complex for swimming and architecture.|A sheltered-looking bay below Lindos with two small beaches. Space is limited in summer.|A sheltered sandy beach near Haraki, good for a family outing.|A long beach with pebbles and sand. The seabed can drop away quickly.|Start with a morning snorkel, then walk over to Ladiko.|Spend the morning on the sand, then head to Kolymbia for lunch.|Check the wind, visit the sandbar and stop in Kattavia on the way back.
+he|חוף עירוני ליד האקווריום, להפסקת שחייה בין ביקורים בעיר.|חוף נופש ארוך עם בתי קפה, מיטות שיזוף וספורט ימי.|מפרץ קטן ליד אנתוני קווין, עם חול וסלעים.|מפרץ סלעי לצד מתחם המרחצאות ההיסטורי, לשחייה ולביקור במבנים.|מפרץ קטן מתחת ללינדוס עם שני חופים. בקיץ המקום מוגבל.|חוף חולי ומוגן ליד חראקי, שמתאים ליום עם המשפחה.|חוף ארוך עם חלוקים וחול. עומק המים יכול לגדול במהירות.|התחילו בשנורקל בבוקר והמשיכו ברגל לחוף לדיקו.|בלו את הבוקר על החול והמשיכו לארוחת צהריים בקולימביה.|בדקו את תחזית הרוח, בקרו בלשון החול ועצרו בקטאביה בדרך חזרה.
+de|Stadtstrand am Aquarium für eine Badepause beim Stadtbummel.|Langer Ferienstrand mit Cafés, Liegen und Wassersport.|Kleine Bucht bei Anthony Quinn mit Sand und Felsen.|Felsbucht mit historischer Therme für Badegäste und Architekturfans.|Kleine Bucht unterhalb von Lindos mit zwei Stränden. Im Sommer ist der Platz knapp.|Geschützter Sandstrand bei Haraki für einen Familienausflug.|Langer Strand mit Kies und Sand. Das Wasser kann schnell tief werden.|Morgens schnorcheln und anschließend nach Ladiko spazieren.|Den Vormittag am Sandstrand verbringen und in Kolymbia zu Mittag essen.|Wind prüfen, die Sandbank besuchen und auf dem Rückweg in Kattavia halten.
+fr|Plage urbaine près de l’aquarium pour une baignade entre deux visites.|Longue plage animée avec cafés, transats et sports nautiques.|Petite crique de sable et de rochers près de la baie Anthony Quinn.|Crique rocheuse et thermes historiques, pour se baigner et découvrir le lieu.|Petite baie sous Lindos avec deux plages. La place est limitée en été.|Plage de sable abritée près de Haraki, adaptée aux familles.|Longue plage de galets et de sable. L’eau peut devenir vite profonde.|Faites du snorkeling le matin, puis rejoignez Ladiko à pied.|Passez la matinée sur le sable, puis déjeunez à Kolymbia.|Vérifiez le vent, visitez le banc de sable et arrêtez-vous à Kattavia au retour.
+it|Spiaggia cittadina vicino all’acquario per una nuotata tra una visita e l’altra.|Lunga spiaggia turistica con bar, lettini e sport acquatici.|Piccola baia di sabbia e rocce vicino ad Anthony Quinn.|Baia rocciosa con terme storiche, ideale per nuotare e ammirare l’architettura.|Piccola baia sotto Lindos con due spiagge. In estate lo spazio è limitato.|Spiaggia sabbiosa riparata vicino ad Haraki, adatta a una gita in famiglia.|Lunga spiaggia di sabbia e ciottoli. L’acqua può diventare presto profonda.|Fai snorkeling al mattino e prosegui a piedi verso Ladiko.|Passa la mattina sulla sabbia e pranza a Kolymbia.|Controlla il vento, visita la lingua di sabbia e fermati a Kattavia al ritorno.
+es|Playa urbana junto al acuario para bañarse entre visitas.|Playa turística larga con cafeterías, tumbonas y deportes acuáticos.|Cala pequeña de arena y rocas cerca de la bahía de Anthony Quinn.|Cala rocosa con termas históricas para nadar y admirar la arquitectura.|Pequeña bahía bajo Lindos con dos playas. En verano hay poco espacio.|Playa de arena resguardada cerca de Haraki, ideal para una salida familiar.|Playa larga de arena y guijarros. El fondo puede descender rápidamente.|Haz snorkel por la mañana y sigue a pie hasta Ladiko.|Pasa la mañana en la arena y ve a comer a Kolymbia.|Consulta el viento, visita la lengua de arena y para en Kattavia al regreso.
+el|Παραλία της πόλης κοντά στο ενυδρείο για μια βουτιά ανάμεσα στις επισκέψεις.|Μεγάλη οργανωμένη παραλία με καφέ, ξαπλώστρες και θαλάσσια σπορ.|Μικρός όρμος με άμμο και βράχια δίπλα στον κόλπο Άντονι Κουίν.|Βραχώδης όρμος με ιστορικά λουτρά για μπάνιο και αρχιτεκτονική.|Μικρός κόλπος κάτω από τη Λίνδο με δύο παραλίες. Το καλοκαίρι ο χώρος είναι περιορισμένος.|Προφυλαγμένη αμμώδης παραλία κοντά στο Χαράκι για οικογενειακή εκδρομή.|Μεγάλη παραλία με βότσαλα και άμμο. Τα νερά μπορεί να βαθαίνουν απότομα.|Κάντε σνόρκελινγκ το πρωί και συνεχίστε με τα πόδια στο Λαδικό.|Περάστε το πρωί στην άμμο και πηγαίνετε για φαγητό στα Κολύμπια.|Ελέγξτε τον άνεμο, δείτε τη λωρίδα άμμου και σταματήστε στην Κατταβιά στην επιστροφή.
+nl|Stadsstrand bij het aquarium voor een duik tussen bezienswaardigheden door.|Lang toeristenstrand met cafés, ligbedden en watersport.|Kleine baai met zand en rotsen vlak bij Anthony Quinn Bay.|Rotsachtige baai bij de historische thermen, voor zwemmen en architectuur.|Kleine baai onder Lindos met twee stranden. In de zomer is de ruimte beperkt.|Beschut zandstrand bij Haraki, geschikt voor gezinnen.|Lang strand met kiezels en zand. Het kan snel diep worden.|Snorkel in de ochtend en wandel daarna naar Ladiko.|Breng de ochtend op het zand door en lunch in Kolymbia.|Controleer de wind, bezoek de zandbank en stop op de terugweg in Kattavia.
+sv|Stadsstrand nära akvariet för ett dopp mellan sevärdheterna.|Lång semesterstrand med kaféer, solstolar och vattensporter.|Liten vik med sand och klippor nära Anthony Quinn Bay.|Klippig vik vid de historiska baden med bad och arkitektur.|Liten vik nedanför Lindos med två stränder. På sommaren är det ont om plats.|Skyddad sandstrand nära Haraki, bra för familjeutflykter.|Lång strand med klappersten och sand. Det kan snabbt bli djupt.|Snorkla på morgonen och gå sedan till Ladiko.|Tillbringa förmiddagen på sanden och ät lunch i Kolymbia.|Kontrollera vinden, besök sandbanken och stanna i Kattavia på hemvägen.
+da|Bystrand ved akvariet til en dukkert mellem seværdighederne.|Lang feriestrand med caféer, liggestole og vandsport.|Lille bugt med sand og klipper nær Anthony Quinn Bay.|Klippebugt ved de historiske bade, hvor du kan svømme og se arkitekturen.|Lille bugt under Lindos med to strande. Om sommeren er der begrænset plads.|Beskyttet sandstrand nær Haraki, velegnet til en familietur.|Lang strand med småsten og sand. Vandet kan hurtigt blive dybt.|Snorkl om morgenen, og gå derefter til Ladiko.|Tilbring formiddagen på sandet, og spis frokost i Kolymbia.|Tjek vinden, besøg sandbanken, og gør stop i Kattavia på hjemvejen.
+no|Bystrand nær akvariet for en dukkert mellom severdighetene.|Lang feriestrand med kafeer, solsenger og vannsport.|Liten bukt med sand og klipper nær Anthony Quinn Bay.|Klippebukt ved de historiske badene for svømming og arkitektur.|Liten bukt nedenfor Lindos med to strender. Det er begrenset plass om sommeren.|Skjermet sandstrand nær Haraki, fin for familieturer.|Lang strand med småstein og sand. Det kan raskt bli dypt.|Snorkle om morgenen og gå deretter til Ladiko.|Tilbring formiddagen på sandstranden og spis lunsj i Kolymbia.|Sjekk vinden, besøk sandbanken og stopp i Kattavia på hjemveien.
+fi|Kaupunkiranta akvaarion lähellä, sopiva uintitauolle nähtävyyksien välissä.|Pitkä lomaranta, jolla on kahviloita, aurinkotuoleja ja vesiurheilua.|Pieni hiekka- ja kalliolahti Anthony Quinnin lahden vieressä.|Kallioinen poukama ja historiallinen kylpylä, jossa yhdistyvät uinti ja arkkitehtuuri.|Pieni lahti Lindoksen alapuolella ja kaksi rantaa. Kesällä tilaa on vähän.|Suojaisa hiekkaranta lähellä Harakia, hyvä valinta perheelle.|Pitkä pikkukivi- ja hiekkaranta. Vesi voi syventyä nopeasti.|Snorklaa aamulla ja kävele sitten Ladikoon.|Vietä aamupäivä hiekkarannalla ja lounasta Kolymbiassa.|Tarkista tuuli, käy hiekkasärkällä ja pysähdy paluumatkalla Kattaviassa.
+pl|Miejska plaża przy akwarium na kąpiel między zwiedzaniem.|Długa plaża kurortowa z kawiarniami, leżakami i sportami wodnymi.|Mała zatoka z piaskiem i skałami obok zatoki Anthony’ego Quinna.|Skalista zatoka i zabytkowe termy, idealne na kąpiel i zwiedzanie.|Mała zatoka pod Lindos z dwiema plażami. Latem jest mało miejsca.|Osłonięta piaszczysta plaża koło Haraki, dobra na rodzinny wypad.|Długa plaża z kamykami i piaskiem. Dno może szybko opadać.|Rano ponurkuj z maską, a potem przejdź pieszo do Ladiko.|Spędź poranek na piasku, a na obiad pojedź do Kolymbii.|Sprawdź wiatr, odwiedź mierzeję i w drodze powrotnej zatrzymaj się w Kattavii.
+cs|Městská pláž u akvária nabízí koupání mezi návštěvami památek.|Dlouhá pláž s kavárnami, lehátky a vodními sporty.|Malá písčito-skalnatá zátoka u zátoky Anthonyho Quinna.|Skalnatá zátoka a historické lázně pro koupání i obdivování architektury.|Malá zátoka pod Lindosem se dvěma plážemi. V létě je tu málo místa.|Chráněná písečná pláž u Haraki vhodná pro rodinný výlet.|Dlouhá oblázková a písečná pláž. Dno může rychle klesat.|Ráno si zašnorchlujte a pak dojděte pěšky do Ladika.|Stravte dopoledne na písku a poobědvejte v Kolymbii.|Zkontrolujte vítr, navštivte písečnou kosu a cestou zpět se zastavte v Kattavii.
+hu|Városi strand az akvárium mellett, egy gyors fürdőzésre a városnézés közben.|Hosszú üdülőstrand kávézókkal, napágyakkal és vízi sportokkal.|Kis homokos-sziklás öböl az Anthony Quinn-öböl mellett.|Sziklás öböl történelmi fürdővel, úszáshoz és az építészet felfedezéséhez.|Kis öböl Lindosz alatt két stranddal. Nyáron kevés a hely.|Védett homokos strand Haraki közelében, családi kirándulásra.|Hosszú, kavicsos-homokos strand. A víz hamar mélyülhet.|Reggel sznorkelezz, majd sétálj át Ladikóba.|Töltsd a délelőttöt a homokos parton, majd ebédelj Kolymbiában.|Ellenőrizd a szelet, nézd meg a homokpadot, majd hazafelé állj meg Kattaviában.
+""".strip().splitlines())}
+
+
+def beach_directions(name, label):
+    url = "https://www.google.com/maps/dir/?" + urlencode({"api": 1, "destination": name + ", Rhodes"})
+    return '<a class="beach-directions" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(url), esc(label))
+
+
+def add_more_beaches(page, lang, labels, descriptions):
+    title, more_title, map_label, *_ = labels
+    beaches = (
+        ("Elli Beach", "חוף אלי", "Παραλία Έλλη"),
+        ("Faliraki Beach", "חוף פליראקי", "Παραλία Φαληράκι"),
+        ("Ladiko Beach", "חוף לדיקו", "Παραλία Λαδικό"),
+        ("Kallithea Springs", "מעיינות קליתאה", "Πηγές Καλλιθέας"),
+        ("St Paul’s Bay", "מפרץ סנט פול", "Κόλπος Αγίου Παύλου"),
+        ("Agathi Beach", "חוף אגאתי", "Παραλία Αγάθη"),
+        ("Afandou Beach", "חוף אפאנדו", "Παραλία Αφάντου"),
+    )
+    name_index = {"he": 1, "el": 2}.get(lang, 0)
+    cards = "".join(
+        '<article class="beach beach-extra"><div><h3>%s</h3><p>%s</p>%s</div></article>'
+        % (esc(names[name_index]), esc(description), beach_directions(names[0], map_label))
+        for names, description in zip(beaches, descriptions, strict=True)
+    )
+    additions = '<h3 class="beaches-more-title">%s</h3><div class="beaches beaches-more">%s</div>' % (
+        esc(more_title), cards)
+    return re.sub(
+        r'(<section class="section wrap" id="beaches">)(.*?)(</section>)',
+        lambda m: m[1] + re.sub(r'<h2[^>]*>.*?</h2>', '<h2>%s</h2>' % esc(title), m[2], count=1)
+        + additions + m[3], page, count=1, flags=re.S)
+
+
 def add_beach_trip_planner(page, lang, root, guide_slugs):
-    hebrew = lang == "he"
-    label_lang = "he" if hebrew else "en"
+    labels = BEACH_LABELS[lang]
+    descriptions = BEACH_DESCRIPTIONS[lang]
+    _, _, map_label, guide_label, disclosure, compare_label, *activity_labels = labels
     cruise = "https://www.getyourguide.com/"
     beaches = (
-        ("aqbay", "anthony-quinn-bay-beach-guide",
-         cruise + "en-gb/faliraki-l121400/faliraki-boat-trip-to-anthony-quinn-the-caves-with-drinks-t390582/",
-         ("Book the Faliraki snorkelling cruise", "להזמנת שיט שנורקל מפליראקי"),
-         ("Start with a morning snorkel, then walk over to Ladiko.",
-          "התחילו בשנורקל בבוקר והמשיכו ברגל לחוף לדיקו."), True),
-        ("tsambika", "tsambika-beach-guide",
-         cruise + "lindos-l46233/from-rhodes-city-full-day-boat-trip-to-lindos-t146745/",
-         ("Book the Lindos cruise with swim stops", "להזמנת שיט ללינדוס עם עצירות שחייה"),
-         ("Spend the morning on the sand, then head to Kolymbia for lunch.",
-          "בלו את הבוקר על החול והמשיכו לארוחת צהריים בקולימביה."), True),
-        ("prasonisi", "prasonisi-beach-guide",
-         "https://www.kiteprasonisi.com/kitesurf-lessons-prasonisi-beginner",
-         ("See beginner kitesurf lessons", "לשיעורי קייטסרף למתחילים"),
-         ("Check the wind forecast, visit the sandbar and stop in Kattavia on the way back.",
-          "בדקו את תחזית הרוח, בקרו בלשון החול ועצרו בקטאביה בדרך חזרה."), False),
+        ("aqbay", "anthony-quinn-bay-beach-guide", "Anthony Quinn Bay",
+         cruise + "en-gb/faliraki-l121400/faliraki-boat-trip-to-anthony-quinn-the-caves-with-drinks-t390582/", True),
+        ("tsambika", "tsambika-beach-guide", "Tsambika Beach",
+         cruise + "lindos-l46233/from-rhodes-city-full-day-boat-trip-to-lindos-t146745/", True),
+        ("prasonisi", "prasonisi-beach-guide", "Prasonisi Beach",
+         "https://www.kiteprasonisi.com/kitesurf-lessons-prasonisi-beginner", False),
     )
-    guide_label = "למדריך החוף" if hebrew else "Read the beach guide"
-    disclosure = "קישור שותפים" if hebrew else "Affiliate link"
-    for image, slug, activity, labels, plans, affiliate in beaches:
+    for beach, activity_label, plan in zip(beaches, activity_labels, descriptions[7:], strict=True):
+        image, slug, name, activity, affiliate = beach
         if slug not in guide_slugs:
             continue
         href = ("" if slug in RA.LANG_SLUGS.get(lang, ()) else root) + "guides/" + slug + "/"
@@ -595,19 +654,21 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
             rel = "sponsored noopener"
             note = '<span class="beach-booking-disclosure">%s</span>' % esc(disclosure)
         actions = (
-            '<div class="beach-actions" lang="%s"><p>%s</p><a href="%s">%s</a>'
+            '<div class="beach-actions"><p>%s</p><a href="%s">%s</a>%s'
             '<a class="beach-booking" href="%s" target="_blank" rel="%s">%s</a>%s</div>'
-            % (label_lang, esc(plans[hebrew]), esc(href), esc(guide_label), esc(activity), rel, esc(labels[hebrew]), note)
+            % (esc(plan), esc(href), esc(guide_label), beach_directions(name, map_label),
+               esc(activity), rel, esc(activity_label), note)
         )
         pattern = r'(<article class="beach"><img src="(?:\.\./)?img/' + image + r'\.jpg"[^\n]*?</p>)(</div></article>)'
         page = re.sub(pattern, lambda m: m[1] + actions + m[2], page, count=1)
 
+    page = add_more_beaches(page, lang, labels, descriptions[:7])
+
     if "best-beaches-in-rhodes" in guide_slugs:
         slug = "best-beaches-in-rhodes"
         prefix = "" if slug in RA.LANG_SLUGS.get(lang, ()) else root
-        label = "השוו בין כל החופים ברודוס" if hebrew else "Compare more beaches in Rhodes"
-        comparison = '<p class="beach-compare"><a href="%sguides/%s/" lang="%s">%s</a></p>' % (
-            esc(prefix), slug, label_lang, esc(label))
+        comparison = '<p class="beach-compare"><a href="%sguides/%s/">%s</a></p>' % (
+            esc(prefix), slug, esc(compare_label))
         page = re.sub(r'(<section class="section wrap" id="beaches">.*?)(</section>)',
                       lambda m: m[1] + comparison + "\n  " + m[2], page, count=1, flags=re.S)
 
@@ -619,6 +680,8 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
       .beach-actions .beach-booking{background:#0d5260;color:white;border-color:#0d5260}
       .beach-actions a:hover{text-decoration:underline}
       .beach-booking-disclosure{font-size:.73rem}
+      .beaches-more-title{margin-block:1.5rem .65rem}
+      .beach-extra .beach-directions{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
       .beach-compare{margin-block:1rem 0;font-weight:650}
     </style>"""
     return page.replace("</head>", styles + "</head>", 1)
