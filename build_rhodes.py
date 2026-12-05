@@ -310,6 +310,11 @@ def build():
     )
     tour = add_mandraki_gallery(tour)
     tour = add_nikos_english_narration(tour)
+    tour = tour.replace(
+        "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'he';",
+        "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'en';",
+        1,
+    )
     if 'id="tour-mobile-layout"' not in tour:
         tour = tour.replace("</head>", TOUR_MOBILE_LAYOUT + "</head>", 1)
     with open(tour_path, "w", encoding="utf-8") as fh:
