@@ -381,6 +381,7 @@ def build():
         tour = add_nikos_english_narration(tour)
     tour = add_tour_extra_stops(tour)
     tour = add_old_town_stops(tour)
+    tour = add_old_town_stops(tour, HERITAGE_STOPS, HERITAGE_LABELS, "nikos-tour-en-heritage.json")
     tour = tour.replace(
         "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'he';",
         "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'en';",
@@ -388,6 +389,7 @@ def build():
     )
     tour = re.sub(r'<style id="tour-mobile-layout">.*?</style>\s*', "", tour, count=1, flags=re.S)
     tour = tour.replace("</head>", TOUR_MOBILE_LAYOUT + "</head>", 1)
+    tour = style_heritage_tour(tour)
     if 'id="tour-scene"' not in tour:
         tour = re.sub(
             r'<main>\s*(.*?)(<div id="narrator"[^>]*>.*?</div>)\s*(<button id="retry".*?</button>)\s*</main>',
@@ -1186,19 +1188,20 @@ OLD_TOWN_EXTRA_STOPS = (
 )
 
 
-def add_old_town_stops(tour):
-    if "stations.splice(6, 0, " in tour:
+def add_old_town_stops(tour, stops=OLD_TOWN_EXTRA_STOPS, translations=OLD_TOWN_EXTRA_LABELS,
+                       audio_file="nikos-tour-en-old-town.json"):
+    if f"stations.splice({stops[0][0]}, 0, " in tour:
         return tour
-    with open(os.path.join(ROOT_DIR, "templates", "nikos-tour-en-old-town.json"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT_DIR, "templates", audio_file), encoding="utf-8") as fh:
         recordings = json.load(fh)
-    if len(recordings) != len(OLD_TOWN_EXTRA_STOPS) or not all(recordings):
+    if len(recordings) != len(stops) or not all(recordings):
         raise ValueError("English narration is missing for the new Old Town stops")
 
     def extend_clips(match):
         languages = json.loads(match[2])
         for lang, clips in languages.items():
-            labels = OLD_TOWN_EXTRA_LABELS[lang]
-            for i, (index, _) in enumerate(OLD_TOWN_EXTRA_STOPS):
+            labels = translations[lang]
+            for i, (index, _) in enumerate(stops):
                 title, caption = labels[i * 2:i * 2 + 2]
                 clips["titles"].insert(index, title)
                 clips["captions"].insert(index, caption)
@@ -1211,8 +1214,78 @@ def add_old_town_stops(tour):
     if not changed or marker not in tour:
         raise ValueError("The immersive tour clip markup was not found")
     stations = "".join(f"stations.splice({index}, 0, {json.dumps(station)});\n"
-                       for index, station in OLD_TOWN_EXTRA_STOPS)
+                       for index, station in stops)
     return tour.replace(marker, stations + marker, 1)
+
+
+HERITAGE_STOPS = (
+    (3, {"embed": "https://www.google.com/maps/embed?pb=!4v1796495562413!6m8!1m7!"
+                  "1sCAoSFkNJSE0wb2dLRUlDQWdJRDRvN1NGZUE.!2m2!1d36.44425269257358!"
+                  "2d28.22386643388628!3f20!4f9!5f0.4", "x": 18, "y": 52}),
+    (9, {"embed": "https://www.google.com/maps/embed?pb=!4v1796495573716!6m8!1m7!"
+                  "1sCAoSF0NJSE0wb2dLRUlDQWdJQzR3TDd3cGdF!2m2!1d36.44285248790266!"
+                  "2d28.22980465324002!3f262!4f0!5f0.4", "x": 81, "y": 88}),
+)
+HERITAGE_LABELS = {row[0]: row[1:] for row in (line.split("|") for line in """
+en|Roloi Clock Tower|We are looking out from the Roloi Clock Tower. The dome and minaret mark the Suleiman Mosque we saw from street level. Turn slowly to see how the rooflines fit around the lanes below. If you visit in person, the tower viewpoint is reached by stairs.|Square of the Jewish Martyrs|This is the Square of the Jewish Martyrs in the old Jewish Quarter. Look for the seahorse fountain, then look around the square for the memorial to the Jewish residents deported during the Holocaust. Nearby lanes lead to the Kahal Shalom Synagogue.
+he|מגדל השעון רולוי|אנחנו צופים על העיר ממגדל השעון רולוי. הכיפה והמינרט שייכים למסגד סולימאן, שראינו מגובה הרחוב. הסתובבו לאט כדי לראות איך הגגות מקיפים את הסמטאות. בביקור במקום עולים לתצפית במדרגות.|כיכר חללי היהודים|זו כיכר חללי היהודים שברובע היהודי העתיק. חפשו את מזרקת סוסוני הים ואת האנדרטה ליהודי רודוס שגורשו בשואה. בסמטאות הסמוכות נמצא בית הכנסת קהל שלום.
+el|Πύργος του Ρολογιού|Από τον πύργο Ρολόι βλέπουμε τον τρούλο και τον μιναρέ του τζαμιού Σουλεϊμάν. Κοιτάξτε τις στέγες πάνω από τα σοκάκια. Η πρόσβαση στο σημείο θέας γίνεται με σκάλα.|Πλατεία Εβραίων Μαρτύρων|Αναζητήστε το σιντριβάνι με τους ιππόκαμπους και το μνημείο των Εβραίων της Ρόδου που εκτοπίστηκαν στο Ολοκαύτωμα. Η συναγωγή Καχάλ Σαλόμ βρίσκεται κοντά.
+fr|Tour de l’Horloge Roloi|Du haut de la tour, repérez le dôme et le minaret de la mosquée de Soliman. Regardez les toits au-dessus des ruelles. On accède au belvédère par des escaliers.|Place des Martyrs juifs|Repérez la fontaine aux hippocampes et le mémorial des Juifs de Rhodes déportés pendant la Shoah. La synagogue Kahal Shalom se trouve à proximité.
+de|Uhrturm Roloi|Vom Uhrturm aus sehen Sie die Kuppel und das Minarett der Süleyman-Moschee. Blicken Sie über die Dächer und Gassen. Zur Aussicht führt eine Treppe.|Platz der jüdischen Märtyrer|Suchen Sie den Seepferdchenbrunnen und das Denkmal für die im Holocaust deportierten Juden von Rhodos. Die Kahal-Shalom-Synagoge liegt in der Nähe.
+it|Torre dell’orologio Roloi|Dalla torre si vedono la cupola e il minareto della moschea di Solimano. Osservate i tetti sopra i vicoli. Al punto panoramico si sale per le scale.|Piazza dei Martiri Ebrei|Cercate la fontana dei cavallucci marini e il memoriale degli ebrei di Rodi deportati durante la Shoah. La sinagoga Kahal Shalom è nelle vicinanze.
+es|Torre del Reloj Roloi|Desde la torre se ven la cúpula y el minarete de la mezquita de Solimán. Mira los tejados por encima de las callejuelas. Al mirador se sube por escaleras.|Plaza de los Mártires Judíos|Busca la fuente de los caballitos de mar y el monumento a los judíos de Rodas deportados durante el Holocausto. La sinagoga Kahal Shalom está cerca.
+nl|Klokkentoren Roloi|Vanuit de toren zie je de koepel en minaret van de Süleymanmoskee. Bekijk de daken boven de steegjes. Het uitzichtpunt is bereikbaar via een trap.|Plein van de Joodse Martelaren|Zoek de zeepaardjesfontein en het monument voor de Joodse inwoners van Rhodos die tijdens de Holocaust zijn gedeporteerd. De Kahal Shalom-synagoge ligt vlakbij.
+pl|Wieża zegarowa Roloi|Z wieży widać kopułę i minaret meczetu Sulejmana. Przyjrzyj się dachom nad uliczkami. Na punkt widokowy prowadzą schody.|Plac Żydowskich Męczenników|Poszukaj fontanny z konikami morskimi i pomnika Żydów z Rodos deportowanych podczas Zagłady. Niedaleko znajduje się synagoga Kahal Szalom.
+cs|Hodinová věž Roloi|Z věže uvidíte kupoli a minaret Sulejmanovy mešity. Rozhlédněte se po střechách nad uličkami. Na vyhlídku vedou schody.|Náměstí židovských mučedníků|Najděte fontánu s mořskými koníky a památník Židů z Rhodu deportovaných za holokaustu. Nedaleko stojí synagoga Kahal Šalom.
+hu|Roloi óratorony|A toronyból látszik a Szulejmán-mecset kupolája és minaretje. Nézz körbe a sikátorok fölötti háztetőkön. A kilátóhoz lépcsők vezetnek.|A zsidó mártírok tere|Keresd meg a csikóhalas szökőkutat és a holokauszt idején deportált rodoszi zsidók emlékművét. A Kahal Salom zsinagóga a közelben található.
+sv|Klocktornet Roloi|Från tornet ser du kupolen och minareten på Suleimanmoskén. Se ut över taken ovanför gränderna. Utsiktsplatsen nås via en trappa.|Judiska martyrernas torg|Leta efter sjöhästfontänen och minnesmärket över judarna från Rhodos som deporterades under Förintelsen. Kahal Shalom-synagogan ligger i närheten.
+da|Klokketårnet Roloi|Fra tårnet kan du se kuplen og minareten på Suleimanmoskéen. Se ud over tagene og gyderne. Udsigten nås ad en trappe.|De Jødiske Martyrers Plads|Find søhestefontænen og mindesmærket for de jøder fra Rhodos, der blev deporteret under Holocaust. Kahal Shalom-synagogen ligger i nærheden.
+no|Klokketårnet Roloi|Fra tårnet ser du kuppelen og minareten til Suleiman-moskeen. Se ut over takene og smugene. Du kommer til utsiktspunktet via en trapp.|De jødiske martyrenes plass|Se etter sjøhestfontenen og minnesmerket over jødene fra Rhodos som ble deportert under Holocaust. Kahal Shalom-synagogen ligger like ved.
+fi|Roloin kellotorni|Tornista näkyvät Suleimanin moskeijan kupoli ja minareetti. Katsele kattoja ja kujia. Näköalapaikalle noustaan portaita.|Juutalaisten marttyyrien aukio|Etsi merihevossuihkulähde ja holokaustin aikana karkotettujen Rodoksen juutalaisten muistomerkki. Kahal Shalomin synagoga on lähellä.
+""".strip().splitlines())}
+
+
+def style_heritage_tour(tour):
+    if 'id="tour-aegean-theme"' in tour:
+        return tour
+    theme = """
+<style id="tour-aegean-theme">
+#tour{--line:#b5cccf;--gold:#f1cd8a;background:#f7f1e5}
+#tour>header{background:#102f46;color:#fff;border-bottom:1px solid #84bfca;box-shadow:none}
+#tour .brand strong{font-family:Georgia,serif;font-weight:500}
+#tour .brand a{color:#c8e8eb}
+#tour>header .controls>*{background:#1c4860;color:#fff;border-color:#85b6c1}
+#tour>header .controls button[aria-pressed=true]{background:#d8edeb;color:#102f46}
+#tour>main{background:#102f46}
+#intro{background:linear-gradient(0deg,#082c46f2 4%,#082c46bb 34%,transparent 85%)}
+#intro #start{background:#f1cd8a;color:#142f43}
+#tour>footer{color:#15384d;background:#f7f1e5;border-top:1px solid #b5cccf}
+#tour footer h1{font-family:Georgia,serif;font-weight:500}
+#tour #counter,#tour #status,#tour #timer{color:#34566b}
+#tour footer button{background:#eef5f2;color:#15384d;border-color:#a0bfc3}
+#tour #next:not(:disabled),#tour #route button[aria-current=true]{background:#1c5b70;color:#fff;border-color:#1c5b70;outline:none}
+#tour #activity{background:#1c5b70;color:#fff}
+#tour #route{gap:.45rem;scrollbar-color:#759ba5 transparent}
+#tour #route button{scroll-margin-inline:.5rem}
+#tour #route button:focus-visible,#tour>footer .controls button:focus-visible{outline:2px solid #15556d}
+#tour .route-progress{width:100%;height:4px;display:block;margin:.3rem 0 .25rem;accent-color:#1c5b70}
+#tour #seek{accent-color:#1c5b70}
+#tour #offers small{color:#34566b}
+#tour #narrator{background:#0e344be8;border-color:#86bacb}
+@media(max-width:650px){
+  #tour .route-progress{max-width:12rem}
+  #tour #narrator{background:#103b52;color:#fff}
+  #tour #route button{min-height:44px}
+}
+</style>
+"""
+    tour = tour.replace("</head>", theme + "</head>", 1)
+    tour = tour.replace('<h1 id="title"></h1>', '<h1 id="title"></h1>'
+                        '<progress id="route-progress" class="route-progress" aria-labelledby="counter"></progress>', 1)
+    marker = "  byId('counter').textContent = (step + 1) + ' / ' + stations.length;"
+    return tour.replace(marker, marker + """
+  byId('route-progress').max = stations.length;
+  byId('route-progress').value = step + 1;""", 1)
 
 
 if __name__ == "__main__":
