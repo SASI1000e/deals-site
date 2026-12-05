@@ -377,7 +377,9 @@ def build():
         1,
     )
     tour = add_mandraki_gallery(tour)
-    tour = add_nikos_english_narration(tour)
+    if "stations.splice(4, " not in tour:
+        tour = add_nikos_english_narration(tour)
+    tour = add_tour_extra_stops(tour)
     tour = tour.replace(
         "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'he';",
         "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'en';",
@@ -1086,6 +1088,70 @@ def add_rhodes_activities(page, lang, root, url, site, booking_label, originals)
       .activity-credits summary{cursor:pointer}
     </style>"""
     return page.replace("</head>", style + "</head>", 1)
+
+
+TOUR_EXTRA_LABELS = {row[0]: row[1:] for row in (line.split("|") for line in """
+en|Street of the Knights|Welcome to the Street of the Knights. Look up at the stone facades and arched doorways. This cobbled street leads uphill towards the Palace of the Grand Master.|Elli Beach|We're at Elli Beach, where Rhodes Town meets the sea. Turn towards the water for the view, then look along the shore towards the aquarium. This is the last stop on our tour.
+he|רחוב האבירים|ברוכים הבאים לרחוב האבירים. הביטו בחזיתות האבן ובפתחים המקושתים. הרחוב המרוצף עולה לכיוון ארמון ראש מסדר האבירים.|חוף אלי|הגענו לחוף אלי, במקום שבו העיר רודוס פוגשת את הים. הסתובבו לכיוון המים, ואז הביטו לאורך החוף לכיוון האקווריום. זו התחנה האחרונה בסיור שלנו.
+el|Οδός των Ιπποτών|Καλώς ήρθατε στην Οδό των Ιπποτών. Κοιτάξτε τις πέτρινες προσόψεις και τις τοξωτές εισόδους. Ο λιθόστρωτος δρόμος ανηφορίζει προς το Παλάτι του Μεγάλου Μαγίστρου.|Παραλία Έλλη|Βρισκόμαστε στην παραλία Έλλη, εκεί όπου η πόλη της Ρόδου συναντά τη θάλασσα. Στρέψτε το βλέμμα προς το νερό και έπειτα κατά μήκος της ακτής προς το ενυδρείο. Αυτή είναι η τελευταία μας στάση.
+fr|Rue des Chevaliers|Bienvenue dans la rue des Chevaliers. Levez les yeux vers les façades en pierre et les portes voûtées. Cette rue pavée monte vers le palais du Grand Maître.|Plage Elli|Nous voici à la plage Elli, là où la ville de Rhodes rejoint la mer. Regardez vers l’eau, puis suivez le rivage du regard en direction de l’aquarium. C’est notre dernière étape.
+de|Ritterstraße|Willkommen in der Ritterstraße. Schauen Sie zu den steinernen Fassaden und den Torbögen hinauf. Die gepflasterte Straße führt bergauf zum Großmeisterpalast.|Elli-Strand|Wir sind am Elli-Strand, wo die Stadt Rhodos ans Meer grenzt. Blicken Sie aufs Wasser und dann am Ufer entlang in Richtung Aquarium. Das ist unser letzter Halt.
+it|Via dei Cavalieri|Benvenuti in Via dei Cavalieri. Alzate lo sguardo verso le facciate in pietra e i portali ad arco. La strada lastricata sale verso il Palazzo del Gran Maestro.|Spiaggia di Elli|Siamo alla spiaggia di Elli, dove la città di Rodi incontra il mare. Guardate l’acqua, poi seguite con lo sguardo la costa verso l’acquario. È l’ultima tappa del tour.
+es|Calle de los Caballeros|Bienvenidos a la calle de los Caballeros. Mirad las fachadas de piedra y las puertas arqueadas. Esta calle empedrada sube hacia el Palacio del Gran Maestre.|Playa de Elli|Estamos en la playa de Elli, donde la ciudad de Rodas se encuentra con el mar. Mirad hacia el agua y después seguid la costa con la vista hacia el acuario. Es la última parada del recorrido.
+nl|Ridderstraat|Welkom in de Ridderstraat. Kijk omhoog naar de stenen gevels en de gebogen deuropeningen. Deze geplaveide straat loopt omhoog naar het Paleis van de Grootmeester.|Ellistrand|We zijn op het Ellistrand, waar Rhodos-stad aan zee ligt. Kijk eerst uit over het water en dan langs de kust richting het aquarium. Dit is onze laatste halte.
+pl|Ulica Rycerzy|Witamy na ulicy Rycerzy. Spójrz na kamienne fasady i łukowate portale. Brukowana ulica prowadzi pod górę do Pałacu Wielkich Mistrzów.|Plaża Elli|Jesteśmy na plaży Elli, gdzie miasto Rodos styka się z morzem. Spójrz na wodę, a potem wzdłuż brzegu w stronę akwarium. To ostatni przystanek wycieczki.
+cs|Ulice rytířů|Vítejte v ulici rytířů. Podívejte se na kamenné fasády a klenuté vchody. Dlážděná ulice stoupá k paláci velmistra.|Pláž Elli|Jsme na pláži Elli, kde město Rhodos sahá až k moři. Podívejte se na vodu a potom podél pobřeží směrem k akváriu. Tady naše prohlídka končí.
+hu|A Lovagok utcája|Üdv a Lovagok utcájában! Nézd meg a kőhomlokzatokat és a boltíves kapukat. A macskaköves utca felfelé vezet a Nagymesteri palotához.|Elli strand|Az Elli strandon vagyunk, ahol Rodosz városa a tengerhez ér. Nézz a víz felé, majd kövesd a partot a tekinteteddel az akvárium irányába. Ez a túránk utolsó állomása.
+sv|Riddargatan|Välkommen till Riddargatan. Titta upp på stenfasaderna och de välvda portarna. Den stenlagda gatan leder upp till stormästarens palats.|Elli-stranden|Vi är på Elli-stranden, där staden Rhodos möter havet. Titta ut över vattnet och följ sedan stranden med blicken mot akvariet. Det här är vårt sista stopp.
+da|Riddergaden|Velkommen til Riddergaden. Se op på stenfacaderne og de buede døråbninger. Den brostensbelagte gade fører op til stormesterens palads.|Elli-stranden|Vi er på Elli-stranden, hvor Rhodos by møder havet. Kig ud over vandet og derefter langs kysten mod akvariet. Det er turens sidste stop.
+no|Riddergaten|Velkommen til Riddergaten. Se opp på steinfasadene og de buede inngangene. Den brosteinsbelagte gaten går opp til stormesterens palass.|Elli-stranden|Vi er på Elli-stranden, der Rhodos by møter havet. Se ut over vannet og deretter langs kysten mot akvariet. Dette er siste stopp på turen.
+fi|Ritarikatu|Tervetuloa Ritarikadulle. Katso kivisiä julkisivuja ja kaarevia oviaukkoja. Mukulakivikatu nousee kohti suurmestarin palatsia.|Ellin ranta|Olemme Ellin rannalla, jossa Rodoksen kaupunki kohtaa meren. Katso ensin merelle ja sitten rantaa pitkin kohti akvaariota. Tämä on kierroksen viimeinen pysähdys.
+""".strip().splitlines())}
+
+
+TOUR_EXTRA_STOPS = (
+    {"embed": "https://www.google.com/maps/embed?pb=!4v1796480324060!6m8!1m7!"
+              "1sCAoSFkNJSE0wb2dLRUlDQWdJQ0c4ZXpoUWc.!2m2!1d36.44504408077889!"
+              "2d28.22628292056324!3f104!4f4!5f0.4", "x": 51, "y": 39},
+    {"embed": "https://www.google.com/maps/embed?pb=!4v1796480330473!6m8!1m7!"
+              "1sCAoSFkNJSE0wb2dLRUlDQWdJREU1ODJSYWc.!2m2!1d36.45501319118404!"
+              "2d28.22184721052604!3f40!4f1!5f0.4", "x": 10, "y": 5, "coast": True},
+)
+
+
+def add_tour_extra_stops(tour):
+    if "stations.splice(4, " in tour:
+        return tour
+    with open(os.path.join(ROOT_DIR, "templates", "nikos-tour-en-extra.json"), encoding="utf-8") as fh:
+        english_audio = json.load(fh)
+    if len(english_audio) != len(TOUR_EXTRA_STOPS) or not all(english_audio):
+        raise ValueError("English recordings must cover both new tour stops")
+
+    def extend_clips(match):
+        languages = json.loads(match[2])
+        for lang, clips in languages.items():
+            knights, knights_caption, elli, elli_caption = TOUR_EXTRA_LABELS[lang]
+            clips["titles"].insert(4, knights)
+            clips["titles"].append(elli)
+            clips["captions"].insert(4, knights_caption)
+            clips["captions"].append(elli_caption)
+            clips["audio"].insert(4, english_audio[0] if lang == "en" else None)
+            clips["audio"].append(english_audio[1] if lang == "en" else None)
+        return match[1] + json.dumps(languages, ensure_ascii=False, separators=(",", ":"))
+
+    tour, changed = re.subn(r'(<script id="clips" type="application/json">)([^\n]+)(?=</script>)',
+                            extend_clips, tour, count=1)
+    if not changed:
+        raise ValueError("Tour captions were not found")
+    definitions = (
+        "\n" + "stations.splice(4, " + json.dumps(TOUR_EXTRA_STOPS[0]) + ");\n"
+        + "stations.push(" + json.dumps(TOUR_EXTRA_STOPS[1]) + ");"
+    )
+    tour, changed = re.subn(r"^stations\.push\([^\n]+harbor:true\}\);$",
+                            lambda m: m[0] + definitions, tour, count=1, flags=re.M)
+    if not changed:
+        raise ValueError("The Mandraki station was not found")
+    return tour
 
 
 if __name__ == "__main__":
