@@ -673,8 +673,39 @@ def beach_directory(lang, map_label):
     )
 
 
-def add_more_beaches(page, lang, labels, descriptions):
-    _, more_title, map_label, *_ = labels
+BEACH_CARD_PHOTOS = (
+    ("7/7e", "Elli_Beach_in_Rhodes.jpg", 535, "Burkhard Mücke", "by-sa/4.0"),
+    ("8/8f", "Rhodos,_Faliraki,_beach_-_panoramio.jpg", 720, "vitsoft", "by/3.0"),
+    ("4/4d", "Ladiko_beach._Rhodes,_Greece.jpg", 374, "Volodymyr Vlasenko", "by-sa/3.0"),
+    ("", "kallithea-800.webp", 0, "", ""),
+    ("2/2f", "StPauls_Bay_Lindos.jpg", 639, "Saffron Blaze", "by-sa/3.0"),
+    ("e/e2", "Agathe_Beach,_Rhodos_Mai_2016.JPG", 720, "Kritzolina", "by-sa/4.0"),
+    ("7/7b", "Afandou_Beach.jpg", 721, "User: Hombre at Wikivoyage Shared", "by-sa/3.0"),
+)
+
+
+def beach_card_image(photo, name, root):
+    folder, filename, height, author, license_path = photo
+    if not folder:
+        return '<img src="%simg/%s" loading="lazy" decoding="async" alt="%s">' % (
+            esc(root), esc(filename), esc(name)), ""
+    file_url = quote(filename)
+    image = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/%s/%s/960px-%s' % (
+        folder, file_url, file_url)
+    source = "https://commons.wikimedia.org/wiki/File:" + file_url
+    license_url = "https://creativecommons.org/licenses/" + license_path + "/"
+    license_label = "CC " + license_path.upper().replace("/", " ")
+    credit = (
+        '<small class="beach-photo-credit"><a href="%s" target="_blank" rel="noopener">%s</a>'
+        ' · <a href="%s" target="_blank" rel="noopener">%s</a></small>'
+        % (esc(source), esc(author), esc(license_url), esc(license_label))
+    )
+    return '<img src="%s" width="960" height="%d" loading="lazy" decoding="async" alt="%s">' % (
+        esc(image), height, esc(name)), credit
+
+
+def add_more_beaches(page, lang, root, labels, descriptions):
+    _, _, map_label, *_ = labels
     title = BEACH_DIRECTORY_LABELS[lang][0]
     beaches = (
         ("Elli Beach", "חוף אלי", "Παραλία Έλλη"),
@@ -686,17 +717,23 @@ def add_more_beaches(page, lang, labels, descriptions):
         ("Afandou Beach", "חוף אפאנדו", "Παραλία Αφάντου"),
     )
     name_index = {"he": 1, "el": 2}.get(lang, 0)
-    cards = "".join(
-        '<article class="beach beach-extra"><div><h3>%s</h3><p>%s</p>%s</div></article>'
-        % (esc(names[name_index]), esc(description), beach_directions(names[0], map_label))
-        for names, description in zip(beaches, descriptions, strict=True)
-    )
-    additions = '<h3 class="beaches-more-title">%s</h3><div class="beaches beaches-more">%s</div>' % (
-        esc(more_title), cards)
-    return re.sub(
-        r'(<section class="section wrap" id="beaches">)(.*?)(</section>)',
-        lambda m: m[1] + re.sub(r'<h2[^>]*>.*?</h2>', '<h2>%s</h2>' % esc(title), m[2], count=1)
-        + additions + beach_directory(lang, map_label) + m[3], page, count=1, flags=re.S)
+    cards = []
+    for names, description, photo in zip(beaches, descriptions, BEACH_CARD_PHOTOS, strict=True):
+        name = names[name_index]
+        image, credit = beach_card_image(photo, name, root)
+        cards.append(
+            '<article class="beach beach-extra">%s<div><h3>%s</h3><p>%s</p>%s%s</div></article>'
+            % (image, esc(name), esc(description), beach_directions(names[0], map_label), credit)
+        )
+
+    def expand_section(match):
+        body = re.sub(r'<h2[^>]*>.*?</h2>', '<h2>%s</h2>' % esc(title), match[2], count=1)
+        grid_end = body.rfind("</div>")
+        return (match[1] + body[:grid_end] + "".join(cards) + body[grid_end:]
+                + beach_directory(lang, map_label) + match[3])
+
+    return re.sub(r'(<section class="section wrap" id="beaches">)(.*?)(</section>)',
+                  expand_section, page, count=1, flags=re.S)
 
 
 def add_beach_trip_planner(page, lang, root, guide_slugs):
@@ -732,7 +769,7 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
         pattern = r'(<article class="beach"><img src="(?:\.\./)?img/' + image + r'\.jpg"[^\n]*?</p>)(</div></article>)'
         page = re.sub(pattern, lambda m: m[1] + actions + m[2], page, count=1)
 
-    page = add_more_beaches(page, lang, labels, descriptions[:7])
+    page = add_more_beaches(page, lang, root, labels, descriptions[:7])
 
     if "best-beaches-in-rhodes" in guide_slugs:
         slug = "best-beaches-in-rhodes"
@@ -743,15 +780,15 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
                       lambda m: m[1] + comparison + "\n  " + m[2], page, count=1, flags=re.S)
 
     styles = """<style>
-      .beach .beach-actions{display:grid;gap:.4rem;padding:.65rem 0 0}
-      .beach-actions a{min-height:44px;display:flex;align-items:center;justify-content:center;
-        text-align:center;border:1px solid currentColor;border-radius:10px;padding:.45rem .65rem;
-        line-height:1.25;font-size:.88rem;font-weight:650;text-decoration:none}
-      .beach-actions .beach-booking{background:#0d5260;color:white;border-color:#0d5260}
-      .beach-actions a:hover{text-decoration:underline}
-      .beach-booking-disclosure{font-size:.73rem}
-      .beaches-more-title{margin-block:1.5rem .65rem}
-      .beach-extra .beach-directions{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+      #beaches .beach img{display:block;height:auto;max-height:none;aspect-ratio:16/10}
+      .beach .beach-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .8rem;padding:.65rem 0 0}
+      .beach-actions p{flex-basis:100%}
+      .beach-actions a,.beach-extra .beach-directions{min-height:44px;display:inline-flex;align-items:center;
+        color:var(--sea);font-weight:650;text-underline-offset:.2em}
+      .beach-actions .beach-booking{background:var(--sea-tint);border-radius:999px;padding:.4rem .8rem}
+      .beach-booking-disclosure,.beach .beach-photo-credit{font-size:.73rem;color:var(--muted)}
+      .beach-photo-credit{display:block;font-weight:400}
+      .beach-photo-credit a{color:inherit}
       #beach-directory{margin-block:1.4rem 0;border:1px solid currentColor;border-radius:12px;padding:.2rem .85rem}
       #beach-directory summary{cursor:pointer;font-weight:700;padding-block:.7rem}
       #beach-directory ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
