@@ -52,8 +52,28 @@ jobs:
         run: python fetch_fly_images.py
       - name: Weather and sea conditions for "Rhodes today" (Open-Meteo)
         run: python fetch_today.py
+      # keeps the narration clips between runs, so each text is spoken only once
+      - name: Restore narration clips from earlier runs
+        uses: actions/cache/restore@v5
+        with:
+          path: cache/voice
+          key: voice-${{ github.run_id }}
+          restore-keys: voice-
       - name: Build Rhodes guide pages (all languages)
         run: python build_rhodes.py
+      - name: Kapetan Nikos narration in every language (free Microsoft neural voices)
+        id: voices
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          pip install --quiet edge-tts mutagen
+          python make_voices.py
+      - name: Keep new narration clips for the next runs
+        if: steps.voices.outputs.new != '' && steps.voices.outputs.new != '0'
+        uses: actions/cache/save@v5
+        with:
+          path: cache/voice
+          key: voice-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
