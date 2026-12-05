@@ -205,6 +205,7 @@ def build():
             h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/').replace('href="fonts/', 'href="../fonts/')
 
         h = add_beach_trip_planner(h, lang, root, order)
+        h = add_rhodes_activities(h, lang, get("see_tours_prices"))
 
         # GetYourGuide links in the HTML itself (crawlers and no-JS visitors see the real destination)
         h = re.sub(r'data-gyg="([^"]+)" href="#"', lambda m: 'data-gyg="%s" href="%s" target="_blank" rel="sponsored noopener"' % (m.group(1), esc(gyg(html.unescape(m.group(1))))), h)
@@ -840,6 +841,78 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
       #beach-directory .beach-directions{display:flex;align-items:center;min-height:36px;color:var(--sea)}
       #beach-directory .beach-photo-credit,.beach-directory-source{font-size:.72rem;color:var(--muted)}
       .beach-compare{margin-block:1rem 0;font-weight:650}
+    </style>"""
+    return page.replace("</head>", styles + "</head>", 1)
+
+
+# Product pages are used where a specific experience was verified. The remaining
+# links lead to the relevant Rhodes attraction or activity category.
+RHODES_EXTRA_ACTIVITIES = (
+    ("rhodes-l409/rhodes-stand-up-paddleboard-and-snorkeling-tour-t112099/", "Paddleboard and snorkel by a sea cave", "סאפ ושנורקל ליד מערה ימית"),
+    ("rhodes-l409/canoe-kayak-tours-tc61/", "Sea kayaking along the coast", "קיאקים לאורך החוף"),
+    ("rhodes-l409/jet-skis-tc67/", "Jet skiing", "אופנועי ים"),
+    ("rhodes-l409/sailboat-tours-tc51/", "Day sailing on a sailboat", "יום הפלגה בסירת מפרש"),
+    ("en-gb/dodecanese-l32326/rhodes-town-fishing-boat-trip-with-fish-meal-and-swim-stops-t460121/", "Fishing boat trip with a meal and swim stops", "שיט דיג עם ארוחה ועצירות שחייה"),
+    ("en-gb/faliraki-l121400/faliraki-boat-trip-to-anthony-quinn-the-caves-with-drinks-t390582/", "Swim at Anthony Quinn Bay and the sea caves", "שחייה במפרץ אנתוני קווין ובמערות הים"),
+    ("rhodes-l409/dolphin-whale-watching-tc49/", "Marine wildlife boat trips", "שיט לצפייה בבעלי חיים ימיים"),
+    ("blutopia-marine-park-l189523/", "Explore Blutopia Marine Park", "ביקור בפארק הימי בלוטופיה"),
+    ("saint-paul-s-bay-rhodes-l147838/", "Explore St Paul’s Bay", "בילוי במפרץ סנט פול"),
+    ("elli-beach-rhodes-l165232/", "Activities at Elli Beach", "פעילויות בחוף אלי"),
+    ("en-gb/kremasti-l175903/kremasti-rhodes-4x4-polaris-buggy-off-road-tour-t291850/", "Off-road buggy tour from Kremasti", "טיול באגי בשטח מקרמסטי"),
+    ("en-au/kremasti-l175903/rhodes-unforgettable-horseback-adventures-t697142/", "Seaside horseback riding", "רכיבה על סוסים ליד הים"),
+    ("rhodes-l409/hiking-tc71/", "Guided hiking in Rhodes", "טיולי הליכה מודרכים ברודוס"),
+    ("lindos-l46233/lindos-experience-and-7-springs-with-escort-t418800/", "Seven Springs and Lindos by bus", "שבעת המעיינות ולינדוס באוטובוס"),
+    ("filerimos-l123025/", "Visit Filerimos Hill", "ביקור בגבעת פילרימוס"),
+    ("rhodes-l409/hidden-gems-tc268/", "Explore lesser-known spots", "סיורים למקומות פחות מוכרים ברודוס"),
+    ("palace-of-the-grand-master-of-the-knights-of-rhodes-l132568/", "Palace of the Grand Master", "ארמון ראש מסדר האבירים"),
+    ("archaeological-museum-of-rhodes-l168100/", "Archaeological Museum of Rhodes", "המוזיאון הארכאולוגי של רודוס"),
+    ("archaeological-site-of-kamiros-l200817/", "Explore ancient Kamiros", "סיור בקאמירוס העתיקה"),
+    ("acropolis-of-rhodes-l121415/", "Acropolis of Rhodes Town", "האקרופוליס של העיר רודוס"),
+    ("rhodes-l409/hop-on-hop-off-tours-tc9/", "Hop-on hop-off sightseeing bus", "אוטובוס תיירים עם עלייה וירידה בתחנות"),
+    ("rhodes-l409/night-tours-tc10/", "Rhodes after dark", "סיורי ערב ברודוס"),
+    ("aquarium-of-rhodes-l176669/", "Rhodes Aquarium", "האקווריום של רודוס"),
+    ("farma-of-rhodes-petting-zoo-l271268/", "Farma of Rhodes animal park", "פארק החיות Farma of Rhodes"),
+    ("rhodes-l409/cooking-classes-tc107/", "Greek cooking class", "סדנת בישול יווני"),
+    ("rhodes-l409/food-drinks-tc103/", "Local food and wine experiences", "טעימות אוכל ויין מקומיים"),
+    ("rhodes-l409/nightlife-bars-tc109/", "Bars and nightlife experiences", "ברים וחיי לילה"),
+    ("rhodes-l409/wellness-spas-tc92/", "Spa and wellness experiences", "ספא וטיפולי רוגע"),
+    ("rhodes-l409/shore-excursions-tc156/", "Shore excursions for cruise passengers", "סיורי חוף לנוסעי קרוזים"),
+    ("rhodes-l409/private-tours-tc221/", "Private guided tours of Rhodes", "סיורים פרטיים מודרכים ברודוס"),
+)
+
+
+def add_rhodes_activities(page, lang, booking_label):
+    hebrew = lang == "he"
+    title = "עוד 30 פעילויות ברודוס" if hebrew else "30 more things to do in Rhodes"
+    disclosure = "קישורי שותפים" if hebrew else "Affiliate links"
+    items = []
+    for i, (path, en, he) in enumerate(RHODES_EXTRA_ACTIVITIES, 1):
+        url = "https://www.getyourguide.com/" + path + "?" + urlencode({
+            "partner_id": "UFE9XFV", "cmp": "rhodes-activities-%s-%02d" % (lang, i)
+        })
+        items.append(
+            '<li><a href="%s" target="_blank" rel="sponsored noopener"><strong lang="%s">%s</strong>'
+            '<span>%s <span aria-hidden="true">↗</span></span></a></li>'
+            % (esc(url), "he" if hebrew else "en", esc(he if hebrew else en), esc(booking_label))
+        )
+    directory = (
+        '<details id="rhodes-activities"><summary lang="%s">%s</summary>'
+        '<p lang="%s">%s</p><ul>%s</ul></details>'
+        % ("he" if hebrew else "en", esc(title), "he" if hebrew else "en", esc(disclosure), "".join(items))
+    )
+    page = re.sub(r'(<section class="section wrap" id="do">.*?)(</section>)',
+                  lambda m: m[1] + directory + m[2], page, count=1, flags=re.S)
+    styles = """<style>
+      #rhodes-activities{margin-block:1.2rem 0;border:1px solid var(--line);
+        border-radius:var(--radius);padding:.25rem .9rem;background:var(--surface)}
+      #rhodes-activities summary{padding-block:.8rem;min-height:44px;cursor:pointer;font-weight:700}
+      #rhodes-activities p{margin:0 0 .6rem;color:var(--muted);font-size:.8rem}
+      #rhodes-activities ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
+        gap:.6rem;list-style:none;margin:0 0 .8rem;padding:0}
+      #rhodes-activities li a{display:flex;flex-direction:column;gap:.25rem;height:100%;
+        padding:.65rem;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+      #rhodes-activities li a:hover{border-color:var(--sea)}
+      #rhodes-activities li a > span{font-size:.83rem;color:var(--sea)}
     </style>"""
     return page.replace("</head>", styles + "</head>", 1)
 
