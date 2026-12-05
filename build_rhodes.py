@@ -49,6 +49,24 @@ NAV_GUIDE_LABELS = {
     "el": ("Χάρτης του νησιού", "Ταξιδιωτικοί οδηγοί"),
 }
 
+TOUR_HOME_LABELS = {
+    "en": "Explore Rhodes in 360°",
+    "he": "לסיור ברודוס ב־360°",
+    "de": "Rhodos in 360° entdecken",
+    "fr": "Explorer Rhodes à 360°",
+    "it": "Esplora Rodi a 360°",
+    "es": "Explora Rodas en 360°",
+    "nl": "Verken Rhodos in 360°",
+    "sv": "Utforska Rhodos i 360°",
+    "no": "Utforsk Rhodos i 360°",
+    "da": "Udforsk Rhodos i 360°",
+    "fi": "Tutustu Rodokseen 360°",
+    "pl": "Odkryj Rodos w 360°",
+    "cs": "Prozkoumejte Rhodos v 360°",
+    "hu": "Fedezd fel Rodoszt 360°-ban",
+    "el": "Εξερευνήστε τη Ρόδο σε 360°",
+}
+
 OG_LOCALE = {"en": "en_GB", "de": "de_DE", "fr": "fr_FR", "it": "it_IT", "es": "es_ES", "nl": "nl_NL", "sv": "sv_SE",
              "no": "nb_NO", "da": "da_DK", "fi": "fi_FI", "pl": "pl_PL", "cs": "cs_CZ", "hu": "hu_HU", "el": "el_GR", "he": "he_IL"}
 HREFLANG = {"no": "nb"}
@@ -229,6 +247,10 @@ def build():
 
         if lang == "he":
             h = h.replace('href="{ROOT}accessibility/">Accessibility</a>', 'href="accessibility/">הצהרת נגישות</a>', 1)
+        tour_cta = ('<a class="btn btn-ghost" href="{ROOT}guides/rhodes-immersive-360/?lang={TOUR_LANG}">%s</a>'
+                    % esc(TOUR_HOME_LABELS[lang]))
+        h = h.replace('<div class="ctas" style="margin-top:14px">',
+                      '<div class="ctas" style="margin-top:14px">' + tour_cta, 1)
         h = h.replace("{ROOT}", root).replace("{TOUR_LANG}", lang)
         # asset paths for language sub-folders
         if root:
@@ -326,6 +348,18 @@ def build():
     guide_urls = RA.build_articles(articles, css, site, RH_DIR) if articles else []
     for l, lst in articles_loc.items():
         guide_urls += RA.build_articles_loc(l, lst, css, site, RH_DIR)
+    for code in ["en", *articles_loc]:
+        directory = RH_DIR if code == "en" else os.path.join(RH_DIR, code)
+        guide_path = os.path.join(directory, "guides", "rhodes-old-town-guide", "index.html")
+        if not os.path.isfile(guide_path):
+            continue
+        with open(guide_path, encoding="utf-8") as fh:
+            guide = fh.read()
+        tour_link = ('<p><a class="btn btn-line" href="/guides/rhodes-immersive-360/?lang=%s">%s</a></p>'
+                     % (code, esc(TOUR_HOME_LABELS[code])))
+        guide = guide.replace('<article class="prose">', '<article class="prose">\n' + tour_link, 1)
+        with open(guide_path, "w", encoding="utf-8") as fh:
+            fh.write(guide)
     tour_path = os.path.join(RH_DIR, "guides", "rhodes-immersive-360", "index.html")
     with open(tour_path, encoding="utf-8") as fh:
         tour = fh.read()
@@ -349,8 +383,14 @@ def build():
         "let lang = Object.hasOwn(content, requestedLanguage) ? requestedLanguage : 'en';",
         1,
     )
-    if 'id="tour-mobile-layout"' not in tour:
-        tour = tour.replace("</head>", TOUR_MOBILE_LAYOUT + "</head>", 1)
+    tour = re.sub(r'<style id="tour-mobile-layout">.*?</style>\s*', "", tour, count=1, flags=re.S)
+    tour = tour.replace("</head>", TOUR_MOBILE_LAYOUT + "</head>", 1)
+    if 'id="tour-scene"' not in tour:
+        tour = re.sub(
+            r'<main>\s*(.*?)(<div id="narrator"[^>]*>.*?</div>)\s*(<button id="retry".*?</button>)\s*</main>',
+            lambda m: '<main><div id="tour-scene">' + m[1] + m[3] + '</div>' + m[2] + '</main>',
+            tour, count=1, flags=re.S,
+        )
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
     guide_urls.append(site + "/guides/rhodes-immersive-360/")
@@ -551,8 +591,12 @@ def add_nikos_english_narration(tour):
 
 TOUR_MOBILE_LAYOUT = """
 <style id="tour-mobile-layout">
+#tour-scene{display:contents}
 @media (max-width: 650px), (max-height: 520px) and (pointer: coarse) {
-  #tour{height:auto;min-height:100dvh;overflow:visible;grid-template-rows:auto minmax(52dvh,1fr) auto}
+  #tour{height:auto;min-height:100dvh;overflow:visible;grid-template-rows:auto minmax(0,1fr) auto}
+  #tour > main{display:flex;flex-direction:column}
+  #tour-scene{display:block;position:relative;flex:1 0 auto;min-height:58dvh}
+  #intro .captain-photo{display:none}
   #tour:fullscreen{overflow:auto;max-height:100dvh}
   #tour > header,#tour > footer {
     padding-inline:max(.65rem,env(safe-area-inset-left),env(safe-area-inset-right));
@@ -586,12 +630,12 @@ TOUR_MOBILE_LAYOUT = """
   #offers > div{flex:1 1 7rem}
   #offers strong{font-size:.76rem}
   #activity{max-width:64%;line-height:1.2;min-height:36px;display:inline-flex;align-items:center}
-  #narrator{bottom:1.3rem;padding:.35rem .55rem;gap:.15rem .4rem;max-width:none;
-    grid-template-columns:32px minmax(0,1fr) auto;align-items:center}
-  #narrator .captain-photo{width:30px;height:30px;grid-row:1}
-  #narrator .welcome{grid-column:3;font-size:.67rem;max-width:44vw;margin:0;min-height:34px}
-  #caption{grid-column:1/-1;line-height:1.35;font-size:.78rem;max-height:5.4em;
-    overflow:auto;overscroll-behavior:contain;pointer-events:auto}
+  #narrator{position:static;width:auto;max-width:none;margin:0;padding:.4rem .65rem;
+    grid-template-columns:minmax(0,1fr) auto;gap:.2rem .5rem;align-items:center;
+    border-radius:0;border-width:1px 0 0;pointer-events:auto;backdrop-filter:none}
+  #narrator .captain-photo{display:none}
+  #narrator .welcome{grid-column:2;font-size:.72rem;max-width:50vw;margin:0;min-height:34px}
+  #caption{grid-column:1/-1;line-height:1.4;font-size:.85rem}
   #retry{inset:auto .55rem .2rem auto;min-width:36px;min-height:36px}
   #map{top:.45rem;width:min(285px,calc(100% - 1rem));z-index:4}
   #harbor-photo figcaption{max-width:calc(100% - 1rem);font-size:.7rem}
