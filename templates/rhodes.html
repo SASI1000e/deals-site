@@ -575,6 +575,34 @@
     .legal-links a, footer .langs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
     .pl-card .pl-tag, .pl-tag { font-size: 11px; padding: 2px 8px; }
   }
+  @media (max-width: 640px) {
+    .bar .wrap { gap: 6px; }
+    .bar .more button, .bar .fb, .bar .lang select { min-height: 44px; }
+    .bar .more button, .bar .fb { min-width: 44px; justify-content: center; }
+    .bar .lang select { max-inline-size: 34vw; }
+    .bar .more-menu { max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
+    .bar .more-menu a { min-height: 44px; white-space: normal; }
+    .hero-copy { padding-top: clamp(24px, 5svh, 44px); }
+    .hero h1 { max-width: 16ch; font-size: clamp(32px, 10vw, 52px); line-height: 1.05; }
+    .hero p { font-size: 16px; line-height: 1.55; margin-block: 12px 18px; }
+    .hero .ctas { gap: 8px; }
+    .hero .ctas .btn { min-height: 46px; max-width: 100%; padding: 9px 12px; font-size: 14px; line-height: 1.25; }
+    .hero .ctas .btn svg { flex: none; width: 18px; height: 18px; }
+    .hero img { display: block; height: clamp(190px, 61vw, 275px); }
+    .credit-hero { bottom: 12px; inset-inline: 16px; text-align: end; text-shadow: 0 1px 4px #000; }
+    .qn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .qn a { min-height: 68px; }
+    .section { padding-top: 48px; }
+    .section-head h2 { overflow-wrap: anywhere; }
+    .region-tabs button, .layers button, .months button { min-height: 44px; }
+    .months { scrollbar-width: thin; }
+    .dates > label { flex: 1 1 125px; min-width: 0; }
+    .dates input { width: 100%; min-width: 0; }
+    .dock .btn { min-height: 48px; font-size: 13.5px; line-height: 1.2; padding: 8px; }
+    .dock .btn svg { flex: none; }
+    body:has(.dock.show) #nk-w { bottom: calc(68px + env(safe-area-inset-bottom)); }
+    body:has(.dock.show) .rt-a11y-btn { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 <script src="{ROOT}a11y.js?v=5" defer></script>
