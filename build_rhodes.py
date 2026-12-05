@@ -251,7 +251,7 @@ def build():
         tour_cta = ('<a class="btn btn-ghost" href="{ROOT}guides/rhodes-immersive-360/?lang={TOUR_LANG}">%s</a>'
                     % esc(TOUR_HOME_LABELS[lang]))
         lindos_tour_label = "סיור 360° בלינדוס" if lang == "he" else "Lindos Immersive 360°"
-        tour_cta += ('<a class="btn btn-ghost" href="{ROOT}guides/lindos-immersive-360/">%s</a>'
+        tour_cta += ('<a class="btn btn-ghost" href="{ROOT}guides/lindos-immersive-360/?lang={TOUR_LANG}">%s</a>'
                      % esc(lindos_tour_label))
         h = h.replace('<div class="ctas" style="margin-top:14px">',
                       '<div class="ctas" style="margin-top:14px">' + tour_cta, 1)
@@ -676,6 +676,86 @@ def lindos_booking(site):
             '<p>Seen enough on screen? These are the ways our group members get there.</p><ul>%s</ul></section>\n' % lis)
 
 
+LINDOS_I18N_JS = r"""<script>
+(function(){   // pick the tour language (?lang=xx) and put its names, stories and recordings into the stops
+  var I=JSON.parse(document.getElementById('tour-i18n').textContent);
+  var q=new URLSearchParams(location.search).get('lang'), L=I[q]?q:'en';
+  window.TOUR_LANG=L; window.UI=Object.assign({},I.en.ui,I[L].ui);
+  var el=document.getElementById('stops'), st=JSON.parse(el.textContent);
+  st.forEach(function(s,i){var t=(I[L].stops||[])[i]||{}; s.name=t.name||s.name; s.tag=t.tag||s.tag; s.story=t.story||s.story; s.audio=t.audio||'';});
+  el.textContent=JSON.stringify(st);
+  document.documentElement.lang=L; document.documentElement.dir=L==='he'?'rtl':'ltr';
+})();
+</script>
+"""
+
+LINDOS_LABELS_JS = r"""<script>
+(function(){   // translate the page around the player and offer the language picker
+  var I=JSON.parse(document.getElementById('tour-i18n').textContent), L=window.TOUR_LANG, U=window.UI, $=function(s){return document.querySelector(s)};
+  function txt(sel,v){var e=$(sel);if(e&&v)e.textContent=v;}
+  txt('.scene-label',U.drag); txt('#listen',U.listen); txt('#map-button',U.map); txt('#full',U.full); txt('#prev',U.prev); txt('#next',U.next); txt('#by',U.by); txt('#source',U.open);
+  var ps=$('#prev-scene'),ns=$('#next-scene'); if(ps)ps.setAttribute('aria-label',U.prevStop); if(ns)ns.setAttribute('aria-label',U.nextStop);
+  if(L==='he'){if(ps)ps.textContent='→';if(ns)ns.textContent='←';}
+  var nav=document.querySelectorAll('.rt-top nav a'), nk=['oldTown','lindosGuide','car','guides'], links=I[L].links||{};
+  nav.forEach(function(a,i){if(U[nk[i]])a.textContent=U[nk[i]]; if(links[nk[i]])a.href=links[nk[i]];});
+  if(nav[0])nav[0].href='/guides/rhodes-immersive-360/?lang='+L;
+  var ft=document.querySelectorAll('footer a'); if(ft[0])ft[0].href='/guides/rhodes-immersive-360/?lang='+L; if(ft[1]&&U.visitor)ft[1].textContent=U.visitor; if(ft[2]&&U.about)ft[2].textContent=U.about;
+  txt('#rt-book-h',U.bookH); txt('.rt-book>p',U.bookP);
+  document.querySelectorAll('.rt-book li').forEach(function(li,i){var c=(U.cards||[])[i];if(!c)return;li.querySelector('i').textContent=c[0];li.querySelector('b').textContent=c[1];li.querySelector('small').textContent=c[2];});
+  var car=document.querySelector('.rt-book li:nth-child(4) a'); if(car&&links.car)car.href=links.car;
+  var gd=document.querySelector('.rt-book li:nth-child(5) a'); if(gd&&links.lindosGuide)gd.href=links.lindosGuide;
+  var box=$('.rt-title'); if(!box)return;
+  var sel=document.createElement('select'); sel.className='rt-lang'; sel.setAttribute('aria-label',U.lang);
+  Object.keys(I).forEach(function(c){var o=document.createElement('option');o.value=c;o.lang=c;o.textContent=I[c].name;if(c===L)o.selected=true;sel.appendChild(o);});
+  sel.onchange=function(){var u=new URL(location.href);u.searchParams.set('lang',sel.value);location.href=u.toString();};
+  box.appendChild(sel);
+})();
+</script>
+"""
+
+
+def lindos_languages(page):
+    """Lindos tour in every site language: names, stories, labels, a picker (recordings come from make_voices.py)."""
+    if 'id="tour-i18n"' in page:
+        return page
+    with open(os.path.join(ROOT_DIR, "templates", "lindos-tour-i18n.json"), encoding="utf-8") as fh:
+        texts = json.load(fh)
+    stops = json.loads(re.search(r'<script id="stops" type="application/json">(.*?)</script>', page, re.S)[1])
+    data = {}
+    for code, _ in LANGS:
+        t = texts.get(code)
+        if not t:
+            continue
+        if code == "en":
+            rows = [{"name": s["name"], "tag": s["tag"], "story": s["story"], "audio": s.get("audio")} for s in stops]
+        elif code == "he":
+            rows = [{"name": n, "tag": g, "story": s.get("he", ""), "audio": None} for (n, g), s in zip(t["stops"], stops)]
+        else:
+            rows = [{"name": n, "tag": g, "story": x, "audio": None} for n, g, x in t["stops"]]
+        links = {}
+        if code != "en" and os.path.isfile(os.path.join(RH_DIR, code, "guides", "lindos-guide", "index.html")):
+            links["lindosGuide"] = "/%s/guides/lindos-guide/" % code
+        if code != "en" and code in RA.CAR_LANGS:
+            links["car"] = "/%s/car-rental/" % code
+        if code != "en" and os.path.isfile(os.path.join(RH_DIR, code, "guides", "index.html")):
+            links["guides"] = "/%s/guides/" % code
+        data[code] = {"name": t["name"], "ui": t["ui"], "stops": rows, "links": links}
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    page = page.replace('<details><summary lang="he">', '<details hidden><summary lang="he">', 1)
+    page = page.replace('<small>Panorama by <span id="credit">', '<small><span id="by">Panorama by</span> <span id="credit">', 1)
+    page = page.replace("</head>", "<style>.rt-title{display:flex;align-items:center;justify-content:space-between;gap:.6rem}"
+                        ".rt-lang{font:inherit;font-size:.9rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:100px;background:var(--light);color:var(--ink);cursor:pointer}</style></head>", 1)
+    main = page.index("<script>\nconst byId")
+    page = page[:main] + '<script id="tour-i18n" type="application/json">' + blob + "</script>\n" + LINDOS_I18N_JS + page[main:]
+    for old, new in [("'▶ Listen to Nikos'", "UI.listen"), ("'❚❚ Pause'", "UI.pause"),
+                     ("'Audio is unavailable. You can read the narration above.'", "UI.noAudio"),
+                     ("'Exit fullscreen' : 'Fullscreen'", "UI.exitFull : UI.full")]:
+        if old not in page:
+            raise ValueError("Lindos player text not found: " + old)
+        page = page.replace(old, new)
+    return page.replace("</body>", LINDOS_LABELS_JS + "</body>", 1)
+
+
 def polish_tour_pages(site):
     for slug in TOUR_PAGES:
         folder = os.path.join(RH_DIR, "guides", slug)
@@ -686,6 +766,9 @@ def polish_tour_pages(site):
             page = fh.read()
         if slug == "rhodes-immersive-360":   # English is the default language now (the player switches it if needed)
             page = page.replace('<html lang="he" dir="rtl">', '<html lang="en" dir="ltr">', 1)
+            if 'id="lindos-lang-link"' not in page:   # the Lindos tour opens in the language picked here
+                page = page.replace("</body>", '<script id="lindos-lang-link">(function(){var p=document.getElementById("language"),a=document.getElementById("lindos-tour-link");'
+                                    'if(!p||!a)return;function f(){a.href="/guides/lindos-immersive-360/?lang="+p.value}p.addEventListener("change",f);setTimeout(f,0)})();</script>\n</body>', 1)
         if slug == "lindos-immersive-360":
             page = page.replace("| Rhodes Travelers", "| Rhodes Travellers")
             if 'class="rt-top"' not in page:
@@ -703,6 +786,7 @@ def polish_tour_pages(site):
                                   "embed": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE9wXzNRbFFF!2m2!1d36.0871048!2d28.088309!3f20!4f-18!5f0.4"})
                 return m[1] + json.dumps(data, ensure_ascii=False) + m[3]
             page = re.sub(r'(<script id="stops" type="application/json">)(.*?)(</script>)', stops, page, count=1, flags=re.S)
+            page = lindos_languages(page)
         page = share_tags(page, site, slug)
         page = externalize_media(page, os.path.join(folder, "media"), "/guides/%s/media/" % slug)
         with open(path, "w", encoding="utf-8") as fh:
