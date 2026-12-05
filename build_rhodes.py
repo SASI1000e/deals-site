@@ -604,8 +604,78 @@ def beach_directions(name, label):
     return '<a class="beach-directions" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(url), esc(label))
 
 
+BEACH_DIRECTORY_LABELS = {row[0]: row[1:] for row in (line.split("|") for line in """
+en|10 best beaches in Rhodes|All beaches in the Rhodes municipal guide|Rhodes municipal beach guide
+he|10 החופים הטובים ביותר ברודוס|כל החופים במדריך עיריית רודוס|מדריך החופים של עיריית רודוס
+de|Die 10 besten Strände auf Rhodos|Alle Strände im Inselführer der Gemeinde Rhodos|Strandführer der Gemeinde Rhodos
+fr|Les 10 meilleures plages de Rhodes|Toutes les plages du guide municipal de Rhodes|Guide des plages de la municipalité de Rhodes
+it|Le 10 migliori spiagge di Rodi|Tutte le spiagge della guida comunale di Rodi|Guida alle spiagge del comune di Rodi
+es|Las 10 mejores playas de Rodas|Todas las playas de la guía municipal de Rodas|Guía de playas del municipio de Rodas
+el|Οι 10 καλύτερες παραλίες της Ρόδου|Όλες οι παραλίες του οδηγού του Δήμου Ρόδου|Οδηγός παραλιών του Δήμου Ρόδου
+nl|De 10 beste stranden op Rhodos|Alle stranden in de gemeentelijke gids van Rhodos|Strandgids van de gemeente Rhodos
+sv|De 10 bästa stränderna på Rhodos|Alla stränder i Rhodos kommuns guide|Rhodos kommuns strandguide
+da|De 10 bedste strande på Rhodos|Alle strande i Rhodos Kommunes guide|Rhodos Kommunes strandguide
+no|De 10 beste strendene på Rhodos|Alle strendene i Rhodos kommunes guide|Rhodos kommunes strandguide
+fi|Rodoksen 10 parasta rantaa|Kaikki Rodoksen kunnan oppaan rannat|Rodoksen kunnan rantaopas
+pl|10 najlepszych plaż na Rodos|Wszystkie plaże z przewodnika gminy Rodos|Przewodnik po plażach gminy Rodos
+cs|10 nejlepších pláží na Rhodu|Všechny pláže v průvodci obce Rhodos|Průvodce plážemi obce Rhodos
+hu|Rodosz 10 legjobb strandja|A rodoszi önkormányzat útmutatójának összes strandja|Rodosz önkormányzatának strandkalauza
+""".strip().splitlines())}
+
+# Use the international place name for navigation and local forms where applicable.
+RHODES_BEACH_DIRECTORY = tuple(line.split("|") for line in """
+Afandou Beach|אפאנדו|Αφάντου
+Agathi Beach|אגאתי|Αγάθη
+Anthony Quinn Bay|מפרץ אנתוני קווין|Άντονι Κουίν
+Asklipio Beach|אסקליפיו|Ασκληπιείο
+Faliraki Beach|פליראקי|Φαληράκι
+Fourni Beach|פורני|Φούρνοι
+Gennadi Beach|גנאדי|Γεννάδι
+Glyfada Beach|גליפאדה|Γλυφάδα
+Glystra Beach|גליסטרה|Γλύστρα
+Gournes Beach|גורנס|Γούρνες
+Haraki Beach|חראקי|Χαράκι
+Ialyssos Beach|יאליסוס|Ιαλυσός
+Ixia Beach|איקסיה|Ιξιά
+Kalathos Beach|קלאתוס|Κάλαθος
+Kallithea Springs|קליתאה|Καλλιθέα
+Katsouni Beach|קטסוני|Κατσούνι
+Kiotari Beach|קיוטארי|Κιοτάρι
+Kolymbia Beach|קולימביה|Κολύμπια
+Ladiko Beach|לדיקו|Λαδικό
+Lardos Beach|לארדוס|Λάρδος
+Lindos Beach|חוף לינדוס|Παραλία Λίνδου
+Pefki Beach|פפקי|Πεύκοι
+Prasonisi Beach|פראסוניסי|Πρασονήσι
+Elli Beach|אלי|Έλλη
+St Paul's Bay|מפרץ סנט פול|Άγιος Παύλος
+Stegna Beach|סטגנה|Στεγνά
+Traganou Beach|טראגאנו|Τραγανού
+Tsambika Beach|צמביקה|Τσαμπίκα
+Vagies Beach|ואייס|Βαγιές
+Vlycha Beach|וליכה|Βλυχά
+""".strip().splitlines())
+
+
+def beach_directory(lang, map_label):
+    _, directory_label, source_label = BEACH_DIRECTORY_LABELS[lang]
+    name_index = {"he": 1, "el": 2}.get(lang, 0)
+    items = "".join(
+        '<li><span>%s</span>%s</li>'
+        % (esc(names[name_index]), beach_directions(names[0], map_label))
+        for names in RHODES_BEACH_DIRECTORY
+    )
+    return (
+        '<details id="beach-directory"><summary>%s (%d)</summary>'
+        '<ul>%s</ul><p><a href="https://site.rhodes.gr/tourist-guide/beaches/?lang=en" '
+        'target="_blank" rel="noopener">%s</a></p></details>'
+        % (esc(directory_label), len(RHODES_BEACH_DIRECTORY), items, esc(source_label))
+    )
+
+
 def add_more_beaches(page, lang, labels, descriptions):
-    title, more_title, map_label, *_ = labels
+    _, more_title, map_label, *_ = labels
+    title = BEACH_DIRECTORY_LABELS[lang][0]
     beaches = (
         ("Elli Beach", "חוף אלי", "Παραλία Έλλη"),
         ("Faliraki Beach", "חוף פליראקי", "Παραλία Φαληράκι"),
@@ -626,7 +696,7 @@ def add_more_beaches(page, lang, labels, descriptions):
     return re.sub(
         r'(<section class="section wrap" id="beaches">)(.*?)(</section>)',
         lambda m: m[1] + re.sub(r'<h2[^>]*>.*?</h2>', '<h2>%s</h2>' % esc(title), m[2], count=1)
-        + additions + m[3], page, count=1, flags=re.S)
+        + additions + beach_directory(lang, map_label) + m[3], page, count=1, flags=re.S)
 
 
 def add_beach_trip_planner(page, lang, root, guide_slugs):
@@ -682,6 +752,12 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
       .beach-booking-disclosure{font-size:.73rem}
       .beaches-more-title{margin-block:1.5rem .65rem}
       .beach-extra .beach-directions{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+      #beach-directory{margin-block:1.4rem 0;border:1px solid currentColor;border-radius:12px;padding:.2rem .85rem}
+      #beach-directory summary{cursor:pointer;font-weight:700;padding-block:.7rem}
+      #beach-directory ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+        gap:.15rem 1.25rem;padding:0;margin:.35rem 0}
+      #beach-directory li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-block-end:1px solid #8884}
+      #beach-directory li a{display:inline-flex;align-items:center;min-height:44px}
       .beach-compare{margin-block:1rem 0;font-weight:650}
     </style>"""
     return page.replace("</head>", styles + "</head>", 1)
