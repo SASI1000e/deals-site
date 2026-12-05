@@ -204,21 +204,7 @@ def build():
             h = re.sub(r'((?:srcset|imagesrcset)="[^"]*")', lambda m: re.sub(r'(?<![./\w])img/', '../img/', m.group(1)), h)
             h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/').replace('href="fonts/', 'href="../fonts/')
 
-        beach_guides = {
-            "aqbay": "anthony-quinn-bay-beach-guide",
-            "tsambika": "tsambika-beach-guide",
-            "prasonisi": "prasonisi-beach-guide",
-        }
-        for image_name, slug in beach_guides.items():
-            if slug not in order:
-                continue
-            localized = slug in RA.LANG_SLUGS.get(lang, ())
-            href = ("" if localized else root) + "guides/" + slug + "/"
-            label = "למדריך החוף" if lang == "he" else "Read the beach guide"
-            label_lang = "he" if lang == "he" else "en"
-            pattern = r'(<article class="beach"><img src="(?:\.\./)?img/' + image_name + r'\.jpg"[^\n]*?</p>)(</div></article>)'
-            link = '<p><a href="%s" lang="%s">%s</a></p>' % (esc(href), label_lang, esc(label))
-            h = re.sub(pattern, lambda m: m[1] + link + m[2], h, count=1)
+        h = add_beach_trip_planner(h, lang, root, order)
 
         # GetYourGuide links in the HTML itself (crawlers and no-JS visitors see the real destination)
         h = re.sub(r'data-gyg="([^"]+)" href="#"', lambda m: 'data-gyg="%s" href="%s" target="_blank" rel="sponsored noopener"' % (m.group(1), esc(gyg(html.unescape(m.group(1))))), h)
@@ -573,6 +559,69 @@ TOUR_MOBILE_LAYOUT = """
 }
 </style>
 """
+
+
+def add_beach_trip_planner(page, lang, root, guide_slugs):
+    hebrew = lang == "he"
+    label_lang = "he" if hebrew else "en"
+    cruise = "https://www.getyourguide.com/"
+    beaches = (
+        ("aqbay", "anthony-quinn-bay-beach-guide",
+         cruise + "en-gb/faliraki-l121400/faliraki-boat-trip-to-anthony-quinn-the-caves-with-drinks-t390582/",
+         ("Book the Faliraki snorkelling cruise", "להזמנת שיט שנורקל מפליראקי"),
+         ("Start with a morning snorkel, then walk over to Ladiko.",
+          "התחילו בשנורקל בבוקר והמשיכו ברגל לחוף לדיקו."), True),
+        ("tsambika", "tsambika-beach-guide",
+         cruise + "lindos-l46233/from-rhodes-city-full-day-boat-trip-to-lindos-t146745/",
+         ("Book the Lindos cruise with swim stops", "להזמנת שיט ללינדוס עם עצירות שחייה"),
+         ("Spend the morning on the sand, then head to Kolymbia for lunch.",
+          "בלו את הבוקר על החול והמשיכו לארוחת צהריים בקולימביה."), True),
+        ("prasonisi", "prasonisi-beach-guide",
+         "https://www.kiteprasonisi.com/kitesurf-lessons-prasonisi-beginner",
+         ("See beginner kitesurf lessons", "לשיעורי קייטסרף למתחילים"),
+         ("Check the wind forecast, visit the sandbar and stop in Kattavia on the way back.",
+          "בדקו את תחזית הרוח, בקרו בלשון החול ועצרו בקטאביה בדרך חזרה."), False),
+    )
+    guide_label = "למדריך החוף" if hebrew else "Read the beach guide"
+    disclosure = "קישור שותפים" if hebrew else "Affiliate link"
+    for image, slug, activity, labels, plans, affiliate in beaches:
+        if slug not in guide_slugs:
+            continue
+        href = ("" if slug in RA.LANG_SLUGS.get(lang, ()) else root) + "guides/" + slug + "/"
+        rel = "noopener"
+        note = ""
+        if affiliate:
+            activity += "?" + urlencode({"partner_id": "UFE9XFV", "cmp": "beaches-home-" + lang + "-" + image})
+            rel = "sponsored noopener"
+            note = '<span class="beach-booking-disclosure">%s</span>' % esc(disclosure)
+        actions = (
+            '<div class="beach-actions" lang="%s"><p>%s</p><a href="%s">%s</a>'
+            '<a class="beach-booking" href="%s" target="_blank" rel="%s">%s</a>%s</div>'
+            % (label_lang, esc(plans[hebrew]), esc(href), esc(guide_label), esc(activity), rel, esc(labels[hebrew]), note)
+        )
+        pattern = r'(<article class="beach"><img src="(?:\.\./)?img/' + image + r'\.jpg"[^\n]*?</p>)(</div></article>)'
+        page = re.sub(pattern, lambda m: m[1] + actions + m[2], page, count=1)
+
+    if "best-beaches-in-rhodes" in guide_slugs:
+        slug = "best-beaches-in-rhodes"
+        prefix = "" if slug in RA.LANG_SLUGS.get(lang, ()) else root
+        label = "השוו בין כל החופים ברודוס" if hebrew else "Compare more beaches in Rhodes"
+        comparison = '<p class="beach-compare"><a href="%sguides/%s/" lang="%s">%s</a></p>' % (
+            esc(prefix), slug, label_lang, esc(label))
+        page = re.sub(r'(<section class="section wrap" id="beaches">.*?)(</section>)',
+                      lambda m: m[1] + comparison + "\n  " + m[2], page, count=1, flags=re.S)
+
+    styles = """<style>
+      .beach .beach-actions{display:grid;gap:.4rem;padding:.65rem 0 0}
+      .beach-actions a{min-height:44px;display:flex;align-items:center;justify-content:center;
+        text-align:center;border:1px solid currentColor;border-radius:10px;padding:.45rem .65rem;
+        line-height:1.25;font-size:.88rem;font-weight:650;text-decoration:none}
+      .beach-actions .beach-booking{background:#0d5260;color:white;border-color:#0d5260}
+      .beach-actions a:hover{text-decoration:underline}
+      .beach-booking-disclosure{font-size:.73rem}
+      .beach-compare{margin-block:1rem 0;font-weight:650}
+    </style>"""
+    return page.replace("</head>", styles + "</head>", 1)
 
 
 if __name__ == "__main__":
