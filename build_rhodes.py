@@ -1121,7 +1121,7 @@ TOUR_EXTRA_STOPS = (
 
 def add_tour_extra_stops(tour):
     if "stations.splice(4, " in tour:
-        return tour
+        return tour.replace("stations.splice(4, {", "stations.splice(4, 0, {", 1)
     with open(os.path.join(ROOT_DIR, "templates", "nikos-tour-en-extra.json"), encoding="utf-8") as fh:
         english_audio = json.load(fh)
     if len(english_audio) != len(TOUR_EXTRA_STOPS) or not all(english_audio):
@@ -1144,7 +1144,7 @@ def add_tour_extra_stops(tour):
     if not changed:
         raise ValueError("Tour captions were not found")
     definitions = (
-        "\n" + "stations.splice(4, " + json.dumps(TOUR_EXTRA_STOPS[0]) + ");\n"
+        "\nstations.splice(4, 0, " + json.dumps(TOUR_EXTRA_STOPS[0]) + ");\n"
         + "stations.push(" + json.dumps(TOUR_EXTRA_STOPS[1]) + ");"
     )
     tour, changed = re.subn(r"^stations\.push\([^\n]+harbor:true\}\);$",
