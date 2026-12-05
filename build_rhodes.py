@@ -610,21 +610,21 @@ def beach_directions(name, label):
 
 
 BEACH_DIRECTORY_LABELS = {row[0]: row[1:] for row in (line.split("|") for line in """
-en|10 best beaches in Rhodes|All beaches in the Rhodes municipal guide|Rhodes municipal beach guide
-he|10 החופים הטובים ביותר ברודוס|כל החופים במדריך עיריית רודוס|מדריך החופים של עיריית רודוס
-de|Die 10 besten Strände auf Rhodos|Alle Strände im Inselführer der Gemeinde Rhodos|Strandführer der Gemeinde Rhodos
-fr|Les 10 meilleures plages de Rhodes|Toutes les plages du guide municipal de Rhodes|Guide des plages de la municipalité de Rhodes
-it|Le 10 migliori spiagge di Rodi|Tutte le spiagge della guida comunale di Rodi|Guida alle spiagge del comune di Rodi
-es|Las 10 mejores playas de Rodas|Todas las playas de la guía municipal de Rodas|Guía de playas del municipio de Rodas
-el|Οι 10 καλύτερες παραλίες της Ρόδου|Όλες οι παραλίες του οδηγού του Δήμου Ρόδου|Οδηγός παραλιών του Δήμου Ρόδου
-nl|De 10 beste stranden op Rhodos|Alle stranden in de gemeentelijke gids van Rhodos|Strandgids van de gemeente Rhodos
-sv|De 10 bästa stränderna på Rhodos|Alla stränder i Rhodos kommuns guide|Rhodos kommuns strandguide
-da|De 10 bedste strande på Rhodos|Alle strande i Rhodos Kommunes guide|Rhodos Kommunes strandguide
-no|De 10 beste strendene på Rhodos|Alle strendene i Rhodos kommunes guide|Rhodos kommunes strandguide
-fi|Rodoksen 10 parasta rantaa|Kaikki Rodoksen kunnan oppaan rannat|Rodoksen kunnan rantaopas
-pl|10 najlepszych plaż na Rodos|Wszystkie plaże z przewodnika gminy Rodos|Przewodnik po plażach gminy Rodos
-cs|10 nejlepších pláží na Rhodu|Všechny pláže v průvodci obce Rhodos|Průvodce plážemi obce Rhodos
-hu|Rodosz 10 legjobb strandja|A rodoszi önkormányzat útmutatójának összes strandja|Rodosz önkormányzatának strandkalauza
+en|10 best beaches in Rhodes|All beaches in Rhodes|List source
+he|10 החופים הטובים ביותר ברודוס|כל החופים ברודוס|מקור הרשימה
+de|Die 10 besten Strände auf Rhodos|Alle Strände auf Rhodos|Quelle der Liste
+fr|Les 10 meilleures plages de Rhodes|Toutes les plages de Rhodes|Source de la liste
+it|Le 10 migliori spiagge di Rodi|Tutte le spiagge di Rodi|Fonte dell’elenco
+es|Las 10 mejores playas de Rodas|Todas las playas de Rodas|Fuente de la lista
+el|Οι 10 καλύτερες παραλίες της Ρόδου|Όλες οι παραλίες της Ρόδου|Πηγή της λίστας
+nl|De 10 beste stranden op Rhodos|Alle stranden op Rhodos|Bron van de lijst
+sv|De 10 bästa stränderna på Rhodos|Alla stränder på Rhodos|Källa för listan
+da|De 10 bedste strande på Rhodos|Alle strande på Rhodos|Kilde til listen
+no|De 10 beste strendene på Rhodos|Alle strender på Rhodos|Kilde for listen
+fi|Rodoksen 10 parasta rantaa|Kaikki Rodoksen rannat|Luettelon lähde
+pl|10 najlepszych plaż na Rodos|Wszystkie plaże na Rodos|Źródło listy
+cs|10 nejlepších pláží na Rhodu|Všechny pláže na Rhodu|Zdroj seznamu
+hu|Rodosz 10 legjobb strandja|Rodosz összes strandja|A lista forrása
 """.strip().splitlines())}
 
 # Use the international place name for navigation and local forms where applicable.
@@ -662,19 +662,54 @@ Vlycha Beach|וליכה|Βλυχά
 """.strip().splitlines())
 
 
-def beach_directory(lang, map_label):
+DIRECTORY_PHOTOS = {
+    'Fourni Beach': ('4/41', 'FourniApolakkias.jpg', None, 'Sylva-ae', 'by-sa/4.0'),
+    'Gennadi Beach': ('1/11', 'Παραλία_Γενναδίου.jpg', None, 'ElenaDAF', 'by-sa/4.0'),
+    'Glystra Beach': ('7/78', 'Glystra_Beach,_September_2023,_Rhodes_(01).jpg', None, 'Jana Sekyrová', 'by-sa/4.0'),
+    'Haraki Beach': ('b/b9', 'Haraki,_Rhodes.JPG', None, 'Faceofjoe', 'by-sa/3.0'),
+    'Ialyssos Beach': ('1/18', 'Ialyssos_tengerpartja_-_Beach_of_Ialyssos_-_panoramio.jpg', None, 'El Nino', 'by-sa/3.0'),
+    'Ixia Beach': ('0/08', 'Ixia_beach_Rhodes_Greece_1.jpg', None, 'Norbert Nagel, Mörfelden-Walldorf, Germany', 'by-sa/3.0'),
+    'Kalathos Beach': ('0/03', 'Beach_atrium03.JPG', None, 'User:Piotrus', 'by-sa/3.0'),
+    'Kiotari Beach': ('f/f5', 'Rhodes_-_Kiotari-01.jpg', None, 'Wayne77', 'by-sa/4.0'),
+    'Kolymbia Beach': ('4/4f', 'Rhodos_Kolymbia_Beach_R01.jpg', None, 'Marc Ryckaert ( MJJR )', 'by/3.0'),
+    'Lardos Beach': ('3/3e', 'Lardos_Beach_01.jpg', None, 'Xxlstier', 'by-sa/4.0'),
+    'Pefki Beach': ('3/30', 'Pefkos_Overlook_2022-2.jpg', None, 'Melvilor', 'by-sa/4.0'),
+    'Stegna Beach': ('8/8c', 'Stegna_beach._Rhodes,_Greece.jpg', None, 'Ввласенко', 'by-sa/3.0'),
+    'Vlycha Beach': ('4/40', 'Vlycha_Beach_in_Vlycha_Bay_Rhodes_30_August_2017.jpg', None, 'Pjotr Mahhonin', 'by-sa/4.0'),
+}
+
+def beach_directory(lang, map_label, root):
     _, directory_label, source_label = BEACH_DIRECTORY_LABELS[lang]
     name_index = {"he": 1, "el": 2}.get(lang, 0)
-    items = "".join(
-        '<li><span>%s</span>%s</li>'
-        % (esc(names[name_index]), beach_directions(names[0], map_label))
-        for names in RHODES_BEACH_DIRECTORY
-    )
+    featured_names = ("Elli Beach", "Faliraki Beach", "Ladiko Beach", "Kallithea Springs",
+                      "St Paul's Bay", "Agathi Beach", "Afandou Beach")
+    photos = dict(zip(featured_names, BEACH_CARD_PHOTOS, strict=True))
+    photos.update({
+        name: ("", file, None, "", "")
+        for name, file in (("Anthony Quinn Bay", "aqbay-800.webp"),
+                           ("Tsambika Beach", "tsambika-800.webp"),
+                           ("Prasonisi Beach", "prasonisi-800.webp"),
+                           ("Lindos Beach", "lindos-800.webp"))
+    })
+    items = []
+    for names in RHODES_BEACH_DIRECTORY:
+        name = names[name_index]
+        key = names[0]
+        if key in DIRECTORY_PHOTOS:
+            image, credit = beach_card_image(DIRECTORY_PHOTOS[key], name, root, 330)
+        elif key in photos:
+            image, credit = beach_card_image(photos[key], name, root)
+        else:
+            image, credit = "", ""
+        items.append(
+            '<li>%s<div><strong>%s</strong>%s%s</div></li>'
+            % (image, esc(name), beach_directions(key, map_label), credit)
+        )
     return (
         '<details id="beach-directory"><summary>%s (%d)</summary>'
-        '<ul>%s</ul><p><a href="https://site.rhodes.gr/tourist-guide/beaches/?lang=en" '
+        '<ul>%s</ul><p class="beach-directory-source"><a href="https://site.rhodes.gr/tourist-guide/beaches/?lang=en" '
         'target="_blank" rel="noopener">%s</a></p></details>'
-        % (esc(directory_label), len(RHODES_BEACH_DIRECTORY), items, esc(source_label))
+        % (esc(directory_label), len(RHODES_BEACH_DIRECTORY), "".join(items), esc(source_label))
     )
 
 
@@ -689,14 +724,14 @@ BEACH_CARD_PHOTOS = (
 )
 
 
-def beach_card_image(photo, name, root):
+def beach_card_image(photo, name, root, width=960):
     folder, filename, height, author, license_path = photo
     if not folder:
         return '<img src="%simg/%s" loading="lazy" decoding="async" alt="%s">' % (
             esc(root), esc(filename), esc(name)), ""
     file_url = quote(filename)
-    image = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/%s/%s/960px-%s' % (
-        folder, file_url, file_url)
+    image = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/%s/%s/%dpx-%s' % (
+        folder, file_url, width, file_url)
     source = "https://commons.wikimedia.org/wiki/File:" + file_url
     license_url = "https://creativecommons.org/licenses/" + license_path + "/"
     license_label = "CC " + license_path.upper().replace("/", " ")
@@ -705,8 +740,9 @@ def beach_card_image(photo, name, root):
         ' · <a href="%s" target="_blank" rel="noopener">%s</a></small>'
         % (esc(source), esc(author), esc(license_url), esc(license_label))
     )
-    return '<img src="%s" width="960" height="%d" loading="lazy" decoding="async" alt="%s">' % (
-        esc(image), height, esc(name)), credit
+    dimensions = ' width="%d" height="%d"' % (width, height) if height else ""
+    return '<img src="%s"%s loading="lazy" decoding="async" alt="%s">' % (
+        esc(image), dimensions, esc(name)), credit
 
 
 def add_more_beaches(page, lang, root, labels, descriptions):
@@ -735,7 +771,7 @@ def add_more_beaches(page, lang, root, labels, descriptions):
         body = re.sub(r'<h2[^>]*>.*?</h2>', '<h2>%s</h2>' % esc(title), match[2], count=1)
         grid_end = body.rfind("</div>")
         return (match[1] + body[:grid_end] + "".join(cards) + body[grid_end:]
-                + beach_directory(lang, map_label) + match[3])
+                + beach_directory(lang, map_label, root) + match[3])
 
     return re.sub(r'(<section class="section wrap" id="beaches">)(.*?)(</section>)',
                   expand_section, page, count=1, flags=re.S)
@@ -798,8 +834,11 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
       #beach-directory summary{cursor:pointer;font-weight:700;padding-block:.7rem}
       #beach-directory ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
         gap:.15rem 1.25rem;padding:0;margin:.35rem 0}
-      #beach-directory li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-block-end:1px solid #8884}
-      #beach-directory li a{display:inline-flex;align-items:center;min-height:44px}
+      #beach-directory li{display:flex;align-items:flex-start;gap:.65rem;padding-block:.6rem;border-block-end:1px solid var(--line)}
+      #beach-directory li img{width:76px;height:58px;object-fit:cover;border-radius:8px;flex:none}
+      #beach-directory li div{min-width:0}
+      #beach-directory .beach-directions{display:flex;align-items:center;min-height:36px;color:var(--sea)}
+      #beach-directory .beach-photo-credit,.beach-directory-source{font-size:.72rem;color:var(--muted)}
       .beach-compare{margin-block:1rem 0;font-weight:650}
     </style>"""
     return page.replace("</head>", styles + "</head>", 1)
