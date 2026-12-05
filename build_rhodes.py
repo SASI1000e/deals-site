@@ -139,7 +139,8 @@ def add_missing_language_pickers(site_dir, template, labels):
     routes = {}
     for file in root.rglob("*.html"):
         relative = file.relative_to(root)
-        if relative.parts[0] == "rhodes":
+        if (relative.parts[0] == "rhodes"
+                or relative.parts == ("guides", "lindos-immersive-360", "index.html")):
             continue
         page = file.read_text(encoding="utf-8")
         language = re.search(r'<html\b[^>]*\blang=["\']([\w-]+)', page, re.I)
@@ -249,6 +250,9 @@ def build():
             h = h.replace('href="{ROOT}accessibility/">Accessibility</a>', 'href="accessibility/">הצהרת נגישות</a>', 1)
         tour_cta = ('<a class="btn btn-ghost" href="{ROOT}guides/rhodes-immersive-360/?lang={TOUR_LANG}">%s</a>'
                     % esc(TOUR_HOME_LABELS[lang]))
+        lindos_tour_label = "סיור 360° בלינדוס" if lang == "he" else "Lindos Immersive 360°"
+        tour_cta += ('<a class="btn btn-ghost" href="{ROOT}guides/lindos-immersive-360/">%s</a>'
+                     % esc(lindos_tour_label))
         h = h.replace('<div class="ctas" style="margin-top:14px">',
                       '<div class="ctas" style="margin-top:14px">' + tour_cta, 1)
         h = h.replace("{ROOT}", root).replace("{TOUR_LANG}", lang)
@@ -396,9 +400,17 @@ def build():
             lambda m: '<main><div id="tour-scene">' + m[1] + m[3] + '</div>' + m[2] + '</main>',
             tour, count=1, flags=re.S,
         )
+    if 'id="lindos-tour-link"' not in tour:
+        tour = tour.replace(
+            '</a></small><strong>Rhodes Immersive 360°',
+            '</a> · <a id="lindos-tour-link" href="/guides/lindos-immersive-360/">'
+            'Lindos Immersive 360°</a></small><strong>Rhodes Immersive 360°',
+            1,
+        )
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
-    guide_urls.append(site + "/guides/rhodes-immersive-360/")
+    guide_urls.extend([site + "/guides/rhodes-immersive-360/",
+                       site + "/guides/lindos-immersive-360/"])
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
     guide_urls += RP.build_partner(css, site, SITE_DIR)
