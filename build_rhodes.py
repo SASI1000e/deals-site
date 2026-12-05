@@ -31,6 +31,24 @@ I18N = os.path.join(SITE_DIR, "i18n")
 LANGS = [("en", "English"), ("de", "Deutsch"), ("fr", "Français"), ("it", "Italiano"), ("es", "Español"),
          ("nl", "Nederlands"), ("sv", "Svenska"), ("no", "Norsk"), ("da", "Dansk"), ("fi", "Suomi"),
          ("pl", "Polski"), ("cs", "Čeština"), ("hu", "Magyar"), ("el", "Ελληνικά"), ("he", "עברית")]
+NAV_GUIDE_LABELS = {
+    "en": ("Island map", "Travel guides"),
+    "he": ("מפת האי", "מדריכי טיול"),
+    "de": ("Inselkarte", "Reiseführer"),
+    "fr": ("Carte de l’île", "Guides de voyage"),
+    "it": ("Mappa dell’isola", "Guide di viaggio"),
+    "es": ("Mapa de la isla", "Guías de viaje"),
+    "nl": ("Kaart van het eiland", "Reisgidsen"),
+    "sv": ("Ökarta", "Reseguider"),
+    "no": ("Øykart", "Reiseguider"),
+    "da": ("Økort", "Rejseguider"),
+    "fi": ("Saaren kartta", "Matkaoppaat"),
+    "pl": ("Mapa wyspy", "Przewodniki turystyczne"),
+    "cs": ("Mapa ostrova", "Cestovní průvodce"),
+    "hu": ("A sziget térképe", "Útikalauzok"),
+    "el": ("Χάρτης του νησιού", "Ταξιδιωτικοί οδηγοί"),
+}
+
 OG_LOCALE = {"en": "en_GB", "de": "de_DE", "fr": "fr_FR", "it": "it_IT", "es": "es_ES", "nl": "nl_NL", "sv": "sv_SE",
              "no": "nb_NO", "da": "da_DK", "fi": "fi_FI", "pl": "pl_PL", "cs": "cs_CZ", "hu": "hu_HU", "el": "el_GR", "he": "he_IL"}
 HREFLANG = {"no": "nb"}
@@ -187,7 +205,9 @@ def build():
         root = "" if lang == "en" else "../"
         url = page_url(site, lang)
         gyg, hotel, services = links_for(lang)
-        h = tpl
+        map_label, guides_label = NAV_GUIDE_LABELS[lang]
+        h = tpl.replace('<a href="#guide" data-i18n="s004">Island guide</a>',
+                        '<a href="#guide">%s</a>' % esc(map_label), 1)
 
         # <html>, title, meta
         h = h.replace('<html lang="en" dir="ltr">', '<html lang="%s" dir="%s" data-root="%s">' % (lang, "rtl" if lang == "he" else "ltr", root), 1)
@@ -263,7 +283,7 @@ def build():
                    % (esc(get("guides_title")), esc(get("guides_sub")),
                       RA.guide_cards(articles_loc[lang], "guides/", root) if lang in articles_loc else RA.guide_cards(articles, root + "guides/", root)))
             h = h.replace("  <!-- GUIDES -->", sec + "\n<style>" + RA.ARTICLE_CSS + "</style>", 1)
-            h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', '<a href="%sguides/">%s</a>' % ("" if lang in articles_loc else root, esc(get("guides_nav"))), 1)
+            h = h.replace('<a href="guides/" data-guides-nav="1">Guides</a>', '<a href="%sguides/">%s</a>' % ("" if lang in articles_loc else root, esc(guides_label)), 1)
             if lang in RA.CAR_LANGS:   # and at its own car rental page
                 h = h.replace('href="../car-rental/"', 'href="car-rental/"')
             if lang in articles_loc:   # point this language's home page at its own translated guides
