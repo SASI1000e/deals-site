@@ -1086,6 +1086,8 @@ def add_rhodes_activities(page, lang, root, url, site, booking_label, originals)
       .activity-disclosure,.activity-credits{color:var(--muted);font-size:.8rem;margin:.65rem 0 0}
       .activity-credits a{color:inherit}
       .activity-credits summary{cursor:pointer}
+      main > #do,main > #flights{min-height:0;justify-content:flex-start}
+      main > #flights{padding-block-start:clamp(24px,4vw,40px)}
     </style>"""
     return page.replace("</head>", style + "</head>", 1)
 
