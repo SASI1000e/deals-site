@@ -205,7 +205,6 @@ def build():
             h = h.replace('src="img/', 'src="../img/').replace('href="img/', 'href="../img/').replace('href="fonts/', 'href="../fonts/')
 
         h = add_beach_trip_planner(h, lang, root, order)
-        h = add_rhodes_activities(h, lang, get("see_tours_prices"))
 
         # GetYourGuide links in the HTML itself (crawlers and no-JS visitors see the real destination)
         h = re.sub(r'data-gyg="([^"]+)" href="#"', lambda m: 'data-gyg="%s" href="%s" target="_blank" rel="sponsored noopener"' % (m.group(1), esc(gyg(html.unescape(m.group(1))))), h)
@@ -216,9 +215,10 @@ def build():
             t = get("tours")[i]
             cls = "tour" + (" feature" if feature else "") + ("" if img else " text")
             ph = '<div class="ph">%s</div>' % ('<img src="%simg/%s" alt="%s" loading="lazy">' % (root, img, esc(get("tour_alts")[i])) if img else "")
-            tours_html.append('<a class="%s" href="%s" target="_blank" rel="sponsored noopener">%s<h3>%s</h3><p>%s</p><div class="meta"><span>%s</span></div><span class="go">%s</span></a>'
-                              % (cls, esc(gyg(q)), ph, esc(t["t"]), esc(t["d"]), esc(t["time"]), esc(get("see_tours_prices"))))
-        h = h.replace('<div class="tours" id="tours"></div>', '<div class="tours" id="tours">%s</div>' % "".join(tours_html))
+            tours_html.append('<a id="rhodes-tour-%d" class="%s" href="%s" target="_blank" rel="sponsored noopener">%s<h3>%s</h3><p>%s</p><div class="meta"><span>%s</span></div><span class="go">%s</span></a>'
+                              % (i + 1, cls, esc(gyg(q)), ph, esc(t["t"]), esc(t["d"]), esc(t["time"]), esc(get("see_tours_prices"))))
+        h = h.replace('<div class="tours" id="tours"></div>', '<div class="tours" id="tours">%s<!-- EXTRA_TOURS --></div>' % "".join(tours_html))
+        h = add_rhodes_activities(h, lang, root, url, site, get("see_tours_prices"), get("tours"))
         areas_html = "".join('<a class="area" data-dest="%s" href="%s" target="_blank" rel="sponsored noopener"><h3>%s</h3><span class="go">%s</span><p>%s</p><span class="fit">%s</span></a>'
                              % (esc(d), esc(hotel(d)), esc(a["n"]), esc(get("see_hotels")), esc(a["d"]), esc(a["fit"])) for d, a in zip(AREA_DEST, get("areas")))
         h = h.replace('<div class="areas" id="areas"></div>', '<div class="areas" id="areas">%s</div>' % areas_html)
@@ -377,7 +377,7 @@ def build():
     L += ["- [Cheap direct flights from Tel Aviv (Hebrew)](%s/deals/)" % site, "", "## What the guide covers", ""]
     L += ["- When to go: month-by-month weather, sea temperature and which trips run.",
           "- Flights to Rhodes from 38 cities in the UK, Europe, Israel and the US.",
-          "- Things to do: " + "; ".join(t["t"] for t in en["tours"]) + ".",
+          "- [Things to do in Rhodes](%s#do): 39 experiences including beaches and boat trips, archaeology, family attractions and Greek cooking." % page_url(site, "en"),
           "- Island guide with an interactive map: " + "; ".join(p["n"] for p in en["places"].values()) + ".",
           "- Itineraries for 3, 5 and 7 days.",
           "- Where to stay: " + "; ".join("%s (%s)" % (a["n"], a["fit"].split(": ", 1)[-1]) for a in en["areas"]) + ".",
@@ -848,73 +848,128 @@ def add_beach_trip_planner(page, lang, root, guide_slugs):
 # Product pages are used where a specific experience was verified. The remaining
 # links lead to the relevant Rhodes attraction or activity category.
 RHODES_EXTRA_ACTIVITIES = (
-    ("rhodes-l409/rhodes-stand-up-paddleboard-and-snorkeling-tour-t112099/", "Paddleboard and snorkel by a sea cave", "סאפ ושנורקל ליד מערה ימית"),
-    ("rhodes-l409/canoe-kayak-tours-tc61/", "Sea kayaking along the coast", "קיאקים לאורך החוף"),
-    ("rhodes-l409/jet-skis-tc67/", "Jet skiing", "אופנועי ים"),
-    ("rhodes-l409/sailboat-tours-tc51/", "Day sailing on a sailboat", "יום הפלגה בסירת מפרש"),
-    ("en-gb/dodecanese-l32326/rhodes-town-fishing-boat-trip-with-fish-meal-and-swim-stops-t460121/", "Fishing boat trip with a meal and swim stops", "שיט דיג עם ארוחה ועצירות שחייה"),
-    ("en-gb/faliraki-l121400/faliraki-boat-trip-to-anthony-quinn-the-caves-with-drinks-t390582/", "Swim at Anthony Quinn Bay and the sea caves", "שחייה במפרץ אנתוני קווין ובמערות הים"),
-    ("rhodes-l409/dolphin-whale-watching-tc49/", "Marine wildlife boat trips", "שיט לצפייה בבעלי חיים ימיים"),
-    ("blutopia-marine-park-l189523/", "Explore Blutopia Marine Park", "ביקור בפארק הימי בלוטופיה"),
-    ("saint-paul-s-bay-rhodes-l147838/", "Explore St Paul’s Bay", "בילוי במפרץ סנט פול"),
-    ("elli-beach-rhodes-l165232/", "Activities at Elli Beach", "פעילויות בחוף אלי"),
-    ("en-gb/kremasti-l175903/kremasti-rhodes-4x4-polaris-buggy-off-road-tour-t291850/", "Off-road buggy tour from Kremasti", "טיול באגי בשטח מקרמסטי"),
-    ("en-au/kremasti-l175903/rhodes-unforgettable-horseback-adventures-t697142/", "Seaside horseback riding", "רכיבה על סוסים ליד הים"),
-    ("rhodes-l409/hiking-tc71/", "Guided hiking in Rhodes", "טיולי הליכה מודרכים ברודוס"),
-    ("lindos-l46233/lindos-experience-and-7-springs-with-escort-t418800/", "Seven Springs and Lindos by bus", "שבעת המעיינות ולינדוס באוטובוס"),
-    ("filerimos-l123025/", "Visit Filerimos Hill", "ביקור בגבעת פילרימוס"),
-    ("rhodes-l409/hidden-gems-tc268/", "Explore lesser-known spots", "סיורים למקומות פחות מוכרים ברודוס"),
-    ("palace-of-the-grand-master-of-the-knights-of-rhodes-l132568/", "Palace of the Grand Master", "ארמון ראש מסדר האבירים"),
-    ("archaeological-museum-of-rhodes-l168100/", "Archaeological Museum of Rhodes", "המוזיאון הארכאולוגי של רודוס"),
-    ("archaeological-site-of-kamiros-l200817/", "Explore ancient Kamiros", "סיור בקאמירוס העתיקה"),
-    ("acropolis-of-rhodes-l121415/", "Acropolis of Rhodes Town", "האקרופוליס של העיר רודוס"),
-    ("rhodes-l409/hop-on-hop-off-tours-tc9/", "Hop-on hop-off sightseeing bus", "אוטובוס תיירים עם עלייה וירידה בתחנות"),
-    ("rhodes-l409/night-tours-tc10/", "Rhodes after dark", "סיורי ערב ברודוס"),
-    ("aquarium-of-rhodes-l176669/", "Rhodes Aquarium", "האקווריום של רודוס"),
-    ("farma-of-rhodes-petting-zoo-l271268/", "Farma of Rhodes animal park", "פארק החיות Farma of Rhodes"),
-    ("rhodes-l409/cooking-classes-tc107/", "Greek cooking class", "סדנת בישול יווני"),
-    ("rhodes-l409/food-drinks-tc103/", "Local food and wine experiences", "טעימות אוכל ויין מקומיים"),
-    ("rhodes-l409/nightlife-bars-tc109/", "Bars and nightlife experiences", "ברים וחיי לילה"),
-    ("rhodes-l409/wellness-spas-tc92/", "Spa and wellness experiences", "ספא וטיפולי רוגע"),
-    ("rhodes-l409/shore-excursions-tc156/", "Shore excursions for cruise passengers", "סיורי חוף לנוסעי קרוזים"),
-    ("rhodes-l409/private-tours-tc221/", "Private guided tours of Rhodes", "סיורים פרטיים מודרכים ברודוס"),
+    ('rhodes-l409/rhodes-stand-up-paddleboard-and-snorkeling-tour-t112099/', 'Paddleboard and snorkel by a sea cave', 'סאפ ושנורקל ליד מערה ימית', 'water', 'aqbay', 'Anthony Quinn Bay', 'מפרץ אנתוני קווין', 'Paddle along the coast, then stop to snorkel near a sea cave.', 'חתרו לאורך החוף ועצרו לשנורקל ליד מערה ימית.'),
+    ('rhodes-l409/canoe-kayak-tours-tc61/', 'Sea kayaking along the coast', 'קיאקים לאורך החוף', 'water nature', 'kallithea', 'Kallithea coast', 'חוף קליתאה', 'Compare guided sea kayak routes along the coast and check where each trip starts.', 'השוו מסלולי קיאקים מודרכים לאורך החוף ובדקו את נקודת היציאה.'),
+    ('rhodes-l409/jet-skis-tc67/', 'Jet skiing', 'אופנועי ים', 'water', 'tsambika', 'Tsambika Beach', 'חוף צמביקה', 'Compare jet ski sessions by departure beach, duration and rider requirements.', 'השוו בין אפשרויות לפי חוף היציאה, משך הפעילות ודרישות הרכיבה.'),
+    ('rhodes-l409/sailboat-tours-tc51/', 'Day sailing on a sailboat', 'יום הפלגה בסירת מפרש', 'water daytrip', 'lindos', 'Lindos Bay', 'מפרץ לינדוס', 'Choose a sailing trip by departure harbour, swim stops and time on board.', 'בחרו הפלגה לפי נמל היציאה, עצירות השחייה ומשך השיט.'),
+    ('en-gb/dodecanese-l32326/rhodes-town-fishing-boat-trip-with-fish-meal-and-swim-stops-t460121/', 'Fishing boat trip with a meal and swim stops', 'שיט דיג עם ארוחה ועצירות שחייה', 'water', 'mandraki', 'Mandraki Harbour', 'נמל מנדרקי', 'Leave Rhodes Town on a fishing boat with a meal and stops to swim.', 'צאו מעיר רודוס בסירת דיג עם ארוחה ועצירות לשחייה.'),
+    ('en-gb/faliraki-l121400/faliraki-boat-trip-to-anthony-quinn-the-caves-with-drinks-t390582/', 'Swim at Anthony Quinn Bay and the sea caves', 'שחייה במפרץ אנתוני קווין ובמערות הים', 'water', 'aqbay', 'Anthony Quinn Bay', 'מפרץ אנתוני קווין', 'Sail from Faliraki to Anthony Quinn Bay and the nearby sea caves.', 'צאו מפליראקי למפרץ אנתוני קווין ולמערות הים הסמוכות.'),
+    ('rhodes-l409/dolphin-whale-watching-tc49/', 'Marine wildlife boat trips', 'שיט לצפייה בבעלי חיים ימיים', 'water nature', 'prasonisi', 'Prasonisi coastline', 'חוף פראסוניסי', 'Compare marine wildlife outings around Rhodes. Sightings vary with conditions.', 'השוו הפלגות לצפייה בחיות ים סביב רודוס. הסיכוי לתצפית משתנה לפי התנאים.'),
+    ('blutopia-marine-park-l189523/', 'Explore Blutopia Marine Park', 'ביקור בפארק הימי בלוטופיה', 'water nature', 'kallithea', 'Rocky Rhodes coastline', 'החוף הסלעי של רודוס', 'Explore marine activities listed for Blutopia near Kamiros Skala.', 'גלו את הפעילויות הימיות באזור בלוטופיה, ליד קאמירוס סקאלה.'),
+    ('saint-paul-s-bay-rhodes-l147838/', 'Explore St Paul’s Bay', 'בילוי במפרץ סנט פול', 'water', 'stpaul', 'St Paul’s Bay', 'מפרץ סנט פול', 'Compare activities around the small bay below Lindos.', 'השוו פעילויות במפרץ הקטן שמתחת ללינדוס.'),
+    ('elli-beach-rhodes-l165232/', 'Activities at Elli Beach', 'פעילויות בחוף אלי', 'water', 'elli', 'Elli Beach', 'חוף אלי', 'Find tours and seaside activities near the Rhodes Town waterfront.', 'מצאו סיורים ופעילויות ליד קו החוף של העיר רודוס.'),
+    ('en-gb/kremasti-l175903/kremasti-rhodes-4x4-polaris-buggy-off-road-tour-t291850/', 'Off-road buggy tour from Kremasti', 'טיול באגי בשטח מקרמסטי', 'nature', 'prasonisi', 'Southern Rhodes coast', 'החוף הדרומי של רודוס', 'Head out from Kremasti on a guided off-road buggy route.', 'צאו מקרמסטי למסלול באגי מודרך בשטח.'),
+    ('en-au/kremasti-l175903/rhodes-unforgettable-horseback-adventures-t697142/', 'Seaside horseback riding', 'רכיבה על סוסים ליד הים', 'nature', 'tsambika', 'Tsambika coast', 'חוף צמביקה', 'Check ride options near Kremasti and the requirements for novice riders.', 'בדקו אפשרויות רכיבה ליד קרמסטי ואת התנאים לרוכבים מתחילים.'),
+    ('rhodes-l409/hiking-tc71/', 'Guided hiking in Rhodes', 'טיולי הליכה מודרכים ברודוס', 'nature', 'petaloudes', 'Valley of the Butterflies', 'עמק הפרפרים', 'Choose a guided walk by route length, grade and meeting point.', 'בחרו טיול הליכה מודרך לפי אורך המסלול, רמת הקושי ונקודת המפגש.'),
+    ('lindos-l46233/lindos-experience-and-7-springs-with-escort-t418800/', 'Seven Springs and Lindos by bus', 'שבעת המעיינות ולינדוס באוטובוס', 'nature daytrip', 'springs', 'Seven Springs', 'שבעת המעיינות', 'Combine the wooded Seven Springs valley and time in Lindos on one bus trip.', 'שלבו את עמק שבעת המעיינות ואת לינדוס ביום טיול באוטובוס.'),
+    ('filerimos-l123025/', 'Visit Filerimos Hill', 'ביקור בגבעת פילרימוס', 'nature history', 'walls', 'Stone walls in Rhodes', 'חומות האבן ברודוס', 'Browse routes that include Filerimos Hill near Pastida.', 'בדקו מסלולים שעוברים בגבעת פילרימוס ליד פסטידה.'),
+    ('rhodes-l409/hidden-gems-tc268/', 'Explore lesser-known spots', 'סיורים למקומות פחות מוכרים ברודוס', 'nature daytrip', 'prasonisi', 'Prasonisi sandbar', 'לשון החול בפראסוניסי', 'Compare tours focused on quieter villages, viewpoints and inland routes.', 'השוו סיורים שעוברים בכפרים שקטים, בנקודות תצפית ובפנים האי.'),
+    ('palace-of-the-grand-master-of-the-knights-of-rhodes-l132568/', 'Palace of the Grand Master', 'ארמון ראש מסדר האבירים', 'history', 'palace', 'Palace of the Grand Master', 'ארמון ראש מסדר האבירים', 'Compare entry and tour options for the medieval palace in Rhodes Old Town.', 'השוו כרטיסים וסיורים לארמון מימי הביניים בעיר העתיקה.'),
+    ('archaeological-museum-of-rhodes-l168100/', 'Archaeological Museum of Rhodes', 'המוזיאון הארכאולוגי של רודוס', 'history family', 'museum', 'Archaeological Museum of Rhodes', 'המוזיאון הארכאולוגי של רודוס', 'Explore museum tours and tickets in the former hospital of the Knights.', 'בדקו כרטיסים וסיורים למוזיאון שבבית החולים לשעבר של האבירים.'),
+    ('archaeological-site-of-kamiros-l200817/', 'Explore ancient Kamiros', 'סיור בקאמירוס העתיקה', 'history daytrip', 'kamiros', 'Ancient Kamiros', 'קאמירוס העתיקה', 'Visit the archaeological remains of Kamiros on the west side of Rhodes.', 'בקרו בשרידי קאמירוס העתיקה בצד המערבי של האי.'),
+    ('acropolis-of-rhodes-l121415/', 'Acropolis of Rhodes Town', 'האקרופוליס של העיר רודוס', 'history', 'acropolis', 'Ancient columns on Rhodes', 'עמודים עתיקים ברודוס', 'Find tours that include the ancient site above Rhodes Town.', 'מצאו סיורים שכוללים את האתר העתיק מעל העיר רודוס.'),
+    ('rhodes-l409/hop-on-hop-off-tours-tc9/', 'Hop-on hop-off sightseeing bus', 'אוטובוס תיירים עם עלייה וירידה בתחנות', 'history family', 'knights', 'Street of the Knights', 'רחוב האבירים', 'Compare sightseeing bus routes and stops around Rhodes Town.', 'השוו מסלולים ותחנות של אוטובוסי התיירים בעיר רודוס.'),
+    ('rhodes-l409/night-tours-tc10/', 'Rhodes after dark', 'סיורי ערב ברודוס', 'history', 'mandraki', 'Mandraki Harbour at night', 'נמל מנדרקי בלילה', 'Explore evening tours and check whether the route is on foot or by boat.', 'בדקו סיורי ערב ואם המסלול מתקיים ברגל או בשיט.'),
+    ('aquarium-of-rhodes-l176669/', 'Rhodes Aquarium', 'האקווריום של רודוס', 'family', 'aquarium', 'Rhodes Aquarium', 'האקווריום של רודוס', 'Find visits that include the aquarium at the northern tip of Rhodes Town.', 'מצאו אפשרויות ביקור באקווריום בקצה הצפוני של העיר.'),
+    ('farma-of-rhodes-petting-zoo-l271268/', 'Farma of Rhodes animal park', 'פארק החיות Farma of Rhodes', 'family nature', 'petaloudes', 'Wooded inland Rhodes', 'רודוס הירוקה', 'Check visit options for the animal park near Epano Kalamonas.', 'בדקו אפשרויות ביקור בפארק החיות ליד אפאנו קלמונאס.'),
+    ('rhodes-l409/cooking-classes-tc107/', 'Greek cooking class', 'סדנת בישול יווני', 'food family', 'knights', 'Rhodes Old Town', 'העיר העתיקה של רודוס', 'Pick a hands-on Greek cooking class and check the menu and meeting point.', 'בחרו סדנת בישול יווני ובדקו את התפריט ונקודת המפגש.'),
+    ('rhodes-l409/food-drinks-tc103/', 'Local food and wine experiences', 'טעימות אוכל ויין מקומיים', 'food', 'lindos', 'Lindos village and bay', 'לינדוס והמפרץ', 'Compare tastings and food tours by what is included and where they start.', 'השוו סיורי אוכל וטעימות לפי מה שכלול ונקודת המפגש.'),
+    ('rhodes-l409/nightlife-bars-tc109/', 'Bars and nightlife experiences', 'ברים וחיי לילה', 'food', 'mandraki', 'Mandraki at night', 'מנדרקי בלילה', 'Browse evening experiences and check age limits before booking.', 'בדקו פעילויות ערב ואת מגבלות הגיל לפני ההזמנה.'),
+    ('rhodes-l409/wellness-spas-tc92/', 'Spa and wellness experiences', 'ספא וטיפולי רוגע', 'nature', 'kallithea', 'Kallithea Springs', 'מעיינות קליתאה', 'Compare spa and wellness experiences by location and treatment.', 'השוו אפשרויות ספא לפי המיקום וסוג הטיפול.'),
+    ('rhodes-l409/shore-excursions-tc156/', 'Shore excursions for cruise passengers', 'סיורי חוף לנוסעי קרוזים', 'daytrip history', 'mandraki', 'Rhodes harbour', 'נמל רודוס', 'Choose an excursion that fits your ship’s arrival and departure times.', 'בחרו סיור שמתאים לשעות ההגעה והיציאה של אוניית הקרוז.'),
+    ('rhodes-l409/private-tours-tc221/', 'Private guided tours of Rhodes', 'סיורים פרטיים מודרכים ברודוס', 'daytrip history', 'walls', 'Rhodes Old Town walls', 'חומות העיר העתיקה של רודוס', 'Compare private guides by route, group size and pickup location.', 'השוו מדריכים פרטיים לפי מסלול, גודל הקבוצה ומקום האיסוף.'),
 )
 
 
-def add_rhodes_activities(page, lang, booking_label):
+ACTIVITY_PHOTOS = {
+    "stpaul": BEACH_CARD_PHOTOS[4],
+    "elli": BEACH_CARD_PHOTOS[0],
+    "springs": ("2/2a", "Epta_Piges.jpg", 720, "Freak-Line-Community", "by-sa/4.0"),
+    "palace": ("3/3b", "Rhodos,_Grand_Master_Palace.jpg", 489, "Georg Karl Ell", "by-sa/4.0"),
+    "museum": ("5/5d", "Archaeological_Museum_of_Rhodes_(exterior)_01.jpg", 720, "Bernard Gagnon", "by-sa/4.0"),
+    "kamiros": ("1/15", "Rhodes_-_Kamiros.jpg", 617, "roger4336", "by-sa/2.0"),
+    "aquarium": ("0/0b", "Ph.Rhodes-Aquarium.jpg", 639, "Thanasis Christodoulou", "by-sa/4.0"),
+}
+ACTIVITY_FILTER_LABELS = dict(zip(
+    (lang for lang, _ in LANGS),
+    (
+        ("Food & nightlife", "Family"), ("Essen & Nachtleben", "Familie"),
+        ("Cuisine et sorties", "Famille"), ("Cibo e vita notturna", "Famiglia"),
+        ("Gastronomía y vida nocturna", "Familia"), ("Eten en uitgaan", "Gezin"),
+        ("Mat och nattliv", "Familj"), ("Mat og uteliv", "Familie"),
+        ("Mad og natteliv", "Familie"), ("Ruoka ja yöelämä", "Perheet"),
+        ("Jedzenie i życie nocne", "Rodzina"), ("Jídlo a noční život", "Rodiny"),
+        ("Ételek és éjszakai élet", "Család"), ("Φαγητό και νυχτερινή ζωή", "Οικογένεια"),
+        ("אוכל וחיי לילה", "משפחות"),
+    ), strict=True,
+))
+
+
+def add_rhodes_activities(page, lang, root, url, site, booking_label, originals):
+    from urllib.parse import urljoin
+
     hebrew = lang == "he"
-    title = "עוד 30 פעילויות ברודוס" if hebrew else "30 more things to do in Rhodes"
-    disclosure = "קישורי שותפים" if hebrew else "Affiliate links"
-    items = []
-    for i, (path, en, he) in enumerate(RHODES_EXTRA_ACTIVITIES, 1):
-        url = "https://www.getyourguide.com/" + path + "?" + urlencode({
+    text_lang = "he" if hebrew else "en"
+    title = "פעילויות ואטרקציות ברודוס" if hebrew else "Things to do in Rhodes"
+    cards, credits = [], {}
+    entries = [
+        {"@type": "ListItem", "position": i, "name": tour["t"], "url": f"{url}#rhodes-tour-{i}"}
+        for i, tour in enumerate(originals, 1)
+    ]
+    for i, (path, en, he, categories, photo_key, alt_en, alt_he, desc_en, desc_he) in enumerate(RHODES_EXTRA_ACTIVITIES, 1):
+        name, description, alt = (he, desc_he, alt_he) if hebrew else (en, desc_en, alt_en)
+        href = "https://www.getyourguide.com/" + path + "?" + urlencode({
             "partner_id": "UFE9XFV", "cmp": "rhodes-activities-%s-%02d" % (lang, i)
         })
-        items.append(
-            '<li><a href="%s" target="_blank" rel="sponsored noopener"><strong lang="%s">%s</strong>'
-            '<span>%s <span aria-hidden="true">↗</span></span></a></li>'
-            % (esc(url), "he" if hebrew else "en", esc(he if hebrew else en), esc(booking_label))
+        photo = ACTIVITY_PHOTOS.get(photo_key) or ("", photo_key + "-800.webp", None, "", "")
+        image, credit = beach_card_image(photo, alt, root)
+        if credit:
+            credits[photo_key] = credit
+        card_id = f"rhodes-activity-{i}"
+        cards.append(
+            '<a class="tour" id="%s" data-activity="%s" href="%s" target="_blank" rel="sponsored noopener">'
+            '<div class="ph" lang="%s">%s</div><h3 lang="%s">%s</h3><p lang="%s">%s</p><span class="go">%s</span></a>'
+            % (card_id, esc(categories), esc(href), text_lang, image, text_lang, esc(name),
+               text_lang, esc(description), esc(booking_label))
         )
-    directory = (
-        '<details id="rhodes-activities"><summary lang="%s">%s</summary>'
-        '<p lang="%s">%s</p><ul>%s</ul></details>'
-        % ("he" if hebrew else "en", esc(title), "he" if hebrew else "en", esc(disclosure), "".join(items))
+        src = html.unescape(re.search(r'src="([^"]+)"', image)[1])
+        entries.append({"@type": "ListItem", "position": len(entries)+1,
+                        "item": {"@type": "Thing", "name": name, "description": description,
+                                 "url": f"{url}#{card_id}", "image": urljoin(site + "/", src)}})
+    page = page.replace("<!-- EXTRA_TOURS -->", "".join(cards), 1)
+    buttons = "".join(
+        '<button class="chip" aria-pressed="false" data-f="%s">%s</button>' % (category, esc(label))
+        for category, label in zip(("food", "family"), ACTIVITY_FILTER_LABELS[lang], strict=True)
     )
+    page = re.sub(r'(<div class="chips" id="tour-filter"[^>]*>.*?)(</div>)',
+                  lambda m: m[1] + buttons + m[2], page, count=1, flags=re.S)
+    page = page.replace('      toursBox.textContent = "";', '''      var extraTours = toursBox.querySelectorAll("[data-activity]");
+      toursBox.querySelectorAll(".tour:not([data-activity])").forEach(function (card) { card.remove(); });
+      extraTours.forEach(function (card) {
+        card.hidden = filter !== "all" && !card.dataset.activity.split(" ").includes(filter);
+      });''', 1)
+    page = page.replace('        toursBox.appendChild(a);', '''        a.id = "rhodes-tour-" + (i + 1);
+        toursBox.insertBefore(a, extraTours[0] || null);''', 1)
+    page = page.replace('      filter = b.dataset.f;', '      filter = b.dataset.f;\n      toursBox.scrollLeft = 0;', 1)
+    schema = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
+                         "name": title, "url": url + "#do", "numberOfItems": len(entries),
+                         "itemListElement": entries}, ensure_ascii=False).replace("</", "<\\/")
+    page = page.replace("</head>", '<script type="application/ld+json">' + schema + '</script></head>', 1)
+    credit_label = "קרדיטים לצילומים" if hebrew else "Photo credits"
+    disclosure = "קישורי שותפים" if hebrew else "Affiliate links"
+    notes = ('<p class="activity-disclosure" lang="%s">%s</p><details class="activity-credits" lang="%s">'
+             '<summary>%s</summary>%s</details>' %
+             (text_lang, esc(disclosure), text_lang, esc(credit_label), "".join(credits.values())))
     page = re.sub(r'(<section class="section wrap" id="do">.*?)(</section>)',
-                  lambda m: m[1] + directory + m[2], page, count=1, flags=re.S)
-    styles = """<style>
-      #rhodes-activities{margin-block:1.2rem 0;border:1px solid var(--line);
-        border-radius:var(--radius);padding:.25rem .9rem;background:var(--surface)}
-      #rhodes-activities summary{padding-block:.8rem;min-height:44px;cursor:pointer;font-weight:700}
-      #rhodes-activities p{margin:0 0 .6rem;color:var(--muted);font-size:.8rem}
-      #rhodes-activities ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
-        gap:.6rem;list-style:none;margin:0 0 .8rem;padding:0}
-      #rhodes-activities li a{display:flex;flex-direction:column;gap:.25rem;height:100%;
-        padding:.65rem;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
-      #rhodes-activities li a:hover{border-color:var(--sea)}
-      #rhodes-activities li a > span{font-size:.83rem;color:var(--sea)}
+                  lambda m: m[1] + notes + m[2], page, count=1, flags=re.S)
+    style = """<style>
+      #tours [data-activity] img{display:block}
+      #tours [data-activity]{scroll-margin-top:75px}
+      .activity-disclosure,.activity-credits{color:var(--muted);font-size:.8rem;margin:.65rem 0 0}
+      .activity-credits a{color:inherit}
+      .activity-credits summary{cursor:pointer}
     </style>"""
-    return page.replace("</head>", styles + "</head>", 1)
+    return page.replace("</head>", style + "</head>", 1)
 
 
 if __name__ == "__main__":
