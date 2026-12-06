@@ -57,6 +57,7 @@ STOP_OFFERS = {
     "rhodes-villages-360": ["Rhodes food tour", "Rhodes west coast jeep safari", "Rhodes wine tasting tour",
                             "Rhodes villages tour", "Rhodes jeep safari"],
     "seven-springs-360": ["Seven Springs Rhodes tour"] * 3 + ["Seven Springs and Butterfly Valley tour"],
+    "symi-360": ["Symi day trip from Rhodes"] * 4 + ["Symi boat trip", "Symi and Panormitis day trip"],
 }
 OFFER_NAMED = {"lindos-immersive-360", "rhodes-villages-360"}   # stops named after real places; elsewhere the offer names the tour
 CAR_TOURS = {"monolithos-360", "rhodes-villages-360", "seven-springs-360"}   # few buses: a rental car is the easy way
@@ -309,11 +310,11 @@ const R=6371000, rad=x=>x*Math.PI/180;
 function dist(a,b){const dl=rad(b.lat-a.lat), dn=rad(b.lon-a.lon), h=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h));}
 const CAR='<svg width="58" height="30" viewBox="0 0 58 30" aria-hidden="true"><path d="M4 21c0-4 2-6 6-6.6l6-6.2C18 6.7 20 6 22.5 6h12c2.4 0 4.3.9 5.8 2.6l5 5.6 4.4.6c3.3.5 5.3 2.6 5.3 5.6V23H4z" fill="#f3c784"/><path d="M18.5 14l4.5-4.6c.6-.6 1.4-.9 2.3-.9h5.2v5.5zm15 0V8.5h1.4c1.3 0 2.4.5 3.2 1.4l3.6 4.1z" fill="#0b2638" opacity=".75"/><circle cx="15" cy="23.5" r="5" fill="#0b2638" stroke="#f3c784" stroke-width="2"/><circle cx="44" cy="23.5" r="5" fill="#0b2638" stroke="#f3c784" stroke-width="2"/></svg>';
 function walkTo(from,to){ return new Promise(async done=>{
-  const m=dist(stops[from],stops[to]), drive=m>1500, w=byId('walk'), bar=byId('walk-done'), who=byId('walk-who');
+  const m=dist(stops[from],stops[to]), boat=D.stops[to].by==='boat', drive=boat||m>1500, w=byId('walk'), bar=byId('walk-done'), who=byId('walk-who');
   const cur=frames[front], nxt=frames[1-front], span=reduce?600:(drive?3600:2800), t0=performance.now();
-  if(drive) who.innerHTML=CAR; else who.textContent='🚶';
-  who.style.transform=(drive?rtl:!rtl)?'scaleX(-1)':'';   // the walker emoji faces left, our car faces right
-  set('walk-to',(drive?U.drive:U.walk).replace('{name}',stops[to].name));
+  if(boat) who.textContent='⛵'; else if(drive) who.innerHTML=CAR; else who.textContent='🚶';
+  who.style.transform=boat?'':(drive?rtl:!rtl)?'scaleX(-1)':'';   // the walker emoji faces left, our car faces right
+  set('walk-to',(boat?(U.sail||U.drive):drive?U.drive:U.walk).replace('{name}',stops[to].name));
   set('walk-dist', drive||m<25 ? '' : '\u2066'+Math.round(m/10)*10+' m\u2069');   // straight-line distance only makes sense on foot
   scene.classList.add('walking'); scene.classList.remove('drift'); bar.style.width='0';
   w.hidden=false; requestAnimationFrame(()=>w.classList.add('on'));
@@ -419,6 +420,10 @@ PLAYER_TXT = {   # start, explore, auto, walk, drive, end, captions, captain, in
     "fi": ("▶ Kierros Nikoksen kanssa", "Tutki itse", "Automaattinen kierros", "Kävellään kohteeseen: {name}", "Ajetaan kohteeseen: {name}", "Kierros päättyi. Kiitos, että kävelit Nikoksen kanssa!", "Tekstitys", "Kapteeni Nikos", "Nikos vie sinut pysäkiltä toiselle ja kertoo tarinan. Voit vetää kuvaa milloin tahansa ja katsella ympärillesi."),
 }
 PLAYER_KEYS = ("start", "explore", "auto", "walk", "drive", "end", "cc", "captain", "intro")
+SAIL_TXT = {"en": "Sailing to {name}", "he": "מפליגים אל {name}", "el": "Πλέουμε προς: {name}", "fr": "En bateau vers {name}",
+            "de": "Mit dem Boot zu: {name}", "it": "In barca verso {name}", "es": "Navegando hacia {name}", "nl": "Varen naar {name}",
+            "pl": "Płyniemy do: {name}", "cs": "Plujeme k: {name}", "hu": "Hajóval ide: {name}", "sv": "Vi seglar till {name}",
+            "da": "Vi sejler til {name}", "no": "Vi seiler til {name}", "fi": "Purjehditaan kohteeseen: {name}"}   # stops marked "by": "boat"
 
 
 def build_tours(rh_dir, gyg_url, car_langs, languages):
@@ -436,7 +441,7 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
     urls, pages, datas = [], {}, {}
     for tour in tours:
         slug = tour["slug"]
-        data = {"slug": slug, "stops": [{"embed": embed_url(s), "lat": s["lat"], "lon": s["lon"], "heading": s.get("heading", 0)} for s in tour["stops"]],
+        data = {"slug": slug, "stops": [{"embed": embed_url(s), "lat": s["lat"], "lon": s["lon"], "heading": s.get("heading", 0), "by": s.get("by")} for s in tour["stops"]],
                 "more": [m for m in more_all if m["slug"] != slug]}
         i18n = {}
         for code in LANG_ORDER:
@@ -446,6 +451,7 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
             ui = dict(base_ui["en"]); ui.update(base_ui[code])
             ui.update({k: extra.get(code, extra["en"])[k] for k in ("bookH", "bookP", "more")})
             ui.update(zip(PLAYER_KEYS, PLAYER_TXT.get(code, PLAYER_TXT["en"])))
+            ui["sail"] = SAIL_TXT.get(code, SAIL_TXT["en"])
             ui.update(stopsN=HOME_TXT.get(code, HOME_TXT["en"])[2], audioGuide=HOME_TXT.get(code, HOME_TXT["en"])[3])
             ex = extra.get(code, extra["en"])
             place = tour["place"].get(code, tour["place"]["en"])
@@ -460,6 +466,8 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
             cards = [{"k": ex["tour"][0], "t": ex["tour"][1].replace("{place}", place), "d": ex["tour"][2], "url": gyg_url(tour["gyg"], slug, code), "ext": True},
                      {"k": ex["car"][0], "t": ex["car"][1], "d": ex["car"][2], "url": links.get("car", "/car-rental/"), "ext": False},
                      {"k": ex["guide"][0], "t": ex["guide"][1], "d": ex["guide"][2], "url": guide, "ext": False}]
+            if tour.get("nocar"):   # an island reached by boat: no rental-car card
+                cards = [c for c in cards if c["k"] != ex["car"][0]]
             i18n[code] = {"name": names.get(code, code), "title": tour["title"].get(code, tour["title"]["en"]), "ui": ui, "links": links, "cards": cards,
                           "lindos": LINDOS_TITLE.get(code, "Lindos 360°"),
                           "embed": EMBED_TXT.get(code, EMBED_TXT["en"]), "tagline": TAGLINE.get(code, TAGLINE["en"]),
@@ -640,7 +648,7 @@ HOME_THEME = {   # a colour per tour, so the tiles read apart without photos
     "rhodes-immersive-360": ("#7E5A26", "#C9974F"), "lindos-immersive-360": ("#0B4F80", "#3F9AD6"),
     "butterfly-valley-360": ("#2C5A35", "#6E9F4A"), "seven-springs-360": ("#0D5C58", "#2E9E93"),
     "filerimos-360": ("#4F4470", "#8C78B5"), "rhodes-villages-360": ("#8A3A26", "#D0774F"),
-    "monolithos-360": ("#5B2A4E", "#E0864A"),
+    "monolithos-360": ("#5B2A4E", "#E0864A"), "symi-360": ("#1E5470", "#E3A34F"),
 }
 HOME_CSS = """
 .t360-head{display:flex;gap:14px;align-items:center}
