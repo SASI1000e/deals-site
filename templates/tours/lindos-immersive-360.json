@@ -1,0 +1,664 @@
+{
+ "slug": "lindos-immersive-360",
+ "new": false,
+ "image": "img/lindos.jpg",
+ "gyg": "Lindos",
+ "guide": "lindos-guide",
+ "desc": "Explore Lindos in seven real 360° panoramas: St Paul's Bay, the village, the Church of Panagia, the Acropolis and the beaches, with an audio guide by Kapetan Nikos in 15 languages.",
+ "stops": [
+  {
+   "embed": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRE9wXzNRbFFF!2m2!1d36.0871048!2d28.088309!3f20!4f-18!5f0.4",
+   "lat": 36.0871048,
+   "lon": 28.088309,
+   "heading": 20,
+   "audio": {
+    "en": "/guides/lindos-immersive-360/media/24aa31a75a61.mp3"
+   }
+  },
+  {
+   "embed": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHF6ZEw3NkFF!2m2!1d36.0925600878023!2d28.08493577263851!3f85!4f0!5f0.4",
+   "lat": 36.0925600878023,
+   "lon": 28.08493577263851,
+   "heading": 85,
+   "audio": {
+    "en": "/guides/lindos-immersive-360/media/1c52c0a9804c.mp3"
+   }
+  },
+  {
+   "embed": "https://www.google.com/maps/embed?pb=!4v1796496226701!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHF3NzJkcmdF!2m2!1d36.09183499462982!2d28.08557130437802!3f180!4f0!5f0",
+   "lat": 36.09183499462982,
+   "lon": 28.08557130437802,
+   "heading": 180,
+   "audio": {
+    "en": "/guides/lindos-immersive-360/media/ecc73fb0230e.mp3"
+   }
+  },
+  {
+   "embed": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRE9yNHJjVlE.!2m2!1d36.09197779475892!2d28.08584941577322!3f0!4f0!5f0.4",
+   "lat": 36.09197779475892,
+   "lon": 28.08584941577322,
+   "heading": 0,
+   "audio": {
+    "en": "/guides/lindos-immersive-360/media/21b5fc1c4a89.mp3"
+   }
+  },
+  {
+   "embed": "https://www.google.com/maps/embed?pb=!4v1796496241971!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRE96OG13YXc.!2m2!1d36.09214192906583!2d28.08831649641492!3f180!4f0!5f0.4",
+   "lat": 36.09214192906583,
+   "lon": 28.08831649641492,
+   "heading": 180,
+   "audio": {
+    "en": "/guides/lindos-immersive-360/media/3d7b7d8d4028.mp3"
+   }
+  },
+  {
+   "embed": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHFqZTYzTFE.!2m2!1d36.0941658393327!2d28.08749958790902!3f15!4f0!5f0.4",
+   "lat": 36.0941658393327,
+   "lon": 28.08749958790902,
+   "heading": 15,
+   "audio": {
+    "en": "/guides/lindos-immersive-360/media/a5cf0faf30a5.mp3"
+   }
+  },
+  {
+   "embed": "https://www.google.com/maps/embed?pb=!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHFoWkdDZEE.!2m2!1d36.09549270602503!2d28.08600883395625!3f65!4f0!5f0.4",
+   "lat": 36.09549270602503,
+   "lon": 28.08600883395625,
+   "heading": 65,
+   "audio": {
+    "en": "/guides/lindos-immersive-360/media/65b6877c9178.mp3"
+   }
+  }
+ ],
+ "title": {
+  "en": "Lindos 360°",
+  "he": "לינדוס 360°",
+  "el": "Λίνδος 360°",
+  "fr": "Lindos 360°",
+  "de": "Lindos 360°",
+  "it": "Lindos 360°",
+  "es": "Lindos 360°",
+  "nl": "Lindos 360°",
+  "pl": "Lindos 360°",
+  "cs": "Lindos 360°",
+  "hu": "Lindos 360°",
+  "sv": "Lindos 360°",
+  "da": "Lindos 360°",
+  "no": "Lindos 360°",
+  "fi": "Lindos 360°"
+ },
+ "place": {
+  "en": "Lindos",
+  "he": "לינדוס",
+  "el": "τη Λίνδο",
+  "fr": "Lindos",
+  "de": "Lindos",
+  "it": "Lindos",
+  "es": "Lindos",
+  "nl": "Lindos",
+  "pl": "Lindos",
+  "cs": "Lindos",
+  "hu": "Lindosz",
+  "sv": "Lindos",
+  "da": "Lindos",
+  "no": "Lindos",
+  "fi": "Lindos"
+ },
+ "text": {
+  "en": [
+   [
+    "St Paul’s Bay",
+    "The coast",
+    "Welcome to Lindos. I’m Captain Nikos. Turn slowly and follow the rocky rim around Saint Paul’s Bay. The headlands nearly close around the water, leaving a narrow opening out to the Aegean. This is the southern side of the village. Our next stop brings us inland, to the whitewashed lanes below the Acropolis."
+   ],
+   [
+    "Lindos village square",
+    "The village",
+    "Welcome to the entrance to Lindos village. This is a good place to get your bearings before going deeper into the lanes. The Acropolis rises above the white houses, and from the village you can take separate paths toward the citadel or down to the beaches. Look up from time to time as you walk. The hilltop walls help you keep your bearings."
+   ],
+   [
+    "Lindos village",
+    "The village",
+    "We’re in the village now. Look around at the white walls and narrow lanes. The houses rise in tiers below the Acropolis, so the village looks quite different from the water and from the hill above. On a real visit, take time to explore the side streets. Some of Lindos’s old captains’ houses are tucked away behind stone doorways."
+   ],
+   [
+    "Church of Panagia",
+    "The village",
+    "We’re near the Church of Panagia, a short walk from the village square. The church dates to the late fifteenth century. From outside, look for its bell tower above the lane. If the church is open when you visit, step inside to see how the decorated interior contrasts with the simple white walls of the village."
+   ],
+   [
+    "Acropolis of Lindos",
+    "The citadel",
+    "We’ve reached the Acropolis of Lindos. From this hilltop you can understand why the site mattered for so long. The sanctuary of Athena Lindia was here long before the Knights of Saint John strengthened the fortress. As you turn, look at how the ruins and the rocky summit sit above the sea. The climb from the village is uphill, so leave yourself time for the walk."
+   ],
+   [
+    "Pallas Beach",
+    "The beaches",
+    "We’ve reached the Pallas side of Lindos Bay. It’s the smaller beach below the Acropolis, reached by walking down from the village. Turn across the water toward the larger beach. From here you can see how both beaches share the same bay, with a small jetty on the Pallas side."
+   ],
+   [
+    "Lindos Main Beach",
+    "The beaches",
+    "This is Lindos Main Beach, also called Megali Paralia. Its long sandy curve sits below the white houses. Turn toward the water, then look back up the slope to see how close the village is. Lindos Bay also has a smaller beach called Pallas, tucked underneath the Acropolis side of the bay."
+   ]
+  ],
+  "he": [
+   [
+    "מפרץ סנט פול",
+    "החוף",
+    "ברוכים הבאים ללינדוס, אני קפטן ניקוס. סובבו את התמונה ועקבו אחר קו הסלעים שמקיף כמעט את כל מפרץ סנט פול. בין שתי הלשונות הסלעיות נותר פתח צר אל הים האגאי. מכאן נמשיך אל הסמטאות הלבנות שמתחת לאקרופוליס."
+   ],
+   [
+    "כיכר הכפר לינדוס",
+    "הכפר",
+    "ברוכים הבאים לכניסה לכפר לינדוס. כדאי לעצור כאן ולהתמצא לפני שנכנסים לסמטאות. האקרופוליס מתנשא מעל הבתים הלבנים. מהכפר אפשר להמשיך במעלה השביל למצודה או לרדת לחופים. מדי פעם הרימו את המבט אל החומות כדי לדעת לאן אתם הולכים."
+   ],
+   [
+    "הכפר לינדוס",
+    "הכפר",
+    "עכשיו אנחנו בכפר. הביטו בקירות הלבנים ובסמטאות הצרות. הבתים מטפסים במדרגות לאורך המדרון שמתחת לאקרופוליס. בביקור בכפר כדאי לפנות גם לסמטאות הצדדיות. כמה מבתי הקברניטים העתיקים מסתתרים מאחורי שערי אבן."
+   ],
+   [
+    "כנסיית פנאיה",
+    "הכפר",
+    "אנחנו ליד כנסיית פנאיה, במרחק הליכה קצר מכיכר הכפר. הכנסייה הוקמה בסוף המאה ה־15. מבחוץ חפשו את מגדל הפעמונים מעל הסמטה. אם הכנסייה פתוחה בזמן הביקור, בפנים תוכלו לראות את העיטורים שמבדילים אותה מהקירות הלבנים של הכפר."
+   ],
+   [
+    "האקרופוליס של לינדוס",
+    "המצודה",
+    "הגענו לאקרופוליס של לינדוס. כאן שכן מקדש אתנה לינדיה, הרבה לפני שאבירי מסדר יוחנן הקדוש חיזקו את ביצורי המצודה. סובבו את התמונה והביטו בשרידים ובמצוק שמעל הים. המסלול מהכפר עולה במדרון, אז כדאי להקדיש זמן לעלייה."
+   ],
+   [
+    "חוף פאלאס",
+    "החופים",
+    "הגענו לצד של חוף פאלאס במפרץ לינדוס. זהו החוף הקטן שמתחת לאקרופוליס, ויורדים אליו ברגל מהכפר. סובבו את המבט אל החוף הגדול שמעבר למים. מכאן אפשר לראות איך שני החופים חולקים את אותו מפרץ, ובצד של פאלאס יש גם מזח קטן."
+   ],
+   [
+    "החוף הראשי של לינדוס",
+    "החופים",
+    "זה החוף הראשי של לינדוס, שנקרא גם מגאלי פראליה. רצועת החול הארוכה משתרעת מתחת לבתים הלבנים. הביטו אל המים ואז הסתובבו חזרה אל המדרון כדי לראות כמה הכפר קרוב. באותו מפרץ נמצא גם חוף פאלאס הקטן יותר, בצד של האקרופוליס."
+   ]
+  ],
+  "el": [
+   [
+    "Όρμος του Αγίου Παύλου",
+    "Η ακτή",
+    "Καλώς ήρθατε στη Λίνδο. Είμαι ο καπετάν Νίκος. Γυρίστε αργά και ακολουθήστε τα βράχια γύρω από τον όρμο του Αγίου Παύλου. Τα ακρωτήρια σχεδόν κλείνουν γύρω από το νερό και αφήνουν ένα στενό άνοιγμα προς το Αιγαίο. Αυτή είναι η νότια πλευρά του χωριού. Η επόμενη στάση μας μάς πηγαίνει προς τα μέσα, στα ασβεστωμένα σοκάκια κάτω από την Ακρόπολη."
+   ],
+   [
+    "Η πλατεία της Λίνδου",
+    "Το χωριό",
+    "Καλώς ήρθατε στην είσοδο του χωριού της Λίνδου. Είναι καλό σημείο για να προσανατολιστείτε πριν μπείτε πιο βαθιά στα σοκάκια. Η Ακρόπολη υψώνεται πάνω από τα λευκά σπίτια, και από το χωριό ξεκινούν χωριστά μονοπάτια προς το κάστρο και προς τις παραλίες. Κοιτάζετε πού και πού ψηλά καθώς περπατάτε. Τα τείχη στην κορυφή σας βοηθούν να βρίσκετε τον δρόμο σας."
+   ],
+   [
+    "Το χωριό της Λίνδου",
+    "Το χωριό",
+    "Τώρα βρισκόμαστε μέσα στο χωριό. Κοιτάξτε γύρω σας τους λευκούς τοίχους και τα στενά σοκάκια. Τα σπίτια ανεβαίνουν σαν σκαλοπάτια κάτω από την Ακρόπολη, γι’ αυτό το χωριό φαίνεται τόσο διαφορετικό από τη θάλασσα και από τον λόφο. Όταν έρθετε, αφιερώστε χρόνο στα δρομάκια. Μερικά από τα παλιά καπετανόσπιτα της Λίνδου κρύβονται πίσω από πέτρινες πόρτες."
+   ],
+   [
+    "Εκκλησία της Παναγίας",
+    "Το χωριό",
+    "Είμαστε κοντά στην εκκλησία της Παναγίας, λίγα βήματα από την πλατεία του χωριού. Η εκκλησία χρονολογείται από τα τέλη του δέκατου πέμπτου αιώνα. Από έξω, αναζητήστε το καμπαναριό πάνω από το σοκάκι. Αν είναι ανοιχτή όταν έρθετε, μπείτε μέσα για να δείτε πώς το διακοσμημένο εσωτερικό ξεχωρίζει από τους απλούς λευκούς τοίχους του χωριού."
+   ],
+   [
+    "Η Ακρόπολη της Λίνδου",
+    "Το κάστρο",
+    "Φτάσαμε στην Ακρόπολη της Λίνδου. Από αυτή την κορυφή καταλαβαίνετε γιατί ο τόπος ήταν τόσο σημαντικός για τόσους αιώνες. Το ιερό της Λινδίας Αθηνάς βρισκόταν εδώ πολύ πριν οι Ιωαννίτες Ιππότες ενισχύσουν το κάστρο. Καθώς γυρίζετε, δείτε πώς τα ερείπια και ο βράχος στέκονται πάνω από τη θάλασσα. Η ανάβαση από το χωριό είναι ανηφορική, οπότε αφήστε χρόνο για το περπάτημα."
+   ],
+   [
+    "Παραλία Πάλλας",
+    "Οι παραλίες",
+    "Φτάσαμε στην πλευρά της Πάλλας, στον κόλπο της Λίνδου. Είναι η μικρότερη παραλία κάτω από την Ακρόπολη, και κατεβαίνετε σε αυτήν με τα πόδια από το χωριό. Γυρίστε προς τη μεγάλη παραλία απέναντι. Από εδώ φαίνεται πώς οι δύο παραλίες μοιράζονται τον ίδιο κόλπο, με μια μικρή προβλήτα στην πλευρά της Πάλλας."
+   ],
+   [
+    "Η Μεγάλη Παραλία της Λίνδου",
+    "Οι παραλίες",
+    "Αυτή είναι η κεντρική παραλία της Λίνδου, η Μεγάλη Παραλία. Η μακριά αμμουδιά της απλώνεται κάτω από τα λευκά σπίτια. Γυρίστε προς το νερό και μετά κοιτάξτε πάλι πάνω στην πλαγιά για να δείτε πόσο κοντά είναι το χωριό. Στον ίδιο κόλπο υπάρχει και η μικρότερη παραλία της Πάλλας, κάτω από την πλευρά της Ακρόπολης."
+   ]
+  ],
+  "fr": [
+   [
+    "Baie Saint-Paul",
+    "La côte",
+    "Bienvenue à Lindos. Je suis le capitaine Nikos. Tournez lentement et suivez la ligne des rochers autour de la baie Saint-Paul. Les caps se referment presque sur l’eau et ne laissent qu’une étroite ouverture vers la mer Égée. Nous sommes du côté sud du village. Notre prochaine étape nous emmène à l’intérieur, dans les ruelles blanchies à la chaux au pied de l’Acropole."
+   ],
+   [
+    "Place du village de Lindos",
+    "Le village",
+    "Bienvenue à l’entrée du village de Lindos. C’est un bon endroit pour vous repérer avant de vous enfoncer dans les ruelles. L’Acropole domine les maisons blanches, et depuis le village, des chemins séparés mènent à la citadelle ou descendent vers les plages. Levez les yeux de temps en temps en marchant : les remparts au sommet vous aident à garder le cap."
+   ],
+   [
+    "Le village de Lindos",
+    "Le village",
+    "Nous voici dans le village. Regardez autour de vous les murs blancs et les ruelles étroites. Les maisons s’étagent au pied de l’Acropole, si bien que le village paraît très différent vu de la mer et vu de la colline. Lors de votre visite, prenez le temps d’explorer les rues secondaires. Certaines anciennes maisons de capitaines de Lindos se cachent derrière des portails de pierre."
+   ],
+   [
+    "Église de la Panagia",
+    "Le village",
+    "Nous sommes près de l’église de la Panagia, à quelques pas de la place du village. L’église date de la fin du quinzième siècle. De l’extérieur, cherchez son clocher au-dessus de la ruelle. Si l’église est ouverte lors de votre visite, entrez pour voir comme son intérieur décoré contraste avec les simples murs blancs du village."
+   ],
+   [
+    "Acropole de Lindos",
+    "La citadelle",
+    "Nous voici à l’Acropole de Lindos. Depuis ce sommet, on comprend pourquoi ce site a compté si longtemps. Le sanctuaire d’Athéna Lindia se trouvait ici bien avant que les chevaliers de Saint-Jean ne renforcent la forteresse. En tournant, regardez comment les ruines et le rocher dominent la mer. La montée depuis le village est raide, alors prévoyez du temps pour la marche."
+   ],
+   [
+    "Plage de Pallas",
+    "Les plages",
+    "Nous voici du côté de Pallas, dans la baie de Lindos. C’est la petite plage au pied de l’Acropole, qu’on rejoint à pied depuis le village. Tournez-vous vers la grande plage, de l’autre côté de l’eau. D’ici, on voit bien que les deux plages partagent la même baie, avec une petite jetée du côté de Pallas."
+   ],
+   [
+    "Grande plage de Lindos",
+    "Les plages",
+    "Voici la grande plage de Lindos, aussi appelée Megali Paralia. Sa longue courbe de sable s’étend sous les maisons blanches. Tournez-vous vers l’eau, puis regardez à nouveau vers la pente pour voir combien le village est proche. La baie de Lindos abrite aussi une plage plus petite, Pallas, nichée du côté de l’Acropole."
+   ]
+  ],
+  "de": [
+   [
+    "Paulsbucht",
+    "Die Küste",
+    "Willkommen in Lindos. Ich bin Kapitän Nikos. Drehen Sie sich langsam und folgen Sie dem Felsrand rund um die Paulsbucht. Die Landzungen schließen das Wasser fast ein und lassen nur eine schmale Öffnung zur Ägäis. Wir sind auf der Südseite des Dorfes. Der nächste Halt führt uns ins Innere, in die weiß gekalkten Gassen unterhalb der Akropolis."
+   ],
+   [
+    "Dorfplatz von Lindos",
+    "Das Dorf",
+    "Willkommen am Eingang des Dorfes Lindos. Hier können Sie sich gut orientieren, bevor Sie tiefer in die Gassen gehen. Die Akropolis erhebt sich über den weißen Häusern, und vom Dorf führen getrennte Wege hinauf zur Burg oder hinunter zu den Stränden. Schauen Sie beim Gehen ab und zu nach oben. Die Mauern auf dem Gipfel helfen Ihnen bei der Orientierung."
+   ],
+   [
+    "Das Dorf Lindos",
+    "Das Dorf",
+    "Jetzt sind wir im Dorf. Sehen Sie sich die weißen Mauern und die engen Gassen an. Die Häuser steigen in Stufen unterhalb der Akropolis an, deshalb sieht das Dorf vom Wasser aus ganz anders aus als vom Hügel. Nehmen Sie sich bei Ihrem Besuch Zeit für die Seitenstraßen. Einige der alten Kapitänshäuser von Lindos verstecken sich hinter steinernen Torbögen."
+   ],
+   [
+    "Kirche der Panagia",
+    "Das Dorf",
+    "Wir sind in der Nähe der Panagia-Kirche, nur ein paar Schritte vom Dorfplatz entfernt. Die Kirche stammt aus dem späten fünfzehnten Jahrhundert. Achten Sie von außen auf den Glockenturm über der Gasse. Wenn die Kirche bei Ihrem Besuch geöffnet ist, gehen Sie hinein und sehen Sie, wie das geschmückte Innere mit den schlichten weißen Mauern des Dorfes kontrastiert."
+   ],
+   [
+    "Akropolis von Lindos",
+    "Die Burg",
+    "Wir haben die Akropolis von Lindos erreicht. Von diesem Gipfel aus versteht man, warum der Ort so lange so wichtig war. Das Heiligtum der Athena Lindia stand hier lange bevor die Johanniterritter die Festung verstärkten. Schauen Sie beim Drehen, wie die Ruinen und der Felsgipfel über dem Meer thronen. Der Aufstieg vom Dorf geht bergauf, planen Sie also Zeit für den Weg ein."
+   ],
+   [
+    "Pallas-Strand",
+    "Die Strände",
+    "Wir sind auf der Pallas-Seite der Bucht von Lindos. Das ist der kleinere Strand unterhalb der Akropolis, den man zu Fuß vom Dorf aus erreicht. Drehen Sie sich über das Wasser zum größeren Strand. Von hier sieht man, wie sich beide Strände dieselbe Bucht teilen, mit einem kleinen Steg auf der Pallas-Seite."
+   ],
+   [
+    "Hauptstrand von Lindos",
+    "Die Strände",
+    "Das ist der Hauptstrand von Lindos, auch Megali Paralia genannt. Sein langer Sandbogen liegt unterhalb der weißen Häuser. Drehen Sie sich zum Wasser und schauen Sie dann wieder den Hang hinauf, um zu sehen, wie nah das Dorf ist. In der Bucht von Lindos gibt es außerdem einen kleineren Strand, Pallas, auf der Seite der Akropolis."
+   ]
+  ],
+  "it": [
+   [
+    "Baia di San Paolo",
+    "La costa",
+    "Benvenuti a Lindos. Sono il capitano Nikos. Giratevi lentamente e seguite il bordo roccioso intorno alla baia di San Paolo. I promontori quasi si chiudono sull’acqua, lasciando solo una stretta apertura verso l’Egeo. Siamo sul lato sud del villaggio. La prossima tappa ci porta verso l’interno, nei vicoli imbiancati sotto l’Acropoli."
+   ],
+   [
+    "Piazza del villaggio di Lindos",
+    "Il villaggio",
+    "Benvenuti all’ingresso del villaggio di Lindos. È un buon punto per orientarsi prima di addentrarsi nei vicoli. L’Acropoli si alza sopra le case bianche, e dal villaggio partono sentieri diversi verso la cittadella o giù verso le spiagge. Ogni tanto, camminando, alzate lo sguardo: le mura sulla cima vi aiutano a non perdere l’orientamento."
+   ],
+   [
+    "Il villaggio di Lindos",
+    "Il villaggio",
+    "Ora siamo nel villaggio. Guardatevi intorno: muri bianchi e vicoli stretti. Le case salgono a gradoni sotto l’Acropoli, per questo il villaggio appare così diverso dal mare e dalla collina. Durante la visita prendetevi il tempo di esplorare le stradine laterali. Alcune antiche case dei capitani di Lindos sono nascoste dietro portali di pietra."
+   ],
+   [
+    "Chiesa della Panagia",
+    "Il villaggio",
+    "Siamo vicino alla chiesa della Panagia, a pochi passi dalla piazza del villaggio. La chiesa risale alla fine del Quattrocento. Da fuori, cercate il campanile sopra il vicolo. Se la chiesa è aperta durante la visita, entrate per vedere come l’interno decorato contrasta con i semplici muri bianchi del villaggio."
+   ],
+   [
+    "Acropoli di Lindos",
+    "La cittadella",
+    "Siamo arrivati all’Acropoli di Lindos. Da questa cima si capisce perché il luogo sia stato importante così a lungo. Il santuario di Atena Lindia era qui molto prima che i Cavalieri di San Giovanni rinforzassero la fortezza. Girandovi, guardate come le rovine e la vetta rocciosa dominano il mare. La salita dal villaggio è in pendenza, quindi tenete conto del tempo per la camminata."
+   ],
+   [
+    "Spiaggia di Pallas",
+    "Le spiagge",
+    "Siamo sul lato di Pallas della baia di Lindos. È la spiaggia più piccola sotto l’Acropoli, raggiungibile a piedi scendendo dal villaggio. Giratevi verso la spiaggia più grande, al di là dell’acqua. Da qui si vede come le due spiagge condividano la stessa baia, con un piccolo pontile dal lato di Pallas."
+   ],
+   [
+    "Spiaggia principale di Lindos",
+    "Le spiagge",
+    "Questa è la spiaggia principale di Lindos, chiamata anche Megali Paralia. La sua lunga curva di sabbia si stende sotto le case bianche. Giratevi verso l’acqua, poi guardate di nuovo su per il pendio per vedere quanto è vicino il villaggio. Nella baia di Lindos c’è anche una spiaggia più piccola, Pallas, sotto il lato dell’Acropoli."
+   ]
+  ],
+  "es": [
+   [
+    "Bahía de San Pablo",
+    "La costa",
+    "Bienvenidos a Lindos. Soy el capitán Nikos. Girad despacio y seguid el borde rocoso alrededor de la bahía de San Pablo. Los cabos casi cierran el agua y solo dejan una estrecha salida al Egeo. Estamos en el lado sur del pueblo. La próxima parada nos lleva hacia el interior, a las callejuelas encaladas bajo la Acrópolis."
+   ],
+   [
+    "Plaza del pueblo de Lindos",
+    "El pueblo",
+    "Bienvenidos a la entrada del pueblo de Lindos. Es un buen lugar para orientarse antes de adentrarse en las callejuelas. La Acrópolis se alza sobre las casas blancas, y desde el pueblo salen caminos distintos hacia la ciudadela o bajando a las playas. De vez en cuando, mirad hacia arriba mientras camináis: las murallas de la cima os ayudan a orientaros."
+   ],
+   [
+    "El pueblo de Lindos",
+    "El pueblo",
+    "Ya estamos en el pueblo. Mirad a vuestro alrededor: paredes blancas y callejuelas estrechas. Las casas suben escalonadas bajo la Acrópolis, por eso el pueblo se ve tan distinto desde el mar y desde la colina. En vuestra visita, tomaos tiempo para recorrer las calles laterales. Algunas antiguas casas de capitanes de Lindos se esconden tras portales de piedra."
+   ],
+   [
+    "Iglesia de la Panagía",
+    "El pueblo",
+    "Estamos cerca de la iglesia de la Panagía, a pocos pasos de la plaza del pueblo. La iglesia data de finales del siglo quince. Desde fuera, buscad su campanario sobre la callejuela. Si está abierta cuando la visitéis, entrad para ver cómo su interior decorado contrasta con las sencillas paredes blancas del pueblo."
+   ],
+   [
+    "Acrópolis de Lindos",
+    "La ciudadela",
+    "Hemos llegado a la Acrópolis de Lindos. Desde esta cima se entiende por qué el lugar fue tan importante durante tanto tiempo. El santuario de Atenea Lindia estaba aquí mucho antes de que los Caballeros de San Juan reforzaran la fortaleza. Al girar, fijaos en cómo las ruinas y la cima rocosa se alzan sobre el mar. La subida desde el pueblo es cuesta arriba, así que reservad tiempo para el paseo."
+   ],
+   [
+    "Playa de Pallas",
+    "Las playas",
+    "Hemos llegado al lado de Pallas de la bahía de Lindos. Es la playa más pequeña bajo la Acrópolis, a la que se baja a pie desde el pueblo. Girad hacia la playa grande, al otro lado del agua. Desde aquí se ve cómo ambas playas comparten la misma bahía, con un pequeño embarcadero en el lado de Pallas."
+   ],
+   [
+    "Playa principal de Lindos",
+    "Las playas",
+    "Esta es la playa principal de Lindos, también llamada Megali Paralia. Su larga curva de arena se extiende bajo las casas blancas. Mirad hacia el agua y luego otra vez hacia la ladera para ver lo cerca que está el pueblo. En la bahía de Lindos también hay una playa más pequeña, Pallas, bajo el lado de la Acrópolis."
+   ]
+  ],
+  "nl": [
+   [
+    "Sint-Paulusbaai",
+    "De kust",
+    "Welkom in Lindos. Ik ben kapitein Nikos. Draai langzaam rond en volg de rotsrand rond de Sint-Paulusbaai. De landtongen sluiten het water bijna in en laten maar een smalle opening naar de Egeïsche Zee. Dit is de zuidkant van het dorp. Onze volgende stop brengt ons landinwaarts, naar de witgekalkte steegjes onder de Akropolis."
+   ],
+   [
+    "Dorpsplein van Lindos",
+    "Het dorp",
+    "Welkom bij de ingang van het dorp Lindos. Dit is een goede plek om je te oriënteren voordat je dieper de steegjes in gaat. De Akropolis rijst op boven de witte huizen, en vanuit het dorp lopen aparte paden naar de burcht of omlaag naar de stranden. Kijk tijdens het lopen af en toe omhoog. De muren op de top helpen je de weg te vinden."
+   ],
+   [
+    "Het dorp Lindos",
+    "Het dorp",
+    "Nu zijn we in het dorp. Kijk om je heen naar de witte muren en de smalle steegjes. De huizen liggen in terrassen onder de Akropolis, waardoor het dorp er vanaf het water heel anders uitziet dan vanaf de heuvel. Neem bij je bezoek de tijd voor de zijstraatjes. Sommige oude kapiteinshuizen van Lindos liggen verscholen achter stenen poorten."
+   ],
+   [
+    "Kerk van de Panagia",
+    "Het dorp",
+    "We zijn bij de kerk van de Panagia, op een paar minuten lopen van het dorpsplein. De kerk dateert uit het eind van de vijftiende eeuw. Zoek van buitenaf de klokkentoren boven het steegje. Als de kerk open is tijdens je bezoek, stap dan naar binnen en zie hoe het versierde interieur afsteekt tegen de eenvoudige witte muren van het dorp."
+   ],
+   [
+    "Akropolis van Lindos",
+    "De burcht",
+    "We zijn bij de Akropolis van Lindos. Vanaf deze top begrijp je waarom deze plek zo lang zo belangrijk was. Het heiligdom van Athena Lindia stond hier al lang voordat de Ridders van Sint-Jan de vesting versterkten. Kijk tijdens het draaien hoe de ruïnes en de rotstop boven de zee uittorenen. De klim vanuit het dorp gaat bergop, dus neem de tijd voor de wandeling."
+   ],
+   [
+    "Pallasstrand",
+    "De stranden",
+    "We zijn aan de Pallas-kant van de baai van Lindos. Dit is het kleinere strand onder de Akropolis, dat je te voet vanuit het dorp bereikt. Draai over het water naar het grotere strand. Van hieruit zie je hoe beide stranden dezelfde baai delen, met een kleine steiger aan de Pallas-kant."
+   ],
+   [
+    "Hoofdstrand van Lindos",
+    "De stranden",
+    "Dit is het hoofdstrand van Lindos, ook wel Megali Paralia genoemd. De lange zandboog ligt onder de witte huizen. Draai naar het water en kijk dan weer omhoog langs de helling om te zien hoe dichtbij het dorp is. In de baai van Lindos ligt ook een kleiner strand, Pallas, aan de kant van de Akropolis."
+   ]
+  ],
+  "pl": [
+   [
+    "Zatoka Świętego Pawła",
+    "Wybrzeże",
+    "Witajcie w Lindos. Jestem kapitan Nikos. Obróćcie się powoli i podążajcie wzrokiem za skalnym brzegiem wokół Zatoki Świętego Pawła. Cyple niemal zamykają wodę, zostawiając tylko wąskie przejście na Morze Egejskie. To południowa strona wioski. Następny przystanek zabierze nas w głąb, do bielonych uliczek pod Akropolem."
+   ],
+   [
+    "Plac w Lindos",
+    "Wioska",
+    "Witajcie przy wejściu do wioski Lindos. To dobre miejsce, żeby się zorientować, zanim zagłębicie się w uliczki. Akropol wznosi się nad białymi domami, a z wioski prowadzą osobne ścieżki do twierdzy i w dół na plaże. Idąc, co jakiś czas spójrzcie w górę. Mury na szczycie pomagają zachować orientację."
+   ],
+   [
+    "Wioska Lindos",
+    "Wioska",
+    "Jesteśmy już w wiosce. Rozejrzyjcie się: białe ściany i wąskie uliczki. Domy wznoszą się tarasami pod Akropolem, dlatego wioska wygląda zupełnie inaczej od strony morza i ze wzgórza. Podczas wizyty znajdźcie czas na boczne uliczki. Niektóre dawne domy kapitanów z Lindos kryją się za kamiennymi bramami."
+   ],
+   [
+    "Kościół Panagii",
+    "Wioska",
+    "Jesteśmy przy kościele Panagii, kilka kroków od placu wioski. Kościół pochodzi z końca piętnastego wieku. Z zewnątrz poszukajcie dzwonnicy nad uliczką. Jeśli kościół będzie otwarty, wejdźcie do środka i zobaczcie, jak zdobione wnętrze kontrastuje z prostymi białymi ścianami wioski."
+   ],
+   [
+    "Akropol w Lindos",
+    "Twierdza",
+    "Dotarliśmy na Akropol w Lindos. Z tego szczytu łatwo zrozumieć, dlaczego to miejsce przez tak długi czas było ważne. Sanktuarium Ateny Lindyjskiej istniało tu długo przed tym, jak joannici umocnili twierdzę. Obracając się, zobaczcie, jak ruiny i skalny szczyt górują nad morzem. Droga z wioski prowadzi pod górę, więc zarezerwujcie czas na spacer."
+   ],
+   [
+    "Plaża Pallas",
+    "Plaże",
+    "Jesteśmy po stronie Pallas w zatoce Lindos. To mniejsza plaża pod Akropolem, do której schodzi się pieszo z wioski. Spójrzcie przez wodę na większą plażę. Stąd widać, że obie plaże dzielą tę samą zatokę, a po stronie Pallas jest mały pomost."
+   ],
+   [
+    "Główna plaża w Lindos",
+    "Plaże",
+    "To główna plaża w Lindos, nazywana też Megali Paralia. Jej długi piaszczysty łuk ciągnie się pod białymi domami. Spójrzcie na wodę, a potem znów w górę zbocza, żeby zobaczyć, jak blisko jest wioska. W zatoce Lindos jest też mniejsza plaża Pallas, po stronie Akropolu."
+   ]
+  ],
+  "cs": [
+   [
+    "Záliv svatého Pavla",
+    "Pobřeží",
+    "Vítejte v Lindosu. Jsem kapitán Nikos. Pomalu se otočte a sledujte skalnatý okraj kolem zálivu svatého Pavla. Mysy vodu téměř uzavírají a nechávají jen úzký průchod do Egejského moře. Jsme na jižní straně vesnice. Další zastávka nás zavede do vnitrozemí, do bíle natřených uliček pod Akropolí."
+   ],
+   [
+    "Náměstí v Lindosu",
+    "Vesnice",
+    "Vítejte u vstupu do vesnice Lindos. Je to dobré místo, kde se zorientovat, než se pustíte hlouběji do uliček. Akropole se tyčí nad bílými domy a z vesnice vedou samostatné cesty nahoru k pevnosti nebo dolů k plážím. Při chůzi se občas podívejte nahoru. Hradby na vrcholu vám pomohou neztratit směr."
+   ],
+   [
+    "Vesnice Lindos",
+    "Vesnice",
+    "Teď jsme ve vesnici. Rozhlédněte se po bílých zdech a úzkých uličkách. Domy stoupají v terasách pod Akropolí, a proto vesnice vypadá z moře úplně jinak než z kopce. Při návštěvě si udělejte čas na boční uličky. Některé staré kapitánské domy v Lindosu se skrývají za kamennými branami."
+   ],
+   [
+    "Kostel Panagie",
+    "Vesnice",
+    "Jsme u kostela Panagie, pár kroků od náměstí. Kostel pochází z konce patnáctého století. Zvenku hledejte zvonici nad uličkou. Pokud bude kostel při vaší návštěvě otevřený, vejděte dovnitř a podívejte se, jak zdobený interiér kontrastuje s prostými bílými zdmi vesnice."
+   ],
+   [
+    "Akropole v Lindosu",
+    "Pevnost",
+    "Dorazili jsme na Akropoli v Lindosu. Z tohoto vrcholu pochopíte, proč bylo toto místo tak dlouho důležité. Svatyně Athény Lindie tu stála dlouho předtím, než johanité opevnili pevnost. Při otáčení se podívejte, jak se ruiny a skalnatý vrchol tyčí nad mořem. Cesta z vesnice vede do kopce, takže si na ni nechte čas."
+   ],
+   [
+    "Pláž Pallas",
+    "Pláže",
+    "Jsme na straně Pallas v zálivu Lindos. Je to menší pláž pod Akropolí, ke které se z vesnice sejde pěšky. Otočte se přes vodu k větší pláži. Odtud je vidět, že obě pláže sdílejí stejný záliv a na straně Pallas je malé molo."
+   ],
+   [
+    "Hlavní pláž v Lindosu",
+    "Pláže",
+    "Tohle je hlavní pláž v Lindosu, nazývaná také Megali Paralia. Její dlouhý písečný oblouk leží pod bílými domy. Otočte se k vodě a pak se znovu podívejte nahoru po svahu, jak blízko je vesnice. V zálivu Lindos je také menší pláž Pallas, pod stranou Akropole."
+   ]
+  ],
+  "hu": [
+   [
+    "Szent Pál-öböl",
+    "A part",
+    "Üdvözöllek Lindoszban. Nikosz kapitány vagyok. Fordulj lassan körbe, és kövesd a sziklás peremet a Szent Pál-öböl körül. A földnyelvek szinte teljesen körülzárják a vizet, csak egy keskeny nyílást hagynak az Égei-tenger felé. Ez a falu déli oldala. A következő állomás befelé visz, az Akropolisz alatti fehérre meszelt sikátorokba."
+   ],
+   [
+    "Lindosz főtere",
+    "A falu",
+    "Üdvözöllek Lindosz falu bejáratánál. Jó hely arra, hogy tájékozódj, mielőtt mélyebbre mész a sikátorokba. Az Akropolisz a fehér házak fölé magasodik, és a faluból külön ösvények vezetnek fel a fellegvárhoz vagy le a strandokhoz. Séta közben időnként nézz fel. A csúcson álló falak segítenek tájékozódni."
+   ],
+   [
+    "Lindosz falu",
+    "A falu",
+    "Most a faluban vagyunk. Nézz körül: fehér falak és keskeny sikátorok. A házak teraszosan emelkednek az Akropolisz alatt, ezért a falu egészen másképp néz ki a tengerről, mint a dombról. Látogatáskor szánj időt a mellékutcákra. Lindosz néhány régi kapitányháza kőkapuk mögött rejtőzik."
+   ],
+   [
+    "A Panagia-templom",
+    "A falu",
+    "A Panagia-templom közelében vagyunk, pár lépésre a falu terétől. A templom a tizenötödik század végéről származik. Kívülről keresd a harangtornyot a sikátor fölött. Ha a templom nyitva van, lépj be, és nézd meg, hogyan üt el a díszes belső tér a falu egyszerű fehér falaitól."
+   ],
+   [
+    "Lindoszi Akropolisz",
+    "A fellegvár",
+    "Megérkeztünk a lindoszi Akropoliszra. Erről a csúcsról megérted, miért volt ez a hely ilyen sokáig fontos. Athéna Lindia szentélye már jóval azelőtt itt állt, hogy a johannita lovagok megerősítették az erődöt. Forduláskor nézd meg, hogyan magaslanak a romok és a sziklacsúcs a tenger fölé. A faluból felfelé vezet az út, ezért hagyj időt a sétára."
+   ],
+   [
+    "Pallasz strand",
+    "A strandok",
+    "Elértük a lindoszi öböl Pallasz felőli oldalát. Ez a kisebb strand az Akropolisz alatt, a faluból gyalog lehet lesétálni hozzá. Fordulj a víz túloldalán lévő nagyobb strand felé. Innen látszik, hogy a két strand ugyanazon az öblön osztozik, a Pallasz felőli oldalon egy kis mólóval."
+   ],
+   [
+    "Lindosz fő strandja",
+    "A strandok",
+    "Ez Lindosz fő strandja, más néven Megali Paralia. Hosszú homokos íve a fehér házak alatt húzódik. Fordulj a víz felé, majd nézz vissza a lejtőre, hogy lásd, milyen közel van a falu. A lindoszi öbölben van egy kisebb strand is, a Pallasz, az Akropolisz felőli oldalon."
+   ]
+  ],
+  "sv": [
+   [
+    "Sankt Pauls bukt",
+    "Kusten",
+    "Välkommen till Lindos. Jag är kapten Nikos. Vrid dig långsamt och följ klippkanten runt Sankt Pauls bukt. Uddarna sluter nästan helt om vattnet och lämnar bara en smal öppning ut mot Egeiska havet. Det här är byns södra sida. Nästa stopp tar oss inåt land, till de vitkalkade gränderna nedanför Akropolis."
+   ],
+   [
+    "Torget i Lindos",
+    "Byn",
+    "Välkommen till ingången till byn Lindos. Här är ett bra ställe att orientera sig innan du går längre in i gränderna. Akropolis reser sig över de vita husen, och från byn går separata stigar upp till borgen eller ner till stränderna. Titta upp då och då när du går. Murarna på toppen hjälper dig att hitta rätt."
+   ],
+   [
+    "Byn Lindos",
+    "Byn",
+    "Nu är vi i byn. Se dig omkring på de vita väggarna och de smala gränderna. Husen klättrar i terrasser nedanför Akropolis, så byn ser helt olika ut från vattnet och från kullen. Ta dig tid att utforska sidogatorna när du är här. Några av Lindos gamla kaptenshus ligger gömda bakom stenportar."
+   ],
+   [
+    "Panagiakyrkan",
+    "Byn",
+    "Vi är nära Panagiakyrkan, en kort promenad från byns torg. Kyrkan är från slutet av fjortonhundratalet. Leta utifrån efter klocktornet ovanför gränden. Om kyrkan är öppen när du kommer, gå in och se hur den utsmyckade interiören skiljer sig från byns enkla vita väggar."
+   ],
+   [
+    "Akropolis i Lindos",
+    "Borgen",
+    "Vi har kommit till Akropolis i Lindos. Från den här toppen förstår man varför platsen var så viktig så länge. Athena Lindias helgedom fanns här långt innan johanniterriddarna förstärkte fästningen. När du vrider dig, se hur ruinerna och klipptoppen tronar över havet. Vägen upp från byn är brant, så ge dig tid för promenaden."
+   ],
+   [
+    "Pallasstranden",
+    "Stränderna",
+    "Vi är på Pallassidan av Lindosbukten. Det är den mindre stranden nedanför Akropolis, dit man går ner till fots från byn. Vänd dig över vattnet mot den större stranden. Härifrån ser man hur båda stränderna delar samma bukt, med en liten brygga på Pallassidan."
+   ],
+   [
+    "Huvudstranden i Lindos",
+    "Stränderna",
+    "Det här är huvudstranden i Lindos, som också kallas Megali Paralia. Dess långa sandbåge ligger nedanför de vita husen. Vänd dig mot vattnet och titta sedan upp längs sluttningen för att se hur nära byn är. I Lindosbukten finns också en mindre strand, Pallas, på Akropolissidan."
+   ]
+  ],
+  "da": [
+   [
+    "Sankt Pauls Bugt",
+    "Kysten",
+    "Velkommen til Lindos. Jeg er kaptajn Nikos. Drej langsomt rundt, og følg klippekanten rundt om Sankt Pauls Bugt. Næsserne lukker næsten vandet inde og efterlader kun en smal åbning ud mod Det Ægæiske Hav. Dette er landsbyens sydside. Næste stop tager os ind i landet, til de hvidkalkede gyder neden for Akropolis."
+   ],
+   [
+    "Torvet i Lindos",
+    "Landsbyen",
+    "Velkommen til indgangen til landsbyen Lindos. Her er et godt sted at orientere sig, før du går længere ind i gyderne. Akropolis rejser sig over de hvide huse, og fra landsbyen fører separate stier op til borgen eller ned til strandene. Kig op en gang imellem, mens du går. Murene på toppen hjælper dig med at holde retningen."
+   ],
+   [
+    "Landsbyen Lindos",
+    "Landsbyen",
+    "Nu er vi i landsbyen. Se dig omkring på de hvide mure og de smalle gyder. Husene ligger i terrasser under Akropolis, så landsbyen ser helt anderledes ud fra vandet end fra bakken. Tag dig tid til sidegaderne, når du er her. Nogle af Lindos’ gamle kaptajnshuse gemmer sig bag stenporte."
+   ],
+   [
+    "Panagia-kirken",
+    "Landsbyen",
+    "Vi er tæt på Panagia-kirken, en kort gåtur fra landsbyens torv. Kirken stammer fra slutningen af det femtende århundrede. Se udefra efter klokketårnet over gyden. Hvis kirken er åben, når du kommer, så gå indenfor og se, hvordan det udsmykkede interiør står i kontrast til landsbyens enkle hvide mure."
+   ],
+   [
+    "Akropolis i Lindos",
+    "Borgen",
+    "Vi er nået til Akropolis i Lindos. Fra denne top forstår man, hvorfor stedet var så vigtigt så længe. Athena Lindias helligdom lå her længe før johanitterridderne forstærkede fæstningen. Når du drejer, så se, hvordan ruinerne og klippetoppen troner over havet. Turen op fra landsbyen går op ad bakke, så giv dig god tid."
+   ],
+   [
+    "Pallas-stranden",
+    "Strandene",
+    "Vi er på Pallas-siden af Lindos-bugten. Det er den mindre strand under Akropolis, som man går ned til fra landsbyen. Drej over vandet mod den større strand. Herfra kan man se, hvordan de to strande deler samme bugt, med en lille mole på Pallas-siden."
+   ],
+   [
+    "Hovedstranden i Lindos",
+    "Strandene",
+    "Dette er hovedstranden i Lindos, også kaldet Megali Paralia. Dens lange sandbue ligger under de hvide huse. Drej mod vandet, og kig så op ad skråningen igen for at se, hvor tæt landsbyen er. I Lindos-bugten ligger også en mindre strand, Pallas, på Akropolis-siden."
+   ]
+  ],
+  "no": [
+   [
+    "Sankt Pauls bukt",
+    "Kysten",
+    "Velkommen til Lindos. Jeg er kaptein Nikos. Snu deg sakte, og følg klippekanten rundt Sankt Pauls bukt. Odden lukker nesten vannet inne og etterlater bare en smal åpning ut mot Egeerhavet. Dette er sørsiden av landsbyen. Neste stopp tar oss innover, til de hvitkalkede smugene nedenfor Akropolis."
+   ],
+   [
+    "Torget i Lindos",
+    "Landsbyen",
+    "Velkommen til inngangen til landsbyen Lindos. Her er et godt sted å orientere seg før du går lenger inn i smugene. Akropolis reiser seg over de hvite husene, og fra landsbyen går egne stier opp til borgen eller ned til strendene. Se opp av og til mens du går. Murene på toppen hjelper deg å holde retningen."
+   ],
+   [
+    "Landsbyen Lindos",
+    "Landsbyen",
+    "Nå er vi i landsbyen. Se deg rundt på de hvite veggene og de trange smugene. Husene ligger i terrasser under Akropolis, så landsbyen ser helt annerledes ut fra vannet enn fra høyden. Ta deg tid til sidegatene når du er her. Noen av Lindos’ gamle kapteinshus skjuler seg bak steinporter."
+   ],
+   [
+    "Panagia-kirken",
+    "Landsbyen",
+    "Vi er like ved Panagia-kirken, en kort spasertur fra landsbytorget. Kirken er fra slutten av fjortenhundretallet. Se etter klokketårnet over smuget utenfra. Hvis kirken er åpen når du kommer, gå inn og se hvordan det utsmykkede interiøret skiller seg fra landsbyens enkle hvite vegger."
+   ],
+   [
+    "Akropolis i Lindos",
+    "Borgen",
+    "Vi har kommet til Akropolis i Lindos. Fra denne toppen forstår man hvorfor stedet var så viktig så lenge. Helligdommen til Athena Lindia lå her lenge før johanitterridderne forsterket festningen. Når du snur deg, se hvordan ruinene og fjelltoppen troner over havet. Veien opp fra landsbyen går i motbakke, så sett av tid til turen."
+   ],
+   [
+    "Pallas-stranden",
+    "Strendene",
+    "Vi er på Pallas-siden av Lindosbukta. Det er den mindre stranden under Akropolis, som du går ned til fra landsbyen. Snu deg over vannet mot den større stranden. Herfra ser du hvordan begge strendene deler samme bukt, med en liten brygge på Pallas-siden."
+   ],
+   [
+    "Hovedstranden i Lindos",
+    "Strendene",
+    "Dette er hovedstranden i Lindos, også kalt Megali Paralia. Den lange sandbuen ligger nedenfor de hvite husene. Snu deg mot vannet, og se så opp skråningen igjen for å se hvor nær landsbyen er. I Lindosbukta finnes også en mindre strand, Pallas, på Akropolis-siden."
+   ]
+  ],
+  "fi": [
+   [
+    "Pyhän Paavalin lahti",
+    "Rannikko",
+    "Tervetuloa Lindosiin. Olen kapteeni Nikos. Käänny hitaasti ja seuraa kalliorantaa Pyhän Paavalin lahden ympäri. Niemet sulkevat veden melkein kokonaan ja jättävät vain kapean aukon Aigeianmerelle. Tämä on kylän eteläpuoli. Seuraava pysähdys vie meidät sisämaahan, Akropoliin alla oleville valkoiseksi kalkituille kujille."
+   ],
+   [
+    "Lindosin kylän aukio",
+    "Kylä",
+    "Tervetuloa Lindosin kylän sisäänkäynnille. Tässä on hyvä paikka suunnistaa ennen kuin menet syvemmälle kujille. Akropolis kohoaa valkoisten talojen yläpuolelle, ja kylästä lähtee erilliset polut ylös linnoitukseen tai alas rannoille. Katso välillä ylös kävellessäsi. Huipun muurit auttavat pitämään suunnan."
+   ],
+   [
+    "Lindosin kylä",
+    "Kylä",
+    "Nyt olemme kylässä. Katso ympärillesi valkoisia seiniä ja kapeita kujia. Talot nousevat terasseina Akropoliin alla, joten kylä näyttää mereltä aivan erilaiselta kuin kukkulalta. Varaa vierailullasi aikaa sivukujille. Osa Lindosin vanhoista kapteenien taloista on piilossa kiviporttien takana."
+   ],
+   [
+    "Panagian kirkko",
+    "Kylä",
+    "Olemme Panagian kirkon lähellä, lyhyen kävelymatkan päässä kylän aukiolta. Kirkko on peräisin 1400-luvun lopulta. Etsi ulkopuolelta kujan yllä kohoava kellotorni. Jos kirkko on auki vierailusi aikana, astu sisään ja katso, miten koristeltu sisätila eroaa kylän yksinkertaisista valkoisista seinistä."
+   ],
+   [
+    "Lindosin Akropolis",
+    "Linnoitus",
+    "Olemme saapuneet Lindosin Akropolikselle. Tältä huipulta ymmärtää, miksi paikka oli niin pitkään tärkeä. Athena Lindian pyhäkkö oli täällä kauan ennen kuin johanniittaritarit vahvistivat linnoitusta. Kääntyessäsi katso, miten rauniot ja kallioinen huippu kohoavat meren yllä. Nousu kylästä on ylämäkeä, joten varaa kävelyyn aikaa."
+   ],
+   [
+    "Pallasin ranta",
+    "Rannat",
+    "Olemme Lindosin lahden Pallasin puolella. Tämä on pienempi ranta Akropoliin alla, ja sinne kävellään alas kylästä. Käänny veden yli kohti isompaa rantaa. Täältä näkee, miten molemmat rannat jakavat saman lahden, ja Pallasin puolella on pieni laituri."
+   ],
+   [
+    "Lindosin pääranta",
+    "Rannat",
+    "Tämä on Lindosin pääranta, jota kutsutaan myös nimellä Megali Paralia. Sen pitkä hiekkakaari kulkee valkoisten talojen alla. Käänny kohti vettä ja katso sitten taas ylös rinnettä nähdäksesi, kuinka lähellä kylä on. Lindosin lahdella on myös pienempi ranta, Pallas, Akropoliin puolella."
+   ]
+  ]
+ }
+}
