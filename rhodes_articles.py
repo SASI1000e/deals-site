@@ -104,6 +104,24 @@ EN_ONLY = ("car-rental/", "flights/", "about/", "privacy/", "terms/", "partner/"
 CAR_LANGS = set()   # languages that have their own /<lang>/car-rental/ page (set by build_rhodes.py)
 
 
+# Expedia property ids, so a named hotel opens on its own page instead of a search (others keep the search)
+EXPEDIA_HOTEL_IDS = {
+    "Lindos Imperial Resort": 2671529, "Princess Andriana Resort": 4977544, "Mitsis Rodos Village": 3446965,
+    "Amada Colossos Resort": 1234924, "Atlantica Aegean Blue": 12591429, "Atlantica Holiday Village Rhodes": 15251581,
+    "Aulus Lindos Rhodes": 1228454, "Aulus Lindos Rhodes Resort": 1228454, "Blue Bay Resort": 112895238,
+    "Lindos Blu Luxury Hotel": 2101750, "Mayia Exclusive Resort": 23688448, "Lindos Village Resort": 9860761,
+    "Kokkini Porta Rossa": 9732956, "Esperos Village Blue": 11280336, "Elysium Resort": 2127354,
+    "Casa Cook Rhodes": 11849522, "Melenos": 1371478,
+}
+
+
+def hotel_target(dest, domain):
+    hid = EXPEDIA_HOTEL_IDS.get(dest.split(",")[0].strip())
+    if hid:
+        return "https://%s/h%d.Hotel-Information" % (domain, hid)
+    return "https://%s/Hotel-Search?" % domain + urlencode({"destination": dest, "adults": "2"})
+
+
 def tp(prog, url, sub):
     trs, p, c = prog
     return "https://tp.media/r?" + urlencode({"campaign_id": c, "marker": MARKER, "p": p, "sub_id": sub, "trs": trs, "u": url})
@@ -173,7 +191,7 @@ def md_to_html(body, slug, lang="en"):
             else:
                 url = "https://www.getyourguide.com/" + (L["gyg"] if he else "") + "s/?" + urlencode({"q": arg, **tracking})
         elif kind == "hotels":
-            url = tp(PROG["hotels"], "https://" + (L.get("exp", "www.expedia.com") if he else "www.expedia.com") + "/Hotel-Search?" + urlencode({"destination": arg, "adults": "2"}), sub)
+            url = tp(PROG["hotels"], hotel_target(arg, L.get("exp", "www.expedia.com") if he else "www.expedia.com"), sub)
         elif kind == "transfer":
             url = tp(PROG["transfer"], "https://www.welcomepickups.com/", sub)
         elif kind == "esim":
@@ -205,7 +223,7 @@ def md_to_html(body, slug, lang="en"):
         c = c.strip()
         mp = re.match(r"^\{\{price:\s*(.+?)\s*\}\}$", c)
         if mp:
-            url = tp(PROG["hotels"], "https://" + (L.get("exp", "www.expedia.com") if he else "www.expedia.com") + "/Hotel-Search?" + urlencode({"destination": mp.group(1), "adults": "2"}), sub)
+            url = tp(PROG["hotels"], hotel_target(mp.group(1), L.get("exp", "www.expedia.com") if he else "www.expedia.com"), sub)
             return '<td class="go" data-label="%s"><a class="btn btn-bloom" href="%s" target="_blank" rel="sponsored noopener">%s</a></td>' % (esc(label), esc(url), L["check_prices"] if he else "Check prices")
         low = c.lower()
         if low in ("yes", "no"):
