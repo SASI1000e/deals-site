@@ -1,0 +1,573 @@
+{
+ "slug": "monolithos-360",
+ "image": "img/hero-lindos.jpg",
+ "gyg": "Monolithos Castle Rhodes",
+ "guide": "rhodes-scenic-drives",
+ "desc": "Monolithos in six real 360° panoramas: the Knights’ castle on its rock, the vaulted gate, the chapel of Agios Panteleimon, the sunset view and Fourni Beach below, with an audio guide in 15 languages.",
+ "stops": [
+  {
+   "pano": "CIHM0ogKEICAgID4wq_IrwE",
+   "kind": "photo",
+   "lat": 36.1240692,
+   "lon": 27.7266788,
+   "heading": 170,
+   "pitch": 20
+  },
+  {
+   "pano": "CIHM0ogKEICAgIDEp7m2lwE",
+   "kind": "photo",
+   "lat": 36.1245168,
+   "lon": 27.7261581,
+   "heading": 140,
+   "pitch": 5
+  },
+  {
+   "pano": "CIHM0ogKEICAgICEj4qdzwE",
+   "kind": "photo",
+   "lat": 36.1245168,
+   "lon": 27.7261581,
+   "heading": 150,
+   "pitch": 5
+  },
+  {
+   "pano": "CIHM0ogKEICAgIDE8aDF6AE",
+   "kind": "photo",
+   "lat": 36.1241951,
+   "lon": 27.726223,
+   "heading": 260,
+   "pitch": 0
+  },
+  {
+   "pano": "CIHM0ogKEICAgICEqsXBQA",
+   "kind": "photo",
+   "lat": 36.1059957,
+   "lon": 27.7371167,
+   "heading": 86,
+   "pitch": -5
+  },
+  {
+   "pano": "CIHM0ogKEICAgID4-_6GZw",
+   "kind": "photo",
+   "lat": 36.1061516,
+   "lon": 27.7368717,
+   "heading": 320,
+   "pitch": 0
+  }
+ ],
+ "title": {
+  "en": "Monolithos 360°",
+  "he": "מונוליתוס 360°",
+  "el": "Μονόλιθος 360°",
+  "fr": "Monolithos 360°",
+  "de": "Monolithos 360°",
+  "it": "Monolithos 360°",
+  "es": "Monolithos 360°",
+  "nl": "Monolithos 360°",
+  "pl": "Monolithos 360°",
+  "cs": "Monolithos 360°",
+  "hu": "Monolithosz 360°",
+  "sv": "Monolithos 360°",
+  "da": "Monolithos 360°",
+  "no": "Monolithos 360°",
+  "fi": "Monolithos 360°"
+ },
+ "place": {
+  "en": "Monolithos",
+  "he": "מונוליתוס",
+  "el": "τον Μονόλιθο",
+  "fr": "Monolithos",
+  "de": "Monolithos",
+  "it": "Monolithos",
+  "es": "Monolithos",
+  "nl": "Monolithos",
+  "pl": "Monolithos",
+  "cs": "Monolithos",
+  "hu": "Monolithosz",
+  "sv": "Monolithos",
+  "da": "Monolithos",
+  "no": "Monolithos",
+  "fi": "Monolithos"
+ },
+ "text": {
+  "en": [
+   [
+    "The rock",
+    "The way up",
+    "Welcome to Monolithos. Look up: a castle of the Knights sits on a single rock, about two hundred and forty meters above the sea. The rock gave the place its name: mono lithos, one stone. The Knights built the fort around fourteen eighty to watch the coast and protect the villages nearby. From the road, a path and steep steps lead up. Wear good shoes and bring water."
+   ],
+   [
+    "The gate",
+    "Inside the walls",
+    "You pass under a low stone vault into the castle. Most of the walls are ruins now, but you can still follow their line along the edge of the rock. In times of danger, people from the area came up here for shelter."
+   ],
+   [
+    "Agios Panteleimon",
+    "The chapel",
+    "Inside the walls stands the little white chapel of Agios Panteleimon. It is still in use, and on the saint’s day in late July people come up to celebrate. If it’s open, step inside quietly."
+   ],
+   [
+    "The view",
+    "Over the Aegean",
+    "From the edge of the rock you see the southwest coast and the open sea, with small islands on the horizon on a clear day. Come back at sunset: it’s one of the best places on Rhodes to watch it. Stay back from the edge, the drop is steep."
+   ],
+   [
+    "Fourni",
+    "The bay from above",
+    "Below the castle, a winding road goes down to Fourni, a few kilometers away. From above you see the whole bay: sand, clear water and green hills all around. It’s one of the quietest beaches on the island."
+   ],
+   [
+    "Fourni Beach",
+    "Swim and relax",
+    "On the beach there are sunbeds and a small beach bar in summer, and plenty of room for your own towel. At the far end, look for the caves carved into the rock; people lived and prayed here long ago. A perfect way to end the day."
+   ]
+  ],
+  "he": [
+   [
+    "הסלע",
+    "הדרך למעלה",
+    "ברוכים הבאים למונוליתוס. הביטו למעלה: מבצר של האבירים יושב על סלע בודד, כמאתיים וארבעים מטרים מעל הים. הסלע נתן למקום את שמו: מונו ליתוס, אבן אחת. האבירים בנו את המבצר בסביבות שנת אלף ארבע מאות ושמונים, כדי לשמור על החוף ולהגן על הכפרים בסביבה. מהכביש עולים בשביל ובמדרגות תלולות. נעלו נעליים נוחות וקחו מים."
+   ],
+   [
+    "השער",
+    "בתוך החומות",
+    "עוברים מתחת לקמרון אבן נמוך ונכנסים למבצר. רוב החומות הן היום חורבות, אבל עדיין אפשר לעקוב אחרי הקו שלהן לאורך שפת הסלע. בזמני סכנה אנשי האזור עלו לכאן כדי למצוא מחסה."
+   ],
+   [
+    "אגיוס פנטלימון",
+    "הכנסייה",
+    "בתוך החומות עומדת הכנסייה הלבנה והקטנה של אגיוס פנטלימון. היא עדיין פעילה, ובחג הקדוש בסוף יולי אנשים עולים לכאן לחגוג. אם היא פתוחה, היכנסו בשקט."
+   ],
+   [
+    "הנוף",
+    "מעל הים האגאי",
+    "משפת הסלע רואים את החוף הדרום מערבי ואת הים הפתוח, וביום בהיר גם איים קטנים באופק. כדאי לחזור לכאן בשקיעה: זה אחד המקומות הכי יפים ברודוס לראות אותה. שמרו מרחק מהקצה, הירידה תלולה."
+   ],
+   [
+    "פורני",
+    "המפרץ מלמעלה",
+    "מתחת למבצר, כביש מתפתל יורד אל פורני, כמה קילומטרים משם. מלמעלה רואים את כל המפרץ: חול, מים צלולים וגבעות ירוקות מסביב. זה אחד החופים השקטים ביותר באי."
+   ],
+   [
+    "חוף פורני",
+    "לשחות ולנוח",
+    "בחוף יש מיטות שיזוף ובר חוף קטן בקיץ, והרבה מקום גם למגבת שלכם. בקצה החוף חפשו את המערות החצובות בסלע; אנשים גרו והתפללו בהן לפני הרבה שנים. דרך מושלמת לסיים את היום."
+   ]
+  ],
+  "el": [
+   [
+    "Ο βράχος",
+    "Η ανάβαση",
+    "Καλώς ήρθατε στον Μονόλιθο. Κοιτάξτε ψηλά: ένα κάστρο των Ιπποτών στέκεται πάνω σε έναν μοναδικό βράχο, περίπου διακόσια σαράντα μέτρα πάνω από τη θάλασσα. Ο βράχος έδωσε στο μέρος το όνομά του: μόνος λίθος, μία πέτρα. Οι Ιππότες έχτισαν το κάστρο γύρω στο χίλια τετρακόσια ογδόντα, για να φυλάνε την ακτή και να προστατεύουν τα γύρω χωριά. Από τον δρόμο ανεβαίνει ένα μονοπάτι με απότομα σκαλιά. Φορέστε καλά παπούτσια και πάρτε νερό."
+   ],
+   [
+    "Η πύλη",
+    "Μέσα στα τείχη",
+    "Περνάτε κάτω από έναν χαμηλό πέτρινο θόλο και μπαίνετε στο κάστρο. Τα περισσότερα τείχη είναι σήμερα ερείπια, αλλά μπορείτε ακόμη να ακολουθήσετε τη γραμμή τους στην άκρη του βράχου. Σε καιρούς κινδύνου, οι κάτοικοι της περιοχής ανέβαιναν εδώ για να προστατευτούν."
+   ],
+   [
+    "Άγιος Παντελεήμονας",
+    "Το εκκλησάκι",
+    "Μέσα στα τείχη βρίσκεται το μικρό λευκό εκκλησάκι του Αγίου Παντελεήμονα. Λειτουργεί ακόμη, και στη γιορτή του αγίου, στα τέλη Ιουλίου, ο κόσμος ανεβαίνει να γιορτάσει. Αν είναι ανοιχτό, μπείτε ήσυχα."
+   ],
+   [
+    "Η θέα",
+    "Πάνω από το Αιγαίο",
+    "Από την άκρη του βράχου βλέπετε τη νοτιοδυτική ακτή και το ανοιχτό πέλαγος, και τις καθαρές μέρες μικρά νησιά στον ορίζοντα. Ελάτε ξανά στο ηλιοβασίλεμα: είναι από τα καλύτερα σημεία της Ρόδου για να το δείτε. Μείνετε μακριά από την άκρη, ο γκρεμός είναι απότομος."
+   ],
+   [
+    "Φούρνοι",
+    "Ο κόλπος από ψηλά",
+    "Κάτω από το κάστρο, ένας φιδωτός δρόμος κατεβαίνει στους Φούρνους, λίγα χιλιόμετρα μακριά. Από ψηλά βλέπετε όλο τον κόλπο: άμμο, καθαρά νερά και πράσινους λόφους γύρω γύρω. Είναι από τις πιο ήσυχες παραλίες του νησιού."
+   ],
+   [
+    "Παραλία Φούρνοι",
+    "Μπάνιο και ξεκούραση",
+    "Στην παραλία υπάρχουν ξαπλώστρες και ένα μικρό beach bar το καλοκαίρι, και άφθονος χώρος για τη δική σας πετσέτα. Στην άκρη της παραλίας ψάξτε τις σπηλιές που είναι σκαμμένες στον βράχο· εδώ ζούσαν και προσεύχονταν άνθρωποι πριν από πολλά χρόνια. Ένας τέλειος τρόπος να κλείσει η μέρα."
+   ]
+  ],
+  "fr": [
+   [
+    "Le rocher",
+    "La montée",
+    "Bienvenue à Monolithos. Levez les yeux : un château des Chevaliers se dresse sur un rocher isolé, à environ deux cent quarante mètres au-dessus de la mer. Le rocher a donné son nom au lieu : mono lithos, une seule pierre. Les Chevaliers ont bâti le fort vers mille quatre cent quatre-vingt pour surveiller la côte et protéger les villages voisins. Depuis la route, un sentier et des marches raides mènent en haut. Prenez de bonnes chaussures et de l’eau."
+   ],
+   [
+    "La porte",
+    "À l’intérieur des remparts",
+    "Vous passez sous une voûte de pierre basse pour entrer dans le château. La plupart des murs sont en ruine aujourd’hui, mais on peut encore suivre leur tracé au bord du rocher. En cas de danger, les habitants de la région venaient s’y réfugier."
+   ],
+   [
+    "Agios Panteleimon",
+    "La chapelle",
+    "Dans l’enceinte se trouve la petite chapelle blanche d’Agios Panteleimon. Elle est toujours utilisée, et pour la fête du saint, fin juillet, les gens montent ici pour célébrer. Si elle est ouverte, entrez en silence."
+   ],
+   [
+    "La vue",
+    "Au-dessus de l’Égée",
+    "Du bord du rocher, vous voyez la côte sud-ouest et la mer ouverte, avec de petites îles à l’horizon par temps clair. Revenez au coucher du soleil : c’est l’un des plus beaux endroits de Rhodes pour l’admirer. Restez à distance du bord, la pente est abrupte."
+   ],
+   [
+    "Fourni",
+    "La baie vue d’en haut",
+    "Sous le château, une route sinueuse descend vers Fourni, à quelques kilomètres. D’en haut, vous voyez toute la baie : le sable, l’eau claire et les collines vertes tout autour. C’est l’une des plages les plus tranquilles de l’île."
+   ],
+   [
+    "La plage de Fourni",
+    "Baignade et détente",
+    "Sur la plage, il y a des transats et un petit bar de plage en été, et beaucoup de place pour votre propre serviette. Au bout de la plage, cherchez les grottes creusées dans la roche ; des gens y ont vécu et prié il y a très longtemps. Une façon parfaite de finir la journée."
+   ]
+  ],
+  "de": [
+   [
+    "Der Felsen",
+    "Der Aufstieg",
+    "Willkommen in Monolithos. Schauen Sie nach oben: Eine Burg der Johanniter thront auf einem einzelnen Felsen, etwa zweihundertvierzig Meter über dem Meer. Der Felsen gab dem Ort seinen Namen: mono lithos, ein einziger Stein. Die Ritter bauten die Festung um vierzehnhundertachtzig, um die Küste zu bewachen und die Dörfer der Umgebung zu schützen. Von der Straße führen ein Pfad und steile Stufen hinauf. Tragen Sie gute Schuhe und nehmen Sie Wasser mit."
+   ],
+   [
+    "Das Tor",
+    "Hinter den Mauern",
+    "Sie gehen unter einem niedrigen Steingewölbe hindurch in die Burg. Die meisten Mauern sind heute Ruinen, aber ihren Verlauf am Rand des Felsens kann man noch gut verfolgen. In Zeiten der Gefahr suchten die Menschen der Gegend hier oben Schutz."
+   ],
+   [
+    "Agios Panteleimon",
+    "Die Kapelle",
+    "Innerhalb der Mauern steht die kleine weiße Kapelle Agios Panteleimon. Sie wird noch genutzt, und am Fest des Heiligen Ende Juli kommen die Leute zum Feiern herauf. Wenn sie offen ist, treten Sie leise ein."
+   ],
+   [
+    "Die Aussicht",
+    "Über der Ägäis",
+    "Vom Rand des Felsens sehen Sie die Südwestküste und das offene Meer, an klaren Tagen auch kleine Inseln am Horizont. Kommen Sie zum Sonnenuntergang wieder: Es ist einer der schönsten Orte auf Rhodos dafür. Halten Sie Abstand zur Kante, es geht steil hinunter."
+   ],
+   [
+    "Fourni",
+    "Die Bucht von oben",
+    "Unterhalb der Burg führt eine kurvige Straße hinunter nach Fourni, ein paar Kilometer entfernt. Von oben sehen Sie die ganze Bucht: Sand, klares Wasser und grüne Hügel ringsum. Es ist einer der ruhigsten Strände der Insel."
+   ],
+   [
+    "Fourni Beach",
+    "Baden und entspannen",
+    "Am Strand gibt es im Sommer Liegen und eine kleine Strandbar, und viel Platz für Ihr eigenes Handtuch. Am Ende des Strandes finden Sie in den Fels gehauene Höhlen; hier haben vor langer Zeit Menschen gelebt und gebetet. Ein perfekter Abschluss des Tages."
+   ]
+  ],
+  "it": [
+   [
+    "La rocca",
+    "La salita",
+    "Benvenuti a Monolithos. Guardate in alto: un castello dei Cavalieri si erge su una roccia isolata, a circa duecentoquaranta metri sopra il mare. La roccia ha dato il nome al luogo: mono lithos, una sola pietra. I Cavalieri costruirono la fortezza intorno al millequattrocentottanta per sorvegliare la costa e proteggere i villaggi vicini. Dalla strada salgono un sentiero e dei gradini ripidi. Indossate scarpe comode e portate acqua."
+   ],
+   [
+    "La porta",
+    "Dentro le mura",
+    "Passate sotto una bassa volta di pietra ed entrate nel castello. Oggi gran parte delle mura è in rovina, ma si può ancora seguirne il tracciato lungo il bordo della roccia. Nei momenti di pericolo, la gente della zona saliva quassù per ripararsi."
+   ],
+   [
+    "Agios Panteleimon",
+    "La cappella",
+    "All’interno delle mura si trova la piccola cappella bianca di Agios Panteleimon. È ancora in uso, e per la festa del santo, a fine luglio, la gente sale a festeggiare. Se è aperta, entrate in silenzio."
+   ],
+   [
+    "Il panorama",
+    "Sopra l’Egeo",
+    "Dal bordo della roccia vedete la costa sud-occidentale e il mare aperto, e nelle giornate limpide piccole isole all’orizzonte. Tornate al tramonto: è uno dei posti più belli di Rodi per guardarlo. State lontani dal bordo, il dirupo è ripido."
+   ],
+   [
+    "Fourni",
+    "La baia dall’alto",
+    "Sotto il castello, una strada tortuosa scende verso Fourni, a pochi chilometri. Dall’alto vedete tutta la baia: sabbia, acqua limpida e colline verdi tutto intorno. È una delle spiagge più tranquille dell’isola."
+   ],
+   [
+    "La spiaggia di Fourni",
+    "Nuotare e rilassarsi",
+    "Sulla spiaggia ci sono lettini e un piccolo bar in estate, e tanto spazio per il vostro asciugamano. In fondo alla spiaggia cercate le grotte scavate nella roccia: molto tempo fa qui la gente viveva e pregava. Un modo perfetto per finire la giornata."
+   ]
+  ],
+  "es": [
+   [
+    "La roca",
+    "La subida",
+    "Bienvenidos a Monolithos. Mirad hacia arriba: un castillo de los Caballeros se alza sobre una roca solitaria, a unos doscientos cuarenta metros sobre el mar. La roca dio nombre al lugar: mono lithos, una sola piedra. Los Caballeros construyeron la fortaleza hacia mil cuatrocientos ochenta para vigilar la costa y proteger los pueblos cercanos. Desde la carretera suben un sendero y unos escalones empinados. Llevad buen calzado y agua."
+   ],
+   [
+    "La puerta",
+    "Dentro de las murallas",
+    "Pasáis bajo una bóveda de piedra baja y entráis en el castillo. Hoy casi todas las murallas están en ruinas, pero aún se puede seguir su trazado por el borde de la roca. En tiempos de peligro, la gente de la zona subía aquí para refugiarse."
+   ],
+   [
+    "Agios Panteleimon",
+    "La capilla",
+    "Dentro de las murallas está la pequeña capilla blanca de Agios Panteleimon. Todavía se usa, y en la fiesta del santo, a finales de julio, la gente sube a celebrarlo. Si está abierta, entrad en silencio."
+   ],
+   [
+    "La vista",
+    "Sobre el Egeo",
+    "Desde el borde de la roca veis la costa suroeste y el mar abierto, y en días claros pequeñas islas en el horizonte. Volved al atardecer: es uno de los mejores lugares de Rodas para verlo. Manteneos lejos del borde, la caída es muy pronunciada."
+   ],
+   [
+    "Fourni",
+    "La bahía desde arriba",
+    "Bajo el castillo, una carretera llena de curvas baja hasta Fourni, a pocos kilómetros. Desde arriba veis toda la bahía: arena, agua cristalina y colinas verdes alrededor. Es una de las playas más tranquilas de la isla."
+   ],
+   [
+    "Playa de Fourni",
+    "Baño y descanso",
+    "En la playa hay tumbonas y un pequeño chiringuito en verano, y mucho espacio para vuestra propia toalla. Al final de la playa buscad las cuevas excavadas en la roca: hace mucho tiempo aquí vivía y rezaba gente. Una forma perfecta de terminar el día."
+   ]
+  ],
+  "nl": [
+   [
+    "De rots",
+    "De klim",
+    "Welkom in Monolithos. Kijk omhoog: een kasteel van de ridders staat op een losse rots, zo’n tweehonderdveertig meter boven zee. De rots gaf de plek zijn naam: mono lithos, één steen. De ridders bouwden het fort rond veertienhonderdtachtig om de kust te bewaken en de dorpen in de buurt te beschermen. Vanaf de weg gaan een pad en steile treden omhoog. Draag goede schoenen en neem water mee."
+   ],
+   [
+    "De poort",
+    "Binnen de muren",
+    "Je loopt onder een laag stenen gewelf het kasteel in. De meeste muren zijn nu ruïnes, maar je kunt hun loop langs de rand van de rots nog volgen. In tijden van gevaar zochten de mensen uit de omgeving hier boven bescherming."
+   ],
+   [
+    "Agios Panteleimon",
+    "De kapel",
+    "Binnen de muren staat het kleine witte kapelletje van Agios Panteleimon. Het wordt nog gebruikt, en op de feestdag van de heilige, eind juli, komen mensen naar boven om te vieren. Is het open, ga dan stil naar binnen."
+   ],
+   [
+    "Het uitzicht",
+    "Boven de Egeïsche Zee",
+    "Vanaf de rand van de rots zie je de zuidwestkust en de open zee, en op heldere dagen kleine eilanden aan de horizon. Kom terug bij zonsondergang: dit is een van de mooiste plekken op Rhodos om die te zien. Blijf weg van de rand, het gaat steil naar beneden."
+   ],
+   [
+    "Fourni",
+    "De baai van bovenaf",
+    "Onder het kasteel slingert een weg naar beneden naar Fourni, een paar kilometer verderop. Van bovenaf zie je de hele baai: zand, helder water en groene heuvels eromheen. Het is een van de rustigste stranden van het eiland."
+   ],
+   [
+    "Fourni-strand",
+    "Zwemmen en ontspannen",
+    "Op het strand staan ’s zomers ligbedden en een kleine strandbar, en er is genoeg ruimte voor je eigen handdoek. Aan het eind van het strand vind je grotten die in de rots zijn uitgehakt; lang geleden woonden en baden hier mensen. Een perfecte afsluiting van de dag."
+   ]
+  ],
+  "pl": [
+   [
+    "Skała",
+    "Wejście na górę",
+    "Witajcie w Monolithos. Spójrzcie w górę: zamek joannitów stoi na samotnej skale, około dwustu czterdziestu metrów nad morzem. Skała dała temu miejscu nazwę: mono lithos, jeden kamień. Rycerze zbudowali twierdzę około tysiąc czterysta osiemdziesiątego roku, aby strzec wybrzeża i chronić okoliczne wioski. Od drogi prowadzi w górę ścieżka i strome schody. Załóżcie wygodne buty i weźcie wodę."
+   ],
+   [
+    "Brama",
+    "Za murami",
+    "Przechodzicie pod niskim kamiennym sklepieniem i wchodzicie do zamku. Większość murów to dziś ruiny, ale wciąż można prześledzić ich linię wzdłuż krawędzi skały. W czasach zagrożenia mieszkańcy okolicy chronili się tutaj."
+   ],
+   [
+    "Agios Panteleimon",
+    "Kaplica",
+    "W obrębie murów stoi mała biała kaplica Agios Panteleimon. Wciąż jest używana, a w święto patrona, pod koniec lipca, ludzie wchodzą tu świętować. Jeśli jest otwarta, wejdźcie po cichu."
+   ],
+   [
+    "Widok",
+    "Nad Morzem Egejskim",
+    "Z krawędzi skały widać południowo-zachodnie wybrzeże i otwarte morze, a w pogodne dni małe wyspy na horyzoncie. Wróćcie tu o zachodzie słońca: to jedno z najpiękniejszych miejsc na Rodos, by go oglądać. Trzymajcie się z dala od krawędzi, spadek jest stromy."
+   ],
+   [
+    "Fourni",
+    "Zatoka z góry",
+    "Pod zamkiem kręta droga schodzi do Fourni, kilka kilometrów dalej. Z góry widać całą zatokę: piasek, czystą wodę i zielone wzgórza dookoła. To jedna z najspokojniejszych plaż na wyspie."
+   ],
+   [
+    "Plaża Fourni",
+    "Kąpiel i odpoczynek",
+    "Na plaży latem są leżaki i mały bar, a także mnóstwo miejsca na własny ręcznik. Na końcu plaży poszukajcie jaskiń wykutych w skale; dawno temu ludzie mieszkali tu i się modlili. Idealne zakończenie dnia."
+   ]
+  ],
+  "cs": [
+   [
+    "Skála",
+    "Cesta nahoru",
+    "Vítejte v Monolithosu. Podívejte se nahoru: hrad johanitů stojí na osamělé skále, asi dvě stě čtyřicet metrů nad mořem. Skála dala místu jméno: mono lithos, jediný kámen. Rytíři postavili pevnost kolem roku tisíc čtyři sta osmdesát, aby hlídali pobřeží a chránili okolní vesnice. Od silnice vede nahoru stezka a strmé schody. Vezměte si pevné boty a vodu."
+   ],
+   [
+    "Brána",
+    "Za hradbami",
+    "Projdete pod nízkou kamennou klenbou a vstoupíte do hradu. Většina hradeb je dnes v troskách, ale jejich linii podél okraje skály stále sledujete. V dobách nebezpečí sem lidé z okolí utíkali do bezpečí."
+   ],
+   [
+    "Agios Panteleimon",
+    "Kaple",
+    "Uvnitř hradeb stojí malá bílá kaple Agios Panteleimon. Dodnes slouží, a na svátek světce koncem července sem lidé přicházejí slavit. Pokud je otevřená, vejděte potichu."
+   ],
+   [
+    "Výhled",
+    "Nad Egejským mořem",
+    "Z okraje skály uvidíte jihozápadní pobřeží a otevřené moře, za jasných dnů i malé ostrovy na obzoru. Vraťte se sem při západu slunce: je to jedno z nejkrásnějších míst na Rhodu. Držte se od okraje, sráz je strmý."
+   ],
+   [
+    "Fourni",
+    "Záliv shora",
+    "Pod hradem vede klikatá silnice dolů do Fourni, pár kilometrů odtud. Shora vidíte celý záliv: písek, průzračnou vodu a zelené kopce kolem. Je to jedna z nejklidnějších pláží na ostrově."
+   ],
+   [
+    "Pláž Fourni",
+    "Koupání a odpočinek",
+    "Na pláži jsou v létě lehátka a malý plážový bar, a spousta místa i pro vlastní ručník. Na konci pláže hledejte jeskyně vytesané do skály; kdysi dávno tu lidé žili a modlili se. Dokonalé zakončení dne."
+   ]
+  ],
+  "hu": [
+   [
+    "A szikla",
+    "Fel a várhoz",
+    "Üdvözlünk Monolithoszban. Nézz fel: a lovagok vára egy magányos sziklán áll, mintegy kétszáznegyven méterrel a tenger felett. A szikla adta a hely nevét: mono lithosz, egyetlen kő. A lovagok ezernégyszáznyolcvan körül építették az erődöt, hogy őrizzék a partot és megvédjék a környező falvakat. Az útról ösvény és meredek lépcső vezet fel. Viselj kényelmes cipőt, és vigyél vizet."
+   ],
+   [
+    "A kapu",
+    "A falakon belül",
+    "Egy alacsony kőboltív alatt lépsz be a várba. A falak nagy része ma már rom, de a vonalukat a szikla peremén még követni lehet. Veszély idején a környék lakói itt kerestek menedéket."
+   ],
+   [
+    "Agiosz Panteleimon",
+    "A kápolna",
+    "A falakon belül áll Agiosz Panteleimon kis fehér kápolnája. Ma is használják, és a szent ünnepén, július végén, az emberek feljönnek ünnepelni. Ha nyitva van, lépj be csendben."
+   ],
+   [
+    "A kilátás",
+    "Az Égei-tenger felett",
+    "A szikla pereméről látod a délnyugati partot és a nyílt tengert, tiszta időben pedig kis szigeteket a láthatáron. Gyere vissza naplementekor: Rodosz egyik legszebb helye erre. Maradj távol a peremtől, meredek a szakadék."
+   ],
+   [
+    "Fourni",
+    "Az öböl felülről",
+    "A vár alatt kanyargós út vezet le Fourniba, néhány kilométerre. Felülről az egész öblöt látod: homokot, tiszta vizet és zöld dombokat körös-körül. A sziget egyik legcsendesebb strandja."
+   ],
+   [
+    "Fourni strand",
+    "Fürdés és pihenés",
+    "A strandon nyáron napágyak és egy kis strandbár vannak, és bőven van hely a saját törölközőnek is. A strand végén keresd a sziklába vájt barlangokat; régen emberek éltek és imádkoztak itt. Tökéletes befejezése a napnak."
+   ]
+  ],
+  "sv": [
+   [
+    "Klippan",
+    "Vägen upp",
+    "Välkommen till Monolithos. Titta upp: en riddarborg står på en ensam klippa, ungefär tvåhundrafyrtio meter över havet. Klippan gav platsen dess namn: mono lithos, en enda sten. Riddarna byggde fästningen runt fjortonhundraåttio för att vakta kusten och skydda byarna runt omkring. Från vägen leder en stig och branta trappsteg upp. Ta på bra skor och ta med vatten."
+   ],
+   [
+    "Porten",
+    "Innanför murarna",
+    "Du går under ett lågt stenvalv in i borgen. De flesta murarna är ruiner i dag, men du kan fortfarande följa deras linje längs klippkanten. I farliga tider tog människorna i trakten skydd här uppe."
+   ],
+   [
+    "Agios Panteleimon",
+    "Kapellet",
+    "Innanför murarna står det lilla vita kapellet Agios Panteleimon. Det används fortfarande, och på helgonets dag i slutet av juli kommer folk upp för att fira. Om det är öppet, gå in tyst."
+   ],
+   [
+    "Utsikten",
+    "Över Egeiska havet",
+    "Från klippkanten ser du sydvästkusten och det öppna havet, och en klar dag små öar vid horisonten. Kom tillbaka vid solnedgången: det är ett av de bästa ställena på Rhodos att se den. Håll avstånd från kanten, stupet är brant."
+   ],
+   [
+    "Fourni",
+    "Viken uppifrån",
+    "Nedanför borgen slingrar sig en väg ner till Fourni, några kilometer bort. Uppifrån ser du hela viken: sand, klart vatten och gröna kullar runt omkring. Det är en av de lugnaste stränderna på ön."
+   ],
+   [
+    "Fourni-stranden",
+    "Bada och koppla av",
+    "På stranden finns solstolar och en liten strandbar på sommaren, och gott om plats för din egen handduk. Längst bort på stranden kan du leta efter grottorna som huggits in i berget; för länge sedan bodde och bad människor här. Ett perfekt sätt att avsluta dagen."
+   ]
+  ],
+  "da": [
+   [
+    "Klippen",
+    "Vejen op",
+    "Velkommen til Monolithos. Se op: en ridderborg ligger på en enkelt klippe, cirka to hundrede og fyrre meter over havet. Klippen gav stedet sit navn: mono lithos, én sten. Ridderne byggede fæstningen omkring år fjortenhundrede og firs for at holde øje med kysten og beskytte landsbyerne omkring. Fra vejen fører en sti og stejle trin op. Tag gode sko på og tag vand med."
+   ],
+   [
+    "Porten",
+    "Inden for murene",
+    "Du går ind i borgen under en lav stenhvælving. De fleste mure er ruiner i dag, men man kan stadig følge deres linje langs klippekanten. I farlige tider søgte folk fra egnen ly heroppe."
+   ],
+   [
+    "Agios Panteleimon",
+    "Kapellet",
+    "Inden for murene står det lille hvide kapel Agios Panteleimon. Det bruges stadig, og på helgenens dag i slutningen af juli kommer folk herop for at fejre. Hvis det er åbent, så gå stille ind."
+   ],
+   [
+    "Udsigten",
+    "Over Det Ægæiske Hav",
+    "Fra klippekanten ser du sydvestkysten og det åbne hav, og på klare dage små øer i horisonten. Kom tilbage ved solnedgang: det er et af de bedste steder på Rhodos at se den. Hold afstand til kanten, det går stejlt ned."
+   ],
+   [
+    "Fourni",
+    "Bugten oppefra",
+    "Under borgen snor en vej sig ned til Fourni, et par kilometer væk. Oppefra ser du hele bugten: sand, klart vand og grønne bakker hele vejen rundt. Det er en af de roligste strande på øen."
+   ],
+   [
+    "Fourni-stranden",
+    "Bad og afslapning",
+    "På stranden er der liggestole og en lille strandbar om sommeren, og masser af plads til dit eget håndklæde. For enden af stranden kan du finde huler hugget ind i klippen; for længe siden boede og bad mennesker her. En perfekt afslutning på dagen."
+   ]
+  ],
+  "no": [
+   [
+    "Klippen",
+    "Veien opp",
+    "Velkommen til Monolithos. Se opp: en ridderborg står på en enslig klippe, rundt to hundre og førti meter over havet. Klippen ga stedet navnet sitt: mono lithos, én stein. Ridderne bygde festningen rundt år fjortenhundreogåtti for å vokte kysten og beskytte landsbyene rundt. Fra veien går en sti og bratte trinn opp. Bruk gode sko og ta med vann."
+   ],
+   [
+    "Porten",
+    "Innenfor murene",
+    "Du går under et lavt steinhvelv og inn i borgen. De fleste murene er ruiner i dag, men du kan fortsatt følge linjen deres langs klippekanten. I farlige tider søkte folk fra området ly her oppe."
+   ],
+   [
+    "Agios Panteleimon",
+    "Kapellet",
+    "Innenfor murene står det lille hvite kapellet Agios Panteleimon. Det er fortsatt i bruk, og på helgenens dag i slutten av juli kommer folk opp for å feire. Hvis det er åpent, gå stille inn."
+   ],
+   [
+    "Utsikten",
+    "Over Egeerhavet",
+    "Fra klippekanten ser du sørvestkysten og det åpne havet, og på klare dager små øyer i horisonten. Kom tilbake ved solnedgang: det er et av de beste stedene på Rhodos for å se den. Hold avstand til kanten, stupet er bratt."
+   ],
+   [
+    "Fourni",
+    "Bukten ovenfra",
+    "Under borgen svinger en vei seg ned til Fourni, noen kilometer unna. Ovenfra ser du hele bukten: sand, klart vann og grønne åser rundt. Det er en av de roligste strendene på øya."
+   ],
+   [
+    "Fourni-stranden",
+    "Bad og avslapning",
+    "På stranden er det solsenger og en liten strandbar om sommeren, og god plass til ditt eget håndkle. Ytterst på stranden kan du lete etter hulene hugget inn i fjellet; for lenge siden bodde og ba folk her. En perfekt avslutning på dagen."
+   ]
+  ],
+  "fi": [
+   [
+    "Kallio",
+    "Ylös linnaan",
+    "Tervetuloa Monolithokseen. Katso ylös: ritarien linna seisoo yksinäisen kallion huipulla, noin kaksisataaneljäkymmentä metriä meren yläpuolella. Kallio antoi paikalle nimen: mono lithos, yksi kivi. Ritarit rakensivat linnoituksen noin vuonna tuhatneljäsataakahdeksankymmentä vartioimaan rannikkoa ja suojelemaan lähikyliä. Tieltä nousee polku ja jyrkät portaat. Käytä hyviä kenkiä ja ota vettä mukaan."
+   ],
+   [
+    "Portti",
+    "Muurien sisällä",
+    "Kuljet matalan kiviholvin alta linnaan. Suurin osa muureista on nykyään raunioina, mutta niiden linjaa voi yhä seurata kallion reunalla. Vaaran aikoina seudun asukkaat hakivat täältä suojaa."
+   ],
+   [
+    "Agios Panteleimon",
+    "Kappeli",
+    "Muurien sisällä seisoo Agios Panteleimonin pieni valkoinen kappeli. Se on yhä käytössä, ja pyhimyksen juhlana heinäkuun lopulla ihmiset nousevat tänne juhlimaan. Jos se on auki, astu sisään hiljaa."
+   ],
+   [
+    "Näköala",
+    "Egeanmeren yllä",
+    "Kallion reunalta näet lounaisrannikon ja avomeren, ja kirkkaina päivinä pieniä saaria horisontissa. Tule takaisin auringonlaskun aikaan: tämä on yksi Rodoksen parhaista paikoista sen katseluun. Pysy kaukana reunasta, pudotus on jyrkkä."
+   ],
+   [
+    "Fourni",
+    "Lahti ylhäältä",
+    "Linnan alapuolella mutkainen tie laskeutuu Fourniin, muutaman kilometrin päähän. Ylhäältä näet koko lahden: hiekan, kirkkaan veden ja vihreät kukkulat ympärillä. Se on yksi saaren rauhallisimmista rannoista."
+   ],
+   [
+    "Fournin ranta",
+    "Uintia ja lepoa",
+    "Rannalla on kesällä aurinkotuoleja ja pieni rantabaari, ja paljon tilaa omalle pyyhkeelle. Rannan päässä voit etsiä kallioon kaiverrettuja luolia; kauan sitten ihmiset asuivat ja rukoilivat täällä. Täydellinen tapa päättää päivä."
+   ]
+  ]
+ }
+}
