@@ -1,0 +1,324 @@
+{
+ "slug": "tsambika-360",
+ "image": "img/tsambika.jpg",
+ "gyg": "Tsambika beach Rhodes",
+ "guide": "tsambika-beach-guide",
+ "desc": "Tsambika in three real 360° panoramas: the long sandy beach from above, a swim in its shallow water and the little monastery on the hilltop, with an audio guide in 15 languages.",
+ "stops": [
+  {
+   "pano": "CIHM0ogKEICAgIDb7qnF8wE",
+   "kind": "photo",
+   "lat": 36.2298397,
+   "lon": 28.1495949,
+   "heading": 270,
+   "pitch": -10
+  },
+  {
+   "pano": "CIHM0ogKEICAgICnz7n6nwE",
+   "kind": "photo",
+   "lat": 36.2287812,
+   "lon": 28.1482065,
+   "heading": 0,
+   "pitch": 0
+  },
+  {
+   "pano": "CIABIhCziUeHcZUYCGR-Ev9fz12M",
+   "kind": "photo",
+   "lat": 36.2358197,
+   "lon": 28.1499965,
+   "heading": 0,
+   "pitch": 0
+  }
+ ],
+ "title": {
+  "en": "Tsambika 360°",
+  "he": "צמביקה 360°",
+  "el": "Τσαμπίκα 360°",
+  "fr": "Tsambika 360°",
+  "de": "Tsambika 360°",
+  "it": "Tsambika 360°",
+  "es": "Tsambika 360°",
+  "nl": "Tsambika 360°",
+  "pl": "Tsambika 360°",
+  "cs": "Tsambika 360°",
+  "hu": "Tsambika 360°",
+  "sv": "Tsambika 360°",
+  "da": "Tsambika 360°",
+  "no": "Tsambika 360°",
+  "fi": "Tsambika 360°"
+ },
+ "place": {
+  "en": "Tsambika Beach",
+  "he": "חוף צמביקה",
+  "el": "την Τσαμπίκα",
+  "fr": "la plage de Tsambika",
+  "de": "dem Strand von Tsambika",
+  "it": "la spiaggia di Tsambika",
+  "es": "la playa de Tsambika",
+  "nl": "het strand van Tsambika",
+  "pl": "plażę Tsambika",
+  "cs": "pláž Tsambika",
+  "hu": "Tsambika strand",
+  "sv": "Tsambikastranden",
+  "da": "Tsambika-stranden",
+  "no": "Tsambika-stranden",
+  "fi": "Tsambikan ranta"
+ },
+ "text": {
+  "en": [
+   [
+    "Tsambika Beach",
+    "From above",
+    "Welcome to Tsambika, on the east coast of Rhodes near Kolymbia. From up here you see one of the longest sandy beaches on the island: golden sand, low dunes behind it and the steep rocky hill of Tsambika rising at one end. The water stays shallow for a long way, which makes it a favourite with families."
+   ],
+   [
+    "In the water",
+    "Shallow and clear",
+    "Now we're standing in the sea. The sand is soft, and on most summer days the water is warm and calm. Along the beach there are sunbeds, umbrellas, tavernas and water sports, and still plenty of free space for your own towel. In high season, come early: the car park fills up by late morning."
+   ],
+   [
+    "Tsambika Monastery",
+    "The view from the top",
+    "On top of the hill stands the small white Monastery of Panagia Tsambika. From the end of the road you climb about three hundred steps, so bring water and avoid the midday heat. By tradition, women who hope for a child come up here to pray, and children born afterwards are often named Tsambikos or Tsambika. The view over the beach is wonderful. Thank you for visiting Tsambika with me!"
+   ]
+  ],
+  "he": [
+   [
+    "חוף צמביקה",
+    "מלמעלה",
+    "ברוכים הבאים לצמביקה, בחוף המזרחי של רודוס ליד קולימביה. מכאן רואים את אחד מחופי החול הארוכים ביותר באי: חול זהוב, דיונות נמוכות מאחוריו, ובקצה מתנשאת גבעת הסלע התלולה של צמביקה. המים נשארים רדודים למרחק גדול, ולכן משפחות מאוד אוהבות את החוף הזה."
+   ],
+   [
+    "בתוך המים",
+    "רדוד וצלול",
+    "עכשיו אנחנו עומדים בתוך הים. החול רך, וברוב ימי הקיץ המים חמימים ורגועים. לאורך החוף יש מיטות שיזוף, שמשיות, טברנות וספורט ימי, ועדיין יש הרבה מקום פנוי למגבת שלכם. בעונה העמוסה בואו מוקדם: החניון מתמלא עד שעות הבוקר המאוחרות."
+   ],
+   [
+    "מנזר צמביקה",
+    "הנוף מלמעלה",
+    "בראש הגבעה עומד המנזר הלבן והקטן של פנגיה צמביקה. מסוף הכביש עולים בערך שלוש מאות מדרגות, אז קחו מים והימנעו מחום הצהריים. לפי המסורת, נשים שמקוות להרות עולות לכאן להתפלל, וילדים שנולדים אחר כך מקבלים לעיתים קרובות את השם צמביקוס או צמביקה. הנוף על החוף מלמעלה נפלא. תודה שביקרתם איתי בצמביקה!"
+   ]
+  ],
+  "el": [
+   [
+    "Παραλία Τσαμπίκα",
+    "Από ψηλά",
+    "Καλώς ήρθατε στην Τσαμπίκα, στην ανατολική ακτή της Ρόδου κοντά στην Κολύμπια. Από εδώ ψηλά βλέπετε μια από τις μεγαλύτερες αμμουδιές του νησιού: χρυσή άμμος, χαμηλοί αμμόλοφοι από πίσω και στη μία άκρη ο απότομος βραχώδης λόφος της Τσαμπίκας. Το νερό μένει ρηχό για πολλά μέτρα, γι' αυτό την αγαπούν οι οικογένειες."
+   ],
+   [
+    "Μέσα στο νερό",
+    "Ρηχά και καθαρά",
+    "Τώρα στεκόμαστε μέσα στη θάλασσα. Η άμμος είναι απαλή, και τις περισσότερες μέρες του καλοκαιριού το νερό είναι ζεστό και ήρεμο. Κατά μήκος της παραλίας υπάρχουν ξαπλώστρες, ομπρέλες, ταβέρνες και θαλάσσια σπορ, αλλά και πολύς ελεύθερος χώρος για τη δική σας πετσέτα. Στην αιχμή της σεζόν ελάτε νωρίς: το πάρκινγκ γεμίζει μέχρι αργά το πρωί."
+   ],
+   [
+    "Μονή Τσαμπίκας",
+    "Η θέα από την κορυφή",
+    "Στην κορυφή του λόφου βρίσκεται το μικρό λευκό μοναστήρι της Παναγίας Τσαμπίκας. Από το τέλος του δρόμου ανεβαίνετε περίπου τριακόσια σκαλιά, οπότε πάρτε νερό και αποφύγετε τη μεσημεριανή ζέστη. Κατά την παράδοση, γυναίκες που θέλουν να αποκτήσουν παιδί ανεβαίνουν εδώ να προσευχηθούν, και τα παιδιά που γεννιούνται μετά παίρνουν συχνά το όνομα Τσαμπίκος ή Τσαμπίκα. Η θέα προς την παραλία είναι υπέροχη. Ευχαριστώ που επισκεφθήκατε μαζί μου την Τσαμπίκα!"
+   ]
+  ],
+  "fr": [
+   [
+    "La plage de Tsambika",
+    "Vue d'en haut",
+    "Bienvenue à Tsambika, sur la côte est de Rhodes, près de Kolymbia. D'ici, vous voyez l'une des plus longues plages de sable de l'île : du sable doré, des dunes basses derrière et, à une extrémité, la colline rocheuse et abrupte de Tsambika. L'eau reste peu profonde sur une longue distance, ce qui en fait une plage très appréciée des familles."
+   ],
+   [
+    "Dans l'eau",
+    "Peu profonde et limpide",
+    "Nous voici dans la mer. Le sable est doux et, la plupart des jours d'été, l'eau est chaude et calme. Le long de la plage, il y a des transats, des parasols, des tavernes et des sports nautiques, mais aussi beaucoup de place libre pour votre serviette. En haute saison, venez tôt : le parking est plein avant la fin de la matinée."
+   ],
+   [
+    "Le monastère de Tsambika",
+    "La vue d'en haut",
+    "Au sommet de la colline se dresse le petit monastère blanc de Panagia Tsambika. Depuis le bout de la route, on monte environ trois cents marches : prenez de l'eau et évitez la chaleur de midi. Selon la tradition, les femmes qui espèrent un enfant montent ici pour prier, et les enfants nés ensuite s'appellent souvent Tsambikos ou Tsambika. La vue sur la plage est magnifique. Merci d'avoir visité Tsambika avec moi !"
+   ]
+  ],
+  "de": [
+   [
+    "Strand von Tsambika",
+    "Von oben",
+    "Willkommen in Tsambika, an der Ostküste von Rhodos bei Kolymbia. Von hier oben sehen Sie einen der längsten Sandstrände der Insel: goldener Sand, niedrige Dünen dahinter und an einem Ende der steile Felshügel von Tsambika. Das Wasser bleibt lange flach, deshalb ist der Strand bei Familien sehr beliebt."
+   ],
+   [
+    "Im Wasser",
+    "Flach und klar",
+    "Jetzt stehen wir im Meer. Der Sand ist weich, und an den meisten Sommertagen ist das Wasser warm und ruhig. Am Strand gibt es Liegen, Schirme, Tavernen und Wassersport und trotzdem viel freien Platz für Ihr eigenes Handtuch. In der Hochsaison kommen Sie am besten früh: Der Parkplatz ist am späten Vormittag voll."
+   ],
+   [
+    "Kloster Tsambika",
+    "Der Blick vom Gipfel",
+    "Oben auf dem Hügel steht das kleine weiße Kloster Panagia Tsambika. Vom Ende der Straße steigen Sie etwa dreihundert Stufen hinauf, nehmen Sie also Wasser mit und meiden Sie die Mittagshitze. Der Überlieferung nach kommen Frauen, die sich ein Kind wünschen, zum Beten hierher, und die danach geborenen Kinder heißen oft Tsambikos oder Tsambika. Der Blick über den Strand ist wunderbar. Danke, dass Sie Tsambika mit mir besucht haben!"
+   ]
+  ],
+  "it": [
+   [
+    "La spiaggia di Tsambika",
+    "Dall'alto",
+    "Benvenuti a Tsambika, sulla costa est di Rodi vicino a Kolymbia. Da quassù vedete una delle spiagge di sabbia più lunghe dell'isola: sabbia dorata, basse dune alle spalle e, a un'estremità, la ripida collina rocciosa di Tsambika. L'acqua resta bassa per un lungo tratto, per questo le famiglie la adorano."
+   ],
+   [
+    "In acqua",
+    "Bassa e limpida",
+    "Adesso siamo in mare. La sabbia è morbida e, nella maggior parte dei giorni d'estate, l'acqua è calda e calma. Lungo la spiaggia ci sono lettini, ombrelloni, taverne e sport acquatici, ma anche tanto spazio libero per il vostro asciugamano. In alta stagione arrivate presto: il parcheggio si riempie entro la tarda mattinata."
+   ],
+   [
+    "Il monastero di Tsambika",
+    "La vista dalla cima",
+    "In cima alla collina sorge il piccolo monastero bianco di Panagia Tsambika. Dalla fine della strada si salgono circa trecento gradini, quindi portate acqua ed evitate il caldo di mezzogiorno. Per tradizione, le donne che desiderano un figlio salgono qui a pregare, e i bambini nati dopo si chiamano spesso Tsambikos o Tsambika. La vista sulla spiaggia è splendida. Grazie per aver visitato Tsambika con me!"
+   ]
+  ],
+  "es": [
+   [
+    "La playa de Tsambika",
+    "Desde arriba",
+    "Bienvenidos a Tsambika, en la costa este de Rodas, cerca de Kolymbia. Desde aquí arriba veis una de las playas de arena más largas de la isla: arena dorada, dunas bajas detrás y, en un extremo, la empinada colina rocosa de Tsambika. El agua sigue siendo poco profunda durante un buen trecho, por eso a las familias les encanta."
+   ],
+   [
+    "En el agua",
+    "Poco profunda y clara",
+    "Ahora estamos dentro del mar. La arena es suave y, casi todos los días de verano, el agua está templada y tranquila. A lo largo de la playa hay hamacas, sombrillas, tabernas y deportes acuáticos, y aun así mucho sitio libre para vuestra toalla. En temporada alta, llegad temprano: el aparcamiento se llena a media mañana."
+   ],
+   [
+    "El monasterio de Tsambika",
+    "La vista desde arriba",
+    "En lo alto de la colina está el pequeño monasterio blanco de Panagia Tsambika. Desde el final de la carretera se suben unos trescientos escalones, así que llevad agua y evitad el calor del mediodía. Según la tradición, las mujeres que desean tener un hijo suben aquí a rezar, y los niños que nacen después suelen llamarse Tsambikos o Tsambika. La vista sobre la playa es preciosa. ¡Gracias por visitar Tsambika conmigo!"
+   ]
+  ],
+  "nl": [
+   [
+    "Het strand van Tsambika",
+    "Van bovenaf",
+    "Welkom in Tsambika, aan de oostkust van Rhodos bij Kolymbia. Van hierboven zie je een van de langste zandstranden van het eiland: goudgeel zand, lage duinen erachter en aan het ene eind de steile rotsheuvel van Tsambika. Het water blijft lang ondiep, en daarom is het strand zo geliefd bij gezinnen."
+   ],
+   [
+    "In het water",
+    "Ondiep en helder",
+    "Nu staan we in zee. Het zand is zacht en op de meeste zomerdagen is het water warm en kalm. Langs het strand zijn ligbedden, parasols, taverna's en watersporten, en toch genoeg vrije ruimte voor je eigen handdoek. Kom in het hoogseizoen vroeg: de parkeerplaats is laat in de ochtend al vol."
+   ],
+   [
+    "Het klooster van Tsambika",
+    "Het uitzicht vanaf de top",
+    "Boven op de heuvel staat het kleine witte klooster van Panagia Tsambika. Vanaf het einde van de weg klim je zo'n driehonderd treden, dus neem water mee en vermijd de middaghitte. Volgens de traditie komen vrouwen die op een kind hopen hier bidden, en kinderen die daarna geboren worden heten vaak Tsambikos of Tsambika. Het uitzicht over het strand is prachtig. Bedankt dat je Tsambika met mij hebt bezocht!"
+   ]
+  ],
+  "pl": [
+   [
+    "Plaża Tsambika",
+    "Z góry",
+    "Witajcie w Tsambice, na wschodnim wybrzeżu Rodos niedaleko Kolymbii. Stąd widać jedną z najdłuższych piaszczystych plaż na wyspie: złoty piasek, niskie wydmy za nim, a na jednym końcu stromy skalisty wzgórek Tsambiki. Woda długo pozostaje płytka, dlatego rodziny tak lubią to miejsce."
+   ],
+   [
+    "W wodzie",
+    "Płytko i przejrzyście",
+    "Teraz stoimy w morzu. Piasek jest miękki, a w większość letnich dni woda jest ciepła i spokojna. Wzdłuż plaży są leżaki, parasole, tawerny i sporty wodne, ale też dużo wolnego miejsca na własny ręcznik. W szczycie sezonu przyjedźcie wcześnie: parking zapełnia się do późnego przedpołudnia."
+   ],
+   [
+    "Klasztor Tsambika",
+    "Widok ze szczytu",
+    "Na szczycie wzgórza stoi mały biały klasztor Panagia Tsambika. Od końca drogi wchodzi się po mniej więcej trzystu stopniach, więc weźcie wodę i unikajcie południowego upału. Według tradycji kobiety, które pragną dziecka, przychodzą tu się modlić, a dzieci urodzone później często dostają imię Tsambikos albo Tsambika. Widok na plażę jest wspaniały. Dziękuję, że odwiedziliście ze mną Tsambikę!"
+   ]
+  ],
+  "cs": [
+   [
+    "Pláž Tsambika",
+    "Shora",
+    "Vítejte v Tsambice, na východním pobřeží Rhodu nedaleko Kolymbie. Odsud shora vidíte jednu z nejdelších písečných pláží ostrova: zlatý písek, nízké duny za ním a na jednom konci strmý skalnatý kopec Tsambika. Voda zůstává dlouho mělká, a proto ji rodiny tolik milují."
+   ],
+   [
+    "Ve vodě",
+    "Mělko a průzračně",
+    "Teď stojíme v moři. Písek je jemný a většinu letních dní je voda teplá a klidná. Podél pláže jsou lehátka, slunečníky, taverny a vodní sporty, a přesto spousta volného místa pro vlastní ručník. V hlavní sezóně přijeďte brzy: parkoviště je plné do pozdního dopoledne."
+   ],
+   [
+    "Klášter Tsambika",
+    "Výhled z vrcholu",
+    "Na vrcholu kopce stojí malý bílý klášter Panagia Tsambika. Od konce silnice vystoupáte asi tři sta schodů, takže si vezměte vodu a vyhněte se polednímu horku. Podle tradice sem ženy, které touží po dítěti, chodí se modlit, a děti narozené potom často dostávají jméno Tsambikos nebo Tsambika. Výhled na pláž je nádherný. Děkuji, že jste se mnou navštívili Tsambiku!"
+   ]
+  ],
+  "hu": [
+   [
+    "Tsambika strand",
+    "Felülről",
+    "Üdv Tsambikán, Rodosz keleti partján, Kolimbia közelében. Innen fentről a sziget egyik leghosszabb homokos strandját látod: aranyszínű homok, mögötte alacsony dűnék, az egyik végén pedig Tsambika meredek, sziklás dombja. A víz sokáig sekély marad, ezért a családok nagyon szeretik."
+   ],
+   [
+    "A vízben",
+    "Sekély és tiszta",
+    "Most a tengerben állunk. A homok puha, és a legtöbb nyári napon a víz meleg és nyugodt. A part mentén napozóágyak, napernyők, tavernák és vízi sportok vannak, de bőven akad szabad hely a saját törölköződ számára is. Főszezonban gyere korán: a parkoló késő délelőttre megtelik."
+   ],
+   [
+    "A tsambikai kolostor",
+    "Kilátás a csúcsról",
+    "A domb tetején áll Panagia Tsambika kis fehér kolostora. Az út végétől nagyjából háromszáz lépcsőfokot kell felmenni, ezért vigyél vizet, és kerüld a déli hőséget. A hagyomány szerint azok a nők, akik gyermekre vágynak, idejönnek imádkozni, és az utána született gyerekek gyakran a Tsambikosz vagy Tsambika nevet kapják. Csodás a kilátás a strandra. Köszönöm, hogy velem látogattál el Tsambikára!"
+   ]
+  ],
+  "sv": [
+   [
+    "Tsambikastranden",
+    "Från ovan",
+    "Välkommen till Tsambika, på Rhodos östkust nära Kolymbia. Härifrån ser du en av öns längsta sandstränder: gyllene sand, låga sanddyner bakom och i ena änden Tsambikas branta klippkulle. Vattnet är grunt långt ut, och därför är stranden en favorit bland barnfamiljer."
+   ],
+   [
+    "I vattnet",
+    "Grunt och klart",
+    "Nu står vi i havet. Sanden är mjuk, och de flesta sommardagar är vattnet varmt och lugnt. Längs stranden finns solstolar, parasoller, tavernor och vattensporter, men också gott om fri plats för din egen handduk. Kom tidigt under högsäsong: parkeringen blir full fram mot sen förmiddag."
+   ],
+   [
+    "Tsambikaklostret",
+    "Utsikten från toppen",
+    "Uppe på kullen ligger det lilla vita klostret Panagia Tsambika. Från vägens slut går du ungefär trehundra trappsteg, så ta med vatten och undvik middagshettan. Enligt traditionen kommer kvinnor som hoppas på ett barn hit för att be, och barn som föds efteråt får ofta namnet Tsambikos eller Tsambika. Utsikten över stranden är underbar. Tack för att du besökte Tsambika med mig!"
+   ]
+  ],
+  "da": [
+   [
+    "Tsambika-stranden",
+    "Oppefra",
+    "Velkommen til Tsambika, på Rhodos' østkyst nær Kolymbia. Herfra ser du en af øens længste sandstrande: gyldent sand, lave klitter bagved og i den ene ende Tsambikas stejle klippebakke. Vandet er lavt langt ud, og derfor er stranden en favorit hos børnefamilier."
+   ],
+   [
+    "I vandet",
+    "Lavt og klart",
+    "Nu står vi i havet. Sandet er blødt, og de fleste sommerdage er vandet varmt og roligt. Langs stranden er der liggestole, parasoller, tavernaer og vandsport, men stadig masser af fri plads til dit eget håndklæde. Kom tidligt i højsæsonen: parkeringspladsen er fyldt sidst på formiddagen."
+   ],
+   [
+    "Tsambika-klostret",
+    "Udsigten fra toppen",
+    "Øverst på bakken ligger det lille hvide kloster Panagia Tsambika. Fra vejens ende går du omkring tre hundrede trin op, så tag vand med og undgå middagsheden. Ifølge traditionen kommer kvinder, der håber på et barn, herop for at bede, og børn, der bliver født bagefter, får ofte navnet Tsambikos eller Tsambika. Udsigten over stranden er vidunderlig. Tak, fordi du besøgte Tsambika med mig!"
+   ]
+  ],
+  "no": [
+   [
+    "Tsambika-stranden",
+    "Ovenfra",
+    "Velkommen til Tsambika, på østkysten av Rhodos nær Kolymbia. Herfra ser du en av de lengste sandstrendene på øya: gyllen sand, lave sanddyner bak og i den ene enden Tsambikas bratte klippehøyde. Vannet er grunt langt ut, og derfor er stranden en favoritt blant barnefamilier."
+   ],
+   [
+    "I vannet",
+    "Grunt og klart",
+    "Nå står vi i havet. Sanden er myk, og de fleste sommerdager er vannet varmt og rolig. Langs stranden finnes solsenger, parasoller, tavernaer og vannsport, men fortsatt god plass til ditt eget håndkle. Kom tidlig i høysesongen: parkeringsplassen er full utpå formiddagen."
+   ],
+   [
+    "Tsambika-klosteret",
+    "Utsikten fra toppen",
+    "Øverst på høyden ligger det lille hvite klosteret Panagia Tsambika. Fra enden av veien går du omtrent tre hundre trappetrinn, så ta med vann og unngå middagsheten. Ifølge tradisjonen kommer kvinner som håper på et barn hit for å be, og barn som blir født etterpå får ofte navnet Tsambikos eller Tsambika. Utsikten over stranden er fantastisk. Takk for at du besøkte Tsambika med meg!"
+   ]
+  ],
+  "fi": [
+   [
+    "Tsambikan ranta",
+    "Ylhäältä",
+    "Tervetuloa Tsambikaan, Rodoksen itärannikolle Kolymbian lähelle. Täältä ylhäältä näet yhden saaren pisimmistä hiekkarannoista: kultaista hiekkaa, matalia dyynejä sen takana ja toisessa päässä Tsambikan jyrkän kalliokukkulan. Vesi pysyy matalana pitkälle, ja siksi lapsiperheet rakastavat tätä rantaa."
+   ],
+   [
+    "Vedessä",
+    "Matalaa ja kirkasta",
+    "Nyt seisomme meressä. Hiekka on pehmeää, ja useimpina kesäpäivinä vesi on lämmintä ja tyyntä. Rannalla on aurinkotuoleja, varjoja, tavernoja ja vesiurheilua, mutta silti runsaasti vapaata tilaa omalle pyyhkeelle. Sesonkiaikaan kannattaa tulla aikaisin: parkkipaikka täyttyy aamupäivän mittaan."
+   ],
+   [
+    "Tsambikan luostari",
+    "Näkymä huipulta",
+    "Kukkulan laella on Panagia Tsambikan pieni valkoinen luostari. Tien päästä noustaan noin kolmesataa askelmaa, joten ota vettä mukaan ja vältä keskipäivän kuumuutta. Perinteen mukaan naiset, jotka toivovat lasta, tulevat tänne rukoilemaan, ja myöhemmin syntyneet lapset saavat usein nimen Tsambikos tai Tsambika. Näkymä rannalle on upea. Kiitos, että vierailit kanssani Tsambikassa!"
+   ]
+  ]
+ }
+}
