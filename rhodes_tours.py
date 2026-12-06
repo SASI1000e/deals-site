@@ -65,7 +65,7 @@ STOP_OFFERS = {
 }
 OFFER_NAMED = {"lindos-immersive-360", "rhodes-villages-360"}   # stops named after real places; elsewhere the offer names the tour
 CAR_TOURS = {"monolithos-360", "rhodes-villages-360", "seven-springs-360",
-             "anthony-quinn-bay-360", "kallithea-springs-360", "tsambika-360", "prasonisi-360"}   # few buses: a rental car is the easy way
+             "anthony-quinn-bay-360", "tsambika-360", "prasonisi-360"}   # few buses: a rental car is the easy way
 CAR_WHATSAPP = "https://wa.me/306996846590?text="
 OFFER_TXT = {   # tour button, tour line ({stop}), car button, car line
     "en": ["Tours here", "Guided tours and tickets: {stop}", "Rent a car", "Few buses come here – it's easiest by car. Ask for a rental car on WhatsApp."],
