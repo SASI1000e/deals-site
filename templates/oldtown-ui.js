@@ -13,10 +13,9 @@
   if(ll){ ll.className='rt-next-tour'; ll.textContent='Lindos 360° →'; foot.appendChild(ll);
     if(sm) sm.innerHTML=sm.innerHTML.replace(/\s*·\s*$/,''); }
   var route=$('route');
-  function center(){ var b=route.querySelector('[aria-current=true]'); if(!b)return;
-    var x=b.offsetLeft-(route.clientWidth-b.offsetWidth)/2;
-    if(getComputedStyle(route).direction==='rtl') x-=route.scrollWidth-route.clientWidth;
-    route.scrollTo({left:x,behavior:'smooth'}); }
+  function center(){ var b=route.querySelector('[aria-current=true]'); if(!b)return;   // works in both directions, wherever the strip sits
+    var r=route.getBoundingClientRect(), c=b.getBoundingClientRect();
+    route.scrollBy({left:(c.left+c.width/2)-(r.left+r.width/2),behavior:'smooth'}); }
   new MutationObserver(center).observe(route,{subtree:true,attributes:true,attributeFilter:['aria-current']});
   setTimeout(center,400);
 })();
