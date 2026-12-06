@@ -229,3 +229,61 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
             fh.write(page)
         urls.append("guides/%s/" % slug)
     return urls
+
+
+# --- home page: one section that gathers every 360° tour -------------------------------------
+HOME_TXT = {
+    "en": ("Rhodes in 360°", "Step into real 360° panoramas with Kapetan Nikos as your guide. Free, on any phone, in 15 languages.", "{n} stops", "Audio guide", "New"),
+    "he": ("רודוס ב־360°", "נכנסים לפנורמות 360° אמיתיות, וקפטן ניקוס מדריך. בחינם, מכל טלפון, ב־15 שפות.", "{n} תחנות", "הדרכה קולית", "חדש"),
+    "el": ("Η Ρόδος σε 360°", "Μπείτε σε αληθινά πανοράματα 360° με ξεναγό τον καπετάν Νίκο. Δωρεάν, από κάθε κινητό, σε 15 γλώσσες.", "{n} στάσεις", "Ηχητική ξενάγηση", "Νέο"),
+    "fr": ("Rhodes à 360°", "Entrez dans de vrais panoramas à 360° avec le capitaine Nikos pour guide. Gratuit, sur tout téléphone, en 15 langues.", "{n} étapes", "Audioguide", "Nouveau"),
+    "de": ("Rhodos in 360°", "Tauchen Sie in echte 360°-Panoramen ein, mit Kapitän Nikos als Guide. Kostenlos, auf jedem Handy, in 15 Sprachen.", "{n} Stationen", "Audioguide", "Neu"),
+    "it": ("Rodi a 360°", "Entra in veri panorami a 360° con il capitano Nikos come guida. Gratis, da qualsiasi telefono, in 15 lingue.", "{n} tappe", "Audioguida", "Nuovo"),
+    "es": ("Rodas en 360°", "Entra en auténticos panoramas de 360° con el capitán Nikos como guía. Gratis, desde cualquier móvil, en 15 idiomas.", "{n} paradas", "Audioguía", "Nuevo"),
+    "nl": ("Rhodos in 360°", "Stap in echte 360°-panorama's met kapitein Nikos als gids. Gratis, op elke telefoon, in 15 talen.", "{n} stops", "Audiogids", "Nieuw"),
+    "pl": ("Rodos w 360°", "Wejdź w prawdziwe panoramy 360° z kapitanem Nikosem jako przewodnikiem. Za darmo, na każdym telefonie, w 15 językach.", "Przystanki: {n}", "Audioprzewodnik", "Nowość"),
+    "cs": ("Rhodos v 360°", "Vstupte do skutečných 360° panoramat s kapitánem Nikosem jako průvodcem. Zdarma, na každém telefonu, v 15 jazycích.", "Zastávky: {n}", "Audioprůvodce", "Nové"),
+    "hu": ("Rodosz 360°-ban", "Lépj be valódi 360°-os panorámákba, Nikosz kapitánnyal mint idegenvezetővel. Ingyen, bármilyen telefonon, 15 nyelven.", "{n} megálló", "Hangos idegenvezetés", "Új"),
+    "sv": ("Rhodos i 360°", "Kliv in i riktiga 360°-panoramor med kapten Nikos som guide. Gratis, i alla mobiler, på 15 språk.", "{n} stopp", "Ljudguide", "Nytt"),
+    "da": ("Rhodos i 360°", "Træd ind i ægte 360°-panoramaer med kaptajn Nikos som guide. Gratis, på enhver mobil, på 15 sprog.", "{n} stop", "Lydguide", "Nyt"),
+    "no": ("Rhodos i 360°", "Gå inn i ekte 360°-panoramaer med kaptein Nikos som guide. Gratis, på alle mobiler, på 15 språk.", "{n} stopp", "Lydguide", "Nytt"),
+    "fi": ("Rodos 360°-kuvina", "Astu aitoihin 360°-panoraamoihin kapteeni Nikoksen opastuksella. Ilmaiseksi, millä tahansa puhelimella, 15 kielellä.", "{n} pysähdystä", "Ääniopas", "Uusi"),
+}
+OLDER_STOPS = {"rhodes-immersive-360": 13, "lindos-immersive-360": 7}
+HOME_THEME = {   # a colour per tour, so the tiles read apart without photos
+    "rhodes-immersive-360": ("#7E5A26", "#C9974F"), "lindos-immersive-360": ("#0B4F80", "#3F9AD6"),
+    "butterfly-valley-360": ("#2C5A35", "#6E9F4A"), "seven-springs-360": ("#0D5C58", "#2E9E93"),
+    "filerimos-360": ("#4F4470", "#8C78B5"), "rhodes-villages-360": ("#8A3A26", "#D0774F"),
+}
+HOME_CSS = """
+.t360-head{display:flex;gap:14px;align-items:center}
+.t360-head img{width:56px;height:56px;border-radius:50%;border:2px solid var(--stone-tint);flex:none}
+.t360{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.t360 a{position:relative;display:grid;align-content:end;gap:6px;min-height:168px;padding:18px 18px 16px;border-radius:18px;color:#fff;text-decoration:none;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.t360 a::before{content:"360°";position:absolute;inset-inline-end:-6px;top:-18px;font:700 84px/1 Georgia,serif;letter-spacing:-.04em;color:rgba(255,255,255,.13);pointer-events:none}
+.t360 a svg{position:absolute;top:16px;inset-inline-start:18px;width:34px;height:34px;opacity:.95}
+.t360 a b{font-size:21px;line-height:1.2}
+.t360 a small{font-size:14px;opacity:.92}
+.t360 a .t360-new{position:absolute;top:18px;inset-inline-end:16px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.t360 a:hover,.t360 a:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.t360 a{transition:transform .15s,box-shadow .15s}
+@media (max-width:760px){.t360{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.t360 a{scroll-snap-align:start;min-height:150px}}
+@media (prefers-reduced-motion:reduce){.t360 a{transition:none}.t360 a:hover{transform:none}}
+"""
+RING = ('<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="6.5"/>'
+        '<path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="none"/></svg>')
+
+
+def home_section(lang, root):
+    """The 'Rhodes in 360°' section for the home page in one language (root is '' or '../')."""
+    h2, sub, stops_t, audio, new = HOME_TXT.get(lang, HOME_TXT["en"])
+    tiles = [(s, t, OLDER_STOPS[s], False) for s, t in OLDER_TOURS] + [(t["slug"], t["title"], len(t["stops"]), True) for t in load_tours()]
+    cards = []
+    for slug, title, n, is_new in tiles:
+        c1, c2 = HOME_THEME.get(slug, ("#0B2A4A", "#1B6C9E"))
+        cards.append('<a href="%sguides/%s/?lang=%s" style="--c1:%s;--c2:%s">%s%s<b>%s</b><small>%s · %s</small></a>'
+                     % (root, slug, lang, c1, c2, RING, '<span class="t360-new">%s</span>' % esc(new) if is_new else "",
+                        esc(title.get(lang, title["en"])), esc(stops_t.replace("{n}", str(n))), esc(audio)))
+    return ('  <section class="section wrap" id="tours-360">\n    <div class="section-head"><div class="t360-head"><img src="%simg/nikos-face.webp" alt="" width="56" height="56" loading="lazy">'
+            '<div><h2>%s</h2><p>%s</p></div></div></div>\n    <div class="t360">%s</div>\n  </section>\n<style>%s</style>\n'
+            % (root, esc(h2), esc(sub), "".join(cards), HOME_CSS))
