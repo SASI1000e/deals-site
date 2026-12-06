@@ -9,7 +9,7 @@ import glob
 import html
 import json
 import os
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 TOUR_DIR = os.path.join(ROOT_DIR, "templates", "tours")
@@ -44,6 +44,39 @@ EMBED_TXT = {   # heading, text, copy button, copied, link to every tour
     "da": ["Indlejr turen på dit website", "Gratis for hoteller, blogs og rejsesider. Indsæt koden på din side – turen, fortællingen og underteksterne virker i den.", "Kopiér koden", "Kopieret ✓", "Alle ture til indlejring"],
     "no": ["Bygg inn turen på nettstedet ditt", "Gratis for hoteller, blogger og reisesider. Lim inn koden på siden din – turen, fortellingen og tekstingen fungerer i den.", "Kopier koden", "Kopiert ✓", "Alle turer til innbygging"],
     "fi": ["Upota kierros verkkosivustollesi", "Ilmainen hotelleille, blogeille ja matkailusivustoille. Liitä koodi sivullesi – kierros, kerronta ja tekstitys toimivat sen sisällä.", "Kopioi koodi", "Kopioitu ✓", "Kaikki upotettavat kierrokset"],
+}
+
+# what to book at each stop: a GetYourGuide search, tagged with the stop so its sales can be told apart
+STOP_OFFERS = {
+    "lindos-immersive-360": ["Lindos boat trip", "Lindos day trip from Rhodes", "Lindos walking tour", "Lindos walking tour",
+                             "Acropolis of Lindos guided tour", "Lindos boat trip", "Lindos boat trip"],
+    "butterfly-valley-360": ["Butterfly Valley Rhodes tour"] * 3 + ["Butterfly Valley and Seven Springs tour"],
+    "filerimos-360": ["Filerimos Ialyssos tour"] * 4,
+    "monolithos-360": ["Rhodes west coast jeep safari", "Rhodes west coast jeep safari", "Monolithos castle tour",
+                       "Rhodes sunset tour", "Rhodes jeep safari", "Rhodes jeep safari"],
+    "rhodes-villages-360": ["Rhodes food tour", "Rhodes west coast jeep safari", "Rhodes wine tasting tour",
+                            "Rhodes villages tour", "Rhodes jeep safari"],
+    "seven-springs-360": ["Seven Springs Rhodes tour"] * 3 + ["Seven Springs and Butterfly Valley tour"],
+}
+OFFER_NAMED = {"lindos-immersive-360", "rhodes-villages-360"}   # stops named after real places; elsewhere the offer names the tour
+CAR_TOURS = {"monolithos-360", "rhodes-villages-360", "seven-springs-360"}   # few buses: a rental car is the easy way
+CAR_WHATSAPP = "https://wa.me/306996846590?text="
+OFFER_TXT = {   # tour button, tour line ({stop}), car button, car line
+    "en": ["Tours here", "Guided tours and tickets: {stop}", "Rent a car", "Few buses come here – it's easiest by car. Ask for a rental car on WhatsApp."],
+    "he": ["סיורים כאן", "סיורים מודרכים וכרטיסים: {stop}", "השכרת רכב", "מעט אוטובוסים מגיעים לכאן – הכי נוח ברכב. בקשו הצעה להשכרת רכב בוואטסאפ."],
+    "el": ["Εκδρομές εδώ", "Ξεναγήσεις και εισιτήρια: {stop}", "Ενοικίαση αυτοκινήτου", "Λίγα λεωφορεία φτάνουν εδώ – είναι πιο εύκολα με αυτοκίνητο. Ζητήστε προσφορά ενοικίασης στο WhatsApp."],
+    "fr": ["Visites ici", "Visites guidées et billets : {stop}", "Louer une voiture", "Peu de bus viennent jusqu'ici – le plus simple est la voiture. Demandez une voiture de location sur WhatsApp."],
+    "de": ["Touren hier", "Führungen und Tickets: {stop}", "Mietwagen", "Hierher fahren nur wenige Busse – am einfachsten geht es mit dem Auto. Mietwagen per WhatsApp anfragen."],
+    "it": ["Tour qui", "Visite guidate e biglietti: {stop}", "Noleggia un'auto", "Qui arrivano pochi autobus: la soluzione più comoda è l'auto. Chiedi un'auto a noleggio su WhatsApp."],
+    "es": ["Tours aquí", "Visitas guiadas y entradas: {stop}", "Alquilar coche", "Aquí llegan pocos autobuses: lo más cómodo es el coche. Pide un coche de alquiler por WhatsApp."],
+    "nl": ["Tours hier", "Rondleidingen en tickets: {stop}", "Auto huren", "Hier komen weinig bussen – met de auto is het het makkelijkst. Vraag een huurauto aan via WhatsApp."],
+    "pl": ["Wycieczki tutaj", "Zwiedzanie z przewodnikiem i bilety: {stop}", "Wynajmij auto", "Dojeżdża tu niewiele autobusów – najłatwiej samochodem. Zapytaj o wynajem auta na WhatsAppie."],
+    "cs": ["Výlety sem", "Prohlídky s průvodcem a vstupenky: {stop}", "Půjčit auto", "Jezdí sem jen málo autobusů – nejpohodlnější je auto. Zeptejte se na půjčení auta přes WhatsApp."],
+    "hu": ["Túrák ide", "Vezetett túrák és jegyek: {stop}", "Autóbérlés", "Ide kevés busz jár – autóval a legkényelmesebb. Kérj bérautót WhatsAppon."],
+    "sv": ["Turer hit", "Guidade turer och biljetter: {stop}", "Hyr bil", "Hit går få bussar – det är enklast med bil. Fråga efter en hyrbil på WhatsApp."],
+    "da": ["Ture hertil", "Guidede ture og billetter: {stop}", "Lej bil", "Der kører få busser hertil – det er nemmest i bil. Spørg efter en lejebil på WhatsApp."],
+    "no": ["Turer hit", "Guidede turer og billetter: {stop}", "Lei bil", "Det går få busser hit – det er enklest med bil. Spør etter leiebil på WhatsApp."],
+    "fi": ["Retket tänne", "Opastetut retket ja liput: {stop}", "Vuokraa auto", "Tänne kulkee vain vähän busseja – helpointa on autolla. Kysy vuokra-autoa WhatsAppissa."],
 }
 
 
@@ -124,6 +157,7 @@ main{max-width:1600px;margin:auto;padding:clamp(.5rem,1.6vw,1.4rem)}
 .icon-btn{position:absolute;z-index:4;top:.8rem;inset-inline-end:.8rem;display:flex;flex-direction:column;gap:.4rem}
 .icon-btn button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;display:grid;place-items:center;font-size:1.05rem}
 .icon-btn button[aria-pressed=true]{background:var(--sun);color:#10304a}
+.icon-btn .offer-ic{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--sun);place-items:center;font-size:1.15rem;text-decoration:none}
 .intro{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;padding:clamp(1rem,4vw,3rem);background:linear-gradient(to top,#071c2bf2 10%,#071c2b80 55%,#071c2b30)}
 .intro>div{max-width:720px}.intro img{width:84px;height:84px;border-radius:50%;border:3px solid var(--sun);background:#fff}
 .intro small{display:block;margin-top:.8rem;color:var(--sun);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
@@ -140,6 +174,9 @@ main{max-width:1600px;margin:auto;padding:clamp(.5rem,1.6vw,1.4rem)}
 .scene.walking .nikos{opacity:0}.nikos{transition:opacity .4s}
 .bar2{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;padding:.6rem .8rem;background:var(--night)}
 .bar2 button{min-height:44px;padding:.4rem .95rem;border-radius:100px;border:1px solid #ffffff38;background:#ffffff10;color:#fff}
+.bar2 .offer{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;min-width:44px;padding:.4rem 1rem;border-radius:100px;border:1.5px solid var(--sun);background:transparent;color:var(--sun);font-weight:700;text-decoration:none;white-space:nowrap}.bar2 .offer:hover,.bar2 .offer:focus-visible{background:#f3c78422}.bar2 .offer[hidden]{display:none}
+.offers{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0 .3rem}.offers a{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border-radius:.9rem;border:1px solid var(--line);background:#f7faf9;color:var(--ink);text-decoration:none;max-width:75ch}
+.offers a:hover,.offers a:focus-visible{border-color:var(--sea);background:#eef6f4}.offers .ic{font-size:1.25rem;flex:none}.offers span:not(.ic){flex:1;line-height:1.35}.offers b{flex:none;color:var(--sea);white-space:nowrap}.offers a.car{background:#fff8ea;border-color:#f0d9a8}.offers a.car b{color:#9a5b00}
 .bar2 button:hover{background:#ffffff22}.bar2 button:disabled{opacity:.4;cursor:default}
 .bar2 .listen{background:var(--sun);border-color:var(--sun);color:#10304a;font-weight:700}.bar2 .listen:hover{background:#ffe2ad}
 .bar2 [aria-pressed=true]{background:#2f7d72;border-color:#2f7d72}
@@ -166,6 +203,7 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 .scene{height:calc(100svh - 170px);min-height:460px}.chip{top:.6rem;inset-inline-start:.6rem;padding:.45rem .7rem}.chip h1{font-size:1.05rem}.chip b{font-size:.85rem}
 .icon-btn{top:.6rem;inset-inline-end:.6rem}.nikos{bottom:4.9rem;inset-inline-start:.5rem;max-width:calc(100% - 1rem)}.nikos img{width:42px;height:42px}.nikos p{font-size:.88rem}
 .stops{padding:.5rem .5rem .6rem}.stops button{min-height:42px;font-size:.82rem}.intro h2{font-size:2.3rem}.intro img{width:64px;height:64px}
+.bar2 .offer{display:none!important}.icon-btn .offer-ic:not([hidden]){display:grid}
 .bar2{position:sticky;bottom:0;z-index:7;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom))}.bar2 .listen{flex:1}.bar2 .hint{display:none}
 .story{grid-template-columns:1fr;margin-inline:.7rem}.story nav{grid-row:auto}.book,.more{margin-inline:.7rem}.map{inset-inline-end:.6rem;top:3.8rem}}
 @media(prefers-reduced-motion:reduce){.scene.drift>iframe{animation:none;width:100%;left:0}.nikos.speaking img{animation:none}.walk,.scene>iframe{transition:opacity .3s}.scene>iframe.leave,.scene>iframe.come{transform:none;filter:none}.walk.on .ic{animation:none}}
@@ -201,7 +239,7 @@ html.embed .scene{height:auto!important;min-height:0!important;flex:1}html.embed
 <section class="viewer" id="viewer" aria-label="Panorama viewer">
   <div class="scene" id="scene"><iframe id="pano" title="Panorama" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><iframe id="pano2" class="back" title="Panorama" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen tabindex="-1" aria-hidden="true"></iframe>
     <div class="chip glass"><small id="counter"></small><h1 id="h1">__TITLE__</h1><b id="stop-name"></b></div>
-    <div class="icon-btn"><button class="glass" id="map-button" type="button" aria-controls="map" aria-expanded="false" aria-label="Map">🗺</button><button class="glass" id="cc" type="button" aria-pressed="true" aria-label="Captions">CC</button><button class="glass" id="full" type="button" aria-label="Fullscreen">⛶</button><button class="glass" id="more-button" type="button" aria-haspopup="dialog" aria-label="More 360° tours"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button></div>
+    <div class="icon-btn"><button class="glass" id="map-button" type="button" aria-controls="map" aria-expanded="false" aria-label="Map">🗺</button><button class="glass" id="cc" type="button" aria-pressed="true" aria-label="Captions">CC</button><button class="glass" id="full" type="button" aria-label="Fullscreen">⛶</button><button class="glass" id="more-button" type="button" aria-haspopup="dialog" aria-label="More 360° tours"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button><a class="glass offer-ic" id="offer2" target="_blank" rel="sponsored noopener" hidden></a></div>
     <aside class="map" id="map" hidden><p id="map-title"></p><iframe id="map-frame" title="Map"></iframe></aside>
     <div class="nikos glass" id="nikos" hidden><img src="/img/nikos-face.webp" alt="" width="54" height="54"><div><strong id="nikos-name">Kapetan Nikos</strong><p id="caption"></p></div></div>
     <nav class="stops" id="stops" aria-label="Tour stops"></nav>
@@ -214,12 +252,13 @@ html.embed .scene{height:auto!important;min-height:0!important;flex:1}html.embed
     <button id="auto" type="button" aria-pressed="false">Auto tour</button>
     <button id="prev-scene" type="button" aria-label="Previous stop">←</button>
     <button id="next-scene" type="button" aria-label="Next stop">→</button>
+    <a class="offer" id="offer" target="_blank" rel="sponsored noopener" hidden></a>
     <span class="hint" id="hint">Drag to look around</span>
     <a class="credit" id="credit" href="/" target="_blank" rel="noopener">Rhodes Travellers ↗</a>
   </div>
 </section>
 <article class="story">
-  <div><span class="tag" id="tag"></span><h2 id="name" aria-live="polite"></h2><p id="narration"></p><p id="message" role="status" hidden></p>
+  <div><span class="tag" id="tag"></span><h2 id="name" aria-live="polite"></h2><p id="narration"></p><div class="offers" id="offers"></div><p id="message" role="status" hidden></p>
   <p class="src"><span id="by">Panorama</span>: Google Maps · <a id="source" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
   <nav aria-label="Move between stops"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next stop →</button></nav>
 </article>
@@ -294,7 +333,16 @@ function walkTo(from,to){ return new Promise(async done=>{
 });}
 function syncMap(){ if(byId('map').hidden) return; const s=stops[current]; set('map-title',s.name);
   const p=new URLSearchParams({bbox:[s.lon-.004,s.lat-.0025,s.lon+.004,s.lat+.0025].join(','),layer:'mapnik',marker:s.lat+','+s.lon}); byId('map-frame').src='https://www.openstreetmap.org/export/embed.html?'+p; }
-function show(index,loaded){ const s=stops[index]; current=index; seen.add(index); const pano=frames[front];
+const OT=T.offerTxt||[];
+function offers(i){ const s=stops[i], o=byId('offer'), box=byId('offers'); box.textContent='';
+  const add=(cls,ic,line,btn,href)=>{ const a=document.createElement('a'); a.className=cls; a.href=href; a.target='_blank'; a.rel=(cls==='car'?'noopener':'sponsored noopener');
+    const x=document.createElement('span'); x.className='ic'; x.setAttribute('aria-hidden','true'); x.textContent=ic; const t=document.createElement('span'); t.textContent=line; const b=document.createElement('b'); b.textContent=btn+(rtl?' ↖':' ↗'); a.append(x,t,b); box.append(a); };
+  if(T.car) add('car','🚗',OT[3]||'',OT[2]||'',T.car);
+  if(s.offer) add('tour','🎟',(OT[1]||'').replace('{stop}',T.offerPlace||s.name),OT[0]||'',s.offer);
+  const pill=(href,rel,ic,lbl)=>{ o.href=href; o.rel=rel; o.textContent=''; const i=document.createElement('span'); i.setAttribute('aria-hidden','true'); i.textContent=ic; const l=document.createElement('span'); l.className='lbl'; l.textContent=lbl; o.append(i,l); o.title=lbl; o.setAttribute('aria-label',lbl); o.hidden=false;
+    const o2=byId('offer2'); o2.href=href; o2.rel=rel; o2.textContent=ic; o2.title=lbl; o2.setAttribute('aria-label',lbl); o2.hidden=false; };
+  if(T.car) pill(T.car,'noopener','🚗',OT[2]||''); else if(s.offer) pill(s.offer,'sponsored noopener','🎟',OT[0]||''); else { o.hidden=true; byId('offer2').hidden=true; } }
+function show(index,loaded){ const s=stops[index]; current=index; seen.add(index); const pano=frames[front]; offers(index);
   set('stop-name',s.name); set('counter',(index+1)+' / '+stops.length+' · '+s.tag); set('name',s.name); set('tag',s.tag); set('narration',s.story); set('caption',s.story);
   byId('source').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+s.lat+','+s.lon+'&heading='+s.heading;
   pano.title=s.name+' · Google Maps'; if(!loaded) pano.src=s.embed;
@@ -415,8 +463,14 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
             i18n[code] = {"name": names.get(code, code), "title": tour["title"].get(code, tour["title"]["en"]), "ui": ui, "links": links, "cards": cards,
                           "lindos": LINDOS_TITLE.get(code, "Lindos 360°"),
                           "embed": EMBED_TXT.get(code, EMBED_TXT["en"]), "tagline": TAGLINE.get(code, TAGLINE["en"]),
-                          "stops": [{"name": n, "tag": g, "story": s, "audio": (st.get("audio") or {}).get(code)}
-                                    for (n, g, s), st in zip(rows, tour["stops"])]}
+                          "offerTxt": OFFER_TXT.get(code, OFFER_TXT["en"]),
+                          "offerPlace": None if slug in OFFER_NAMED else tour["title"].get(code, tour["title"]["en"]).replace(" 360°", "").replace("360°", "").strip(),
+                          "car": (CAR_WHATSAPP + quote("Hi MY WAY! (via Rhodes Travellers) I'd like a quote for a rental car to visit %s. My dates are: "
+                                                       % tour["title"]["en"].replace(" 360°", ""))) if slug in CAR_TOURS else None,
+                          "stops": [{"name": n, "tag": g, "story": s, "audio": (st.get("audio") or {}).get(code),
+                                     "offer": gyg_url((STOP_OFFERS.get(slug) or [])[i] if i < len(STOP_OFFERS.get(slug) or []) else tour["gyg"],
+                                                      "%s-s%d" % (slug, i + 1), code)}
+                                    for i, ((n, g, s), st) in enumerate(zip(rows, tour["stops"]))]}
         pages[slug], datas[slug] = i18n, data
     for tour in tours:
         slug, i18n = tour["slug"], pages[tour["slug"]]
