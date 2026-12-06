@@ -1,0 +1,576 @@
+{
+ "slug": "symi-360",
+ "image": "img/symi.jpg",
+ "gyg": "Symi day trip from Rhodes",
+ "guide": "symi-day-trip-from-rhodes",
+ "nocar": true,
+ "desc": "Symi in six real 360° panoramas: sailing into the harbour, the Gialos waterfront, the Kali Strata steps, the windmills above the town, Saint George Bay by boat and Panormitis Monastery, with an audio guide in 15 languages.",
+ "stops": [
+  {
+   "pano": "CIHM0ogKEICAgID42-SligE",
+   "kind": "photo",
+   "lat": 36.616684,
+   "lon": 27.8376179,
+   "heading": 0,
+   "pitch": 0
+  },
+  {
+   "pano": "CIHM0ogKEICAgIDEwe2B_gE",
+   "kind": "photo",
+   "lat": 36.615546,
+   "lon": 27.8368965,
+   "heading": 140,
+   "pitch": 0
+  },
+  {
+   "pano": "CIHM0ogKEICAgICCorHI-AE",
+   "kind": "photo",
+   "lat": 36.6149041,
+   "lon": 27.8377976,
+   "heading": 100,
+   "pitch": 5
+  },
+  {
+   "pano": "CIHM0ogKEICAgICGyf3uggE",
+   "kind": "photo",
+   "lat": 36.615783,
+   "lon": 27.8436892,
+   "heading": 330,
+   "pitch": -5
+  },
+  {
+   "pano": "CIHM0ogKEICAgICGkuqtoQE",
+   "kind": "photo",
+   "lat": 36.597396,
+   "lon": 27.8734487,
+   "heading": 30,
+   "pitch": 0,
+   "by": "boat"
+  },
+  {
+   "pano": "CIABIhBYIa017fss40MSnNf8dOpU",
+   "kind": "photo",
+   "lat": 36.5483514,
+   "lon": 27.8462657,
+   "heading": 330,
+   "pitch": -8,
+   "by": "boat"
+  }
+ ],
+ "title": {
+  "en": "Symi 360°",
+  "he": "סימי 360°",
+  "el": "Σύμη 360°",
+  "fr": "Symi 360°",
+  "de": "Symi 360°",
+  "it": "Symi 360°",
+  "es": "Symi 360°",
+  "nl": "Symi 360°",
+  "pl": "Symi 360°",
+  "cs": "Symi 360°",
+  "hu": "Szimi 360°",
+  "sv": "Symi 360°",
+  "da": "Symi 360°",
+  "no": "Symi 360°",
+  "fi": "Symi 360°"
+ },
+ "place": {
+  "en": "Symi",
+  "he": "סימי",
+  "el": "τη Σύμη",
+  "fr": "Symi",
+  "de": "Symi",
+  "it": "Symi",
+  "es": "Symi",
+  "nl": "Symi",
+  "pl": "Symi",
+  "cs": "Symi",
+  "hu": "Szimi",
+  "sv": "Symi",
+  "da": "Symi",
+  "no": "Symi",
+  "fi": "Symi"
+ },
+ "text": {
+  "en": [
+   [
+    "Symi harbour",
+    "Arriving by sea",
+    "Welcome to Symi. This small island lies north-west of Rhodes, close to the Turkish coast, and the boat from Rhodes Town takes about an hour or a little more. Look at the houses climbing the hills in ochre, cream and terracotta. Most were built in the nineteenth century, when Symi grew rich from sponge diving and shipbuilding. Have your camera ready: this arrival is one of the prettiest in the Greek islands."
+   ],
+   [
+    "Gialos",
+    "The harbourfront",
+    "This is Gialos, the harbour town, where every boat arrives. Walk along the quay past the cafés, the fishing boats and the little shops selling sea sponges, spices and local sweets. At lunch, try the island's famous little shrimp, the Symi shrimp, usually served fried. A few lanes back from the water it gets quiet, with shady corners, cats and old doorways."
+   ],
+   [
+    "Kali Strata",
+    "Steps to Chorio",
+    "From the harbour, the Kali Strata climbs to Chorio, the upper town. It's a stone staircase of several hundred steps, lined with old captains' mansions, some restored and some in ruins. The climb is steep but easy: go slowly, stop for photos and look back at the harbour. In summer, climb early in the morning or late in the afternoon, and bring water."
+   ],
+   [
+    "The windmills",
+    "Above the harbour",
+    "High on the ridge stand the old stone windmills that once ground grain for the island. From here the whole harbour lies below you: the boats, the colourful houses and the hills all around. On a clear day you can see the coast of Turkey across the water. It's a wonderful place for photos, especially in the soft evening light."
+   ],
+   [
+    "Saint George Bay",
+    "Only by boat",
+    "Now we sail down the east coast to Agios Georgios Dysalona, Saint George Bay. A huge cliff drops straight into the sea, and at its foot lies a small pebble beach with clear turquoise water. There is no road here: you can only arrive by boat. In summer, water taxis and excursion boats from Gialos stop here for a swim. Bring water shoes for the pebbles."
+   ],
+   [
+    "Panormitis",
+    "The monastery",
+    "Our last stop is Panormitis, in a sheltered bay in the south of the island. The great Monastery of the Archangel Michael, with its tall bell tower, is a famous place of pilgrimage. Sailors have honoured the Archangel here for centuries. Inside there is a richly decorated church and a small museum. Cover your shoulders and knees to go in. Thank you for sailing with me to Symi!"
+   ]
+  ],
+  "he": [
+   [
+    "נמל סימי",
+    "מגיעים מהים",
+    "ברוכים הבאים לסימי. האי הקטן הזה נמצא צפונית-מערבית לרודוס, קרוב לחוף של טורקיה, והשייט מהעיר רודוס לוקח בערך שעה או קצת יותר. הביטו בבתים שמטפסים על הגבעות בצבעי אוקר, שמנת וטרקוטה. רובם נבנו במאה התשע-עשרה, כשסימי התעשרה מצלילה לספוגים ומבניית ספינות. הכינו את המצלמה: זאת אחת ההגעות היפות ביותר באיים היווניים."
+   ],
+   [
+    "גיאלוס",
+    "טיילת הנמל",
+    "זה גיאלוס, עיירת הנמל, שאליה מגיעות כל הסירות. טיילו לאורך המזח, ליד בתי הקפה, סירות הדייגים והחנויות הקטנות שמוכרות ספוגי ים, תבלינים וממתקים מקומיים. בצהריים, טעמו את השרימפס הקטן והמפורסם של סימי, שמגישים בדרך כלל מטוגן. כמה סמטאות הרחק מהמים כבר שקט, עם פינות מוצלות, חתולים ודלתות עתיקות."
+   ],
+   [
+    "קאלי סטראטה",
+    "המדרגות לכוריו",
+    "מהנמל עולה הקאלי סטראטה אל כוריו, העיר העליונה. זה גרם מדרגות מאבן של כמה מאות מדרגות, ולאורכו אחוזות ישנות של רבי חובלים, חלקן משופצות וחלקן חורבות. העלייה תלולה אבל קלה: עלו לאט, עצרו לצלם והסתכלו אחורה אל הנמל. בקיץ עדיף לעלות מוקדם בבוקר או אחר הצהריים המאוחרים, וקחו מים."
+   ],
+   [
+    "טחנות הרוח",
+    "מעל הנמל",
+    "גבוה על הרכס עומדות טחנות הרוח הישנות מאבן, שפעם טחנו תבואה לכל האי. מכאן כל הנמל פרוש מתחתיכם: הסירות, הבתים הצבעוניים והגבעות מסביב. ביום בהיר רואים מעבר למים את החוף של טורקיה. זה מקום נפלא לצילומים, במיוחד באור הרך של הערב."
+   ],
+   [
+    "מפרץ סנט ג'ורג'",
+    "רק בסירה",
+    "עכשיו מפליגים דרומה לאורך החוף המזרחי אל אגיוס גאורגיוס דיסאלונה, מפרץ סנט ג'ורג'. צוק ענק יורד ישר לים, ולמרגלותיו חוף חלוקים קטן עם מים צלולים בצבע טורקיז. אין לכאן כביש: מגיעים רק בסירה. בקיץ מוניות ים וסירות טיולים מגיאלוס עוצרות כאן לשחייה. קחו נעלי מים בשביל החלוקים."
+   ],
+   [
+    "פנורמיטיס",
+    "המנזר",
+    "התחנה האחרונה שלנו היא פנורמיטיס, במפרץ מוגן בדרום האי. המנזר הגדול של המלאך מיכאל, עם מגדל הפעמונים הגבוה, הוא מקום עלייה לרגל מפורסם. ספנים מכבדים כאן את המלאך כבר מאות שנים. בפנים יש כנסייה מעוטרת מאוד ומוזיאון קטן. כדי להיכנס, כסו כתפיים וברכיים. תודה שהפלגתם איתי לסימי!"
+   ]
+  ],
+  "el": [
+   [
+    "Λιμάνι της Σύμης",
+    "Φτάνοντας από τη θάλασσα",
+    "Καλώς ήρθατε στη Σύμη. Αυτό το μικρό νησί βρίσκεται βορειοδυτικά της Ρόδου, κοντά στις τουρκικές ακτές, και το καράβι από την πόλη της Ρόδου κάνει περίπου μία ώρα ή λίγο παραπάνω. Κοιτάξτε τα σπίτια που ανεβαίνουν στους λόφους σε ώχρα, κρεμ και κεραμιδί. Τα περισσότερα χτίστηκαν τον δέκατο ένατο αιώνα, όταν η Σύμη πλούτισε από τη σπογγαλιεία και τη ναυπηγική. Ετοιμάστε την κάμερα: είναι από τις ωραιότερες αφίξεις στα ελληνικά νησιά."
+   ],
+   [
+    "Γιαλός",
+    "Η προκυμαία",
+    "Αυτός είναι ο Γιαλός, το λιμάνι του νησιού, όπου φτάνουν όλα τα καράβια. Περπατήστε στην προκυμαία, δίπλα στα καφέ, στα ψαροκάικα και στα μικρά μαγαζιά με σφουγγάρια, μπαχαρικά και τοπικά γλυκά. Το μεσημέρι δοκιμάστε το διάσημο συμιακό γαριδάκι, συνήθως τηγανητό. Λίγα στενά πιο πίσω από το νερό, όλα ησυχάζουν: σκιερές γωνιές, γάτες και παλιές πόρτες."
+   ],
+   [
+    "Καλή Στράτα",
+    "Τα σκαλιά για το Χωριό",
+    "Από το λιμάνι, η Καλή Στράτα ανεβαίνει στο Χωριό, την πάνω πόλη. Είναι μια πέτρινη σκάλα με μερικές εκατοντάδες σκαλιά, με παλιά καπετανόσπιτα δεξιά κι αριστερά, άλλα αναπαλαιωμένα κι άλλα ερειπωμένα. Η ανάβαση είναι απότομη αλλά εύκολη: ανεβείτε αργά, σταματήστε για φωτογραφίες και κοιτάξτε πίσω το λιμάνι. Το καλοκαίρι ανεβείτε νωρίς το πρωί ή αργά το απόγευμα, και πάρτε νερό."
+   ],
+   [
+    "Οι ανεμόμυλοι",
+    "Πάνω από το λιμάνι",
+    "Ψηλά στην κορυφογραμμή στέκονται οι παλιοί πέτρινοι ανεμόμυλοι, που κάποτε άλεθαν το σιτάρι του νησιού. Από εδώ όλο το λιμάνι απλώνεται από κάτω σας: τα καΐκια, τα χρωματιστά σπίτια και οι λόφοι γύρω γύρω. Τις καθαρές μέρες βλέπετε απέναντι τις ακτές της Τουρκίας. Υπέροχο σημείο για φωτογραφίες, ειδικά στο απαλό φως του δειλινού."
+   ],
+   [
+    "Άγιος Γεώργιος Δισάλωνα",
+    "Μόνο με καράβι",
+    "Τώρα πλέουμε νότια, κατά μήκος της ανατολικής ακτής, στον Άγιο Γεώργιο Δισάλωνα. Ένας τεράστιος βράχος πέφτει κάθετα στη θάλασσα, και στα πόδια του απλώνεται μια μικρή παραλία με βότσαλα και καταγάλανα νερά. Δρόμος δεν υπάρχει: φτάνετε μόνο με καράβι. Το καλοκαίρι, θαλάσσια ταξί και εκδρομικά σκάφη από τον Γιαλό σταματούν εδώ για μπάνιο. Πάρτε παπούτσια θαλάσσης για τα βότσαλα."
+   ],
+   [
+    "Πανορμίτης",
+    "Το μοναστήρι",
+    "Η τελευταία μας στάση είναι ο Πανορμίτης, σε έναν προστατευμένο κόλπο στο νότο του νησιού. Το μεγάλο μοναστήρι του Ταξιάρχη Μιχαήλ, με το ψηλό καμπαναριό, είναι φημισμένο προσκύνημα. Οι ναυτικοί τιμούν εδώ τον Ταξιάρχη εδώ και αιώνες. Μέσα υπάρχει ένας πλούσια διακοσμημένος ναός και ένα μικρό μουσείο. Για να μπείτε, καλύψτε ώμους και γόνατα. Ευχαριστώ που ταξιδέψατε μαζί μου στη Σύμη!"
+   ]
+  ],
+  "fr": [
+   [
+    "Le port de Symi",
+    "Arrivée par la mer",
+    "Bienvenue à Symi. Cette petite île se trouve au nord-ouest de Rhodes, tout près de la côte turque, et le bateau depuis la ville de Rhodes met environ une heure, ou un peu plus. Regardez les maisons qui grimpent sur les collines, ocre, crème et terre cuite. La plupart datent du dix-neuvième siècle, quand Symi s'est enrichie grâce à la pêche aux éponges et à la construction navale. Préparez votre appareil photo : c'est l'une des plus belles arrivées des îles grecques."
+   ],
+   [
+    "Gialos",
+    "Le front de mer",
+    "Voici Gialos, la ville du port, où arrivent tous les bateaux. Promenez-vous sur le quai, entre les cafés, les bateaux de pêche et les petites boutiques d'éponges, d'épices et de douceurs locales. À midi, goûtez les fameuses petites crevettes de Symi, servies le plus souvent frites. À quelques ruelles de l'eau, tout devient calme : coins d'ombre, chats et vieilles portes."
+   ],
+   [
+    "Kali Strata",
+    "Les marches vers Chorio",
+    "Depuis le port, la Kali Strata monte jusqu'à Chorio, la ville haute. C'est un escalier de pierre de plusieurs centaines de marches, bordé d'anciennes demeures de capitaines, certaines restaurées, d'autres en ruine. La montée est raide mais facile : allez doucement, arrêtez-vous pour les photos et retournez-vous vers le port. En été, montez tôt le matin ou en fin d'après-midi, et prenez de l'eau."
+   ],
+   [
+    "Les moulins",
+    "Au-dessus du port",
+    "Sur la crête se dressent les vieux moulins de pierre qui moulaient autrefois le grain de l'île. D'ici, tout le port s'étend sous vos pieds : les bateaux, les maisons colorées et les collines tout autour. Par temps clair, on voit la côte turque de l'autre côté de l'eau. C'est un endroit magnifique pour les photos, surtout dans la douce lumière du soir."
+   ],
+   [
+    "Baie de Saint-Georges",
+    "Seulement en bateau",
+    "Nous naviguons maintenant vers le sud, le long de la côte est, jusqu'à Agios Georgios Dysalona, la baie de Saint-Georges. Une immense falaise plonge droit dans la mer, et à son pied s'étend une petite plage de galets à l'eau turquoise. Aucune route n'y mène : on n'y arrive qu'en bateau. En été, des bateaux-taxis et des bateaux d'excursion partent de Gialos pour une baignade ici. Prévoyez des chaussures d'eau pour les galets."
+   ],
+   [
+    "Panormitis",
+    "Le monastère",
+    "Notre dernière étape est Panormitis, dans une baie abritée au sud de l'île. Le grand monastère de l'Archange Michel, avec son haut clocher, est un lieu de pèlerinage célèbre. Depuis des siècles, les marins viennent y honorer l'Archange. À l'intérieur, une église richement décorée et un petit musée. Couvrez vos épaules et vos genoux pour entrer. Merci d'avoir navigué avec moi jusqu'à Symi !"
+   ]
+  ],
+  "de": [
+   [
+    "Hafen von Symi",
+    "Ankunft übers Meer",
+    "Willkommen auf Symi. Die kleine Insel liegt nordwestlich von Rhodos, nah an der türkischen Küste, und das Boot von Rhodos-Stadt braucht etwa eine Stunde oder etwas länger. Sehen Sie die Häuser, die in Ocker, Creme und Terrakotta die Hügel hinaufklettern. Die meisten entstanden im neunzehnten Jahrhundert, als Symi durch Schwammtaucherei und Schiffbau reich wurde. Halten Sie die Kamera bereit: Diese Ankunft gehört zu den schönsten der griechischen Inseln."
+   ],
+   [
+    "Gialos",
+    "Die Hafenpromenade",
+    "Das ist Gialos, der Hafenort, in dem alle Boote anlegen. Schlendern Sie über den Kai, vorbei an Cafés, Fischerbooten und kleinen Läden mit Meeresschwämmen, Gewürzen und Süßigkeiten von der Insel. Probieren Sie mittags die berühmten kleinen Symi-Garnelen, meist frittiert serviert. Ein paar Gassen hinter dem Wasser wird es ruhig: schattige Ecken, Katzen und alte Türen."
+   ],
+   [
+    "Kali Strata",
+    "Die Stufen nach Chorio",
+    "Vom Hafen steigt die Kali Strata hinauf nach Chorio, in die Oberstadt. Es ist eine Steintreppe mit mehreren hundert Stufen, gesäumt von alten Kapitänshäusern, manche restauriert, manche verfallen. Der Aufstieg ist steil, aber leicht: Gehen Sie langsam, halten Sie für Fotos an und schauen Sie zurück auf den Hafen. Im Sommer am besten früh morgens oder am späten Nachmittag, und nehmen Sie Wasser mit."
+   ],
+   [
+    "Die Windmühlen",
+    "Über dem Hafen",
+    "Oben auf dem Grat stehen die alten steinernen Windmühlen, die früher das Getreide der Insel mahlten. Von hier liegt der ganze Hafen unter Ihnen: die Boote, die bunten Häuser und ringsum die Hügel. An klaren Tagen sehen Sie drüben die Küste der Türkei. Ein herrlicher Ort für Fotos, besonders im weichen Abendlicht."
+   ],
+   [
+    "Bucht Agios Georgios",
+    "Nur mit dem Boot",
+    "Jetzt fahren wir an der Ostküste entlang nach Süden, nach Agios Georgios Dysalona, der Bucht des heiligen Georg. Eine gewaltige Felswand fällt senkrecht ins Meer, und an ihrem Fuß liegt ein kleiner Kiesstrand mit klarem, türkisfarbenem Wasser. Eine Straße gibt es nicht: Sie kommen nur mit dem Boot her. Im Sommer halten Wassertaxis und Ausflugsboote aus Gialos hier zum Baden. Badeschuhe für die Kiesel sind praktisch."
+   ],
+   [
+    "Panormitis",
+    "Das Kloster",
+    "Unsere letzte Station ist Panormitis, in einer geschützten Bucht im Süden der Insel. Das große Kloster des Erzengels Michael mit seinem hohen Glockenturm ist ein berühmter Wallfahrtsort. Seit Jahrhunderten ehren Seeleute hier den Erzengel. Drinnen gibt es eine reich geschmückte Kirche und ein kleines Museum. Bedecken Sie Schultern und Knie, wenn Sie hineingehen. Danke, dass Sie mit mir nach Symi gefahren sind!"
+   ]
+  ],
+  "it": [
+   [
+    "Il porto di Symi",
+    "Arrivo dal mare",
+    "Benvenuti a Symi. Questa piccola isola si trova a nord-ovest di Rodi, vicino alla costa turca, e la barca dalla città di Rodi impiega circa un'ora o poco più. Guardate le case che salgono sulle colline in ocra, crema e terracotta. Quasi tutte furono costruite nell'Ottocento, quando Symi si arricchì con la pesca delle spugne e la costruzione di navi. Tenete pronta la macchina fotografica: è uno degli arrivi più belli delle isole greche."
+   ],
+   [
+    "Gialos",
+    "Il lungomare",
+    "Questa è Gialos, il paese del porto, dove arrivano tutte le barche. Passeggiate lungo la banchina tra caffè, barche da pesca e piccoli negozi di spugne, spezie e dolci locali. A pranzo assaggiate i famosi gamberetti di Symi, di solito serviti fritti. Basta allontanarsi di qualche vicolo dall'acqua e tutto diventa tranquillo: angoli d'ombra, gatti e vecchie porte."
+   ],
+   [
+    "Kali Strata",
+    "I gradini per Chorio",
+    "Dal porto la Kali Strata sale fino a Chorio, la parte alta del paese. È una scalinata di pietra di alcune centinaia di gradini, fiancheggiata da vecchie case di capitani, alcune restaurate e altre in rovina. La salita è ripida ma facile: andate piano, fermatevi per le foto e voltatevi a guardare il porto. D'estate salite presto la mattina o nel tardo pomeriggio, e portate acqua."
+   ],
+   [
+    "I mulini a vento",
+    "Sopra il porto",
+    "In alto sul crinale si ergono i vecchi mulini a vento di pietra, che un tempo macinavano il grano dell'isola. Da qui tutto il porto è sotto di voi: le barche, le case colorate e le colline tutt'intorno. Nelle giornate limpide si vede la costa della Turchia al di là del mare. Un posto meraviglioso per le foto, soprattutto nella luce morbida della sera."
+   ],
+   [
+    "Baia di San Giorgio",
+    "Solo in barca",
+    "Ora navighiamo verso sud lungo la costa est fino ad Agios Georgios Dysalona, la baia di San Giorgio. Un'enorme parete di roccia scende a picco nel mare e ai suoi piedi c'è una piccola spiaggia di ciottoli con l'acqua turchese e limpida. Non c'è nessuna strada: si arriva solo in barca. D'estate taxi d'acqua e barche da escursione partono da Gialos per un bagno qui. Portate scarpette da scoglio per i ciottoli."
+   ],
+   [
+    "Panormitis",
+    "Il monastero",
+    "La nostra ultima tappa è Panormitis, in una baia riparata nel sud dell'isola. Il grande monastero dell'Arcangelo Michele, con il suo alto campanile, è un famoso luogo di pellegrinaggio. Da secoli i marinai vengono qui a onorare l'Arcangelo. All'interno ci sono una chiesa riccamente decorata e un piccolo museo. Per entrare coprite spalle e ginocchia. Grazie per aver navigato con me fino a Symi!"
+   ]
+  ],
+  "es": [
+   [
+    "El puerto de Symi",
+    "Llegada por mar",
+    "Bienvenidos a Symi. Esta pequeña isla está al noroeste de Rodas, muy cerca de la costa turca, y el barco desde la ciudad de Rodas tarda alrededor de una hora o un poco más. Mirad las casas que suben por las colinas en ocre, crema y terracota. La mayoría se construyeron en el siglo diecinueve, cuando Symi se hizo rica con la pesca de esponjas y la construcción de barcos. Tened la cámara lista: es una de las llegadas más bonitas de las islas griegas."
+   ],
+   [
+    "Gialos",
+    "El paseo del puerto",
+    "Esto es Gialos, el pueblo del puerto, donde llegan todos los barcos. Pasead por el muelle entre cafés, barcas de pesca y tiendecitas de esponjas, especias y dulces locales. A mediodía probad las famosas gambitas de Symi, que suelen servirse fritas. A unas pocas callejuelas del agua todo se vuelve tranquilo: rincones con sombra, gatos y puertas antiguas."
+   ],
+   [
+    "Kali Strata",
+    "Los escalones a Chorio",
+    "Desde el puerto, la Kali Strata sube hasta Chorio, el pueblo alto. Es una escalera de piedra de varios cientos de escalones, con viejas mansiones de capitanes a los lados, unas restauradas y otras en ruinas. La subida es empinada pero fácil: id despacio, parad para hacer fotos y mirad atrás hacia el puerto. En verano subid temprano por la mañana o al final de la tarde, y llevad agua."
+   ],
+   [
+    "Los molinos",
+    "Sobre el puerto",
+    "En lo alto de la cresta se levantan los viejos molinos de piedra que antes molían el grano de la isla. Desde aquí todo el puerto queda a vuestros pies: los barcos, las casas de colores y las colinas alrededor. En los días claros se ve la costa de Turquía al otro lado del agua. Es un sitio precioso para hacer fotos, sobre todo con la luz suave de la tarde."
+   ],
+   [
+    "Bahía de San Jorge",
+    "Solo en barco",
+    "Ahora navegamos hacia el sur por la costa este hasta Agios Georgios Dysalona, la bahía de San Jorge. Un acantilado enorme cae a pico sobre el mar y a sus pies hay una pequeña playa de guijarros con agua turquesa y transparente. No hay carretera: solo se llega en barco. En verano, taxis acuáticos y barcos de excursión salen de Gialos para bañarse aquí. Llevad escarpines para los guijarros."
+   ],
+   [
+    "Panormitis",
+    "El monasterio",
+    "Nuestra última parada es Panormitis, en una bahía resguardada al sur de la isla. El gran monasterio del Arcángel Miguel, con su alto campanario, es un famoso lugar de peregrinación. Desde hace siglos los marineros vienen aquí a honrar al Arcángel. Dentro hay una iglesia muy decorada y un pequeño museo. Para entrar, cubrid hombros y rodillas. ¡Gracias por navegar conmigo hasta Symi!"
+   ]
+  ],
+  "nl": [
+   [
+    "Haven van Symi",
+    "Aankomst over zee",
+    "Welkom op Symi. Dit kleine eiland ligt ten noordwesten van Rhodos, vlak bij de Turkse kust, en de boot vanuit Rhodos-stad doet er ongeveer een uur of iets langer over. Kijk naar de huizen die in oker, crème en terracotta tegen de heuvels op klimmen. De meeste zijn gebouwd in de negentiende eeuw, toen Symi rijk werd van sponsduiken en scheepsbouw. Houd je camera klaar: dit is een van de mooiste aankomsten op de Griekse eilanden."
+   ],
+   [
+    "Gialos",
+    "De haven",
+    "Dit is Gialos, het havenstadje waar alle boten aankomen. Wandel over de kade langs de cafés, de vissersboten en de winkeltjes met sponzen, kruiden en lokale zoetigheid. Proef tijdens de lunch de beroemde kleine Symi-garnalen, meestal gefrituurd. Een paar steegjes van het water af wordt het stil: schaduwrijke hoekjes, katten en oude deuren."
+   ],
+   [
+    "Kali Strata",
+    "De trap naar Chorio",
+    "Vanaf de haven klimt de Kali Strata naar Chorio, de bovenstad. Het is een stenen trap van een paar honderd treden, met aan weerszijden oude kapiteinshuizen, sommige gerestaureerd en andere in verval. De klim is steil maar makkelijk: ga rustig, stop voor foto's en kijk achterom naar de haven. Klim in de zomer vroeg in de ochtend of laat in de middag, en neem water mee."
+   ],
+   [
+    "De windmolens",
+    "Boven de haven",
+    "Hoog op de heuvelrug staan de oude stenen windmolens die vroeger het graan van het eiland maalden. Van hieruit ligt de hele haven onder je: de boten, de kleurige huizen en de heuvels eromheen. Op een heldere dag zie je aan de overkant de kust van Turkije. Een prachtige plek voor foto's, vooral in het zachte avondlicht."
+   ],
+   [
+    "Baai van Sint-Joris",
+    "Alleen per boot",
+    "Nu varen we langs de oostkust naar het zuiden, naar Agios Georgios Dysalona, de baai van Sint-Joris. Een enorme rotswand valt recht in zee, en aan de voet ervan ligt een klein kiezelstrand met helder, turquoise water. Er loopt geen weg naartoe: je komt er alleen per boot. In de zomer stoppen watertaxi's en rondvaartboten uit Gialos hier om te zwemmen. Neem waterschoenen mee voor de kiezels."
+   ],
+   [
+    "Panormitis",
+    "Het klooster",
+    "Onze laatste stop is Panormitis, in een beschutte baai in het zuiden van het eiland. Het grote klooster van de aartsengel Michaël, met zijn hoge klokkentoren, is een beroemd bedevaartsoord. Al eeuwenlang eren zeelieden hier de aartsengel. Binnen vind je een rijk versierde kerk en een klein museum. Bedek je schouders en knieën om naar binnen te gaan. Bedankt dat je met mij naar Symi bent gevaren!"
+   ]
+  ],
+  "pl": [
+   [
+    "Port na Symi",
+    "Przypływamy",
+    "Witajcie na Symi. Ta mała wyspa leży na północny zachód od Rodos, blisko tureckiego wybrzeża, a statek z miasta Rodos płynie tu mniej więcej godzinę albo trochę dłużej. Spójrzcie na domy, które wspinają się po wzgórzach w kolorach ochry, kremu i terakoty. Większość zbudowano w dziewiętnastym wieku, kiedy Symi wzbogaciła się na połowie gąbek i budowie statków. Przygotujcie aparat: to jedno z najpiękniejszych powitań na greckich wyspach."
+   ],
+   [
+    "Gialos",
+    "Nabrzeże",
+    "To Gialos, miasteczko portowe, do którego przypływają wszystkie łodzie. Przejdźcie się nabrzeżem, obok kawiarni, łodzi rybackich i sklepików z gąbkami, przyprawami i miejscowymi słodyczami. Na obiad spróbujcie słynnych małych krewetek z Symi, zwykle podawanych smażonych. Kilka uliczek od wody robi się cicho: zacienione zakątki, koty i stare drzwi."
+   ],
+   [
+    "Kali Strata",
+    "Schody do Chorio",
+    "Z portu Kali Strata wspina się do Chorio, górnego miasta. To kamienne schody liczące kilkaset stopni, wzdłuż których stoją stare domy kapitanów, część odnowiona, część w ruinie. Podejście jest strome, ale łatwe: idźcie powoli, zatrzymujcie się na zdjęcia i oglądajcie się na port. Latem wchodźcie wcześnie rano albo późnym popołudniem i weźcie wodę."
+   ],
+   [
+    "Wiatraki",
+    "Nad portem",
+    "Wysoko na grzbiecie stoją stare kamienne wiatraki, które kiedyś mieliły zboże dla całej wyspy. Stąd cały port leży pod wami: łodzie, kolorowe domy i wzgórza dookoła. W pogodny dzień widać po drugiej stronie wody wybrzeże Turcji. To wspaniałe miejsce na zdjęcia, zwłaszcza w miękkim wieczornym świetle."
+   ],
+   [
+    "Zatoka św. Jerzego",
+    "Tylko łodzią",
+    "Teraz płyniemy na południe wzdłuż wschodniego wybrzeża do Agios Georgios Dysalona, zatoki św. Jerzego. Ogromny klif opada prosto do morza, a u jego stóp leży mała kamienista plaża z przejrzystą turkusową wodą. Nie prowadzi tu żadna droga: dopłyniecie tylko łodzią. Latem wodne taksówki i statki wycieczkowe z Gialos zatrzymują się tu na kąpiel. Weźcie buty do wody na kamyki."
+   ],
+   [
+    "Panormitis",
+    "Klasztor",
+    "Nasz ostatni przystanek to Panormitis, w osłoniętej zatoce na południu wyspy. Wielki klasztor Archanioła Michała z wysoką dzwonnicą to słynne miejsce pielgrzymek. Od wieków marynarze przypływają tu, by oddać cześć Archaniołowi. W środku jest bogato zdobiony kościół i małe muzeum. Wchodząc, zakryjcie ramiona i kolana. Dziękuję, że popłynęliście ze mną na Symi!"
+   ]
+  ],
+  "cs": [
+   [
+    "Přístav Symi",
+    "Příjezd po moři",
+    "Vítejte na Symi. Tento malý ostrov leží severozápadně od Rhodu, blízko tureckého pobřeží, a loď z města Rhodos sem pluje zhruba hodinu nebo o něco déle. Podívejte se na domy, které šplhají do kopců v okrové, krémové a terakotové barvě. Většina vznikla v devatenáctém století, kdy Symi zbohatla na lovu hub a stavbě lodí. Připravte si fotoaparát: tohle je jeden z nejkrásnějších příjezdů na řeckých ostrovech."
+   ],
+   [
+    "Gialos",
+    "Nábřeží",
+    "Tohle je Gialos, přístavní městečko, kam připlouvají všechny lodě. Projděte se po nábřeží kolem kaváren, rybářských lodí a malých obchůdků s mořskými houbami, kořením a místními sladkostmi. K obědu ochutnejte slavné malé krevety ze Symi, obvykle smažené. Pár uliček od vody už je ticho: stinná zákoutí, kočky a staré dveře."
+   ],
+   [
+    "Kali Strata",
+    "Schody do Chorio",
+    "Z přístavu stoupá Kali Strata do Chorio, horního města. Je to kamenné schodiště o několika stech schodech a lemují ho staré domy kapitánů, některé opravené, jiné v troskách. Výstup je strmý, ale snadný: jděte pomalu, zastavte se na fotky a ohlédněte se na přístav. V létě vyrazte brzy ráno nebo pozdě odpoledne a vezměte si vodu."
+   ],
+   [
+    "Větrné mlýny",
+    "Nad přístavem",
+    "Vysoko na hřebeni stojí staré kamenné větrné mlýny, které kdysi mlely obilí pro celý ostrov. Odtud leží celý přístav pod vámi: lodě, barevné domy a kopce kolem dokola. Za jasného dne uvidíte přes vodu pobřeží Turecka. Nádherné místo na fotky, hlavně ve měkkém večerním světle."
+   ],
+   [
+    "Zátoka sv. Jiří",
+    "Jen lodí",
+    "Teď plujeme podél východního pobřeží na jih do Agios Georgios Dysalona, zátoky svatého Jiří. Obrovská skalní stěna padá přímo do moře a pod ní leží malá oblázková pláž s průzračnou tyrkysovou vodou. Nevede sem žádná silnice: připlujete jen lodí. V létě sem z Gialosu jezdí vodní taxi a výletní lodě, aby se lidé mohli vykoupat. Vezměte si boty do vody na oblázky."
+   ],
+   [
+    "Panormitis",
+    "Klášter",
+    "Naše poslední zastávka je Panormitis, v chráněné zátoce na jihu ostrova. Velký klášter archanděla Michaela s vysokou zvonicí je slavné poutní místo. Námořníci sem po staletí přicházejí uctít archanděla. Uvnitř je bohatě zdobený kostel a malé muzeum. Při vstupu si zakryjte ramena a kolena. Děkuji, že jste se mnou připluli na Symi!"
+   ]
+  ],
+  "hu": [
+   [
+    "Szimi kikötője",
+    "Érkezés a tengeren",
+    "Üdv Szimin! Ez a kis sziget Rodosztól északnyugatra fekszik, közel a török parthoz, és a hajó Rodosz városából körülbelül egy óra alatt, vagy kicsit több idő alatt ér ide. Nézd a házakat, amelyek okker, krém és terrakotta színben kapaszkodnak fel a dombokra. A legtöbb a tizenkilencedik században épült, amikor Szimi a szivacshalászatból és a hajóépítésből meggazdagodott. Készítsd a fényképezőgépet: ez a görög szigetek egyik legszebb érkezése."
+   ],
+   [
+    "Jalosz",
+    "A kikötői sétány",
+    "Ez Jalosz, a kikötőváros, ahová minden hajó érkezik. Sétálj végig a rakparton a kávézók, halászhajók és a tengeri szivacsot, fűszert és helyi édességet áruló kis boltok mellett. Ebédre kóstold meg a híres apró szimi garnélát, amit többnyire sütve tálalnak. Pár sikátorral beljebb a víztől már csend van: árnyékos zugok, macskák és régi kapuk."
+   ],
+   [
+    "Kali Strata",
+    "A lépcső Horióba",
+    "A kikötőből a Kali Strata vezet fel Horióba, a felső városba. Ez egy több száz fokos kőlépcső, mentén régi kapitányházakkal, amelyek közül néhányat felújítottak, mások romosak. A feljutás meredek, de könnyű: menj lassan, állj meg fotózni, és nézz vissza a kikötőre. Nyáron korán reggel vagy késő délután indulj, és vigyél vizet."
+   ],
+   [
+    "A szélmalmok",
+    "A kikötő fölött",
+    "Fent a gerincen állnak a régi kő szélmalmok, amelyek egykor a sziget gabonáját őrölték. Innen az egész kikötő a lábad előtt fekszik: a hajók, a színes házak és körös-körül a dombok. Tiszta időben a víz túloldalán Törökország partja is látszik. Csodás hely a fotózáshoz, főleg a lágy esti fényben."
+   ],
+   [
+    "Szent György-öböl",
+    "Csak hajóval",
+    "Most dél felé hajózunk a keleti part mentén Agiosz Jeorjiosz Diszalonához, a Szent György-öbölhöz. Egy hatalmas sziklafal zuhan egyenesen a tengerbe, a lábánál pedig kis kavicsos strand van kristálytiszta, türkiz vízzel. Út nem vezet ide: csak hajóval lehet megérkezni. Nyáron vízitaxik és kirándulóhajók jönnek ide Jaloszból fürdeni. A kavicsok miatt vigyél vízicipőt."
+   ],
+   [
+    "Panormitisz",
+    "A kolostor",
+    "Utolsó megállónk Panormitisz, egy védett öbölben a sziget déli részén. Mihály arkangyal nagy kolostora magas harangtornyával híres zarándokhely. A tengerészek évszázadok óta itt tisztelik az arkangyalt. Bent gazdagon díszített templom és egy kis múzeum van. Belépéskor takard el a vállad és a térded. Köszönöm, hogy velem hajóztál Szimire!"
+   ]
+  ],
+  "sv": [
+   [
+    "Symis hamn",
+    "Ankomst från havet",
+    "Välkommen till Symi. Den lilla ön ligger nordväst om Rhodos, nära den turkiska kusten, och båten från Rhodos stad tar ungefär en timme eller lite mer. Titta på husen som klättrar uppför kullarna i ockra, gräddvitt och terrakotta. De flesta byggdes på artonhundratalet, när Symi blev rikt på svampdykning och skeppsbygge. Ha kameran redo: det här är en av de vackraste ankomsterna i de grekiska öarna."
+   ],
+   [
+    "Gialos",
+    "Hamnpromenaden",
+    "Det här är Gialos, hamnstaden dit alla båtar kommer. Promenera längs kajen förbi kaféerna, fiskebåtarna och de små butikerna med havssvampar, kryddor och lokala sötsaker. Till lunch kan du prova de berömda små Symi-räkorna, oftast friterade. Några gränder bort från vattnet blir det tyst: skuggiga hörn, katter och gamla dörrar."
+   ],
+   [
+    "Kali Strata",
+    "Trappan till Chorio",
+    "Från hamnen klättrar Kali Strata upp till Chorio, den övre staden. Det är en stentrappa med flera hundra steg, kantad av gamla kaptenshus, en del renoverade och andra i ruiner. Klättringen är brant men lätt: gå långsamt, stanna för bilder och vänd dig om mot hamnen. På sommaren går du upp tidigt på morgonen eller sent på eftermiddagen, och tar med vatten."
+   ],
+   [
+    "Väderkvarnarna",
+    "Ovanför hamnen",
+    "Högt uppe på åsen står de gamla väderkvarnarna av sten som en gång malde öns säd. Härifrån ligger hela hamnen under dig: båtarna, de färgglada husen och kullarna runt omkring. En klar dag ser du Turkiets kust på andra sidan vattnet. En underbar plats för bilder, särskilt i det mjuka kvällsljuset."
+   ],
+   [
+    "Sankt Georgs vik",
+    "Bara med båt",
+    "Nu seglar vi söderut längs östkusten till Agios Georgios Dysalona, Sankt Georgs vik. En enorm klippvägg stupar rakt ner i havet, och vid dess fot ligger en liten stenstrand med klart turkost vatten. Hit går ingen väg: du kommer bara med båt. På sommaren stannar vattentaxi och utflyktsbåtar från Gialos här för ett dopp. Ta med badskor för stenarna."
+   ],
+   [
+    "Panormitis",
+    "Klostret",
+    "Vårt sista stopp är Panormitis, i en skyddad vik på öns södra del. Ärkeängeln Mikaels stora kloster, med sitt höga klocktorn, är en känd pilgrimsplats. I århundraden har sjömän kommit hit för att hedra ärkeängeln. Inne finns en rikt utsmyckad kyrka och ett litet museum. Täck axlar och knän när du går in. Tack för att du seglade med mig till Symi!"
+   ]
+  ],
+  "da": [
+   [
+    "Symis havn",
+    "Ankomst fra havet",
+    "Velkommen til Symi. Den lille ø ligger nordvest for Rhodos, tæt på den tyrkiske kyst, og båden fra Rhodos by tager omkring en time eller lidt mere. Se husene, der klatrer op ad bakkerne i okker, creme og terrakotta. De fleste blev bygget i det nittende århundrede, da Symi blev rig på svampedykning og skibsbygning. Hav kameraet klar: det er en af de smukkeste ankomster på de græske øer."
+   ],
+   [
+    "Gialos",
+    "Havnefronten",
+    "Det her er Gialos, havnebyen, hvor alle bådene lægger til. Gå en tur langs kajen forbi caféerne, fiskerbådene og de små butikker med havsvampe, krydderier og lokale søde sager. Til frokost kan du smage de berømte små Symi-rejer, som regel friturestegte. Et par gyder fra vandet bliver der stille: skyggefulde hjørner, katte og gamle døre."
+   ],
+   [
+    "Kali Strata",
+    "Trappen til Chorio",
+    "Fra havnen klatrer Kali Strata op til Chorio, den øvre by. Det er en stentrappe med flere hundrede trin, omgivet af gamle kaptajnshuse, nogle restaureret og andre i ruiner. Turen er stejl, men let: gå stille og roligt, stop op og tag billeder, og kig tilbage på havnen. Om sommeren skal du gå op tidligt om morgenen eller sidst på eftermiddagen, og tage vand med."
+   ],
+   [
+    "Vindmøllerne",
+    "Over havnen",
+    "Højt oppe på højderyggen står de gamle vindmøller af sten, som engang malede øens korn. Herfra ligger hele havnen under dig: bådene, de farverige huse og bakkerne hele vejen rundt. På en klar dag kan du se Tyrkiets kyst på den anden side af vandet. Et vidunderligt sted til billeder, især i det bløde aftenlys."
+   ],
+   [
+    "Sankt Georgs bugt",
+    "Kun med båd",
+    "Nu sejler vi sydpå langs østkysten til Agios Georgios Dysalona, Sankt Georgs bugt. En kæmpe klippevæg falder lodret ned i havet, og ved dens fod ligger en lille stenstrand med klart, turkisblåt vand. Der går ingen vej herhen: du kan kun komme med båd. Om sommeren stopper vandtaxaer og udflugtsbåde fra Gialos her til en dukkert. Tag badesko med til stenene."
+   ],
+   [
+    "Panormitis",
+    "Klostret",
+    "Vores sidste stop er Panormitis, i en beskyttet bugt i den sydlige del af øen. Ærkeenglen Mikaels store kloster med det høje klokketårn er et berømt pilgrimssted. I århundreder har sømænd æret ærkeenglen her. Indenfor er der en rigt udsmykket kirke og et lille museum. Dæk skuldre og knæ, når du går ind. Tak, fordi du sejlede med mig til Symi!"
+   ]
+  ],
+  "no": [
+   [
+    "Symis havn",
+    "Ankomst fra havet",
+    "Velkommen til Symi. Den lille øya ligger nordvest for Rhodos, nær kysten av Tyrkia, og båten fra Rhodos by bruker omtrent en time eller litt mer. Se på husene som klatrer oppover åsene i oker, krem og terrakotta. De fleste ble bygget på attenhundretallet, da Symi ble rik på svampedykking og skipsbygging. Ha kameraet klart: dette er en av de vakreste ankomstene på de greske øyene."
+   ],
+   [
+    "Gialos",
+    "Havnepromenaden",
+    "Dette er Gialos, havnebyen der alle båtene legger til. Gå en tur langs kaia forbi kafeene, fiskebåtene og de små butikkene med havsvamper, krydder og lokale søtsaker. Til lunsj kan du smake de berømte små Symi-rekene, som regel frityrstekte. Noen smug unna vannet blir det stille: skyggefulle hjørner, katter og gamle dører."
+   ],
+   [
+    "Kali Strata",
+    "Trappen til Chorio",
+    "Fra havnen klatrer Kali Strata opp til Chorio, den øvre byen. Det er en steintrapp med flere hundre trinn, med gamle kapteinshus på begge sider, noen restaurert og andre i ruiner. Turen er bratt, men lett: gå rolig, stopp for bilder og se tilbake mot havnen. Om sommeren bør du gå opp tidlig om morgenen eller sent på ettermiddagen, og ta med vann."
+   ],
+   [
+    "Vindmøllene",
+    "Over havnen",
+    "Høyt oppe på åsryggen står de gamle vindmøllene av stein som en gang malte kornet til øya. Herfra ligger hele havnen under deg: båtene, de fargerike husene og åsene rundt. En klar dag ser du kysten av Tyrkia på den andre siden av vannet. Et fantastisk sted for bilder, særlig i det myke kveldslyset."
+   ],
+   [
+    "Sankt Georgs bukt",
+    "Bare med båt",
+    "Nå seiler vi sørover langs østkysten til Agios Georgios Dysalona, Sankt Georgs bukt. En enorm klippevegg stuper rett i havet, og ved foten ligger en liten steinstrand med klart, turkist vann. Hit går det ingen vei: du kommer bare med båt. Om sommeren stopper vanntaxier og utfluktsbåter fra Gialos her for et bad. Ta med badesko til steinene."
+   ],
+   [
+    "Panormitis",
+    "Klosteret",
+    "Vårt siste stopp er Panormitis, i en lun bukt sør på øya. Det store klosteret til erkeengelen Mikael, med det høye klokketårnet, er et kjent pilegrimssted. I århundrer har sjøfolk hedret erkeengelen her. Inne finner du en rikt utsmykket kirke og et lite museum. Dekk til skuldre og knær når du går inn. Takk for at du seilte med meg til Symi!"
+   ]
+  ],
+  "fi": [
+   [
+    "Symin satama",
+    "Saapuminen meritse",
+    "Tervetuloa Symille. Tämä pieni saari on Rodoksen luoteispuolella, lähellä Turkin rannikkoa, ja laivamatka Rodoksen kaupungista kestää noin tunnin tai vähän kauemmin. Katso taloja, jotka kiipeävät rinteille okran, kerman ja terrakotan sävyissä. Useimmat rakennettiin yhdeksännellätoista vuosisadalla, kun Symi vaurastui pesusienten sukelluksesta ja laivanrakennuksesta. Pidä kamera valmiina: tämä on yksi Kreikan saarten kauneimmista saapumisista."
+   ],
+   [
+    "Gialos",
+    "Satamarantaa pitkin",
+    "Tämä on Gialos, satamakylä, jonne kaikki veneet saapuvat. Kävele laituria pitkin kahviloiden, kalastusveneiden ja pienten kauppojen ohi, joissa myydään pesusieniä, mausteita ja paikallisia makeisia. Maista lounaalla kuuluisia pieniä Symin katkarapuja, jotka tarjoillaan yleensä friteerattuina. Muutaman kujan päässä vedestä on jo hiljaista: varjoisia nurkkia, kissoja ja vanhoja ovia."
+   ],
+   [
+    "Kali Strata",
+    "Portaat Chorioon",
+    "Satamasta Kali Strata nousee Chorioon, yläkaupunkiin. Se on kiviportaikko, jossa on useita satoja askelmia, ja sen varrella on vanhoja kapteenien taloja, osa kunnostettuja ja osa raunioina. Nousu on jyrkkä mutta helppo: kulje rauhassa, pysähdy kuvaamaan ja katso taaksesi satamaan. Kesällä kannattaa nousta aikaisin aamulla tai myöhään iltapäivällä, ja ota vettä mukaan."
+   ],
+   [
+    "Tuulimyllyt",
+    "Sataman yllä",
+    "Korkealla harjanteella seisovat vanhat kiviset tuulimyllyt, jotka jauhoivat ennen saaren viljan. Täältä koko satama on allasi: veneet, värikkäät talot ja ympäröivät kukkulat. Kirkkaana päivänä näet veden toisella puolella Turkin rannikon. Upea paikka kuville, varsinkin pehmeässä iltavalossa."
+   ],
+   [
+    "Pyhän Yrjön lahti",
+    "Vain veneellä",
+    "Nyt purjehdimme etelään itärannikkoa pitkin Agios Georgios Dysalonaan, Pyhän Yrjön lahdelle. Valtava kallioseinämä putoaa suoraan mereen, ja sen juurella on pieni kivikkoranta, jossa on kirkas turkoosi vesi. Tänne ei johda tietä: tänne pääsee vain veneellä. Kesällä vesitaksit ja retkiveneet Gialosista pysähtyvät tänne uimaan. Ota mukaan uimakengät kiviä varten."
+   ],
+   [
+    "Panormitis",
+    "Luostari",
+    "Viimeinen pysähdyksemme on Panormitis, suojaisassa lahdessa saaren eteläosassa. Arkkienkeli Mikaelin suuri luostari korkeine kellotorneineen on kuuluisa pyhiinvaelluspaikka. Merimiehet ovat kunnioittaneet arkkienkeliä täällä vuosisatojen ajan. Sisällä on runsaasti koristeltu kirkko ja pieni museo. Peitä olkapäät ja polvet, kun menet sisään. Kiitos, että purjehdit kanssani Symille!"
+   ]
+  ]
+ }
+}
