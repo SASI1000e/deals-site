@@ -414,8 +414,7 @@ def build():
     with open(tour_path, "w", encoding="utf-8") as fh:
         fh.write(tour)
     polish_tour_pages(site)
-    guide_urls.extend([site + "/guides/rhodes-immersive-360/",
-                       site + "/guides/lindos-immersive-360/"])
+    guide_urls.append(site + "/guides/rhodes-immersive-360/")   # Lindos comes back from RT.build_tours below
 
     def tour_gyg(query, slug, lang):   # GetYourGuide search in the visitor's language, tagged with the tour
         loc = GYG_LOC.get(lang)
@@ -788,6 +787,12 @@ def polish_tour_pages(site):
                     page = page.replace("</head>", '<style id="rt-ui2">' + fh.read() + "</style>\n</head>", 1)
                 with open(os.path.join(ROOT_DIR, "templates", "oldtown-ui.js"), encoding="utf-8") as fh:
                     page = page.replace("</body>", '<script id="rt-ui2-js">' + fh.read() + "</script>\n</body>", 1)
+            if 'id="rt-walk"' not in page:   # stops on the panorama and a short walk between them, like the other 360 tours
+                with open(os.path.join(ROOT_DIR, "templates", "oldtown-walk.css"), encoding="utf-8") as fh:
+                    page = page.replace("</head>", '<style id="rt-walk">' + fh.read() + "</style>\n</head>", 1)
+                walk_txt = json.dumps({k: [v[3], v[4]] for k, v in RT.PLAYER_TXT.items()}, ensure_ascii=False)
+                with open(os.path.join(ROOT_DIR, "templates", "oldtown-walk.js"), encoding="utf-8") as fh:
+                    page = page.replace("</body>", '<script id="rt-walk-js">' + fh.read().replace("__WALK_TXT__", walk_txt) + "</script>\n</body>", 1)
             if 'id="lindos-lang-link"' not in page:   # the Lindos tour opens in the language picked here
                 page = page.replace("</body>", '<script id="lindos-lang-link">(function(){var p=document.getElementById("language"),a=document.getElementById("lindos-tour-link");'
                                     'if(!p||!a)return;function f(){a.href="/guides/lindos-immersive-360/?lang="+p.value}p.addEventListener("change",f);setTimeout(f,0)})();</script>\n</body>', 1)
