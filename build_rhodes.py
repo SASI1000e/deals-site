@@ -797,6 +797,10 @@ def polish_tour_pages(site):
                 walk_txt = json.dumps({k: [v[3], v[4]] for k, v in RT.PLAYER_TXT.items()}, ensure_ascii=False)
                 with open(os.path.join(ROOT_DIR, "templates", "oldtown-walk.js"), encoding="utf-8") as fh:
                     page = page.replace("</body>", '<script id="rt-walk-js">' + fh.read().replace("__WALK_TXT__", walk_txt) + "</script>\n</body>", 1)
+            if 'id="rt-embed"' not in page:   # ?embed=1: the tour inside other sites (see /embed/), links open a new tab
+                page = page.replace("</head>", '<script id="rt-embed">if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("rt-embed");'
+                                    'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(a&&a.href){a.target="_blank";a.rel="noopener";}},true);}</script>'
+                                    '<style>html.rt-embed #tour>footer{display:none!important}</style>\n</head>', 1)
             if 'id="rt-more"' not in page:   # a "More 360° tours" panel: every other tour, from the header and the footer
                 with open(os.path.join(ROOT_DIR, "templates", "tours", "_ui.json"), encoding="utf-8") as fh:
                     more_ui = json.load(fh)
