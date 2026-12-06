@@ -1,7 +1,7 @@
 """360° tours built from templates/tours/<slug>.json (Butterfly Valley, Seven Springs, Filerimos, villages...).
 
 Each tour is one page at /guides/<slug>/ with real Google panoramas, texts in all 15 site languages
-(?lang=xx picks one), a language picker, booking cards and links to the other tours. Narration
+(English at /guides/<slug>/, every other language at /<lang>/guides/<slug>/), a language picker, booking cards and links to the other tours. Narration
 clips are added after the build by make_voices.py (free neural voices), like the Lindos tour.
 """
 import base64
@@ -19,6 +19,18 @@ LANG_ORDER = ["en", "he", "el", "fr", "de", "it", "es", "nl", "pl", "cs", "hu", 
 OLDER_TOURS = [("rhodes-immersive-360", {"en": "Old Town 360°", "he": "העיר העתיקה 360°", "el": "Παλιά Πόλη 360°", "fr": "Vieille ville 360°", "de": "Altstadt 360°", "it": "Città vecchia 360°", "es": "Casco antiguo 360°", "nl": "Oude stad 360°", "pl": "Stare Miasto 360°", "cs": "Staré město 360°", "hu": "Óváros 360°", "sv": "Gamla stan 360°", "da": "Gamlebyen 360°", "no": "Gamlebyen 360°", "fi": "Vanhakaupunki 360°"})]
 LINDOS_TITLE = {"en": "Lindos 360°", "he": "לינדוס 360°", "el": "Λίνδος 360°"}   # Lindos itself is built from templates/tours/ now
 esc = html.escape
+HREFLANG = {"no": "nb"}
+TAGLINE = {   # what people search for: "virtual tour" + "audio guide"
+    "en": "Virtual Tour with Free Audio Guide", "he": "סיור וירטואלי עם מדריך קולי חינם", "el": "Εικονική περιήγηση με δωρεάν ηχητικό οδηγό",
+    "fr": "Visite virtuelle avec audioguide gratuit", "de": "Virtuelle Tour mit kostenlosem Audioguide", "it": "Tour virtuale con audioguida gratuita",
+    "es": "Visita virtual con audioguía gratis", "nl": "Virtuele tour met gratis audiogids", "pl": "Wirtualna wycieczka z darmowym audioprzewodnikiem",
+    "cs": "Virtuální prohlídka s audioprůvodcem zdarma", "hu": "Virtuális túra ingyenes audioguide-dal", "sv": "Virtuell tur med gratis ljudguide",
+    "da": "Virtuel tur med gratis lydguide", "no": "Virtuell tur med gratis lydguide", "fi": "Virtuaalikierros ja ilmainen ääniopas",
+}
+
+
+def tour_url(slug, code):
+    return SITE + ("/guides/%s/" % slug if code == "en" else "/%s/guides/%s/" % (code, slug))
 
 
 def embed_url(stop):
@@ -43,15 +55,17 @@ def load_tours():
 
 
 PAGE = r"""<!doctype html>
-<html lang="en">
+<html lang="__LANG__" dir="__DIR__" data-lang="__CODE__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>__TITLE__ | Rhodes Travellers</title>
+<title>__HTITLE__</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__URL__">
+__ALTS__
+<script type="application/ld+json">__LD__</script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rhodes Travellers">
-<meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESC__">
+<meta property="og:title" content="__HTITLE__"><meta property="og:description" content="__DESC__">
 <meta property="og:url" content="__URL__"><meta property="og:image" content="__IMAGE__">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon-64.png">
@@ -191,30 +205,34 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 <script>
 (function(){
 const byId=id=>document.getElementById(id), D=JSON.parse(byId('tour-data').textContent), I=JSON.parse(byId('tour-i18n').textContent);
-const q=new URLSearchParams(location.search).get('lang'), L=I[q]?q:'en', T=I[L], U=T.ui, rtl=L==='he';
+const PL=document.documentElement.dataset.lang||'en', q=new URLSearchParams(location.search).get('lang');
+const path=c=>(c==='en'?'':'/'+c)+'/guides/'+D.slug+'/';   // every language has its own address
+if(q&&I[q]&&q!==PL){ location.replace(path(q)+location.hash); return; }   // old ?lang=xx links
+const L=I[PL]?PL:'en', T=I[L], U=T.ui, rtl=L==='he';
+const tourUrl=s=>s==='rhodes-immersive-360'?'/guides/'+s+'/?lang='+L:(L==='en'?'':'/'+L)+'/guides/'+s+'/';
 document.documentElement.lang=L; document.documentElement.dir=rtl?'rtl':'ltr';
 const voice=byId('voice'), scene=byId('scene'), frames=[byId('pano'),byId('pano2')], stops=D.stops.map((s,i)=>Object.assign({},s,T.stops[i]||I.en.stops[i]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let current=-1, auto=false, captions=true, timer=0, reading=false, front=0, seen=new Set();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const set=(id,v)=>{const e=byId(id); if(e&&v!=null) e.textContent=v;};
-set('h1',T.title); set('intro-title',T.title); document.title=T.title+' | Rhodes Travellers';
+set('h1',T.title); set('intro-title',T.title);
 set('intro-p',U.intro); set('intro-meta',U.stopsN.replace('{n}',stops.length)+' · '+U.audioGuide); set('start',U.start); set('explore',U.explore);
 set('hint',U.drag); set('listen',U.listen); set('auto',U.auto); set('prev',U.prev); set('next',U.next); set('by',U.by.replace(/[:：]\s*$/,'')); set('source',U.open);
 byId('map-button').setAttribute('aria-label',U.map); byId('full').setAttribute('aria-label',U.full); byId('cc').setAttribute('aria-label',U.cc);
 byId('prev-scene').setAttribute('aria-label',U.prevStop); byId('next-scene').setAttribute('aria-label',U.nextStop);
 if(rtl){byId('prev-scene').textContent='→'; byId('next-scene').textContent='←';}
 set('n-old',U.oldTown); set('n-car',U.car); set('n-guides',U.guides); set('n-lindos',T.lindos||'Lindos 360°'); set('nikos-name',U.captain);
-const lk=T.links||{}; byId('n-old').href='/guides/rhodes-immersive-360/?lang='+L; byId('n-lindos').href='/guides/lindos-immersive-360/?lang='+L;
+const lk=T.links||{}; byId('n-old').href=tourUrl('rhodes-immersive-360'); byId('n-lindos').href=tourUrl('lindos-immersive-360');
 if(lk.car) byId('n-car').href=lk.car; if(lk.guides) byId('n-guides').href=lk.guides;
 const sel=byId('lang'); sel.setAttribute('aria-label',U.lang);
 Object.keys(I).forEach(c=>{const o=document.createElement('option'); o.value=c; o.lang=c; o.textContent=I[c].name; if(c===L) o.selected=true; sel.appendChild(o);});
-sel.onchange=()=>{const u=new URL(location.href); u.searchParams.set('lang',sel.value); location.href=u.toString();};
+sel.onchange=()=>{ location.href=path(sel.value); };
 set('book-h',U.bookH); set('book-p',U.bookP); set('more-h',U.more);
 T.cards.forEach(c=>{const li=document.createElement('li'), a=document.createElement('a'); a.href=c.url; if(c.ext){a.target='_blank'; a.rel='sponsored noopener';}
   const i=document.createElement('i'), b=document.createElement('b'), s=document.createElement('small'); i.textContent=c.k; b.textContent=c.t; s.textContent=c.d; a.append(i,b,s); li.append(a); byId('cards').append(li);});
 D.more.forEach(m=>{const li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), s=document.createElement('small');
-  a.href='/guides/'+m.slug+'/?lang='+L; a.style.setProperty('--c1',m.c[0]); a.style.setProperty('--c2',m.c[1]); b.textContent=m.title[L]||m.title.en; s.textContent=U.stopsN.replace('{n}',m.n); a.append(b,s); li.append(a); byId('more').append(li);});
+  a.href=tourUrl(m.slug); a.style.setProperty('--c1',m.c[0]); a.style.setProperty('--c2',m.c[1]); b.textContent=m.title[L]||m.title.en; s.textContent=U.stopsN.replace('{n}',m.n); a.append(b,s); li.append(a); byId('more').append(li);});
 const pills=stops.map((stop,index)=>{const b=document.createElement('button'), n=document.createElement('i'), bar=document.createElement('span');
   b.type='button'; n.textContent=index+1; bar.className='bar'; b.append(n, stop.name, bar); b.onclick=()=>{stopAuto(); go(index,false);}; byId('stops').append(b); return b;});
 // distances and the little route map used between stops
@@ -277,7 +295,7 @@ byId('cc').onclick=()=>{ captions=!captions; byId('cc').setAttribute('aria-press
 const RING='<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="6.5"/><path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="none"/></svg>';
 const mpb=byId('more-button'), mp=byId('more-panel'); let mpFrom=null; mpb.setAttribute('aria-label',U.more); mpb.title=U.more; set('mp-h',U.more);
 D.more.forEach(m=>{const li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), s=document.createElement('small');
-  a.href='/guides/'+m.slug+'/?lang='+L; a.style.setProperty('--c1',m.c[0]); a.style.setProperty('--c2',m.c[1]); a.innerHTML=RING; b.textContent=m.title[L]||m.title.en; s.textContent=U.stopsN.replace('{n}',m.n); a.append(b,s); li.append(a); byId('mp-list').append(li);});
+  a.href=tourUrl(m.slug); a.style.setProperty('--c1',m.c[0]); a.style.setProperty('--c2',m.c[1]); a.innerHTML=RING; b.textContent=m.title[L]||m.title.en; s.textContent=U.stopsN.replace('{n}',m.n); a.append(b,s); li.append(a); byId('mp-list').append(li);});
 function mpOpen(){ mpFrom=document.activeElement; mp.hidden=false; requestAnimationFrame(()=>mp.classList.add('open')); const a=mp.querySelector('a'); if(a) a.focus(); }
 function mpClose(){ mp.classList.remove('open'); setTimeout(()=>{mp.hidden=true;},200); if(mpFrom&&mpFrom.focus) mpFrom.focus(); }
 mpb.onclick=mpOpen; byId('mp-x').onclick=mpClose; mp.addEventListener('click',e=>{ if(e.target===mp) mpClose(); });
@@ -330,7 +348,7 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
     names = {k: v for k, v in languages}
     more_all = ([{"slug": s, "title": t, "n": OLDER_STOPS[s], "c": HOME_THEME.get(s)} for s, t in OLDER_TOURS]
                 + [{"slug": t["slug"], "title": t["title"], "n": len(t["stops"]), "c": HOME_THEME.get(t["slug"], ("#0B2A4A", "#1B6C9E"))} for t in tours])
-    urls = []
+    urls, pages, datas = [], {}, {}
     for tour in tours:
         slug = tour["slug"]
         data = {"slug": slug, "stops": [{"embed": embed_url(s), "lat": s["lat"], "lon": s["lon"], "heading": s.get("heading", 0)} for s in tour["stops"]],
@@ -361,15 +379,45 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
                           "lindos": LINDOS_TITLE.get(code, "Lindos 360°"),
                           "stops": [{"name": n, "tag": g, "story": s, "audio": (st.get("audio") or {}).get(code)}
                                     for (n, g, s), st in zip(rows, tour["stops"])]}
-        page = (PAGE.replace("__TITLE__", esc(tour["title"]["en"])).replace("__DESC__", esc(tour["desc"]))
-                .replace("__URL__", "%s/guides/%s/" % (SITE, slug)).replace("__IMAGE__", "%s/%s" % (SITE, tour["image"]))
-                .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
-                .replace("__I18N__", json.dumps(i18n, ensure_ascii=False).replace("</", "<\\/")))
-        folder = os.path.join(rh_dir, "guides", slug)
-        os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as fh:
-            fh.write(page)
-        urls.append("guides/%s/" % slug)
+        pages[slug], datas[slug] = i18n, data
+    for tour in tours:
+        slug, i18n = tour["slug"], pages[tour["slug"]]
+        alts = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG.get(c, c), tour_url(slug, c)) for c in i18n)
+        alts += '\n<link rel="alternate" hreflang="x-default" href="%s">' % tour_url(slug, "en")
+        for code, T in i18n.items():
+            url, title = tour_url(slug, code), T["title"]
+            htitle = "%s: %s | Rhodes Travellers" % (title, TAGLINE.get(code, TAGLINE["en"]))
+            if code == "en":
+                desc = tour["desc"]
+            else:
+                first = T["stops"][0]["story"]
+                if len(first) > 120:
+                    first = first[:120].rsplit(" ", 1)[0] + "…"
+                desc = "%s: %s · %s. %s" % (title, T["ui"]["stopsN"].replace("{n}", str(len(T["stops"]))), T["ui"]["audioGuide"], first)
+            home = SITE + ("/" if code == "en" else "/%s/" % code)
+            ld = {"@context": "https://schema.org", "@graph": [
+                {"@type": "TouristTrip", "name": title, "description": desc, "url": url, "image": "%s/%s" % (SITE, tour["image"]),
+                 "inLanguage": HREFLANG.get(code, code), "isAccessibleForFree": True, "touristType": "Sightseeing",
+                 "provider": {"@type": "Organization", "name": "Rhodes Travellers", "url": SITE + "/"},
+                 "itinerary": {"@type": "ItemList", "numberOfItems": len(T["stops"]), "itemListElement": [
+                     {"@type": "ListItem", "position": i + 1, "item": {"@type": "TouristAttraction", "name": st["name"],
+                      "geo": {"@type": "GeoCoordinates", "latitude": src["lat"], "longitude": src["lon"]}}}
+                     for i, (st, src) in enumerate(zip(T["stops"], tour["stops"]))]}},
+                {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Rhodes Travellers", "item": home},
+                    {"@type": "ListItem", "position": 2, "name": T["ui"]["guides"], "item": SITE + T["links"].get("guides", "/guides/")},
+                    {"@type": "ListItem", "position": 3, "name": title, "item": url}]}]}
+            page = (PAGE.replace("__HTITLE__", esc(htitle)).replace("__TITLE__", esc(title)).replace("__DESC__", esc(desc))
+                    .replace("__LANG__", HREFLANG.get(code, code)).replace("__CODE__", code).replace("__DIR__", "rtl" if code == "he" else "ltr")
+                    .replace("__URL__", url).replace("__ALTS__", alts).replace("__IMAGE__", "%s/%s" % (SITE, tour["image"]))
+                    .replace("__LD__", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+                    .replace("__DATA__", json.dumps(datas[slug], ensure_ascii=False).replace("</", "<\\/"))
+                    .replace("__I18N__", json.dumps(i18n, ensure_ascii=False).replace("</", "<\\/")))
+            folder = os.path.join(rh_dir, "guides", slug) if code == "en" else os.path.join(rh_dir, code, "guides", slug)
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as fh:
+                fh.write(page)
+            urls.append(url[len(SITE) + 1:])
     return urls
 
 
@@ -426,8 +474,9 @@ def home_section(lang, root):
     cards = []
     for slug, title, n, is_new in tiles:
         c1, c2 = HOME_THEME.get(slug, ("#0B2A4A", "#1B6C9E"))
-        cards.append('<a href="%sguides/%s/?lang=%s" style="--c1:%s;--c2:%s">%s%s<b>%s</b><small>%s · %s</small></a>'
-                     % (root, slug, lang, c1, c2, RING, '<span class="t360-new">%s</span>' % esc(new) if is_new else "",
+        href = "%sguides/%s/?lang=%s" % (root, slug, lang) if slug == "rhodes-immersive-360" else tour_url(slug, lang)[len(SITE):]
+        cards.append('<a href="%s" style="--c1:%s;--c2:%s">%s%s<b>%s</b><small>%s · %s</small></a>'
+                     % (href, c1, c2, RING, '<span class="t360-new">%s</span>' % esc(new) if is_new else "",
                         esc(title.get(lang, title["en"])), esc(stops_t.replace("{n}", str(n))), esc(audio)))
     return ('  <section class="section wrap" id="tours-360">\n    <div class="section-head"><div class="t360-head"><img src="%simg/nikos-face.webp" alt="" width="56" height="56" loading="lazy">'
             '<div><h2>%s</h2><p>%s</p></div></div></div>\n    <div class="t360">%s</div>\n  </section>\n<style>%s</style>\n'
