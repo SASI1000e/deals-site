@@ -24,7 +24,7 @@
     back.dir=(l==='he')?'rtl':'ltr'; back.lang=l; ul.innerHTML='';
     D.tours.forEach(function(t){
       var li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), s=document.createElement('small');
-      a.href='/guides/'+t.slug+'/?lang='+l; a.style.setProperty('--c1',t.c[0]); a.style.setProperty('--c2',t.c[1]);
+      a.href=(l==='en'?'':'/'+l)+'/guides/'+t.slug+'/'; a.style.setProperty('--c1',t.c[0]); a.style.setProperty('--c2',t.c[1]);
       a.innerHTML=RING; b.textContent=t.title[l]||t.title.en; s.textContent=u[1].replace('{n}',t.n);
       a.append(b,s); li.append(a); ul.append(li);
     });
