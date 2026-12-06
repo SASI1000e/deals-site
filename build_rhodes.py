@@ -291,6 +291,8 @@ def build():
         faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(f["q"]), esc(f["a"])) for f in get("faq"))
         h = h.replace('<div class="faq" id="faq-list"></div>', '<div class="faq" id="faq-list">%s</div>' % faq_html)
 
+        h = h.replace("  <!-- FLIGHTS -->", RT.home_section(lang, root) + "\n  <!-- FLIGHTS -->", 1)   # every 360° tour, under Things to do
+
         # partner places (labelled "Partner"; own pages in en/he/de, others link to the English page)
         pl_prefix = ("" if lang in RPL.UI and lang != "en" else root) + "places/" if lang in RPL.UI else root + "places/"
         pl_cards = "".join(
