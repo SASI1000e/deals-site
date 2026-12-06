@@ -53,75 +53,119 @@ PAGE = r"""<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon-64.png">
 <style>
-:root{color-scheme:light;--ink:#102f46;--sea:#12677a;--paper:#f4f7f5;--light:#fff;--line:#d6e2e1;--sun:#f3c784;font:16px/1.5 Inter,system-ui,sans-serif}
+:root{color-scheme:light;--ink:#102f46;--sea:#12677a;--paper:#f4f7f5;--light:#fff;--line:#d6e2e1;--sun:#f3c784;--night:#0b2638;--glass:rgba(8,28,44,.66);font:16px/1.5 Inter,system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--sea)}
-button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c57921;outline-offset:3px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;background:#0d2f4c;color:#fff;padding:.55rem clamp(.8rem,3vw,3rem)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #f0a64a;outline-offset:2px}
+.top{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;background:var(--night);color:#fff;padding:.5rem clamp(.8rem,3vw,2.2rem)}
 .top a{color:#fff;text-decoration:none;font-weight:650;font-size:.9rem}.home{display:flex;align-items:center;gap:.5rem;font-size:1rem!important}.home img{border-radius:50%}
-.top nav{display:flex;gap:.25rem .9rem;flex-wrap:wrap;margin-inline-start:auto}.top nav a{opacity:.88}.top nav a:hover{opacity:1;text-decoration:underline}
-.title{display:flex;align-items:center;justify-content:space-between;gap:.6rem;max-width:1560px;margin:auto;padding:.8rem clamp(.8rem,3vw,3rem) .3rem}
-h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.15;margin:0;letter-spacing:-.03em}h1{font-size:clamp(1.35rem,2.6vw,2.1rem)}
-.lang{font:inherit;font-size:.88rem;padding:.4rem .7rem;border:1px solid #ffffff55;border-radius:100px;background:#ffffff14;color:#fff;cursor:pointer}.lang option{color:var(--ink);background:#fff}
-main{max-width:1560px;margin:auto;padding:clamp(.55rem,1.8vw,1.5rem)}
-.viewer{background:#0c3045;overflow:hidden;border-radius:1.25rem;color:#fff;position:relative;box-shadow:0 22px 60px #173a4b20}
-.scene{position:relative;height:clamp(410px,72svh,880px)}.scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#193b48}
-.controls{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;padding:.65rem .85rem;background:#102f46}
-.controls button{background:#173f56;border:1px solid #678696;border-radius:100px;min-height:44px;padding:.4rem .85rem}
-.controls button:disabled{opacity:.45;cursor:default}.controls button:hover,.controls button[aria-expanded=true]{background:#2c5b72}
-.controls .listen{background:var(--sun);color:#16364b;border-color:var(--sun);font-weight:680}.controls .listen:hover{background:#ffeabf}
-.hint{margin-inline-end:auto;font-size:.8rem}
-.map{position:absolute;bottom:.5rem;left:.5rem;width:min(265px,73vw);background:#fff;color:var(--ink);padding:.55rem;border-radius:.65rem;box-shadow:0 5px 18px #001a30aa}
-.map p{margin:.15rem .2rem .4rem;font-weight:650}.map iframe{width:100%;height:150px;border:0;border-radius:.4rem;display:block}
-.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;padding:0;margin:1rem 0;list-style:none}
-.route button{width:100%;height:100%;text-align:start;border:1px solid var(--line);padding:.65rem .8rem;border-radius:1rem;background:linear-gradient(145deg,#fff,#f7fbfa);line-height:1.3;font-weight:650;box-shadow:0 4px 16px #193c4d0a}
-.route button:hover{border-color:#7faab0}.route button[aria-current=step]{background:#e3f1ef;border-color:#287787;box-shadow:0 0 0 2px #28778720}
-.route small{display:block;color:#5b7884;margin-bottom:.2rem;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem}
-.story{background:var(--light);border-radius:1rem;box-shadow:0 10px 35px #193c4d0d;padding:clamp(1rem,3vw,2rem)}
-.story h2{font-size:clamp(1.5rem,3vw,2.1rem)}.story p{max-width:75ch;color:#314d5a}
-.story nav{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;padding-top:.8rem;border-top:1px solid var(--line)}
-.story nav button{min-height:44px;padding:.4rem .85rem;border-radius:100px;border:1px solid #cbdedb;background:#edf5f3;font-weight:600}.story nav button:disabled{opacity:.5;cursor:default}
-.book,.more{margin:1.4rem 0 0}.book>p{margin:.1rem 0 .8rem;color:#4d6573}
+.top nav{display:flex;gap:.25rem .9rem;flex-wrap:wrap;margin-inline-start:auto}.top nav a{opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
+.lang{font:inherit;font-size:.88rem;padding:.35rem .7rem;border:1px solid #ffffff55;border-radius:100px;background:#ffffff14;color:#fff}.lang option{color:var(--ink);background:#fff}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:0;letter-spacing:-.02em}
+main{max-width:1600px;margin:auto;padding:clamp(.5rem,1.6vw,1.4rem)}
+.viewer{position:relative;background:var(--night);color:#fff;border-radius:1.3rem;overflow:hidden;box-shadow:0 24px 60px #0b263830}
+.scene{position:relative;height:clamp(440px,calc(100svh - 150px),900px);overflow:hidden;isolation:isolate}
+.scene>iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#193b48;transform-origin:50% 55%;transition:opacity 1s ease,transform 1.6s cubic-bezier(.3,.1,.2,1),filter 1.6s ease}
+.scene>iframe.back{opacity:0;pointer-events:none;z-index:1}.scene>iframe.leave{transform:scale(1.22);filter:blur(4px) brightness(.9)}.scene>iframe.come{transform:scale(1.12);filter:blur(3px)}
+.scene.drift>iframe{width:118%;left:-9%;animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+.scene.fade>iframe{opacity:.15}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #ffffff22}
+.chip{position:absolute;z-index:3;top:.8rem;inset-inline-start:.8rem;max-width:min(560px,calc(100% - 5.5rem));border-radius:1rem;padding:.55rem .9rem .6rem;pointer-events:none}
+.chip small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);font-weight:700}
+.chip h1{font-size:clamp(1.15rem,2.2vw,1.65rem)}.chip b{display:block;font-weight:600;font-size:.95rem;opacity:.92;margin-top:.1rem}
+.nikos{position:absolute;z-index:3;inset-inline-start:.8rem;bottom:5.6rem;display:flex;gap:.7rem;align-items:flex-end;max-width:min(620px,calc(100% - 1.6rem));border-radius:1.1rem;padding:.6rem .8rem .65rem .65rem}
+.nikos img{width:54px;height:54px;border-radius:50%;border:2px solid var(--sun);flex:none;background:#fff}
+.nikos p{margin:0;font-size:.95rem;line-height:1.45;max-height:4.35em;overflow:auto;scrollbar-width:none}.nikos p::-webkit-scrollbar{display:none}
+.nikos strong{display:block;font-size:.75rem;color:var(--sun);letter-spacing:.05em;text-transform:uppercase}
+.nikos.speaking img{animation:talk 1.2s ease-in-out infinite}@keyframes talk{50%{box-shadow:0 0 0 6px #f3c78455}}
+.stops{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:.6rem .8rem .75rem;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;background:linear-gradient(to top,#071c2bdd,#071c2b00)}
+.stops::-webkit-scrollbar{display:none}
+.stops button{flex:none;display:flex;align-items:center;gap:.5rem;min-height:46px;padding:.35rem .9rem .35rem .4rem;border-radius:100px;border:1px solid #ffffff33;background:#0b2638b3;color:#fff;font-weight:600;font-size:.88rem;white-space:nowrap;position:relative;overflow:hidden}
+.stops button i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff1f;font-size:.8rem;font-weight:700}
+.stops button[aria-current=step]{background:var(--sun);color:#10304a;border-color:var(--sun)}.stops button[aria-current=step] i{background:#10304a;color:var(--sun)}
+.stops button.seen:not([aria-current]) i{background:#2f7d72}
+.stops button .bar{position:absolute;left:0;bottom:0;height:3px;background:#10304a;width:0}
+.icon-btn{position:absolute;z-index:4;top:.8rem;inset-inline-end:.8rem;display:flex;flex-direction:column;gap:.4rem}
+.icon-btn button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;display:grid;place-items:center;font-size:1.05rem}
+.icon-btn button[aria-pressed=true]{background:var(--sun);color:#10304a}
+.intro{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;padding:clamp(1rem,4vw,3rem);background:linear-gradient(to top,#071c2bf2 10%,#071c2b80 55%,#071c2b30)}
+.intro>div{max-width:720px}.intro img{width:84px;height:84px;border-radius:50%;border:3px solid var(--sun);background:#fff}
+.intro small{display:block;margin-top:.8rem;color:var(--sun);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+.intro h2{font-size:clamp(2.2rem,6vw,4.4rem);margin:.15rem 0 .4rem}.intro p{margin:0 0 1.2rem;font-size:1.05rem;opacity:.92;max-width:58ch}
+.intro .go{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{min-height:48px;padding:.55rem 1.25rem;border-radius:100px;border:1px solid #ffffff55;background:#ffffff14;font-weight:650;color:#fff}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#10304a}.btn.sun:hover{background:#ffe2ad}.btn:hover{background:#ffffff26}
+.walk{position:absolute;z-index:5;left:50%;bottom:5.4rem;width:min(460px,calc(100% - 1.6rem));transform:translate(-50%,12px);opacity:0;transition:opacity .4s,transform .4s;border-radius:1.1rem;padding:.8rem 1.1rem .9rem;pointer-events:none}
+.walk.on{opacity:1;transform:translate(-50%,0)}
+.walk .row{display:flex;align-items:center;gap:.7rem}.walk .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sun);color:#10304a;font-size:1.35rem}
+.walk .ic svg{width:28px;height:auto}.walk b{display:block;font-size:1.02rem;line-height:1.25}.walk small{display:block;color:var(--sun);font-size:.82rem;font-weight:600}
+.track{position:relative;height:4px;border-radius:4px;background:#ffffff26;margin-top:.7rem;overflow:hidden}.track span{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--sun);border-radius:4px}
+.walk.on .ic{animation:bob .5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2px)}}
+.scene.walking .nikos{opacity:0}.nikos{transition:opacity .4s}
+.bar2{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;padding:.6rem .8rem;background:var(--night)}
+.bar2 button{min-height:44px;padding:.4rem .95rem;border-radius:100px;border:1px solid #ffffff38;background:#ffffff10;color:#fff}
+.bar2 button:hover{background:#ffffff22}.bar2 button:disabled{opacity:.4;cursor:default}
+.bar2 .listen{background:var(--sun);border-color:var(--sun);color:#10304a;font-weight:700}.bar2 .listen:hover{background:#ffe2ad}
+.bar2 [aria-pressed=true]{background:#2f7d72;border-color:#2f7d72}
+.bar2 .hint{margin-inline-start:auto;font-size:.8rem;opacity:.75}
+.map{position:absolute;z-index:4;top:4.2rem;inset-inline-end:4rem;width:min(300px,70vw);background:#fff;color:var(--ink);padding:.5rem;border-radius:.8rem;box-shadow:0 6px 22px #001a30aa}
+.map p{margin:.1rem .2rem .4rem;font-weight:650}.map iframe{width:100%;height:170px;border:0;border-radius:.5rem;display:block}
+.story{margin-top:1rem;background:var(--light);border-radius:1.1rem;box-shadow:0 10px 35px #193c4d0d;padding:clamp(1rem,3vw,2rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:start}
+.story h2{font-size:clamp(1.5rem,3vw,2.1rem)}.story .tag{color:var(--sea);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.story p{max-width:75ch;color:#314d5a;margin:.4rem 0}.story .src{font-size:.82rem;color:#617681}
+.story nav{display:flex;gap:.5rem;grid-row:span 2}.story nav button{min-height:44px;padding:.4rem .9rem;border-radius:100px;border:1px solid #cbdedb;background:#edf5f3;font-weight:600}.story nav button:disabled{opacity:.45}
+.book,.more{margin:1.6rem 0 0}.book>p{margin:.15rem 0 .8rem;color:#4d6573}.book h2,.more h2{font-size:1.6rem}
 .cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem}
 .cards a{display:flex;flex-direction:column;gap:.2rem;height:100%;padding:.9rem 1rem;border:1px solid var(--line);border-radius:1rem;background:var(--light);text-decoration:none;color:var(--ink)}
 .cards a:hover{border-color:var(--sea);box-shadow:0 6px 20px #0c304518}.cards b{font-size:1.02rem}.cards small{color:#4d6573}
 .cards i{font-style:normal;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--sea)}
-.more ul{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
-.more a{display:inline-block;padding:.5rem .95rem;border-radius:100px;border:1px solid var(--line);background:var(--light);text-decoration:none;font-weight:650;color:var(--ink)}.more a:hover{border-color:var(--sea)}
+.tiles{list-style:none;padding:0;margin:.7rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.6rem}
+.tiles a{display:grid;align-content:end;min-height:104px;padding:.8rem .95rem;border-radius:1rem;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;overflow:hidden}
+.tiles a::before{content:"360°";position:absolute;inset-inline-end:-4px;top:-12px;font:700 56px/1 Georgia,serif;color:#ffffff1f}
+.tiles b{font-size:1.05rem}.tiles small{opacity:.9;font-size:.8rem}.tiles a:hover{filter:brightness(1.08)}
 footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
-[hidden]{display:none!important}.viewer:fullscreen{display:flex;flex-direction:column;border-radius:0}.viewer:fullscreen .scene{height:auto;flex:1}
-@media(max-width:650px){.top nav{order:3;width:100%;justify-content:space-between;margin:0}main{padding:0 0 1rem}.title{padding-inline:.7rem}.viewer{border-radius:0 0 1rem 1rem}.scene{height:62svh;min-height:320px}
-.controls{position:sticky;bottom:0;z-index:3;justify-content:space-between;padding:.6rem max(.6rem,env(safe-area-inset-left)) calc(.6rem + env(safe-area-inset-bottom))}.controls .listen{flex:1}.hint{display:none}
-.route{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(140px,44%);overflow-x:auto;scroll-snap-type:x proximity;padding:.3rem .05rem;margin-inline:.7rem}.route li{scroll-snap-align:start}
-.story,.book,.more{margin-inline:.7rem}}
+[hidden]{display:none!important}
+.viewer:fullscreen{border-radius:0;display:flex;flex-direction:column}.viewer:fullscreen .scene{height:auto;flex:1}
+@media(max-width:700px){.top nav{order:3;width:100%;justify-content:space-between;margin:0}main{padding:0 0 1rem}.viewer{border-radius:0}
+.scene{height:calc(100svh - 170px);min-height:460px}.chip{top:.6rem;inset-inline-start:.6rem;padding:.45rem .7rem}.chip h1{font-size:1.05rem}.chip b{font-size:.85rem}
+.icon-btn{top:.6rem;inset-inline-end:.6rem}.nikos{bottom:4.9rem;inset-inline-start:.5rem;max-width:calc(100% - 1rem)}.nikos img{width:42px;height:42px}.nikos p{font-size:.88rem}
+.stops{padding:.5rem .5rem .6rem}.stops button{min-height:42px;font-size:.82rem}.intro h2{font-size:2.3rem}.intro img{width:64px;height:64px}
+.bar2{position:sticky;bottom:0;z-index:7;padding:.5rem max(.5rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom))}.bar2 .listen{flex:1}.bar2 .hint{display:none}
+.story{grid-template-columns:1fr;margin-inline:.7rem}.story nav{grid-row:auto}.book,.more{margin-inline:.7rem}.map{inset-inline-end:.6rem;top:3.8rem}}
+@media(prefers-reduced-motion:reduce){.scene.drift>iframe{animation:none;width:100%;left:0}.nikos.speaking img{animation:none}.walk,.scene>iframe{transition:opacity .3s}.scene>iframe.leave,.scene>iframe.come{transform:none;filter:none}.walk.on .ic{animation:none}}
+@media(max-width:700px){.walk{bottom:4.6rem}}
 </style>
 </head>
 <body>
 <header class="top"><a class="home" href="/"><img src="/img/logo-160.webp" alt="" width="32" height="32">Rhodes Travellers</a>
 <nav aria-label="Rhodes Travellers"><a id="n-old" href="/guides/rhodes-immersive-360/">Old Town 360°</a><a id="n-lindos" href="/guides/lindos-immersive-360/">Lindos 360°</a><a id="n-car" href="/car-rental/">Rent a car</a><a id="n-guides" href="/guides/">Guides</a></nav><select id="lang" class="lang" aria-label="Language"></select></header>
-<div class="title"><h1 id="h1">__TITLE__</h1></div>
 <main>
 <section class="viewer" id="viewer" aria-label="Panorama viewer">
-  <div class="scene"><iframe id="pano" title="Panorama" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <aside class="map" id="map" hidden><p id="map-title"></p><iframe id="map-frame" title="Map"></iframe></aside></div>
-  <div class="controls">
-    <span class="hint" id="hint">Drag to look around</span>
+  <div class="scene" id="scene"><iframe id="pano" title="Panorama" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><iframe id="pano2" class="back" title="Panorama" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen tabindex="-1" aria-hidden="true"></iframe>
+    <div class="chip glass"><small id="counter"></small><h1 id="h1">__TITLE__</h1><b id="stop-name"></b></div>
+    <div class="icon-btn"><button class="glass" id="map-button" type="button" aria-controls="map" aria-expanded="false" aria-label="Map">🗺</button><button class="glass" id="cc" type="button" aria-pressed="true" aria-label="Captions">CC</button><button class="glass" id="full" type="button" aria-label="Fullscreen">⛶</button></div>
+    <aside class="map" id="map" hidden><p id="map-title"></p><iframe id="map-frame" title="Map"></iframe></aside>
+    <div class="nikos glass" id="nikos" hidden><img src="/img/nikos-face.webp" alt="" width="54" height="54"><div><strong id="nikos-name">Kapetan Nikos</strong><p id="caption"></p></div></div>
+    <nav class="stops" id="stops" aria-label="Tour stops"></nav>
+    <div class="walk glass" id="walk" hidden aria-live="polite"><div class="row"><span class="ic" id="walk-who" aria-hidden="true">🚶</span><div><b id="walk-to"></b><small id="walk-dist"></small></div></div><div class="track" aria-hidden="true"><span id="walk-done"></span></div></div>
+    <div class="intro" id="intro"><div><img src="/img/nikos-face.webp" alt="" width="84" height="84"><small id="intro-meta"></small><h2 id="intro-title">__TITLE__</h2><p id="intro-p"></p>
+      <div class="go"><button class="btn sun" id="start" type="button">▶ Tour with Nikos</button><button class="btn" id="explore" type="button">Explore on your own</button></div></div></div>
+  </div>
+  <div class="bar2">
     <button class="listen" id="listen" type="button">▶ Listen to Nikos</button>
-    <button id="map-button" type="button" aria-controls="map" aria-expanded="false">Map</button>
-    <button id="full" type="button">Fullscreen</button>
+    <button id="auto" type="button" aria-pressed="false">Auto tour</button>
     <button id="prev-scene" type="button" aria-label="Previous stop">←</button>
     <button id="next-scene" type="button" aria-label="Next stop">→</button>
+    <span class="hint" id="hint">Drag to look around</span>
   </div>
 </section>
-<ol class="route" id="route" aria-label="Tour stops"></ol>
 <article class="story">
-  <h2 id="name" aria-live="polite"></h2>
-  <p id="narration"></p>
-  <p id="message" role="status" hidden></p>
-  <p><small><span id="by">Panorama</span>: Google Maps · <a id="source" target="_blank" rel="noopener">Open in Google Maps</a></small></p>
+  <div><span class="tag" id="tag"></span><h2 id="name" aria-live="polite"></h2><p id="narration"></p><p id="message" role="status" hidden></p>
+  <p class="src"><span id="by">Panorama</span>: Google Maps · <a id="source" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
   <nav aria-label="Move between stops"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next stop →</button></nav>
 </article>
 <section class="book" aria-labelledby="book-h"><h2 id="book-h">Plan your visit</h2><p id="book-p"></p><ul class="cards" id="cards"></ul></section>
-<section class="more" aria-labelledby="more-h"><h2 id="more-h">More 360° tours</h2><ul id="more"></ul></section>
+<section class="more" aria-labelledby="more-h"><h2 id="more-h">More 360° tours</h2><ul class="tiles" id="more"></ul></section>
 <footer>Panoramas © their authors on Google Maps · <a href="/">rhodestravelers.com</a></footer>
 </main>
 <audio id="voice" preload="none"></audio>
@@ -132,14 +176,18 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 const byId=id=>document.getElementById(id), D=JSON.parse(byId('tour-data').textContent), I=JSON.parse(byId('tour-i18n').textContent);
 const q=new URLSearchParams(location.search).get('lang'), L=I[q]?q:'en', T=I[L], U=T.ui, rtl=L==='he';
 document.documentElement.lang=L; document.documentElement.dir=rtl?'rtl':'ltr';
-const voice=byId('voice'), stops=D.stops.map((s,i)=>Object.assign({},s,T.stops[i]||I.en.stops[i]));
-let current=0;
+const voice=byId('voice'), scene=byId('scene'), frames=[byId('pano'),byId('pano2')], stops=D.stops.map((s,i)=>Object.assign({},s,T.stops[i]||I.en.stops[i]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current=-1, auto=false, captions=true, timer=0, reading=false, front=0, seen=new Set();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const set=(id,v)=>{const e=byId(id); if(e&&v!=null) e.textContent=v;};
-set('h1',T.title); document.title=T.title+' | Rhodes Travellers';
-set('hint',U.drag); set('listen',U.listen); set('map-button',U.map); set('full',U.full); set('prev',U.prev); set('next',U.next); set('by',U.by.replace(/[:：]\s*$/,'')); set('source',U.open);
+set('h1',T.title); set('intro-title',T.title); document.title=T.title+' | Rhodes Travellers';
+set('intro-p',U.intro); set('intro-meta',U.stopsN.replace('{n}',stops.length)+' · '+U.audioGuide); set('start',U.start); set('explore',U.explore);
+set('hint',U.drag); set('listen',U.listen); set('auto',U.auto); set('prev',U.prev); set('next',U.next); set('by',U.by.replace(/[:：]\s*$/,'')); set('source',U.open);
+byId('map-button').setAttribute('aria-label',U.map); byId('full').setAttribute('aria-label',U.full); byId('cc').setAttribute('aria-label',U.cc);
 byId('prev-scene').setAttribute('aria-label',U.prevStop); byId('next-scene').setAttribute('aria-label',U.nextStop);
 if(rtl){byId('prev-scene').textContent='→'; byId('next-scene').textContent='←';}
-set('n-old',U.oldTown); set('n-car',U.car); set('n-guides',U.guides); set('n-lindos',T.lindos||'Lindos 360°');
+set('n-old',U.oldTown); set('n-car',U.car); set('n-guides',U.guides); set('n-lindos',T.lindos||'Lindos 360°'); set('nikos-name',U.captain);
 const lk=T.links||{}; byId('n-old').href='/guides/rhodes-immersive-360/?lang='+L; byId('n-lindos').href='/guides/lindos-immersive-360/?lang='+L;
 if(lk.car) byId('n-car').href=lk.car; if(lk.guides) byId('n-guides').href=lk.guides;
 const sel=byId('lang'); sel.setAttribute('aria-label',U.lang);
@@ -148,36 +196,101 @@ sel.onchange=()=>{const u=new URL(location.href); u.searchParams.set('lang',sel.
 set('book-h',U.bookH); set('book-p',U.bookP); set('more-h',U.more);
 T.cards.forEach(c=>{const li=document.createElement('li'), a=document.createElement('a'); a.href=c.url; if(c.ext){a.target='_blank'; a.rel='sponsored noopener';}
   const i=document.createElement('i'), b=document.createElement('b'), s=document.createElement('small'); i.textContent=c.k; b.textContent=c.t; s.textContent=c.d; a.append(i,b,s); li.append(a); byId('cards').append(li);});
-D.more.forEach(m=>{const li=document.createElement('li'), a=document.createElement('a'); a.href='/guides/'+m.slug+'/?lang='+L; a.textContent=m.title[L]||m.title.en; li.append(a); byId('more').append(li);});
-const markers=stops.map((stop,index)=>{const li=document.createElement('li'), b=document.createElement('button'), t=document.createElement('small');
-  t.textContent=(index+1)+' · '+stop.tag; b.type='button'; b.append(t, stop.name); b.onclick=()=>select(index); li.append(b); byId('route').append(li); return b;});
+D.more.forEach(m=>{const li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), s=document.createElement('small');
+  a.href='/guides/'+m.slug+'/?lang='+L; a.style.setProperty('--c1',m.c[0]); a.style.setProperty('--c2',m.c[1]); b.textContent=m.title[L]||m.title.en; s.textContent=U.stopsN.replace('{n}',m.n); a.append(b,s); li.append(a); byId('more').append(li);});
+const pills=stops.map((stop,index)=>{const b=document.createElement('button'), n=document.createElement('i'), bar=document.createElement('span');
+  b.type='button'; n.textContent=index+1; bar.className='bar'; b.append(n, stop.name, bar); b.onclick=()=>{stopAuto(); go(index,false);}; byId('stops').append(b); return b;});
+// distances and the little route map used between stops
+const R=6371000, rad=x=>x*Math.PI/180;
+function dist(a,b){const dl=rad(b.lat-a.lat), dn=rad(b.lon-a.lon), h=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h));}
+const CAR='<svg width="58" height="30" viewBox="0 0 58 30" aria-hidden="true"><path d="M4 21c0-4 2-6 6-6.6l6-6.2C18 6.7 20 6 22.5 6h12c2.4 0 4.3.9 5.8 2.6l5 5.6 4.4.6c3.3.5 5.3 2.6 5.3 5.6V23H4z" fill="#f3c784"/><path d="M18.5 14l4.5-4.6c.6-.6 1.4-.9 2.3-.9h5.2v5.5zm15 0V8.5h1.4c1.3 0 2.4.5 3.2 1.4l3.6 4.1z" fill="#0b2638" opacity=".75"/><circle cx="15" cy="23.5" r="5" fill="#0b2638" stroke="#f3c784" stroke-width="2"/><circle cx="44" cy="23.5" r="5" fill="#0b2638" stroke="#f3c784" stroke-width="2"/></svg>';
+function walkTo(from,to){ return new Promise(async done=>{
+  const m=dist(stops[from],stops[to]), drive=m>1500, w=byId('walk'), bar=byId('walk-done'), who=byId('walk-who');
+  const cur=frames[front], nxt=frames[1-front], span=reduce?600:(drive?3600:2800), t0=performance.now();
+  if(drive) who.innerHTML=CAR; else who.textContent='🚶';
+  who.style.transform=(drive?rtl:!rtl)?'scaleX(-1)':'';   // the walker emoji faces left, our car faces right
+  set('walk-to',(drive?U.drive:U.walk).replace('{name}',stops[to].name));
+  set('walk-dist', drive||m<25 ? '' : '\u2066'+Math.round(m/10)*10+' m\u2069');   // straight-line distance only makes sense on foot
+  scene.classList.add('walking'); scene.classList.remove('drift'); bar.style.width='0';
+  w.hidden=false; requestAnimationFrame(()=>w.classList.add('on'));
+  (function step(now){ const p=Math.min(1,(now-t0)/span); bar.style.width=(p*100)+'%'; if(p<1) requestAnimationFrame(step); })(t0);
+  // load the next panorama behind this one, step "forward" into the current view, then let the next one settle in
+  nxt.className='back come'; nxt.src=stops[to].embed;
+  const loaded=new Promise(r=>{ nxt.onload=()=>setTimeout(r,500); setTimeout(r,4500); });
+  requestAnimationFrame(()=>cur.classList.add('leave'));
+  await Promise.all([loaded, sleep(span*.55)]);
+  nxt.classList.remove('back'); cur.classList.add('back'); cur.removeAttribute('tabindex'); nxt.removeAttribute('aria-hidden');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>nxt.classList.remove('come')));
+  front=1-front; show(to,true);
+  await sleep(Math.max(600, span-(performance.now()-t0)));
+  w.classList.remove('on'); scene.classList.remove('walking');
+  setTimeout(()=>{ w.hidden=true; cur.className='back'; cur.setAttribute('tabindex','-1'); cur.setAttribute('aria-hidden','true'); cur.removeAttribute('src'); },1100);
+  done();
+});}
 function syncMap(){ if(byId('map').hidden) return; const s=stops[current]; set('map-title',s.name);
   const p=new URLSearchParams({bbox:[s.lon-.004,s.lat-.0025,s.lon+.004,s.lat+.0025].join(','),layer:'mapnik',marker:s.lat+','+s.lon}); byId('map-frame').src='https://www.openstreetmap.org/export/embed.html?'+p; }
-function select(index){ const s=stops[index]; if(!s) return; voice.pause(); current=index;
-  set('name',s.name); set('narration',s.story); byId('source').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+s.lat+','+s.lon+'&heading='+s.heading;
-  byId('pano').title=s.name+' · Google Maps'; byId('pano').src=s.embed;
+function show(index,loaded){ const s=stops[index]; current=index; seen.add(index); const pano=frames[front];
+  set('stop-name',s.name); set('counter',(index+1)+' / '+stops.length+' · '+s.tag); set('name',s.name); set('tag',s.tag); set('narration',s.story); set('caption',s.story);
+  byId('source').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+s.lat+','+s.lon+'&heading='+s.heading;
+  pano.title=s.name+' · Google Maps'; if(!loaded) pano.src=s.embed;
   byId('prev').disabled=byId('prev-scene').disabled=index===0; byId('next').disabled=byId('next-scene').disabled=index===stops.length-1;
-  markers.forEach((m,i)=>i===index?m.setAttribute('aria-current','step'):m.removeAttribute('aria-current'));
-  const rt=byId('route'), mk=markers[index]; if(rt.scrollWidth>rt.clientWidth){ let x=mk.offsetLeft-(rt.clientWidth-mk.offsetWidth)/2; if(rtl) x-=rt.scrollWidth-rt.clientWidth; rt.scrollTo({left:x,behavior:'smooth'}); }
+  pills.forEach((m,i)=>{ i===index?m.setAttribute('aria-current','step'):m.removeAttribute('aria-current'); m.classList.toggle('seen',seen.has(i)); m.querySelector('.bar').style.width='0'; });
+  const rt=byId('stops'), mk=pills[index]; rt.scrollTo({left:mk.offsetLeft-(rt.clientWidth-mk.offsetWidth)/2,behavior:'smooth'});
   if(s.audio) voice.src=s.audio; else voice.removeAttribute('src'); byId('message').hidden=true; syncMap(); }
-const toViewer=()=>byId('viewer').scrollIntoView({block:'start'});
-byId('next').onclick=()=>{select(current+1); toViewer();}; byId('prev').onclick=()=>{select(current-1); toViewer();};
-byId('prev-scene').onclick=()=>select(current-1); byId('next-scene').onclick=()=>select(current+1);
+async function go(index,walk){ if(!stops[index]||index===current) return; clearTimeout(timer); reading=false; voice.pause();
+  if(walk&&current>=0) await walkTo(current,index); else show(index);
+  if(auto) setTimeout(play,900); }
+function nextAuto(){ if(!auto) return; if(current<stops.length-1) timer=setTimeout(()=>go(current+1,true),1400); else { stopAuto(); set('message',U.end); byId('message').hidden=false; byId('nikos').hidden=false; set('caption',U.end); } }
+async function play(){ const at=current; clearTimeout(timer); byId('nikos').hidden=!captions; set('caption',stops[at].story);
+  try{ if(!voice.getAttribute('src')) throw new Error('none'); await voice.play(); }
+  catch(e){ if(at!==current||e.name==='AbortError') return; if(auto){ reading=true; setDrift(); timer=setTimeout(()=>{reading=false; nextAuto();}, Math.min(26000,Math.max(7000,stops[at].story.length*65))); } else { set('message',U.noAudio); byId('message').hidden=false; } } }
+function setDrift(){ scene.classList.toggle('drift', auto && !reduce && !scene.classList.contains('walking') && (!voice.paused || reading)); }
+function startAuto(){ auto=true; byId('auto').setAttribute('aria-pressed','true'); }
+function stopAuto(){ auto=false; reading=false; clearTimeout(timer); byId('auto').setAttribute('aria-pressed','false'); setDrift(); }
+const uncover=()=>{ byId('intro').hidden=true; };
+byId('start').onclick=()=>{ uncover(); startAuto(); play(); };
+byId('explore').onclick=()=>{ uncover(); byId('nikos').hidden=true; };
+byId('auto').onclick=()=>{ uncover(); if(auto){ stopAuto(); return; } startAuto(); if(voice.paused) play(); };
+byId('next').onclick=()=>{ stopAuto(); go(current+1,true); byId('viewer').scrollIntoView({block:'start'}); };
+byId('prev').onclick=()=>{ stopAuto(); go(current-1,false); byId('viewer').scrollIntoView({block:'start'}); };
+byId('prev-scene').onclick=()=>{ uncover(); stopAuto(); go(current-1,false); }; byId('next-scene').onclick=()=>{ uncover(); stopAuto(); go(current+1,true); };
+document.addEventListener('keydown',e=>{ if(e.target.closest('input,select,textarea')) return; const f=rtl?-1:1;
+  if(e.key==='ArrowRight'){ uncover(); stopAuto(); go(current+f,f>0);} if(e.key==='ArrowLeft'){ uncover(); stopAuto(); go(current-f,f<0);} });
+byId('cc').onclick=()=>{ captions=!captions; byId('cc').setAttribute('aria-pressed',String(captions)); byId('nikos').hidden=!captions||(voice.paused&&!auto); };
 byId('map-button').onclick=()=>{const m=byId('map'); m.hidden=!m.hidden; byId('map-button').setAttribute('aria-expanded',String(!m.hidden)); syncMap();};
 const full=byId('full'); full.hidden=!document.fullscreenEnabled;
 full.onclick=async()=>{try{ if(document.fullscreenElement) await document.exitFullscreen(); else await byId('viewer').requestFullscreen(); }catch{ full.hidden=true; }};
-document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?U.exitFull:U.full;});
 const listen=byId('listen');
-listen.onclick=async()=>{ if(!voice.paused){voice.pause(); return;} const at=current;
-  try{ if(!voice.getAttribute('src')) throw new Error('none'); await voice.play(); }
-  catch(e){ if(at!==current||e.name==='AbortError') return; set('message',U.noAudio); byId('message').hidden=false; } };
-for(const ev of ['play','pause','ended','emptied']) voice.addEventListener(ev,()=>{listen.textContent=voice.paused||voice.ended?U.listen:U.pause;});
-select(0);
+listen.onclick=()=>{ uncover(); if(!voice.paused){ voice.pause(); stopAuto(); return; } play(); };
+voice.addEventListener('timeupdate',()=>{ const b=pills[current]&&pills[current].querySelector('.bar'); if(b&&voice.duration) b.style.width=(100*voice.currentTime/voice.duration)+'%'; });
+voice.addEventListener('ended',()=>{ const b=pills[current].querySelector('.bar'); b.style.width='100%'; nextAuto(); });
+for(const ev of ['play','pause','ended','emptied']) voice.addEventListener(ev,()=>{ const on=!voice.paused&&!voice.ended; listen.textContent=on?U.pause:U.listen; byId('nikos').classList.toggle('speaking',on); setDrift(); });
+window.addEventListener('blur',()=>{ if(frames.includes(document.activeElement)) scene.classList.remove('drift'); });   // the visitor took over the panorama
+show(0);
 })();
 </script>
 </body>
 </html>
 """
+
+PLAYER_TXT = {   # start, explore, auto, walk, drive, end, captions, captain, intro
+    "en": ("▶ Tour with Nikos", "Explore on your own", "Auto tour", "Walking to {name}", "Driving to {name}", "End of the tour. Thanks for walking with Nikos!", "Captions", "Kapetan Nikos", "Nikos takes you from stop to stop and tells the story. Drag the picture any time to look around."),
+    "he": ("▶ סיור עם ניקוס", "סיור עצמאי", "סיור רציף", "הולכים אל {name}", "נוסעים אל {name}", "סוף הסיור. תודה שטיילתם עם ניקוס!", "כתוביות", "קפטן ניקוס", "ניקוס לוקח אתכם מתחנה לתחנה ומספר את הסיפור. אפשר לגרור את התמונה בכל רגע כדי להסתכל מסביב."),
+    "el": ("▶ Ξενάγηση με τον Νίκο", "Εξερευνήστε μόνοι σας", "Αυτόματη ξενάγηση", "Περπατάμε προς: {name}", "Οδηγούμε προς: {name}", "Τέλος της ξενάγησης. Ευχαριστούμε που περπατήσατε με τον Νίκο!", "Υπότιτλοι", "Καπετάν Νίκος", "Ο Νίκος σας πηγαίνει από στάση σε στάση και σας λέει την ιστορία. Σύρετε την εικόνα όποτε θέλετε για να κοιτάξετε γύρω."),
+    "fr": ("▶ Visite avec Nikos", "Explorer seul", "Visite automatique", "En marche vers {name}", "En route vers {name}", "Fin de la visite. Merci d’avoir marché avec Nikos !", "Sous-titres", "Capitaine Nikos", "Nikos vous emmène d’étape en étape et raconte l’histoire. Faites glisser l’image à tout moment pour regarder autour."),
+    "de": ("▶ Tour mit Nikos", "Selbst erkunden", "Automatische Tour", "Zu Fuß zu: {name}", "Mit dem Auto zu: {name}", "Ende der Tour. Danke, dass Sie mit Nikos unterwegs waren!", "Untertitel", "Kapitän Nikos", "Nikos führt Sie von Station zu Station und erzählt die Geschichte. Ziehen Sie das Bild jederzeit, um sich umzusehen."),
+    "it": ("▶ Tour con Nikos", "Esplora da solo", "Tour automatico", "A piedi verso {name}", "In auto verso {name}", "Fine del tour. Grazie per aver camminato con Nikos!", "Sottotitoli", "Capitano Nikos", "Nikos vi porta di tappa in tappa e racconta la storia. Trascinate l’immagine quando volete per guardarvi intorno."),
+    "es": ("▶ Tour con Nikos", "Explorar por tu cuenta", "Tour automático", "Caminando hacia {name}", "Conduciendo hacia {name}", "Fin del tour. ¡Gracias por caminar con Nikos!", "Subtítulos", "Capitán Nikos", "Nikos os lleva de parada en parada y cuenta la historia. Arrastrad la imagen cuando queráis para mirar alrededor."),
+    "nl": ("▶ Tour met Nikos", "Zelf ontdekken", "Automatische tour", "Lopen naar {name}", "Rijden naar {name}", "Einde van de tour. Bedankt voor het wandelen met Nikos!", "Ondertitels", "Kapitein Nikos", "Nikos neemt je mee van stop naar stop en vertelt het verhaal. Sleep op elk moment aan het beeld om rond te kijken."),
+    "pl": ("▶ Zwiedzanie z Nikosem", "Zwiedzaj sam", "Zwiedzanie automatyczne", "Idziemy do: {name}", "Jedziemy do: {name}", "Koniec wycieczki. Dziękujemy za spacer z Nikosem!", "Napisy", "Kapitan Nikos", "Nikos prowadzi was od przystanku do przystanku i opowiada historię. W każdej chwili przeciągnij obraz, by się rozejrzeć."),
+    "cs": ("▶ Prohlídka s Nikosem", "Prozkoumat sám", "Automatická prohlídka", "Jdeme k: {name}", "Jedeme k: {name}", "Konec prohlídky. Díky, že jste šli s Nikosem!", "Titulky", "Kapitán Nikos", "Nikos vás provede od zastávky k zastávce a vypráví příběh. Obrázkem můžete kdykoli táhnout a rozhlédnout se."),
+    "hu": ("▶ Túra Nikosszal", "Felfedezés egyedül", "Automatikus túra", "Séta ide: {name}", "Autóval ide: {name}", "A túra véget ért. Köszönjük, hogy Nikosszal sétáltál!", "Felirat", "Nikosz kapitány", "Nikosz megállóról megállóra visz, és elmeséli a történetet. Bármikor húzd el a képet, hogy körülnézz."),
+    "sv": ("▶ Tur med Nikos", "Utforska själv", "Automatisk tur", "Promenad till {name}", "Bilfärd till {name}", "Slut på turen. Tack för att du gick med Nikos!", "Undertexter", "Kapten Nikos", "Nikos tar dig från stopp till stopp och berättar historien. Dra i bilden när som helst för att se dig omkring."),
+    "da": ("▶ Tur med Nikos", "Udforsk selv", "Automatisk tur", "Vi går til {name}", "Vi kører til {name}", "Turen er slut. Tak fordi du gik med Nikos!", "Undertekster", "Kaptajn Nikos", "Nikos tager dig fra stop til stop og fortæller historien. Træk i billedet når som helst for at se dig omkring."),
+    "no": ("▶ Tur med Nikos", "Utforsk selv", "Automatisk tur", "Vi går til {name}", "Vi kjører til {name}", "Turen er slutt. Takk for at du gikk med Nikos!", "Undertekster", "Kaptein Nikos", "Nikos tar deg fra stopp til stopp og forteller historien. Dra i bildet når som helst for å se deg rundt."),
+    "fi": ("▶ Kierros Nikoksen kanssa", "Tutki itse", "Automaattinen kierros", "Kävellään kohteeseen: {name}", "Ajetaan kohteeseen: {name}", "Kierros päättyi. Kiitos, että kävelit Nikoksen kanssa!", "Tekstitys", "Kapteeni Nikos", "Nikos vie sinut pysäkiltä toiselle ja kertoo tarinan. Voit vetää kuvaa milloin tahansa ja katsella ympärillesi."),
+}
+PLAYER_KEYS = ("start", "explore", "auto", "walk", "drive", "end", "cc", "captain", "intro")
 
 
 def build_tours(rh_dir, gyg_url, car_langs, languages):
@@ -190,7 +303,8 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
     with open(os.path.join(ROOT_DIR, "templates", "lindos-tour-i18n.json"), encoding="utf-8") as fh:
         base_ui = {k: v["ui"] for k, v in json.load(fh).items()}
     names = {k: v for k, v in languages}
-    more_all = [{"slug": s, "title": t} for s, t in OLDER_TOURS] + [{"slug": t["slug"], "title": t["title"]} for t in tours]
+    more_all = ([{"slug": s, "title": t, "n": OLDER_STOPS[s], "c": HOME_THEME.get(s)} for s, t in OLDER_TOURS]
+                + [{"slug": t["slug"], "title": t["title"], "n": len(t["stops"]), "c": HOME_THEME.get(t["slug"], ("#0B2A4A", "#1B6C9E"))} for t in tours])
     urls = []
     for tour in tours:
         slug = tour["slug"]
@@ -203,6 +317,8 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
                 continue
             ui = dict(base_ui["en"]); ui.update(base_ui[code])
             ui.update({k: extra.get(code, extra["en"])[k] for k in ("bookH", "bookP", "more")})
+            ui.update(zip(PLAYER_KEYS, PLAYER_TXT.get(code, PLAYER_TXT["en"])))
+            ui.update(stopsN=HOME_TXT.get(code, HOME_TXT["en"])[2], audioGuide=HOME_TXT.get(code, HOME_TXT["en"])[3])
             ex = extra.get(code, extra["en"])
             place = tour["place"].get(code, tour["place"]["en"])
             links = {}
