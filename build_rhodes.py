@@ -782,6 +782,8 @@ def polish_tour_pages(site):
             page = fh.read()
         if slug == "rhodes-immersive-360":   # English is the default language now (the player switches it if needed)
             page = page.replace('<html lang="he" dir="rtl">', '<html lang="en" dir="ltr">', 1)
+            page = page.replace("<title>Rhodes Immersive 360°</title>",   # the words people search for
+                                "<title>Rhodes Old Town 360°: Virtual Tour with Free Audio Guide | Rhodes Travellers</title>", 1)
             # the first stop opens facing d'Amboise Gate (the entrance to the Old Town), not the moat
             page = page.replace("!2d28.22283875415959!3f0!4f0!5f0", "!2d28.22283875415959!3f102!4f10!5f0.4", 1)
             if 'id="rt-ui2"' not in page:   # compact header, a player bar under the panorama and a numbered stops strip
