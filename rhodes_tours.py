@@ -16,12 +16,14 @@ TOUR_DIR = os.path.join(ROOT_DIR, "templates", "tours")
 SITE = "https://rhodestravelers.com"
 LANG_ORDER = ["en", "he", "el", "fr", "de", "it", "es", "nl", "pl", "cs", "hu", "sv", "da", "no", "fi"]
 # the two older tours, shown in "More 360° tours" next to the ones built here
-OLDER_TOURS = [("rhodes-immersive-360", {"en": "Old Town 360°", "he": "העיר העתיקה 360°", "el": "Παλιά Πόλη 360°", "fr": "Vieille ville 360°", "de": "Altstadt 360°", "it": "Città vecchia 360°", "es": "Casco antiguo 360°", "nl": "Oude stad 360°", "pl": "Stare Miasto 360°", "cs": "Staré město 360°", "hu": "Óváros 360°", "sv": "Gamla stan 360°", "da": "Gamlebyen 360°", "no": "Gamlebyen 360°", "fi": "Vanhakaupunki 360°"}),
-               ("lindos-immersive-360", {"en": "Lindos 360°", "he": "לינדוס 360°", "el": "Λίνδος 360°", "fi": "Lindos 360°"})]
+OLDER_TOURS = [("rhodes-immersive-360", {"en": "Old Town 360°", "he": "העיר העתיקה 360°", "el": "Παλιά Πόλη 360°", "fr": "Vieille ville 360°", "de": "Altstadt 360°", "it": "Città vecchia 360°", "es": "Casco antiguo 360°", "nl": "Oude stad 360°", "pl": "Stare Miasto 360°", "cs": "Staré město 360°", "hu": "Óváros 360°", "sv": "Gamla stan 360°", "da": "Gamlebyen 360°", "no": "Gamlebyen 360°", "fi": "Vanhakaupunki 360°"})]
+LINDOS_TITLE = {"en": "Lindos 360°", "he": "לינדוס 360°", "el": "Λίνδος 360°"}   # Lindos itself is built from templates/tours/ now
 esc = html.escape
 
 
 def embed_url(stop):
+    if stop.get("embed"):   # a ready-made embed address (the Lindos stops keep theirs)
+        return stop["embed"]
     pid = stop["pano"]
     if stop.get("kind") == "photo":   # photo spheres are passed as a small protobuf, base64 with "." for "="
         pid = base64.b64encode(b"\x08\x0a\x12" + bytes([len(pid)]) + pid.encode()).decode().replace("=", ".")
@@ -36,6 +38,7 @@ def load_tours():
             continue
         with open(path, encoding="utf-8") as fh:
             tours.append(json.load(fh))
+    tours.sort(key=lambda t: t["slug"] != "lindos-immersive-360")   # Lindos first, right after the Old Town
     return tours
 
 
@@ -333,8 +336,9 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
                      {"k": ex["car"][0], "t": ex["car"][1], "d": ex["car"][2], "url": links.get("car", "/car-rental/"), "ext": False},
                      {"k": ex["guide"][0], "t": ex["guide"][1], "d": ex["guide"][2], "url": guide, "ext": False}]
             i18n[code] = {"name": names.get(code, code), "title": tour["title"].get(code, tour["title"]["en"]), "ui": ui, "links": links, "cards": cards,
-                          "lindos": dict(OLDER_TOURS)["lindos-immersive-360"].get(code, "Lindos 360°"),
-                          "stops": [{"name": n, "tag": g, "story": s, "audio": None} for n, g, s in rows]}
+                          "lindos": LINDOS_TITLE.get(code, "Lindos 360°"),
+                          "stops": [{"name": n, "tag": g, "story": s, "audio": (st.get("audio") or {}).get(code)}
+                                    for (n, g, s), st in zip(rows, tour["stops"])]}
         page = (PAGE.replace("__TITLE__", esc(tour["title"]["en"])).replace("__DESC__", esc(tour["desc"]))
                 .replace("__URL__", "%s/guides/%s/" % (SITE, slug)).replace("__IMAGE__", "%s/%s" % (SITE, tour["image"]))
                 .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
@@ -396,7 +400,7 @@ RING = ('<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" s
 def home_section(lang, root):
     """The 'Rhodes in 360°' section for the home page in one language (root is '' or '../')."""
     h2, sub, stops_t, audio, new = HOME_TXT.get(lang, HOME_TXT["en"])
-    tiles = [(s, t, OLDER_STOPS[s], False) for s, t in OLDER_TOURS] + [(t["slug"], t["title"], len(t["stops"]), True) for t in load_tours()]
+    tiles = [(s, t, OLDER_STOPS[s], False) for s, t in OLDER_TOURS] + [(t["slug"], t["title"], len(t["stops"]), t.get("new", True)) for t in load_tours()]
     cards = []
     for slug, title, n, is_new in tiles:
         c1, c2 = HOME_THEME.get(slug, ("#0B2A4A", "#1B6C9E"))
