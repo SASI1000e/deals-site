@@ -1,0 +1,324 @@
+{
+ "slug": "anthony-quinn-bay-360",
+ "image": "img/aqbay.jpg",
+ "gyg": "Anthony Quinn Bay boat trip",
+ "guide": "anthony-quinn-bay-beach-guide",
+ "desc": "Anthony Quinn Bay in three real 360° panoramas: the viewpoint above the cove, the small beach among the pines and the rocks where people snorkel, with an audio guide in 15 languages.",
+ "stops": [
+  {
+   "pano": "CIABIhBOq2e46J-pe0gF2OOo-BbJ",
+   "kind": "photo",
+   "lat": 36.3235003,
+   "lon": 28.2066203,
+   "heading": 160,
+   "pitch": -15
+  },
+  {
+   "pano": "CIHM0ogKEICAgID6ta_0Rg",
+   "kind": "photo",
+   "lat": 36.321349,
+   "lon": 28.2092934,
+   "heading": 180,
+   "pitch": -5
+  },
+  {
+   "pano": "CIHM0ogKEICAgIDq5cmjJQ",
+   "kind": "photo",
+   "lat": 36.3208768,
+   "lon": 28.2101433,
+   "heading": 180,
+   "pitch": 0
+  }
+ ],
+ "title": {
+  "en": "Anthony Quinn Bay 360°",
+  "he": "מפרץ אנתוני קווין 360°",
+  "el": "Όρμος Άντονι Κουίν 360°",
+  "fr": "Baie Anthony Quinn 360°",
+  "de": "Anthony-Quinn-Bucht 360°",
+  "it": "Baia di Anthony Quinn 360°",
+  "es": "Bahía de Anthony Quinn 360°",
+  "nl": "Anthony Quinnbaai 360°",
+  "pl": "Zatoka Anthony’ego Quinna 360°",
+  "cs": "Záliv Anthonyho Quinna 360°",
+  "hu": "Anthony Quinn-öböl 360°",
+  "sv": "Anthony Quinn-bukten 360°",
+  "da": "Anthony Quinn-bugten 360°",
+  "no": "Anthony Quinn-bukta 360°",
+  "fi": "Anthony Quinnin lahti 360°"
+ },
+ "place": {
+  "en": "Anthony Quinn Bay",
+  "he": "מפרץ אנתוני קווין",
+  "el": "τον όρμο Άντονι Κουίν",
+  "fr": "la baie Anthony Quinn",
+  "de": "der Anthony-Quinn-Bucht",
+  "it": "la Baia di Anthony Quinn",
+  "es": "la Bahía de Anthony Quinn",
+  "nl": "de Anthony Quinnbaai",
+  "pl": "Zatokę Anthony’ego Quinna",
+  "cs": "Záliv Anthonyho Quinna",
+  "hu": "Anthony Quinn-öböl",
+  "sv": "Anthony Quinn-bukten",
+  "da": "Anthony Quinn-bugten",
+  "no": "Anthony Quinn-bukta",
+  "fi": "Anthony Quinnin lahti"
+ },
+ "text": {
+  "en": [
+   [
+    "The viewpoint",
+    "Above the bay",
+    "Welcome to Anthony Quinn Bay, a small rocky cove just south of Faliraki. Below you, pine trees run down to water so clear you can see the rocks on the bottom. The bay is named after the actor Anthony Quinn, who filmed The Guns of Navarone on Rhodes in the early nineteen-sixties. The story goes that he fell in love with this place and wanted to buy the land, but the deal never went through."
+   ],
+   [
+    "The beach",
+    "Down to the water",
+    "A path with steps leads down through the pines to the small beach. In summer much of it is covered with sunbeds, so come in the morning if you want space. The water is calm and turquoise, and it gets deep quickly. Bring water shoes: the shore is pebbly and rocky."
+   ],
+   [
+    "The rocks",
+    "Snorkelling",
+    "Around the edges of the bay, the rocks drop into deep, clear water, and this is the best place for snorkelling. Look for small fish around the stones. Swim only when the sea is calm, and keep clear of the boats that stop here on cruises from Faliraki. Next door is Ladiko, a second cove for a swim. Thank you for exploring the bay with me!"
+   ]
+  ],
+  "he": [
+   [
+    "נקודת התצפית",
+    "מעל המפרץ",
+    "ברוכים הבאים למפרץ אנתוני קווין, מפרץ סלעי קטן ממש דרומית לפאלירקי. מתחתיכם עצי אורן יורדים עד למים צלולים כל כך, שרואים את הסלעים בקרקעית. המפרץ נקרא על שם השחקן אנתוני קווין, שצילם ברודוס את הסרט התותחים של נבארון בתחילת שנות השישים. מספרים שהוא התאהב במקום ורצה לקנות כאן את האדמה, אבל העסקה אף פעם לא יצאה לפועל."
+   ],
+   [
+    "החוף",
+    "יורדים אל המים",
+    "שביל עם מדרגות יורד בין עצי האורן אל החוף הקטן. בקיץ רובו מכוסה במיטות שיזוף, אז אם אתם רוצים מקום, בואו בבוקר. המים רגועים ובצבע טורקיז, והם מעמיקים מהר. קחו נעלי מים: החוף מלא חלוקים וסלעים."
+   ],
+   [
+    "הסלעים",
+    "שנורקלינג",
+    "בשולי המפרץ הסלעים יורדים אל מים עמוקים וצלולים, וזה המקום הכי טוב לשנורקלינג. חפשו דגים קטנים בין האבנים. שחו רק כשהים רגוע, והתרחקו מהסירות שעוצרות כאן בשייט מפאלירקי. ממש ליד נמצא לאדיקו, מפרץ נוסף לשחייה. תודה שטיילתם איתי במפרץ!"
+   ]
+  ],
+  "el": [
+   [
+    "Το σημείο θέας",
+    "Πάνω από τον όρμο",
+    "Καλώς ήρθατε στον όρμο του Άντονι Κουίν, έναν μικρό βραχώδη κόλπο λίγο νότια από το Φαληράκι. Από κάτω σας τα πεύκα κατεβαίνουν μέχρι το νερό, τόσο καθαρό που βλέπετε τα βράχια στον βυθό. Ο όρμος πήρε το όνομά του από τον ηθοποιό Άντονι Κουίν, που γύρισε στη Ρόδο την ταινία Τα κανόνια του Ναβαρόνε στις αρχές της δεκαετίας του εξήντα. Λένε ότι αγάπησε το μέρος και ήθελε να αγοράσει τη γη εδώ, όμως η συμφωνία δεν έγινε ποτέ."
+   ],
+   [
+    "Η παραλία",
+    "Κάτω στο νερό",
+    "Ένα μονοπάτι με σκαλιά κατεβαίνει μέσα από τα πεύκα στη μικρή παραλία. Το καλοκαίρι μεγάλο μέρος της καλύπτεται από ξαπλώστρες, οπότε ελάτε νωρίς το πρωί αν θέλετε χώρο. Το νερό είναι ήρεμο και τιρκουάζ, και βαθαίνει γρήγορα. Πάρτε παπούτσια θαλάσσης: η ακτή έχει βότσαλα και βράχια."
+   ],
+   [
+    "Τα βράχια",
+    "Κολύμπι με μάσκα",
+    "Γύρω από τον όρμο τα βράχια πέφτουν σε βαθιά, καθαρά νερά, και εδώ είναι το καλύτερο σημείο για μάσκα και αναπνευστήρα. Ψάξτε για μικρά ψάρια ανάμεσα στις πέτρες. Κολυμπήστε μόνο όταν η θάλασσα είναι ήρεμη και μακριά από τα σκάφη που σταματούν εδώ στις κρουαζιέρες από το Φαληράκι. Δίπλα βρίσκεται το Λαδικό, ένας ακόμα κόλπος για μπάνιο. Ευχαριστώ που εξερευνήσατε τον όρμο μαζί μου!"
+   ]
+  ],
+  "fr": [
+   [
+    "Le point de vue",
+    "Au-dessus de la baie",
+    "Bienvenue à la baie Anthony Quinn, une petite crique rocheuse juste au sud de Faliraki. Sous vos pieds, les pins descendent jusqu'à une eau si claire qu'on voit les rochers au fond. La baie porte le nom de l'acteur Anthony Quinn, qui a tourné Les Canons de Navarone à Rhodes au début des années soixante. On raconte qu'il est tombé amoureux de l'endroit et voulait acheter le terrain, mais l'affaire ne s'est jamais faite."
+   ],
+   [
+    "La plage",
+    "Jusqu'à l'eau",
+    "Un sentier avec des marches descend à travers les pins jusqu'à la petite plage. En été, elle est en grande partie couverte de transats, alors venez le matin si vous voulez de la place. L'eau est calme et turquoise, et devient vite profonde. Prévoyez des chaussures d'eau : le rivage est fait de galets et de rochers."
+   ],
+   [
+    "Les rochers",
+    "Snorkeling",
+    "Tout autour de la baie, les rochers plongent dans une eau profonde et limpide : c'est le meilleur endroit pour le snorkeling. Cherchez les petits poissons autour des pierres. Ne nagez que par mer calme et restez à l'écart des bateaux qui s'arrêtent ici lors des croisières depuis Faliraki. Juste à côté se trouve Ladiko, une autre crique pour se baigner. Merci d'avoir exploré la baie avec moi !"
+   ]
+  ],
+  "de": [
+   [
+    "Der Aussichtspunkt",
+    "Über der Bucht",
+    "Willkommen in der Anthony-Quinn-Bucht, einer kleinen felsigen Bucht gleich südlich von Faliraki. Unter Ihnen reichen die Pinien bis an ein Wasser, so klar, dass man die Felsen am Grund sieht. Die Bucht ist nach dem Schauspieler Anthony Quinn benannt, der Anfang der sechziger Jahre auf Rhodos Die Kanonen von Navarone drehte. Man erzählt, er habe sich in den Ort verliebt und das Land kaufen wollen, doch daraus wurde nie etwas."
+   ],
+   [
+    "Der Strand",
+    "Hinunter zum Wasser",
+    "Ein Pfad mit Stufen führt durch die Pinien hinunter zum kleinen Strand. Im Sommer ist er zum großen Teil mit Liegen belegt, kommen Sie also am Morgen, wenn Sie Platz möchten. Das Wasser ist ruhig und türkis und wird schnell tief. Nehmen Sie Badeschuhe mit: Das Ufer ist steinig und felsig."
+   ],
+   [
+    "Die Felsen",
+    "Schnorcheln",
+    "Am Rand der Bucht fallen die Felsen in tiefes, klares Wasser ab, und hier schnorchelt man am besten. Halten Sie Ausschau nach kleinen Fischen zwischen den Steinen. Schwimmen Sie nur bei ruhiger See und halten Sie Abstand zu den Booten, die hier auf Ausflügen von Faliraki anlegen. Gleich nebenan liegt Ladiko, eine zweite Bucht zum Baden. Danke, dass Sie die Bucht mit mir entdeckt haben!"
+   ]
+  ],
+  "it": [
+   [
+    "Il belvedere",
+    "Sopra la baia",
+    "Benvenuti alla Baia di Anthony Quinn, una piccola cala rocciosa appena a sud di Faliraki. Sotto di voi i pini scendono fino a un'acqua così limpida che si vedono le rocce sul fondo. La baia prende il nome dall'attore Anthony Quinn, che all'inizio degli anni Sessanta girò a Rodi I cannoni di Navarone. Si racconta che si innamorò del posto e volesse comprare il terreno, ma l'affare non andò mai in porto."
+   ],
+   [
+    "La spiaggia",
+    "Giù fino all'acqua",
+    "Un sentiero con gradini scende tra i pini fino alla piccola spiaggia. D'estate è in gran parte coperta di lettini, quindi venite la mattina se volete spazio. L'acqua è calma e turchese, e diventa presto profonda. Portate scarpette da scoglio: la riva è di ciottoli e rocce."
+   ],
+   [
+    "Gli scogli",
+    "Snorkeling",
+    "Ai bordi della baia gli scogli scendono in un'acqua profonda e limpida: è il posto migliore per lo snorkeling. Cercate i pesciolini tra le pietre. Nuotate solo con il mare calmo e state lontani dalle barche che si fermano qui durante le crociere da Faliraki. Proprio accanto c'è Ladiko, un'altra cala per fare il bagno. Grazie per aver esplorato la baia con me!"
+   ]
+  ],
+  "es": [
+   [
+    "El mirador",
+    "Sobre la bahía",
+    "Bienvenidos a la Bahía de Anthony Quinn, una pequeña cala rocosa justo al sur de Faliraki. Bajo vosotros, los pinos bajan hasta un agua tan transparente que se ven las rocas del fondo. La bahía lleva el nombre del actor Anthony Quinn, que rodó Los cañones de Navarone en Rodas a principios de los años sesenta. Se cuenta que se enamoró del lugar y quiso comprar el terreno, pero el trato nunca se cerró."
+   ],
+   [
+    "La playa",
+    "Bajando al agua",
+    "Un sendero con escalones baja entre los pinos hasta la pequeña playa. En verano casi toda está cubierta de hamacas, así que venid por la mañana si queréis sitio. El agua es tranquila y turquesa, y cubre enseguida. Llevad escarpines: la orilla es de piedras y rocas."
+   ],
+   [
+    "Las rocas",
+    "Snorkel",
+    "En los bordes de la bahía, las rocas caen a un agua profunda y cristalina: es el mejor sitio para hacer snorkel. Buscad pececillos entre las piedras. Nadad solo con el mar en calma y manteneos lejos de los barcos que paran aquí en los cruceros desde Faliraki. Justo al lado está Ladiko, otra cala para bañarse. ¡Gracias por explorar la bahía conmigo!"
+   ]
+  ],
+  "nl": [
+   [
+    "Het uitzichtpunt",
+    "Boven de baai",
+    "Welkom in de Anthony Quinnbaai, een kleine rotsachtige baai net ten zuiden van Faliraki. Onder je lopen de pijnbomen door tot aan het water, zo helder dat je de rotsen op de bodem ziet. De baai is genoemd naar acteur Anthony Quinn, die begin jaren zestig op Rhodos The Guns of Navarone opnam. Het verhaal gaat dat hij verliefd werd op deze plek en de grond wilde kopen, maar de koop ging nooit door."
+   ],
+   [
+    "Het strand",
+    "Naar het water",
+    "Een pad met traptreden loopt tussen de pijnbomen naar het kleine strand. In de zomer staat het grotendeels vol ligbedden, dus kom 's ochtends als je ruimte wilt. Het water is kalm en turquoise en wordt snel diep. Neem waterschoenen mee: de kust is kiezelig en rotsachtig."
+   ],
+   [
+    "De rotsen",
+    "Snorkelen",
+    "Langs de randen van de baai lopen de rotsen af in diep, helder water: de beste plek om te snorkelen. Zoek naar kleine visjes tussen de stenen. Zwem alleen als de zee kalm is en blijf uit de buurt van de boten die hier stoppen tijdens tochten vanuit Faliraki. Vlak naast de baai ligt Ladiko, nog een baai om te zwemmen. Bedankt dat je de baai met mij hebt ontdekt!"
+   ]
+  ],
+  "pl": [
+   [
+    "Punkt widokowy",
+    "Nad zatoką",
+    "Witajcie w Zatoce Anthony'ego Quinna, małej skalistej zatoczce tuż na południe od Faliraki. Pod wami sosny schodzą aż do wody tak przejrzystej, że widać skały na dnie. Zatoka nosi imię aktora Anthony'ego Quinna, który na początku lat sześćdziesiątych kręcił na Rodos Działa Nawarony. Podobno zakochał się w tym miejscu i chciał kupić tu ziemię, ale do transakcji nigdy nie doszło."
+   ],
+   [
+    "Plaża",
+    "Zejście do wody",
+    "Ścieżka ze schodkami prowadzi między sosnami na małą plażę. Latem większość zajmują leżaki, więc przyjdźcie rano, jeśli chcecie mieć miejsce. Woda jest spokojna i turkusowa, a szybko robi się głęboko. Weźcie buty do wody: brzeg jest kamienisty i skalisty."
+   ],
+   [
+    "Skały",
+    "Snorkeling",
+    "Na skraju zatoki skały opadają do głębokiej, przejrzystej wody i to najlepsze miejsce do snorkelingu. Wypatrujcie małych ryb między kamieniami. Pływajcie tylko przy spokojnym morzu i trzymajcie się z dala od łodzi, które zatrzymują się tu podczas rejsów z Faliraki. Tuż obok jest Ladiko, kolejna zatoczka do kąpieli. Dziękuję, że zwiedziliście zatokę ze mną!"
+   ]
+  ],
+  "cs": [
+   [
+    "Vyhlídka",
+    "Nad zátokou",
+    "Vítejte v zátoce Anthonyho Quinna, malé skalnaté zátočině kousek jižně od Faliraki. Pod vámi sestupují borovice až k vodě tak průzračné, že je vidět kameny na dně. Zátoka nese jméno herce Anthonyho Quinna, který tu počátkem šedesátých let natáčel film Navaronská děla. Vypráví se, že si místo zamiloval a chtěl tu koupit pozemek, ale z obchodu nikdy nic nebylo."
+   ],
+   [
+    "Pláž",
+    "Dolů k vodě",
+    "Cesta se schody vede mezi borovicemi dolů na malou pláž. V létě ji z velké části zabírají lehátka, takže pokud chcete místo, přijďte ráno. Voda je klidná a tyrkysová a rychle se prohlubuje. Vezměte si boty do vody: břeh je oblázkový a skalnatý."
+   ],
+   [
+    "Skály",
+    "Šnorchlování",
+    "Po okrajích zátoky padají skály do hluboké, průzračné vody a tady se nejlépe šnorchluje. Hledejte malé rybky mezi kameny. Plavte jen při klidném moři a držte se dál od lodí, které tu zastavují při výletech z Faliraki. Hned vedle leží Ladiko, další zátoka ke koupání. Děkuji, že jste zátoku prozkoumali se mnou!"
+   ]
+  ],
+  "hu": [
+   [
+    "A kilátópont",
+    "Az öböl fölött",
+    "Üdv az Anthony Quinn-öbölben, egy kis sziklás öbölben Faliraki mellett, dél felé. Alattad a fenyők egészen a vízig érnek, amely olyan tiszta, hogy látszanak a sziklák a fenéken. Az öböl Anthony Quinn színészről kapta a nevét, aki a hatvanas évek elején Rodoszon forgatta A navaronei ágyúkat. A történet szerint beleszeretett a helybe, és meg akarta venni itt a földet, de az üzletből soha nem lett semmi."
+   ],
+   [
+    "A strand",
+    "Le a vízhez",
+    "Egy lépcsős ösvény vezet le a fenyők között a kis strandra. Nyáron nagy részét napozóágyak foglalják el, ezért ha helyet szeretnél, reggel gyere. A víz nyugodt és türkiz, és gyorsan mélyül. Vigyél vízicipőt: a part kavicsos és sziklás."
+   ],
+   [
+    "A sziklák",
+    "Sznorkelezés",
+    "Az öböl szélén a sziklák mély, kristálytiszta vízbe szakadnak, ez a legjobb hely a sznorkelezéshez. Keresd a kis halakat a kövek között. Csak nyugodt tengerben ússz, és tarts távolságot a hajóktól, amelyek a faliraki kirándulásokon itt megállnak. Közvetlenül mellette van Ladiko, egy másik öböl a fürdéshez. Köszönöm, hogy velem fedezted fel az öblöt!"
+   ]
+  ],
+  "sv": [
+   [
+    "Utsiktsplatsen",
+    "Ovanför viken",
+    "Välkommen till Anthony Quinn-bukten, en liten klippig vik strax söder om Faliraki. Under dig sträcker sig tallarna ner till ett vatten så klart att du ser klipporna på botten. Viken har fått sitt namn efter skådespelaren Anthony Quinn, som spelade in Kanonerna på Navarone på Rhodos i början av sextiotalet. Det sägs att han förälskade sig i platsen och ville köpa marken, men affären blev aldrig av."
+   ],
+   [
+    "Stranden",
+    "Ner till vattnet",
+    "En stig med trappsteg leder ner genom tallarna till den lilla stranden. På sommaren är den till stor del täckt av solstolar, så kom på morgonen om du vill ha plats. Vattnet är lugnt och turkost och blir snabbt djupt. Ta med badskor: stranden är stenig och klippig."
+   ],
+   [
+    "Klipporna",
+    "Snorkling",
+    "Runt vikens kanter stupar klipporna ner i djupt, klart vatten, och här är det bäst att snorkla. Spana efter små fiskar runt stenarna. Simma bara när havet är lugnt och håll dig undan båtarna som stannar här på turer från Faliraki. Alldeles intill ligger Ladiko, ännu en vik för ett dopp. Tack för att du utforskade viken med mig!"
+   ]
+  ],
+  "da": [
+   [
+    "Udsigtspunktet",
+    "Over bugten",
+    "Velkommen til Anthony Quinn-bugten, en lille klippebugt lige syd for Faliraki. Under dig går fyrretræerne helt ned til vandet, der er så klart, at du kan se klipperne på bunden. Bugten er opkaldt efter skuespilleren Anthony Quinn, som i begyndelsen af tresserne optog Kanonerne fra Navarone på Rhodos. Historien siger, at han forelskede sig i stedet og ville købe jorden her, men handlen blev aldrig til noget."
+   ],
+   [
+    "Stranden",
+    "Ned til vandet",
+    "En sti med trin fører ned mellem fyrretræerne til den lille strand. Om sommeren er den for det meste dækket af liggestole, så kom om morgenen, hvis du vil have plads. Vandet er roligt og turkisblåt og bliver hurtigt dybt. Tag badesko med: kysten er stenet og klippefyldt."
+   ],
+   [
+    "Klipperne",
+    "Snorkling",
+    "Rundt om bugten falder klipperne ned i dybt, klart vand, og her er det bedste sted at snorkle. Kig efter små fisk mellem stenene. Svøm kun, når havet er roligt, og hold afstand til bådene, der stopper her på ture fra Faliraki. Lige ved siden af ligger Ladiko, endnu en bugt til en dukkert. Tak, fordi du udforskede bugten med mig!"
+   ]
+  ],
+  "no": [
+   [
+    "Utsiktspunktet",
+    "Over bukta",
+    "Velkommen til Anthony Quinn-bukta, en liten klippebukt like sør for Faliraki. Under deg går furutrærne helt ned til vannet, som er så klart at du ser steinene på bunnen. Bukta er oppkalt etter skuespilleren Anthony Quinn, som spilte inn Kanonene på Navarone på Rhodos tidlig på sekstitallet. Historien sier at han forelsket seg i stedet og ville kjøpe jorda her, men handelen ble aldri noe av."
+   ],
+   [
+    "Stranden",
+    "Ned til vannet",
+    "En sti med trinn fører ned mellom furutrærne til den lille stranden. Om sommeren er den stort sett dekket av solsenger, så kom om morgenen hvis du vil ha plass. Vannet er rolig og turkist og blir fort dypt. Ta med badesko: stranden er steinete og full av klipper."
+   ],
+   [
+    "Klippene",
+    "Snorkling",
+    "Rundt bukta stuper klippene ned i dypt, klart vann, og her er det beste stedet å snorkle. Se etter små fisk mellom steinene. Svøm bare når havet er rolig, og hold avstand til båtene som stopper her på turer fra Faliraki. Rett ved siden av ligger Ladiko, enda en bukt for et bad. Takk for at du utforsket bukta med meg!"
+   ]
+  ],
+  "fi": [
+   [
+    "Näköalapaikka",
+    "Lahden yllä",
+    "Tervetuloa Anthony Quinnin lahdelle, pieneen kalliolahteen aivan Falirakin eteläpuolella. Allasi männyt laskeutuvat veteen, joka on niin kirkasta, että pohjan kivet näkyvät. Lahti on saanut nimensä näyttelijä Anthony Quinnilta, joka kuvasi Rodoksella Navaronen tykit kuusikymmentäluvun alussa. Kerrotaan, että hän rakastui paikkaan ja halusi ostaa maan täältä, mutta kauppa ei koskaan toteutunut."
+   ],
+   [
+    "Ranta",
+    "Alas veteen",
+    "Portaallinen polku vie mäntyjen läpi alas pienelle rannalle. Kesällä suurin osa siitä on aurinkotuolien peitossa, joten tule aamulla, jos haluat tilaa. Vesi on tyyntä ja turkoosia, ja se syvenee nopeasti. Ota uimakengät mukaan: ranta on kivikkoinen ja kallioinen."
+   ],
+   [
+    "Kalliot",
+    "Snorklaus",
+    "Lahden reunoilla kalliot putoavat syvään, kirkkaaseen veteen, ja täällä snorklaus on parhaimmillaan. Etsi pieniä kaloja kivien lomasta. Ui vain tyynellä säällä ja pysy kaukana veneistä, jotka pysähtyvät tänne Falirakin risteilyillä. Aivan vieressä on Ladiko, toinen lahti uimiseen. Kiitos, että tutkit lahtea kanssani!"
+   ]
+  ]
+ }
+}
