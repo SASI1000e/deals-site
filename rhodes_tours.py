@@ -58,9 +58,14 @@ STOP_OFFERS = {
                             "Rhodes villages tour", "Rhodes jeep safari"],
     "seven-springs-360": ["Seven Springs Rhodes tour"] * 3 + ["Seven Springs and Butterfly Valley tour"],
     "symi-360": ["Symi day trip from Rhodes"] * 4 + ["Symi boat trip", "Symi and Panormitis day trip"],
+    "anthony-quinn-bay-360": ["Anthony Quinn Bay boat trip", "Faliraki boat trip Anthony Quinn Bay", "Rhodes snorkeling tour"],
+    "kallithea-springs-360": ["Kallithea Springs Rhodes", "Rhodes east coast boat cruise", "Rhodes snorkeling tour"],
+    "tsambika-360": ["Rhodes east coast boat cruise", "Tsambika beach Rhodes", "Rhodes island tour"],
+    "prasonisi-360": ["Prasonisi kitesurfing lesson", "Prasonisi windsurfing", "Rhodes south jeep safari"],
 }
 OFFER_NAMED = {"lindos-immersive-360", "rhodes-villages-360"}   # stops named after real places; elsewhere the offer names the tour
-CAR_TOURS = {"monolithos-360", "rhodes-villages-360", "seven-springs-360"}   # few buses: a rental car is the easy way
+CAR_TOURS = {"monolithos-360", "rhodes-villages-360", "seven-springs-360",
+             "anthony-quinn-bay-360", "kallithea-springs-360", "tsambika-360", "prasonisi-360"}   # few buses: a rental car is the easy way
 CAR_WHATSAPP = "https://wa.me/306996846590?text="
 OFFER_TXT = {   # tour button, tour line ({stop}), car button, car line
     "en": ["Tours here", "Guided tours and tickets: {stop}", "Rent a car", "Few buses come here – it's easiest by car. Ask for a rental car on WhatsApp."],
@@ -649,6 +654,8 @@ HOME_THEME = {   # a colour per tour, so the tiles read apart without photos
     "butterfly-valley-360": ("#2C5A35", "#6E9F4A"), "seven-springs-360": ("#0D5C58", "#2E9E93"),
     "filerimos-360": ("#4F4470", "#8C78B5"), "rhodes-villages-360": ("#8A3A26", "#D0774F"),
     "monolithos-360": ("#5B2A4E", "#E0864A"), "symi-360": ("#1E5470", "#E3A34F"),
+    "anthony-quinn-bay-360": ("#0E5E6F", "#3FB6C4"), "kallithea-springs-360": ("#1F4E79", "#7FB3D5"),
+    "tsambika-360": ("#8A5A1E", "#E8B86D"), "prasonisi-360": ("#155E63", "#F2C14E"),
 }
 HOME_CSS = """
 .t360-head{display:flex;gap:14px;align-items:center}
