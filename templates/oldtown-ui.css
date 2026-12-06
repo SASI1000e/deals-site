@@ -1,0 +1,69 @@
+/* tour UI v2: one clean header, a player bar under the panorama, stops strip below */
+#tour{grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-columns:minmax(0,1fr)!important}#tour>*{min-width:0}
+#tour>header{padding:.45rem clamp(.7rem,2.5vw,2rem)!important;gap:.6rem;flex-wrap:nowrap}
+#tour .brand small{font-size:.62rem;letter-spacing:.14em}
+#tour .brand strong{font-size:1.35rem;margin-top:.15rem}
+#tour>header .controls{display:flex!important;flex-wrap:nowrap;gap:.35rem;width:auto!important;margin-inline-start:auto}
+#tour>header .controls>*{min-height:40px;border-radius:999px;padding:.4rem .85rem;background:#ffffff12;border:1px solid #ffffff3d;color:#fff;font-size:.86rem}
+#tour>header .controls>*:hover{background:#ffffff26}
+#tour>header .controls button[aria-pressed=true],#tour>header #mapToggle[aria-expanded=true]{background:#d8edeb;color:#102f46;border-color:#d8edeb}
+#tour>header #language option{color:#102f46;background:#fff}
+#rt-player{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:.35rem .9rem;padding:.6rem clamp(.7rem,2.5vw,2rem) .55rem;background:#0b2a40;color:#fff;border-top:1px solid #ffffff1a}
+#tour:has(#intro:not([hidden])) #rt-player{display:none}
+#rt-player .route-progress{position:absolute;inset:0 0 auto;width:100%;max-width:none!important;height:3px;margin:0!important;border:0;-webkit-appearance:none;appearance:none;background:#ffffff1a}
+#rt-player .route-progress::-webkit-progress-bar{background:#ffffff1a}
+#rt-player .route-progress::-webkit-progress-value{background:#f1cd8a}
+#rt-player .route-progress::-moz-progress-bar{background:#f1cd8a}
+#rt-player .rt-av{display:block;width:46px;height:46px;flex:none;border:2px solid #f1cd8a}
+#rt-player #listen{width:50px;height:50px;border-radius:50%;padding:0;font-size:0;background:#f1cd8a;color:#102f46;border:0;display:grid;place-items:center;box-shadow:0 6px 18px #0006}
+#rt-player #listen::before{content:"";width:0;height:0;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent currentColor;margin-left:5px}
+#tour.speaking #rt-player #listen::before{width:6px;height:18px;border:0;border-inline:6px solid currentColor;margin:0;padding-inline:3px;background:content-box transparent}
+#rt-player .rt-info{min-width:0}
+#rt-player .rt-line{display:flex;align-items:baseline;gap:.6rem;min-width:0}
+#rt-player #counter{color:#f1cd8a!important;font-size:.8rem;font-weight:700;flex:none}
+#rt-player #title{font:500 1.18rem/1.25 Georgia,serif;margin:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#rt-player #status{color:#a9c6d2!important;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-inline-start:auto}
+#rt-player .rt-line2{display:flex;align-items:center;gap:.7rem;margin-top:.3rem}
+#rt-player #transport{flex:1;display:flex;align-items:center;gap:.55rem;order:0!important}
+#rt-player #seek{flex:1;width:auto;min-width:0;accent-color:#f1cd8a}
+#rt-player #timer{color:#cfe2ea!important;font-size:.75rem}
+#rt-player #guided{min-height:30px;padding:.2rem .7rem;border-radius:999px;font-size:.78rem;background:transparent;border:1px solid #ffffff4d;color:#fff;flex:none}
+#rt-player #guided[aria-pressed=true]{background:#f1cd8a;color:#102f46;border-color:#f1cd8a}
+#rt-player .rt-nav{display:flex;gap:.45rem}
+#rt-player #prev,#rt-player #next{width:46px;height:46px;min-height:0;max-width:none;border-radius:50%;padding:0;font-size:0;background:#ffffff12;border:1px solid #ffffff45;color:#fff;display:grid;place-items:center}
+#rt-player #next:not(:disabled){background:#fff;color:#102f46;border-color:#fff}
+#rt-player #prev::before,#rt-player #next::before{font-size:1.7rem;line-height:1;margin-top:-3px}
+#rt-player #prev::before{content:"‹"}#rt-player #next::before{content:"›"}
+html[dir=rtl] #rt-player #prev::before{content:"›"}html[dir=rtl] #rt-player #next::before{content:"‹"}
+#tour>footer{display:flex!important;align-items:center;gap:.6rem 1rem;padding:.55rem clamp(.7rem,2.5vw,2rem)!important;flex-wrap:nowrap}
+#tour>footer>div:first-child:empty{display:none}
+#tour>footer>.controls{display:none}
+#tour #route{flex:1 1 auto;min-width:0;overflow-x:auto;padding:4px 22px;gap:.4rem;scroll-snap-type:x proximity;counter-reset:stop;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+#tour #route::-webkit-scrollbar{display:none}
+#tour #route button{counter-increment:stop;scroll-snap-align:center;display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.35rem .8rem .35rem .4rem;border-radius:999px;font-size:.84rem}
+#tour #route button::before{content:counter(stop);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1c5b701c;font-size:.72rem;font-weight:700;flex:none}
+#tour #route button[aria-current=true]::before{background:#ffffff38}
+#tour #offers{flex:none;gap:.55rem}
+#tour .rt-next-tour{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.35rem .9rem;border-radius:999px;border:1px solid #a0bfc3;color:#15384d;text-decoration:none;font-weight:650;font-size:.84rem;background:#fff}
+#tour .rt-next-tour:hover{border-color:#1c5b70}
+@media(max-width:1100px){#tour>footer{flex-wrap:wrap}#tour #route{flex-basis:100%}#tour #offers{flex:1}}
+@media(max-width:650px){
+  #tour>header{display:flex!important;align-items:center!important}
+  #tour .brand small{display:none}
+  #tour .brand strong{font-size:1.08rem;margin:0}
+  #tour>header .controls>*{min-height:40px!important;min-width:40px;padding:.3rem .55rem!important;font-size:.78rem!important}
+  #tour #language{max-width:6.4rem}
+  #rt-player{grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem .65rem;padding:.55rem .65rem .5rem}
+  #rt-player .rt-av,#rt-player #status{display:none}
+  #rt-player #listen{width:46px;height:46px}
+  #rt-player #title{font-size:1rem}
+  #rt-player #prev,#rt-player #next{width:42px;height:42px}
+  #rt-player #guided{font-size:.72rem;padding:.15rem .55rem}
+  #tour>footer{padding:.5rem .6rem max(.6rem,env(safe-area-inset-bottom))!important}
+  #tour #narrator{grid-template-columns:minmax(0,1fr) auto!important}
+  #tour #caption{grid-column:1/-1!important;max-width:none!important}
+  #tour #route{padding-inline:14px}
+  #tour #route button{font-size:.8rem;min-height:40px}
+  #tour #offers{flex:1 1 100%}
+  #tour .rt-next-tour{flex:1 1 100%;justify-content:center}
+}
