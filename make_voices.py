@@ -10,6 +10,7 @@ those stops simply keep the visitor's own device voice (Old Town) or the text (L
 Local test without the voice service:  VOICE_FAKE=some.mp3 python make_voices.py
 """
 import asyncio
+import glob
 import hashlib
 import json
 import os
@@ -122,7 +123,6 @@ def local_file(url):
 
 def main():
     old_town = os.path.join(SITE, "guides", "rhodes-immersive-360", "index.html")
-    lindos = os.path.join(SITE, "guides", "lindos-immersive-360", "index.html")
     jobs = {}
     pages = {}
 
@@ -141,16 +141,20 @@ def main():
                 jobs[key(lang, WELCOME[lang])] = (lang, WELCOME[lang])
         pages["old"] = (page, clips, welcome)
 
-    if os.path.isfile(lindos):
-        page = open(lindos, encoding="utf-8").read()
+    tours = {}   # Lindos and every tour built by rhodes_tours.py keep their texts in a "tour-i18n" block
+    for path in sorted(glob.glob(os.path.join(SITE, "guides", "*", "index.html"))):
+        if path == old_town:
+            continue
+        page = open(path, encoding="utf-8").read()
         m = re.search(r'<script id="tour-i18n" type="application/json">(.+?)</script>', page, re.S)
-        if m:
-            texts = json.loads(m[1].replace("<\\/", "</"))
-            for lang, v in texts.items():
-                for row in v["stops"]:
-                    if not row.get("audio") and row.get("story") and lang in VOICES:
-                        jobs[key(lang, row["story"])] = (lang, row["story"])
-            pages["lindos"] = (page, texts)
+        if not m:
+            continue
+        texts = json.loads(m[1].replace("<\\/", "</"))
+        for lang, v in texts.items():
+            for row in v["stops"]:
+                if not row.get("audio") and row.get("story") and lang in VOICES:
+                    jobs[key(lang, row["story"])] = (lang, row["story"])
+        tours[path] = (page, texts)
 
     print("narration: %d clips needed" % len(jobs))
     if not FAKE:
@@ -186,15 +190,15 @@ def main():
             page = page.replace(labels[0], "const welcomeLabels = " + json.dumps(have, ensure_ascii=False) + ";", 1)
         open(old_town, "w", encoding="utf-8").write(page)
 
-    if "lindos" in pages:
-        page, texts = pages["lindos"]
+    for path, (page, texts) in tours.items():
+        slug = os.path.basename(os.path.dirname(path))
         for lang, v in texts.items():
             for row in v["stops"]:
                 if not row.get("audio") and row.get("story") and lang in VOICES and key(lang, row["story"]) in done:
-                    row["audio"] = publish(key(lang, row["story"]), "lindos-immersive-360")
+                    row["audio"] = publish(key(lang, row["story"]), slug)
         blob = json.dumps(texts, ensure_ascii=False).replace("</", "<\\/")
         page = re.sub(r'(<script id="tour-i18n" type="application/json">)(.+?)(</script>)', lambda m: m[1] + blob + m[3], page, count=1, flags=re.S)
-        open(lindos, "w", encoding="utf-8").write(page)
+        open(path, "w", encoding="utf-8").write(page)
     print("narration: pages updated")
 
 
