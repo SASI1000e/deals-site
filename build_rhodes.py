@@ -795,6 +795,16 @@ def polish_tour_pages(site):
                 walk_txt = json.dumps({k: [v[3], v[4]] for k, v in RT.PLAYER_TXT.items()}, ensure_ascii=False)
                 with open(os.path.join(ROOT_DIR, "templates", "oldtown-walk.js"), encoding="utf-8") as fh:
                     page = page.replace("</body>", '<script id="rt-walk-js">' + fh.read().replace("__WALK_TXT__", walk_txt) + "</script>\n</body>", 1)
+            if 'id="rt-more"' not in page:   # a "More 360° tours" panel: every other tour, from the header and the footer
+                with open(os.path.join(ROOT_DIR, "templates", "tours", "_ui.json"), encoding="utf-8") as fh:
+                    more_ui = json.load(fh)
+                more = {"tours": [{"slug": t["slug"], "title": t["title"], "n": len(t["stops"]),
+                                   "c": RT.HOME_THEME.get(t["slug"], ("#0B2A4A", "#1B6C9E"))} for t in RT.load_tours()],
+                        "ui": {k: [v["more"], RT.HOME_TXT.get(k, RT.HOME_TXT["en"])[2]] for k, v in more_ui.items()}}
+                with open(os.path.join(ROOT_DIR, "templates", "oldtown-more.css"), encoding="utf-8") as fh:
+                    page = page.replace("</head>", '<style id="rt-more">' + fh.read() + "</style>\n</head>", 1)
+                with open(os.path.join(ROOT_DIR, "templates", "oldtown-more.js"), encoding="utf-8") as fh:
+                    page = page.replace("</body>", '<script id="rt-more-js">' + fh.read().replace("__MORE__", json.dumps(more, ensure_ascii=False)) + "</script>\n</body>", 1)
             if 'id="lindos-lang-link"' not in page:   # the Lindos tour opens in the language picked here
                 page = page.replace("</body>", '<script id="lindos-lang-link">(function(){var p=document.getElementById("language"),a=document.getElementById("lindos-tour-link");'
                                     'if(!p||!a)return;function f(){a.href="/guides/lindos-immersive-360/?lang="+p.value}p.addEventListener("change",f);setTimeout(f,0)})();</script>\n</body>', 1)
