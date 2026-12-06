@@ -137,6 +137,19 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 .story{grid-template-columns:1fr;margin-inline:.7rem}.story nav{grid-row:auto}.book,.more{margin-inline:.7rem}.map{inset-inline-end:.6rem;top:3.8rem}}
 @media(prefers-reduced-motion:reduce){.scene.drift>iframe{animation:none;width:100%;left:0}.nikos.speaking img{animation:none}.walk,.scene>iframe{transition:opacity .3s}.scene>iframe.leave,.scene>iframe.come{transform:none;filter:none}.walk.on .ic{animation:none}}
 @media(max-width:700px){.walk{bottom:4.6rem}}
+.mp-back{position:fixed;inset:0;z-index:50;display:grid;align-items:end;justify-items:center;padding:16px;background:rgba(5,18,30,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
+.mp-back.open{opacity:1}
+.mp{width:min(760px,100%);max-height:min(82vh,640px);overflow:auto;padding:18px 18px 20px;border-radius:22px;background:#0f2a3d;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.4);transform:translateY(16px);transition:transform .2s}
+.mp-back.open .mp{transform:none}
+.mp-head{display:flex;align-items:center;gap:12px;margin:0 0 14px}.mp-head h2{margin:0;flex:1;font:600 1.35rem/1.2 Georgia,serif;color:#fff}
+.mp-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}.mp-x:hover,.mp-x:focus-visible{background:#ffffff2a}
+.mp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mp a{position:relative;display:grid;align-content:end;gap:4px;min-height:118px;padding:14px;border-radius:16px;color:#fff;text-decoration:none;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));transition:transform .15s,box-shadow .15s}
+.mp a::before{content:"360°";position:absolute;inset-inline-end:-5px;top:-14px;font:700 64px/1 Georgia,serif;letter-spacing:-.04em;color:#ffffff21;pointer-events:none}
+.mp a svg{position:absolute;top:12px;inset-inline-start:14px;width:28px;height:28px}.mp a b{font-size:1.02rem;line-height:1.2}.mp a small{font-size:.8rem;opacity:.92}
+.mp a:hover,.mp a:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}.mp a:focus-visible{outline:3px solid #f3c784;outline-offset:2px}
+@media(max-width:700px){.mp-back{padding:0}.mp{border-radius:22px 22px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}.mp ul{grid-template-columns:repeat(2,minmax(0,1fr))}.mp a{min-height:104px}}
+@media(prefers-reduced-motion:reduce){.mp-back,.mp,.mp a{transition:none}}
 </style>
 </head>
 <body>
@@ -146,7 +159,7 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 <section class="viewer" id="viewer" aria-label="Panorama viewer">
   <div class="scene" id="scene"><iframe id="pano" title="Panorama" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><iframe id="pano2" class="back" title="Panorama" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen tabindex="-1" aria-hidden="true"></iframe>
     <div class="chip glass"><small id="counter"></small><h1 id="h1">__TITLE__</h1><b id="stop-name"></b></div>
-    <div class="icon-btn"><button class="glass" id="map-button" type="button" aria-controls="map" aria-expanded="false" aria-label="Map">🗺</button><button class="glass" id="cc" type="button" aria-pressed="true" aria-label="Captions">CC</button><button class="glass" id="full" type="button" aria-label="Fullscreen">⛶</button></div>
+    <div class="icon-btn"><button class="glass" id="map-button" type="button" aria-controls="map" aria-expanded="false" aria-label="Map">🗺</button><button class="glass" id="cc" type="button" aria-pressed="true" aria-label="Captions">CC</button><button class="glass" id="full" type="button" aria-label="Fullscreen">⛶</button><button class="glass" id="more-button" type="button" aria-haspopup="dialog" aria-label="More 360° tours"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></button></div>
     <aside class="map" id="map" hidden><p id="map-title"></p><iframe id="map-frame" title="Map"></iframe></aside>
     <div class="nikos glass" id="nikos" hidden><img src="/img/nikos-face.webp" alt="" width="54" height="54"><div><strong id="nikos-name">Kapetan Nikos</strong><p id="caption"></p></div></div>
     <nav class="stops" id="stops" aria-label="Tour stops"></nav>
@@ -171,6 +184,7 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 <section class="more" aria-labelledby="more-h"><h2 id="more-h">More 360° tours</h2><ul class="tiles" id="more"></ul></section>
 <footer>Panoramas © their authors on Google Maps · <a href="/">rhodestravelers.com</a></footer>
 </main>
+<div class="mp-back" id="more-panel" hidden><div class="mp" role="dialog" aria-modal="true" aria-labelledby="mp-h"><div class="mp-head"><h2 id="mp-h">More 360° tours</h2><button type="button" class="mp-x" id="mp-x" aria-label="×">×</button></div><ul id="mp-list"></ul></div></div>
 <audio id="voice" preload="none"></audio>
 <script id="tour-data" type="application/json">__DATA__</script>
 <script id="tour-i18n" type="application/json">__I18N__</script>
@@ -257,9 +271,17 @@ byId('auto').onclick=()=>{ uncover(); if(auto){ stopAuto(); return; } startAuto(
 byId('next').onclick=()=>{ stopAuto(); go(current+1,true); byId('viewer').scrollIntoView({block:'start'}); };
 byId('prev').onclick=()=>{ stopAuto(); go(current-1,false); byId('viewer').scrollIntoView({block:'start'}); };
 byId('prev-scene').onclick=()=>{ uncover(); stopAuto(); go(current-1,false); }; byId('next-scene').onclick=()=>{ uncover(); stopAuto(); go(current+1,true); };
-document.addEventListener('keydown',e=>{ if(e.target.closest('input,select,textarea')) return; const f=rtl?-1:1;
+document.addEventListener('keydown',e=>{ if(e.target.closest('input,select,textarea')||!byId('more-panel').hidden) return; const f=rtl?-1:1;
   if(e.key==='ArrowRight'){ uncover(); stopAuto(); go(current+f,f>0);} if(e.key==='ArrowLeft'){ uncover(); stopAuto(); go(current-f,f<0);} });
 byId('cc').onclick=()=>{ captions=!captions; byId('cc').setAttribute('aria-pressed',String(captions)); byId('nikos').hidden=!captions||(voice.paused&&!auto); };
+const RING='<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="6.5"/><path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="none"/></svg>';
+const mpb=byId('more-button'), mp=byId('more-panel'); let mpFrom=null; mpb.setAttribute('aria-label',U.more); mpb.title=U.more; set('mp-h',U.more);
+D.more.forEach(m=>{const li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), s=document.createElement('small');
+  a.href='/guides/'+m.slug+'/?lang='+L; a.style.setProperty('--c1',m.c[0]); a.style.setProperty('--c2',m.c[1]); a.innerHTML=RING; b.textContent=m.title[L]||m.title.en; s.textContent=U.stopsN.replace('{n}',m.n); a.append(b,s); li.append(a); byId('mp-list').append(li);});
+function mpOpen(){ mpFrom=document.activeElement; mp.hidden=false; requestAnimationFrame(()=>mp.classList.add('open')); const a=mp.querySelector('a'); if(a) a.focus(); }
+function mpClose(){ mp.classList.remove('open'); setTimeout(()=>{mp.hidden=true;},200); if(mpFrom&&mpFrom.focus) mpFrom.focus(); }
+mpb.onclick=mpOpen; byId('mp-x').onclick=mpClose; mp.addEventListener('click',e=>{ if(e.target===mp) mpClose(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!mp.hidden) mpClose(); });
 byId('map-button').onclick=()=>{const m=byId('map'); m.hidden=!m.hidden; byId('map-button').setAttribute('aria-expanded',String(!m.hidden)); syncMap();};
 const full=byId('full'); full.hidden=!document.fullscreenEnabled;
 full.onclick=async()=>{try{ if(document.fullscreenElement) await document.exitFullscreen(); else await byId('viewer').requestFullscreen(); }catch{ full.hidden=true; }};
