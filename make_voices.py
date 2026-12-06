@@ -142,7 +142,8 @@ def main():
         pages["old"] = (page, clips, welcome)
 
     tours = {}   # Lindos and every tour built by rhodes_tours.py keep their texts in a "tour-i18n" block
-    for path in sorted(glob.glob(os.path.join(SITE, "guides", "*", "index.html"))):
+    for path in sorted(glob.glob(os.path.join(SITE, "guides", "*", "index.html"))   # English, then /<lang>/guides/<slug>/
+                       + glob.glob(os.path.join(SITE, "*", "guides", "*", "index.html"))):
         if path == old_town:
             continue
         page = open(path, encoding="utf-8").read()
