@@ -1,0 +1,324 @@
+{
+ "slug": "kallithea-springs-360",
+ "image": "img/kallithea.jpg",
+ "gyg": "Kallithea Springs Rhodes",
+ "guide": "best-beaches-in-rhodes",
+ "desc": "Kallithea Springs in three real 360° panoramas: the domed rotunda of the old spa, the gardens with their pebble mosaics and the little cove below, with an audio guide in 15 languages.",
+ "stops": [
+  {
+   "pano": "CIABIhAA3ilWISAHTmf-iOsABNNO",
+   "kind": "photo",
+   "lat": 36.3776425,
+   "lon": 28.2373112,
+   "heading": 180,
+   "pitch": 0
+  },
+  {
+   "pano": "CIHM0ogKEICAgIDctfvPBg",
+   "kind": "photo",
+   "lat": 36.3785848,
+   "lon": 28.238916,
+   "heading": 180,
+   "pitch": 0
+  },
+  {
+   "pano": "CIHM0ogKEICAgIDuv6ye3QE",
+   "kind": "photo",
+   "lat": 36.378417,
+   "lon": 28.2381633,
+   "heading": 45,
+   "pitch": 0
+  }
+ ],
+ "title": {
+  "en": "Kallithea Springs 360°",
+  "he": "מעיינות קליתאה 360°",
+  "el": "Πηγές Καλλιθέας 360°",
+  "fr": "Sources de Kallithéa 360°",
+  "de": "Kallithea-Quellen 360°",
+  "it": "Terme di Kallithea 360°",
+  "es": "Termas de Kallithea 360°",
+  "nl": "Bronnen van Kallithea 360°",
+  "pl": "Źródła Kallithei 360°",
+  "cs": "Prameny Kallithea 360°",
+  "hu": "Kallithea-források 360°",
+  "sv": "Kallitheas källor 360°",
+  "da": "Kallithea-kilderne 360°",
+  "no": "Kallithea-kildene 360°",
+  "fi": "Kallithean lähteet 360°"
+ },
+ "place": {
+  "en": "Kallithea Springs",
+  "he": "מעיינות קליתאה",
+  "el": "τις Πηγές Καλλιθέας",
+  "fr": "les sources de Kallithéa",
+  "de": "den Kallithea-Quellen",
+  "it": "le Terme di Kallithea",
+  "es": "las Termas de Kallithea",
+  "nl": "de bronnen van Kallithea",
+  "pl": "Źródła Kallithei",
+  "cs": "prameny Kallithea",
+  "hu": "Kallithea-források",
+  "sv": "Kallitheas källor",
+  "da": "Kallithea-kilderne",
+  "no": "Kallithea-kildene",
+  "fi": "Kallithean lähteet"
+ },
+ "text": {
+  "en": [
+   [
+    "The rotunda",
+    "The old spa",
+    "Welcome to Kallithea Springs, on the coast about nine kilometres south of Rhodes Town. People came here for the healing spring water as far back as ancient times. The buildings you see, with the white domed rotunda, were built by the Italians in the late nineteen-twenties and have since been restored. The place has also appeared in several films. There is a small entrance fee."
+   ],
+   [
+    "The gardens",
+    "Palms and arches",
+    "Walk through the gardens, between palm trees, flowers and shady arches. Look down at the ground: many paths and courtyards are decorated with black and white pebble mosaics, a traditional craft of the Dodecanese islands. It's a popular place for wedding photos, so don't be surprised if you meet a bride."
+   ],
+   [
+    "The cove",
+    "Swim and relax",
+    "Below the buildings there is a small cove with clear water and rocky platforms, with ladders down into the sea. In summer there are sunbeds and a café by the water. The sea gets deep quickly, so it suits confident swimmers and snorkellers more than small children. Thank you for visiting Kallithea Springs with me!"
+   ]
+  ],
+  "he": [
+   [
+    "הרוטונדה",
+    "הספא הישן",
+    "ברוכים הבאים למעיינות קליתאה, על החוף כתשעה קילומטרים דרומית לעיר רודוס. כבר בעת העתיקה אנשים הגיעו לכאן בשביל מי המעיין המרפאים. את הבניינים שאתם רואים, עם הרוטונדה הלבנה והכיפה, בנו האיטלקים בסוף שנות העשרים, ומאז הם שוחזרו. המקום הופיע גם בכמה סרטים. הכניסה בתשלום קטן."
+   ],
+   [
+    "הגנים",
+    "דקלים וקשתות",
+    "טיילו בגנים, בין עצי דקל, פרחים וקשתות מוצלות. הסתכלו על הקרקע: הרבה שבילים וחצרות מעוטרים בפסיפסים של חלוקים שחורים ולבנים, מלאכה מסורתית של איי הדודקאנס. זה מקום אהוב לצילומי חתונה, אז אל תתפלאו אם תפגשו כאן כלה."
+   ],
+   [
+    "המפרצון",
+    "שוחים ונחים",
+    "מתחת לבניינים יש מפרצון קטן עם מים צלולים ומשטחי סלע, ומהם סולמות יורדים לים. בקיץ יש מיטות שיזוף ובית קפה על המים. הים מעמיק מהר, אז הוא מתאים יותר לשחיינים בטוחים ולשנורקלינג מאשר לילדים קטנים. תודה שביקרתם איתי במעיינות קליתאה!"
+   ]
+  ],
+  "el": [
+   [
+    "Η ροτόντα",
+    "Τα παλιά λουτρά",
+    "Καλώς ήρθατε στις Πηγές Καλλιθέας, στην ακτή περίπου εννιά χιλιόμετρα νότια από την πόλη της Ρόδου. Ήδη από την αρχαιότητα οι άνθρωποι έρχονταν εδώ για το ιαματικό νερό της πηγής. Τα κτίρια που βλέπετε, με τη λευκή ροτόντα και τον τρούλο, τα έχτισαν οι Ιταλοί στα τέλη της δεκαετίας του είκοσι και αργότερα αναστηλώθηκαν. Το μέρος έχει εμφανιστεί και σε αρκετές ταινίες. Η είσοδος έχει ένα μικρό εισιτήριο."
+   ],
+   [
+    "Οι κήποι",
+    "Φοίνικες και καμάρες",
+    "Περπατήστε στους κήπους, ανάμεσα σε φοίνικες, λουλούδια και σκιερές καμάρες. Κοιτάξτε κάτω: πολλά μονοπάτια και αυλές είναι στολισμένα με βοτσαλωτά από ασπρόμαυρα βότσαλα, μια παραδοσιακή τέχνη των Δωδεκανήσων. Είναι αγαπημένο μέρος για φωτογραφίες γάμου, οπότε μην απορήσετε αν συναντήσετε μια νύφη."
+   ],
+   [
+    "Ο κολπίσκος",
+    "Μπάνιο και χαλάρωση",
+    "Κάτω από τα κτίρια υπάρχει ένας μικρός κολπίσκος με καθαρά νερά και βραχώδεις εξέδρες, με σκάλες που κατεβαίνουν στη θάλασσα. Το καλοκαίρι υπάρχουν ξαπλώστρες και ένα καφέ δίπλα στο νερό. Η θάλασσα βαθαίνει γρήγορα, οπότε ταιριάζει περισσότερο σε καλούς κολυμβητές και σε όσους κάνουν μάσκα παρά σε μικρά παιδιά. Ευχαριστώ που επισκεφθήκατε μαζί μου τις Πηγές Καλλιθέας!"
+   ]
+  ],
+  "fr": [
+   [
+    "La rotonde",
+    "Les anciens thermes",
+    "Bienvenue aux sources de Kallithéa, sur la côte, à environ neuf kilomètres au sud de la ville de Rhodes. Dès l'Antiquité, on venait ici pour l'eau de source aux vertus curatives. Les bâtiments que vous voyez, avec la rotonde blanche et son dôme, ont été construits par les Italiens à la fin des années vingt, puis restaurés. Le lieu est aussi apparu dans plusieurs films. L'entrée est payante, mais pas chère."
+   ],
+   [
+    "Les jardins",
+    "Palmiers et arcades",
+    "Promenez-vous dans les jardins, entre les palmiers, les fleurs et les arcades ombragées. Regardez par terre : de nombreuses allées et cours sont ornées de mosaïques de galets noirs et blancs, un artisanat traditionnel du Dodécanèse. C'est un lieu très prisé pour les photos de mariage, alors ne soyez pas surpris de croiser une mariée."
+   ],
+   [
+    "La crique",
+    "Baignade et détente",
+    "Sous les bâtiments se trouve une petite crique à l'eau claire, avec des plateformes rocheuses et des échelles pour descendre dans la mer. En été, il y a des transats et un café au bord de l'eau. La mer devient vite profonde : l'endroit convient mieux aux bons nageurs et aux amateurs de snorkeling qu'aux jeunes enfants. Merci d'avoir visité les sources de Kallithéa avec moi !"
+   ]
+  ],
+  "de": [
+   [
+    "Die Rotunde",
+    "Das alte Heilbad",
+    "Willkommen an den Kallithea-Quellen, an der Küste rund neun Kilometer südlich von Rhodos-Stadt. Schon in der Antike kamen die Menschen wegen des heilenden Quellwassers hierher. Die Gebäude, die Sie sehen, mit der weißen Rotunde und ihrer Kuppel, bauten die Italiener Ende der zwanziger Jahre, später wurden sie restauriert. Der Ort war auch in mehreren Filmen zu sehen. Der Eintritt kostet eine kleine Gebühr."
+   ],
+   [
+    "Die Gärten",
+    "Palmen und Bögen",
+    "Spazieren Sie durch die Gärten, zwischen Palmen, Blumen und schattigen Bögen. Schauen Sie auf den Boden: Viele Wege und Höfe sind mit Mosaiken aus schwarzen und weißen Kieseln verziert, einem traditionellen Handwerk der Dodekanes. Der Ort ist beliebt für Hochzeitsfotos, wundern Sie sich also nicht, wenn Ihnen eine Braut begegnet."
+   ],
+   [
+    "Die kleine Bucht",
+    "Baden und entspannen",
+    "Unterhalb der Gebäude liegt eine kleine Bucht mit klarem Wasser und Felsplattformen, von denen Leitern ins Meer führen. Im Sommer gibt es Liegen und ein Café am Wasser. Das Meer wird schnell tief, daher eignet es sich eher für sichere Schwimmer und Schnorchler als für kleine Kinder. Danke, dass Sie die Kallithea-Quellen mit mir besucht haben!"
+   ]
+  ],
+  "it": [
+   [
+    "La rotonda",
+    "Le antiche terme",
+    "Benvenuti alle Terme di Kallithea, sulla costa a circa nove chilometri a sud della città di Rodi. Già nell'antichità la gente veniva qui per l'acqua curativa della sorgente. Gli edifici che vedete, con la rotonda bianca e la cupola, furono costruiti dagli italiani alla fine degli anni Venti e poi restaurati. Il posto è comparso anche in diversi film. L'ingresso costa poco."
+   ],
+   [
+    "I giardini",
+    "Palme e archi",
+    "Passeggiate nei giardini, tra palme, fiori e archi ombreggiati. Guardate per terra: molti vialetti e cortili sono decorati con mosaici di ciottoli bianchi e neri, un artigianato tradizionale del Dodecaneso. È un luogo molto amato per le foto di matrimonio, quindi non stupitevi se incontrate una sposa."
+   ],
+   [
+    "La caletta",
+    "Bagno e relax",
+    "Sotto gli edifici c'è una piccola caletta con acqua limpida e piattaforme di roccia, con scalette che scendono in mare. D'estate ci sono lettini e un bar sull'acqua. Il mare diventa subito profondo, quindi è più adatto a nuotatori sicuri e a chi fa snorkeling che ai bambini piccoli. Grazie per aver visitato con me le Terme di Kallithea!"
+   ]
+  ],
+  "es": [
+   [
+    "La rotonda",
+    "El antiguo balneario",
+    "Bienvenidos a las Termas de Kallithea, en la costa, a unos nueve kilómetros al sur de la ciudad de Rodas. Ya en la Antigüedad la gente venía aquí por el agua curativa del manantial. Los edificios que veis, con la rotonda blanca y su cúpula, los construyeron los italianos a finales de los años veinte y después se restauraron. El lugar ha salido también en varias películas. La entrada cuesta poco."
+   ],
+   [
+    "Los jardines",
+    "Palmeras y arcos",
+    "Pasead por los jardines, entre palmeras, flores y arcos con sombra. Mirad al suelo: muchos caminos y patios están decorados con mosaicos de guijarros blancos y negros, una artesanía tradicional del Dodecaneso. Es un sitio muy popular para fotos de boda, así que no os extrañéis si os cruzáis con una novia."
+   ],
+   [
+    "La cala",
+    "Baño y descanso",
+    "Bajo los edificios hay una pequeña cala de agua cristalina con plataformas de roca y escalerillas para bajar al mar. En verano hay hamacas y un café junto al agua. El mar cubre enseguida, así que es mejor para nadadores seguros y para hacer snorkel que para niños pequeños. ¡Gracias por visitar conmigo las Termas de Kallithea!"
+   ]
+  ],
+  "nl": [
+   [
+    "De rotonde",
+    "Het oude kuuroord",
+    "Welkom bij de bronnen van Kallithea, aan de kust zo'n negen kilometer ten zuiden van Rhodos-stad. Al in de oudheid kwamen mensen hier voor het geneeskrachtige bronwater. De gebouwen die je ziet, met de witte rotonde en de koepel, zijn eind jaren twintig door de Italianen gebouwd en later gerestaureerd. De plek is ook in verschillende films te zien geweest. De toegang kost een klein bedrag."
+   ],
+   [
+    "De tuinen",
+    "Palmen en bogen",
+    "Wandel door de tuinen, tussen palmbomen, bloemen en schaduwrijke bogen. Kijk naar de grond: veel paden en binnenplaatsen zijn versierd met mozaïeken van zwarte en witte kiezels, een traditioneel ambacht van de Dodekanesos. Het is een geliefde plek voor trouwfoto's, dus kijk niet raar op als je een bruid tegenkomt."
+   ],
+   [
+    "De kleine baai",
+    "Zwemmen en ontspannen",
+    "Onder de gebouwen ligt een kleine baai met helder water en rotsplateaus, met trappen de zee in. In de zomer zijn er ligbedden en een café aan het water. De zee wordt snel diep, dus het is meer iets voor goede zwemmers en snorkelaars dan voor kleine kinderen. Bedankt dat je de bronnen van Kallithea met mij hebt bezocht!"
+   ]
+  ],
+  "pl": [
+   [
+    "Rotunda",
+    "Dawne uzdrowisko",
+    "Witajcie w Źródłach Kallithei, na wybrzeżu około dziewięciu kilometrów na południe od miasta Rodos. Już w starożytności ludzie przychodzili tu po leczniczą wodę ze źródła. Budynki, które widzicie, z białą rotundą i kopułą, zbudowali Włosi pod koniec lat dwudziestych, a później je odrestaurowano. Miejsce pojawiło się też w kilku filmach. Wstęp jest płatny, ale niedrogi."
+   ],
+   [
+    "Ogrody",
+    "Palmy i łuki",
+    "Przejdźcie się po ogrodach, między palmami, kwiatami i zacienionymi łukami. Spójrzcie pod nogi: wiele ścieżek i dziedzińców zdobią mozaiki z czarnych i białych kamyków, tradycyjne rzemiosło Dodekanezu. To popularne miejsce na zdjęcia ślubne, więc nie zdziwcie się, jeśli spotkacie pannę młodą."
+   ],
+   [
+    "Zatoczka",
+    "Kąpiel i odpoczynek",
+    "Pod budynkami jest mała zatoczka z przejrzystą wodą i skalnymi platformami, z drabinkami prowadzącymi do morza. Latem są tu leżaki i kawiarnia nad wodą. Szybko robi się głęboko, więc to miejsce bardziej dla pewnych pływaków i miłośników snorkelingu niż dla małych dzieci. Dziękuję, że odwiedziliście ze mną Źródła Kallithei!"
+   ]
+  ],
+  "cs": [
+   [
+    "Rotunda",
+    "Staré lázně",
+    "Vítejte u pramenů Kallithea, na pobřeží asi devět kilometrů jižně od města Rhodos. Už ve starověku sem lidé chodili pro léčivou pramenitou vodu. Budovy, které vidíte, s bílou rotundou a kupolí, postavili Italové koncem dvacátých let a později byly obnoveny. Místo se objevilo i v několika filmech. Vstup stojí malý poplatek."
+   ],
+   [
+    "Zahrady",
+    "Palmy a oblouky",
+    "Projděte se zahradami mezi palmami, květinami a stinnými oblouky. Podívejte se pod nohy: mnoho cest a nádvoří zdobí mozaiky z černých a bílých oblázků, tradiční řemeslo Dodekanés. Je to oblíbené místo pro svatební fotky, takže se nedivte, když potkáte nevěstu."
+   ],
+   [
+    "Zátoka",
+    "Koupání a odpočinek",
+    "Pod budovami je malá zátoka s průzračnou vodou a skalními plošinami, ze kterých vedou do moře žebříky. V létě tu jsou lehátka a kavárna u vody. Moře se rychle prohlubuje, takže se hodí spíš pro jisté plavce a šnorchlaře než pro malé děti. Děkuji, že jste se mnou navštívili prameny Kallithea!"
+   ]
+  ],
+  "hu": [
+   [
+    "A rotunda",
+    "A régi fürdő",
+    "Üdv a Kallithea-forrásoknál, a tengerparton, Rodosz városától körülbelül kilenc kilométerre délre. Már az ókorban is idejöttek az emberek a forrás gyógyító vizéért. Az épületeket, amelyeket látsz, a fehér, kupolás rotundával, az olaszok építették a húszas évek végén, később felújították őket. A hely több filmben is szerepelt. A belépő kis díjba kerül."
+   ],
+   [
+    "A kertek",
+    "Pálmák és boltívek",
+    "Sétálj végig a kerteken, pálmafák, virágok és árnyas boltívek között. Nézz a lábad elé: sok ösvényt és udvart fekete-fehér kavicsmozaik díszít, ami a Dodekanészosz hagyományos mestersége. Kedvelt hely az esküvői fotókhoz, úgyhogy ne lepődj meg, ha menyasszonnyal találkozol."
+   ],
+   [
+    "A kis öböl",
+    "Fürdés és pihenés",
+    "Az épületek alatt egy kis öböl van tiszta vízzel és sziklateraszokkal, ahonnan létrák vezetnek a tengerbe. Nyáron napozóágyak és egy vízparti kávézó is van. A tenger gyorsan mélyül, ezért inkább a magabiztos úszóknak és a sznorkelezőknek való, mint a kisgyerekeknek. Köszönöm, hogy velem látogattad meg a Kallithea-forrásokat!"
+   ]
+  ],
+  "sv": [
+   [
+    "Rotundan",
+    "Det gamla kurbadet",
+    "Välkommen till Kallitheas källor, vid kusten ungefär nio kilometer söder om Rhodos stad. Redan under antiken kom människor hit för det läkande källvattnet. Byggnaderna du ser, med den vita rotundan och dess kupol, byggdes av italienarna i slutet av tjugotalet och har sedan restaurerats. Platsen har också synts i flera filmer. Det kostar en liten avgift att komma in."
+   ],
+   [
+    "Trädgårdarna",
+    "Palmer och valv",
+    "Promenera genom trädgårdarna, mellan palmer, blommor och skuggiga valv. Titta ner på marken: många gångar och gårdar är dekorerade med mosaik av svarta och vita småstenar, ett traditionellt hantverk på Dodekaneserna. Det är en populär plats för bröllopsfoton, så bli inte förvånad om du möter en brud."
+   ],
+   [
+    "Viken",
+    "Bad och vila",
+    "Nedanför byggnaderna finns en liten vik med klart vatten och klipphyllor, med stegar ner i havet. På sommaren finns solstolar och ett kafé vid vattnet. Det blir snabbt djupt, så platsen passar bättre för vana simmare och snorklare än för små barn. Tack för att du besökte Kallitheas källor med mig!"
+   ]
+  ],
+  "da": [
+   [
+    "Rotunden",
+    "Det gamle kurbad",
+    "Velkommen til Kallithea-kilderne, ved kysten omkring ni kilometer syd for Rhodos by. Allerede i oldtiden kom folk hertil for det helbredende kildevand. Bygningerne, du ser, med den hvide rotunde og dens kuppel, blev bygget af italienerne sidst i tyverne og er siden blevet restaureret. Stedet har også været med i flere film. Der er en lille entré."
+   ],
+   [
+    "Haverne",
+    "Palmer og buer",
+    "Gå en tur gennem haverne, mellem palmer, blomster og skyggefulde buer. Kig ned: mange stier og gårde er udsmykket med mosaikker af sorte og hvide småsten, et traditionelt håndværk på Dodekaneserne. Det er et populært sted for bryllupsbilleder, så bliv ikke overrasket, hvis du møder en brud."
+   ],
+   [
+    "Den lille bugt",
+    "Bad og afslapning",
+    "Under bygningerne ligger en lille bugt med klart vand og klippeplateauer, hvor stiger fører ned i havet. Om sommeren er der liggestole og en café ved vandet. Havet bliver hurtigt dybt, så stedet passer bedre til sikre svømmere og snorklere end til små børn. Tak, fordi du besøgte Kallithea-kilderne med mig!"
+   ]
+  ],
+  "no": [
+   [
+    "Rotunden",
+    "Det gamle kurbadet",
+    "Velkommen til Kallithea-kildene, ved kysten omtrent ni kilometer sør for Rhodos by. Allerede i oldtiden kom folk hit for det helbredende kildevannet. Bygningene du ser, med den hvite rotunden og kuppelen, ble bygget av italienerne på slutten av tjuetallet og senere restaurert. Stedet har også vært med i flere filmer. Det koster litt å komme inn."
+   ],
+   [
+    "Hagene",
+    "Palmer og buer",
+    "Gå en tur gjennom hagene, mellom palmer, blomster og skyggefulle buer. Se ned: mange stier og gårdsplasser er pyntet med mosaikk av svarte og hvite småstein, et tradisjonelt håndverk på Dodekanesene. Det er et populært sted for bryllupsbilder, så ikke bli overrasket om du møter en brud."
+   ],
+   [
+    "Den lille bukta",
+    "Bad og avslapning",
+    "Nedenfor bygningene ligger en liten bukt med klart vann og fjellhyller, med stiger ned i sjøen. Om sommeren er det solsenger og en kafé ved vannet. Havet blir fort dypt, så stedet passer bedre for trygge svømmere og snorklere enn for små barn. Takk for at du besøkte Kallithea-kildene med meg!"
+   ]
+  ],
+  "fi": [
+   [
+    "Rotunda",
+    "Vanha kylpylä",
+    "Tervetuloa Kallithean lähteille, rannikolle noin yhdeksän kilometriä Rodoksen kaupungista etelään. Jo antiikin aikaan ihmiset tulivat tänne lähteen parantavan veden takia. Rakennukset, jotka näet, valkoinen kupolikattoinen rotunda mukaan lukien, italialaiset rakensivat kaksikymmentäluvun lopulla, ja myöhemmin ne kunnostettiin. Paikka on nähty myös useissa elokuvissa. Sisäänpääsy maksaa vähän."
+   ],
+   [
+    "Puutarhat",
+    "Palmuja ja kaaria",
+    "Kävele puutarhoissa palmujen, kukkien ja varjoisten kaarien lomassa. Katso maahan: monia polkuja ja pihoja koristavat mustista ja valkoisista kivistä tehdyt mosaiikit, Dodekanesian perinteistä käsityötä. Paikka on suosittu hääkuvauksissa, joten älä ihmettele, jos vastaan tulee morsian."
+   ],
+   [
+    "Pieni lahti",
+    "Uintia ja lepoa",
+    "Rakennusten alapuolella on pieni lahti, jossa on kirkas vesi ja kalliotasanteita, joilta tikkaat vievät mereen. Kesällä on aurinkotuoleja ja kahvila veden äärellä. Meri syvenee nopeasti, joten paikka sopii paremmin varmoille uimareille ja snorklaajille kuin pienille lapsille. Kiitos, että vierailit kanssani Kallithean lähteillä!"
+   ]
+  ]
+ }
+}
