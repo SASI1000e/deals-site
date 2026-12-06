@@ -1,0 +1,324 @@
+{
+ "slug": "prasonisi-360",
+ "image": "img/prasonisi.jpg",
+ "gyg": "Prasonisi",
+ "guide": "prasonisi-beach-guide",
+ "desc": "Prasonisi in three real 360° panoramas: the beach at the southern tip of Rhodes, the sandbar between two seas and the old lighthouse on the island, with an audio guide in 15 languages.",
+ "stops": [
+  {
+   "pano": "CIABIhBrATVPbIe3LiFL4DOyTzrK",
+   "kind": "photo",
+   "lat": 35.8900714,
+   "lon": 27.7745536,
+   "heading": 270,
+   "pitch": 0
+  },
+  {
+   "pano": "CIHM0ogKEICAgICa0piNDA",
+   "kind": "photo",
+   "lat": 35.885606,
+   "lon": 27.7714921,
+   "heading": 0,
+   "pitch": 0
+  },
+  {
+   "pano": "CIHM0ogKEICAgID4sd-grwE",
+   "kind": "photo",
+   "lat": 35.8789224,
+   "lon": 27.7511081,
+   "heading": 270,
+   "pitch": 5
+  }
+ ],
+ "title": {
+  "en": "Prasonisi 360°",
+  "he": "פרסוניסי 360°",
+  "el": "Πρασονήσι 360°",
+  "fr": "Prasonisi 360°",
+  "de": "Prasonisi 360°",
+  "it": "Prasonisi 360°",
+  "es": "Prasonisi 360°",
+  "nl": "Prasonisi 360°",
+  "pl": "Prasonisi 360°",
+  "cs": "Prasonisi 360°",
+  "hu": "Praszoniszi 360°",
+  "sv": "Prasonisi 360°",
+  "da": "Prasonisi 360°",
+  "no": "Prasonisi 360°",
+  "fi": "Prasonisi 360°"
+ },
+ "place": {
+  "en": "Prasonisi",
+  "he": "פרסוניסי",
+  "el": "το Πρασονήσι",
+  "fr": "Prasonisi",
+  "de": "Prasonisi",
+  "it": "Prasonisi",
+  "es": "Prasonisi",
+  "nl": "Prasonisi",
+  "pl": "Prasonisi",
+  "cs": "Prasonisi",
+  "hu": "Praszoniszi",
+  "sv": "Prasonisi",
+  "da": "Prasonisi",
+  "no": "Prasonisi",
+  "fi": "Prasonisi"
+ },
+ "text": {
+  "en": [
+   [
+    "Prasonisi",
+    "At the edge of Rhodes",
+    "Welcome to Prasonisi, at the far southern tip of Rhodes, about ninety kilometres from Rhodes Town. Here a narrow strip of sand joins Rhodes to a small island. On one side is the Aegean, often with big waves; on the other, the calmer Mediterranean. It's one of the best places in Europe for windsurfing and kitesurfing."
+   ],
+   [
+    "The sandbar",
+    "Between two seas",
+    "This is the sandbar, with water on both sides. In summer you can often walk across to the island, but conditions change, and in winter the sea can cover it completely. If waves wash over the path, turn back. Look up at the colourful kites, and stay outside the areas where kitesurfers launch and land."
+   ],
+   [
+    "The lighthouse",
+    "On the island",
+    "On the island stands an old stone lighthouse, looking out over the open sea. The walk up is rocky and windy, with no shade, so wear good shoes and bring water and a hat. From here you see the whole sandbar and both seas below you. It's a long drive back, so leave time for the road. Thank you for exploring Prasonisi with me!"
+   ]
+  ],
+  "he": [
+   [
+    "פרסוניסי",
+    "בקצה של רודוס",
+    "ברוכים הבאים לפרסוניסי, בקצה הדרומי של רודוס, כתשעים קילומטרים מהעיר רודוס. כאן רצועת חול צרה מחברת את רודוס לאי קטן. מצד אחד הים האגאי, הרבה פעמים עם גלים גדולים, ומהצד השני הים התיכון הרגוע יותר. זה אחד המקומות הטובים באירופה לגלישת רוח ולקייט."
+   ],
+   [
+    "רצועת החול",
+    "בין שני ימים",
+    "זאת רצועת החול, עם מים משני הצדדים. בקיץ אפשר לרוב ללכת ברגל עד האי, אבל התנאים משתנים, ובחורף הים יכול לכסות אותה לגמרי. אם גלים שוטפים את השביל, חזרו אחורה. הביטו למעלה אל העפיפונים הצבעוניים, והישארו מחוץ לאזורים שבהם גולשי הקייט ממריאים ונוחתים."
+   ],
+   [
+    "המגדלור",
+    "על האי",
+    "על האי עומד מגדלור אבן ישן שצופה אל הים הפתוח. העלייה אליו סלעית ומלאת רוח, בלי צל, אז נעלו נעליים טובות וקחו מים וכובע. מכאן רואים את כל רצועת החול ואת שני הימים מתחתיכם. הדרך חזרה ארוכה, אז השאירו זמן לנסיעה. תודה שגיליתם איתי את פרסוניסי!"
+   ]
+  ],
+  "el": [
+   [
+    "Πρασονήσι",
+    "Στην άκρη της Ρόδου",
+    "Καλώς ήρθατε στο Πρασονήσι, στο νοτιότερο άκρο της Ρόδου, περίπου ενενήντα χιλιόμετρα από την πόλη της Ρόδου. Εδώ μια στενή λωρίδα άμμου ενώνει τη Ρόδο με ένα μικρό νησί. Από τη μία πλευρά είναι το Αιγαίο, συχνά με μεγάλα κύματα, κι από την άλλη η πιο ήρεμη Μεσόγειος. Είναι από τα καλύτερα σημεία της Ευρώπης για γουιντσέρφινγκ και καϊτσέρφινγκ."
+   ],
+   [
+    "Η αμμολωρίδα",
+    "Ανάμεσα σε δύο θάλασσες",
+    "Αυτή είναι η αμμολωρίδα, με νερό και από τις δύο πλευρές. Το καλοκαίρι συνήθως μπορείτε να περπατήσετε ως το νησί, όμως οι συνθήκες αλλάζουν, και τον χειμώνα η θάλασσα μπορεί να τη σκεπάσει εντελώς. Αν τα κύματα περνούν πάνω από το μονοπάτι, γυρίστε πίσω. Κοιτάξτε ψηλά τους χρωματιστούς χαρταετούς και μείνετε έξω από τις ζώνες όπου απογειώνονται και προσγειώνονται οι καϊτσέρφερ."
+   ],
+   [
+    "Ο φάρος",
+    "Πάνω στο νησί",
+    "Στο νησί στέκεται ένας παλιός πέτρινος φάρος που αγναντεύει το ανοιχτό πέλαγος. Η ανάβαση είναι πετρώδης και με αέρα, χωρίς σκιά, οπότε φορέστε καλά παπούτσια και πάρτε νερό και καπέλο. Από εδώ βλέπετε όλη την αμμολωρίδα και τις δύο θάλασσες από κάτω σας. Η επιστροφή με το αυτοκίνητο είναι μεγάλη, οπότε αφήστε χρόνο για τον δρόμο. Ευχαριστώ που εξερευνήσατε μαζί μου το Πρασονήσι!"
+   ]
+  ],
+  "fr": [
+   [
+    "Prasonisi",
+    "Au bout de Rhodes",
+    "Bienvenue à Prasonisi, à l'extrême pointe sud de Rhodes, à environ quatre-vingt-dix kilomètres de la ville de Rhodes. Ici, une étroite bande de sable relie Rhodes à une petite île. D'un côté la mer Égée, souvent avec de grosses vagues ; de l'autre, la Méditerranée, plus calme. C'est l'un des meilleurs spots d'Europe pour la planche à voile et le kitesurf."
+   ],
+   [
+    "La langue de sable",
+    "Entre deux mers",
+    "Voici la langue de sable, avec de l'eau des deux côtés. En été, on peut souvent la traverser à pied jusqu'à l'île, mais les conditions changent, et en hiver la mer peut la recouvrir entièrement. Si les vagues passent sur le chemin, faites demi-tour. Levez les yeux vers les ailes colorées, et restez en dehors des zones de décollage et d'atterrissage des kitesurfeurs."
+   ],
+   [
+    "Le phare",
+    "Sur l'île",
+    "Sur l'île se dresse un vieux phare de pierre qui regarde le large. La montée est rocailleuse et ventée, sans ombre : mettez de bonnes chaussures et prenez de l'eau et un chapeau. D'ici, vous voyez toute la langue de sable et les deux mers à vos pieds. Le retour en voiture est long, prévoyez du temps pour la route. Merci d'avoir exploré Prasonisi avec moi !"
+   ]
+  ],
+  "de": [
+   [
+    "Prasonisi",
+    "Am Ende von Rhodos",
+    "Willkommen in Prasonisi, an der äußersten Südspitze von Rhodos, etwa neunzig Kilometer von Rhodos-Stadt entfernt. Hier verbindet ein schmaler Sandstreifen Rhodos mit einer kleinen Insel. Auf der einen Seite liegt die Ägäis, oft mit hohen Wellen, auf der anderen das ruhigere Mittelmeer. Es ist einer der besten Orte Europas zum Windsurfen und Kitesurfen."
+   ],
+   [
+    "Die Sandbank",
+    "Zwischen zwei Meeren",
+    "Das ist die Sandbank, mit Wasser auf beiden Seiten. Im Sommer kann man oft zu Fuß zur Insel hinübergehen, aber die Bedingungen ändern sich, und im Winter kann das Meer sie ganz überspülen. Wenn Wellen über den Weg schwappen, kehren Sie um. Schauen Sie hinauf zu den bunten Kites und halten Sie sich von den Bereichen fern, in denen die Kitesurfer starten und landen."
+   ],
+   [
+    "Der Leuchtturm",
+    "Auf der Insel",
+    "Auf der Insel steht ein alter steinerner Leuchtturm mit Blick aufs offene Meer. Der Weg hinauf ist steinig und windig, ohne Schatten, tragen Sie also gute Schuhe und nehmen Sie Wasser und einen Hut mit. Von hier sehen Sie die ganze Sandbank und beide Meere unter sich. Die Rückfahrt ist lang, planen Sie genug Zeit für die Straße ein. Danke, dass Sie Prasonisi mit mir entdeckt haben!"
+   ]
+  ],
+  "it": [
+   [
+    "Prasonisi",
+    "Alla fine di Rodi",
+    "Benvenuti a Prasonisi, all'estrema punta sud di Rodi, a circa novanta chilometri dalla città di Rodi. Qui una sottile lingua di sabbia unisce Rodi a una piccola isola. Da un lato c'è l'Egeo, spesso con onde alte; dall'altro il Mediterraneo, più calmo. È uno dei posti migliori d'Europa per il windsurf e il kitesurf."
+   ],
+   [
+    "La lingua di sabbia",
+    "Tra due mari",
+    "Questa è la lingua di sabbia, con l'acqua da entrambi i lati. D'estate spesso si può attraversare a piedi fino all'isola, ma le condizioni cambiano, e d'inverno il mare può coprirla del tutto. Se le onde passano sopra il sentiero, tornate indietro. Alzate lo sguardo verso gli aquiloni colorati e restate fuori dalle zone dove i kitesurfisti decollano e atterrano."
+   ],
+   [
+    "Il faro",
+    "Sull'isola",
+    "Sull'isola sorge un vecchio faro di pietra che guarda il mare aperto. La salita è sassosa e ventosa, senza ombra, quindi mettete scarpe buone e portate acqua e un cappello. Da qui vedete tutta la lingua di sabbia e i due mari sotto di voi. Il ritorno in auto è lungo, lasciate tempo per la strada. Grazie per aver esplorato Prasonisi con me!"
+   ]
+  ],
+  "es": [
+   [
+    "Prasonisi",
+    "En el extremo de Rodas",
+    "Bienvenidos a Prasonisi, en la punta sur de Rodas, a unos noventa kilómetros de la ciudad de Rodas. Aquí una estrecha franja de arena une Rodas con una pequeña isla. A un lado está el Egeo, a menudo con olas grandes; al otro, el Mediterráneo, más tranquilo. Es uno de los mejores lugares de Europa para el windsurf y el kitesurf."
+   ],
+   [
+    "La lengua de arena",
+    "Entre dos mares",
+    "Esta es la lengua de arena, con agua a ambos lados. En verano a menudo se puede cruzar a pie hasta la isla, pero las condiciones cambian, y en invierno el mar puede cubrirla por completo. Si las olas pasan por encima del camino, volved atrás. Mirad arriba a las cometas de colores y quedaos fuera de las zonas donde despegan y aterrizan los kitesurfistas."
+   ],
+   [
+    "El faro",
+    "En la isla",
+    "En la isla se alza un viejo faro de piedra que mira al mar abierto. La subida es pedregosa y con viento, sin sombra, así que llevad buen calzado, agua y un sombrero. Desde aquí veis toda la lengua de arena y los dos mares a vuestros pies. La vuelta en coche es larga, dejad tiempo para la carretera. ¡Gracias por explorar Prasonisi conmigo!"
+   ]
+  ],
+  "nl": [
+   [
+    "Prasonisi",
+    "Aan het eind van Rhodos",
+    "Welkom in Prasonisi, op de uiterste zuidpunt van Rhodos, zo'n negentig kilometer van Rhodos-stad. Hier verbindt een smalle zandstrook Rhodos met een klein eiland. Aan de ene kant ligt de Egeïsche Zee, vaak met hoge golven, aan de andere kant de rustigere Middellandse Zee. Het is een van de beste plekken in Europa om te windsurfen en te kitesurfen."
+   ],
+   [
+    "De zandbank",
+    "Tussen twee zeeën",
+    "Dit is de zandbank, met water aan beide kanten. In de zomer kun je vaak naar het eiland lopen, maar de omstandigheden veranderen, en in de winter kan de zee hem helemaal bedekken. Spoelen er golven over het pad, keer dan om. Kijk omhoog naar de kleurige kites en blijf buiten de zones waar kitesurfers opstijgen en landen."
+   ],
+   [
+    "De vuurtoren",
+    "Op het eiland",
+    "Op het eiland staat een oude stenen vuurtoren die uitkijkt over de open zee. De klim is rotsig en winderig, zonder schaduw, dus trek goede schoenen aan en neem water en een hoed mee. Van hier zie je de hele zandbank en beide zeeën onder je. De terugrit is lang, dus houd tijd over voor de weg. Bedankt dat je Prasonisi met mij hebt ontdekt!"
+   ]
+  ],
+  "pl": [
+   [
+    "Prasonisi",
+    "Na krańcu Rodos",
+    "Witajcie w Prasonisi, na samym południowym krańcu Rodos, około dziewięćdziesięciu kilometrów od miasta Rodos. Tutaj wąski pas piasku łączy Rodos z małą wyspą. Po jednej stronie jest Morze Egejskie, często z wysokimi falami, po drugiej spokojniejsze Morze Śródziemne. To jedno z najlepszych miejsc w Europie do windsurfingu i kitesurfingu."
+   ],
+   [
+    "Mierzeja",
+    "Między dwoma morzami",
+    "To piaszczysta mierzeja, z wodą po obu stronach. Latem często można przejść nią na wyspę, ale warunki się zmieniają, a zimą morze potrafi ją całkiem zalać. Jeśli fale przelewają się przez ścieżkę, zawróćcie. Spójrzcie w górę na kolorowe latawce i trzymajcie się z dala od miejsc, gdzie kitesurferzy startują i lądują."
+   ],
+   [
+    "Latarnia morska",
+    "Na wyspie",
+    "Na wyspie stoi stara kamienna latarnia morska, patrząca na otwarte morze. Podejście jest kamieniste i wietrzne, bez cienia, więc załóżcie dobre buty i weźcie wodę i kapelusz. Stąd widać całą mierzeję i oba morza pod wami. Powrót samochodem jest długi, więc zostawcie sobie czas na drogę. Dziękuję, że odkryliście ze mną Prasonisi!"
+   ]
+  ],
+  "cs": [
+   [
+    "Prasonisi",
+    "Na konci Rhodu",
+    "Vítejte v Prasonisi, na samém jižním cípu Rhodu, asi devadesát kilometrů od města Rhodos. Úzký pruh písku tu spojuje Rhodos s malým ostrovem. Na jedné straně je Egejské moře, často s velkými vlnami, na druhé klidnější Středozemní moře. Je to jedno z nejlepších míst v Evropě na windsurfing a kitesurfing."
+   ],
+   [
+    "Písečná kosa",
+    "Mezi dvěma moři",
+    "Tohle je písečná kosa, s vodou z obou stran. V létě se po ní často dá přejít na ostrov, ale podmínky se mění a v zimě ji moře může úplně zaplavit. Pokud přes cestu přelévají vlny, vraťte se. Podívejte se nahoru na barevné draky a držte se mimo prostory, kde kiteboardisté startují a přistávají."
+   ],
+   [
+    "Maják",
+    "Na ostrově",
+    "Na ostrově stojí starý kamenný maják s výhledem na otevřené moře. Cesta nahoru je kamenitá a větrná, bez stínu, takže si vezměte dobré boty, vodu a klobouk. Odsud vidíte celou písečnou kosu a obě moře pod sebou. Cesta autem zpátky je dlouhá, tak si nechte čas. Děkuji, že jste se mnou objevili Prasonisi!"
+   ]
+  ],
+  "hu": [
+   [
+    "Praszoniszi",
+    "Rodosz végén",
+    "Üdv Praszoniszin, Rodosz legdélebbi csücskén, körülbelül kilencven kilométerre Rodosz városától. Itt egy keskeny homoksáv köti össze Rodoszt egy kis szigettel. Az egyik oldalon az Égei-tenger, gyakran nagy hullámokkal, a másikon a nyugodtabb Földközi-tenger. Európa egyik legjobb helye a szörfözéshez és a kite-szörfhöz."
+   ],
+   [
+    "A homokpad",
+    "Két tenger között",
+    "Ez a homokpad, mindkét oldalán vízzel. Nyáron gyakran át lehet sétálni rajta a szigetre, de a körülmények változnak, télen pedig a tenger teljesen el is boríthatja. Ha a hullámok átcsapnak az ösvényen, fordulj vissza. Nézz fel a színes sárkányokra, és maradj távol azoktól a területektől, ahol a kite-szörfösök elstartolnak és landolnak."
+   ],
+   [
+    "A világítótorony",
+    "A szigeten",
+    "A szigeten egy régi kő világítótorony áll, a nyílt tengerre nézve. A feljutás köves és szeles, árnyék nélkül, ezért vegyél jó cipőt, és vigyél vizet és kalapot. Innen az egész homokpadot és mindkét tengert látod magad alatt. Hosszú az út vissza autóval, ezért hagyj rá időt. Köszönöm, hogy velem fedezted fel Praszoniszit!"
+   ]
+  ],
+  "sv": [
+   [
+    "Prasonisi",
+    "Vid Rhodos yttersta spets",
+    "Välkommen till Prasonisi, längst ner på Rhodos sydspets, ungefär nittio kilometer från Rhodos stad. Här förenar en smal sandremsa Rhodos med en liten ö. På ena sidan ligger Egeiska havet, ofta med höga vågor, på den andra det lugnare Medelhavet. Det är en av Europas bästa platser för vindsurfing och kitesurfing."
+   ],
+   [
+    "Sandbanken",
+    "Mellan två hav",
+    "Det här är sandbanken, med vatten på båda sidor. På sommaren kan du ofta gå över till ön, men förhållandena ändras, och på vintern kan havet täcka den helt. Om vågor sköljer över stigen, vänd tillbaka. Titta upp mot de färgglada drakarna, och håll dig utanför områdena där kitesurfarna startar och landar."
+   ],
+   [
+    "Fyren",
+    "På ön",
+    "På ön står en gammal fyr av sten som blickar ut över öppna havet. Vägen upp är stenig och blåsig, utan skugga, så ha bra skor och ta med vatten och hatt. Härifrån ser du hela sandbanken och båda haven under dig. Det är en lång bilresa tillbaka, så ge dig tid för vägen. Tack för att du utforskade Prasonisi med mig!"
+   ]
+  ],
+  "da": [
+   [
+    "Prasonisi",
+    "Ved Rhodos' yderste spids",
+    "Velkommen til Prasonisi, helt ude på Rhodos' sydspids, omkring halvfems kilometer fra Rhodos by. Her forbinder en smal sandstribe Rhodos med en lille ø. På den ene side ligger Det Ægæiske Hav, ofte med store bølger, på den anden det roligere Middelhav. Det er et af de bedste steder i Europa til windsurfing og kitesurfing."
+   ],
+   [
+    "Sandrevlen",
+    "Mellem to have",
+    "Det her er sandrevlen, med vand på begge sider. Om sommeren kan du ofte gå over til øen, men forholdene skifter, og om vinteren kan havet dække den helt. Hvis bølgerne skyller hen over stien, så vend om. Kig op på de farverige drager, og hold dig uden for de områder, hvor kitesurferne starter og lander."
+   ],
+   [
+    "Fyrtårnet",
+    "På øen",
+    "På øen står et gammelt fyrtårn af sten med udsigt over det åbne hav. Turen op er stenet og blæsende, uden skygge, så tag gode sko på og vand og hat med. Herfra ser du hele sandrevlen og begge have under dig. Det er en lang køretur tilbage, så sæt tid af til vejen. Tak, fordi du udforskede Prasonisi med mig!"
+   ]
+  ],
+  "no": [
+   [
+    "Prasonisi",
+    "Ytterst på Rhodos",
+    "Velkommen til Prasonisi, helt ytterst på sørspissen av Rhodos, omtrent nitti kilometer fra Rhodos by. Her binder en smal sandstripe Rhodos sammen med en liten øy. På den ene siden ligger Egeerhavet, ofte med store bølger, på den andre det roligere Middelhavet. Det er et av de beste stedene i Europa for brettseiling og kitesurfing."
+   ],
+   [
+    "Sandtangen",
+    "Mellom to hav",
+    "Dette er sandtangen, med vann på begge sider. Om sommeren kan du ofte gå over til øya, men forholdene endrer seg, og om vinteren kan havet dekke den helt. Hvis bølgene skyller over stien, snu. Se opp på de fargerike dragene, og hold deg unna områdene der kitesurferne starter og lander."
+   ],
+   [
+    "Fyret",
+    "På øya",
+    "På øya står et gammelt fyr av stein som ser ut over åpent hav. Turen opp er steinete og vindfull, uten skygge, så ta på gode sko og ha med vann og hatt. Herfra ser du hele sandtangen og begge havene under deg. Det er en lang kjøretur tilbake, så sett av tid til veien. Takk for at du utforsket Prasonisi med meg!"
+   ]
+  ],
+  "fi": [
+   [
+    "Prasonisi",
+    "Rodoksen kärjessä",
+    "Tervetuloa Prasonisiin, Rodoksen eteläisimpään kärkeen, noin yhdeksänkymmenen kilometrin päähän Rodoksen kaupungista. Täällä kapea hiekkakaistale yhdistää Rodoksen pieneen saareen. Toisella puolella on Egeanmeri, usein isoine aaltoineen, toisella tyynempi Välimeri. Se on yksi Euroopan parhaista paikoista purjelautailuun ja leijalautailuun."
+   ],
+   [
+    "Hiekkasärkkä",
+    "Kahden meren välissä",
+    "Tämä on hiekkasärkkä, jonka molemmin puolin on vettä. Kesällä sitä pitkin pääsee usein kävellen saarelle, mutta olosuhteet vaihtelevat, ja talvella meri voi peittää sen kokonaan. Jos aallot huuhtovat polun yli, käänny takaisin. Katso ylös värikkäisiin leijoihin ja pysy poissa alueilta, joilla leijalautailijat lähtevät ja laskeutuvat."
+   ],
+   [
+    "Majakka",
+    "Saarella",
+    "Saarella seisoo vanha kivinen majakka, joka katsoo avomerelle. Nousu on kivikkoinen ja tuulinen, eikä varjoa ole, joten laita hyvät kengät ja ota mukaan vettä ja hattu. Täältä näet koko hiekkasärkän ja molemmat meret allasi. Paluumatka autolla on pitkä, joten varaa aikaa tielle. Kiitos, että tutkit Prasonisia kanssani!"
+   ]
+  ]
+ }
+}
