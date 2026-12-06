@@ -254,11 +254,14 @@ HOME_THEME = {   # a colour per tour, so the tiles read apart without photos
     "rhodes-immersive-360": ("#7E5A26", "#C9974F"), "lindos-immersive-360": ("#0B4F80", "#3F9AD6"),
     "butterfly-valley-360": ("#2C5A35", "#6E9F4A"), "seven-springs-360": ("#0D5C58", "#2E9E93"),
     "filerimos-360": ("#4F4470", "#8C78B5"), "rhodes-villages-360": ("#8A3A26", "#D0774F"),
+    "monolithos-360": ("#5B2A4E", "#E0864A"),
 }
 HOME_CSS = """
 .t360-head{display:flex;gap:14px;align-items:center}
 .t360-head img{width:56px;height:56px;border-radius:50%;border:2px solid var(--stone-tint);flex:none}
-.t360{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.t360{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.t360 a:first-child{grid-column:span 2}
+@media (max-width:1000px){.t360{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .t360 a{position:relative;display:grid;align-content:end;gap:6px;min-height:168px;padding:18px 18px 16px;border-radius:18px;color:#fff;text-decoration:none;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .t360 a::before{content:"360°";position:absolute;inset-inline-end:-6px;top:-18px;font:700 84px/1 Georgia,serif;letter-spacing:-.04em;color:rgba(255,255,255,.13);pointer-events:none}
 .t360 a svg{position:absolute;top:16px;inset-inline-start:18px;width:34px;height:34px;opacity:.95}
@@ -267,7 +270,7 @@ HOME_CSS = """
 .t360 a .t360-new{position:absolute;top:18px;inset-inline-end:16px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
 .t360 a:hover,.t360 a:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .t360 a{transition:transform .15s,box-shadow .15s}
-@media (max-width:760px){.t360{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.t360 a{scroll-snap-align:start;min-height:150px}}
+@media (max-width:760px){.t360 a:first-child{grid-column:auto}.t360{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.t360 a{scroll-snap-align:start;min-height:150px}}
 @media (prefers-reduced-motion:reduce){.t360 a{transition:none}.t360 a:hover{transform:none}}
 """
 RING = ('<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="6.5"/>'
