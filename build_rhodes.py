@@ -492,8 +492,25 @@ def build():
     import rhodes_img
     rhodes_img.optimize(SITE_DIR)
     ga = add_google_analytics(SITE_DIR, cfg.get("ga_measurement_id", ""))
-    print("Google Analytics tag added to %d pages" % ga)
+    print("Google Analytics tag and click tracking added to %d pages" % ga)
     print("Rhodes pages built: %d languages, sitemap.xml, robots.txt, llms.txt (%s)" % (len(LANGS), site))
+
+
+# Clicks on booking and partner links, as Google Analytics events (one event name per partner),
+# so the reports show which pages, tours and languages bring bookings. The page path comes with every event.
+CLICK_TRACKER = (
+    r'<script id="rt-clicks">(function(){function f(e){var a=e.target.closest&&e.target.closest("a[href]");'
+    r'if(!a||typeof gtag!=="function")return;var h=a.href,n="",p;'
+    r'if(/getyourguide\./.test(h))n="tour_click";'
+    r'else if(/wa\.me\/306996846590|whatsapp\.com\/send\?phone=306996846590/.test(h))n="car_whatsapp";'
+    r'else if(/tp\.media\/r\?/.test(h)){p=(h.match(/[?&]p=(\d+)/)||[])[1];'
+    r'n=p==="8645"?"hotel_click":p==="8919"?"transfer_click":p==="8310"?"esim_click":/[?&]campaign_id=1(&|$)/.test(h)||p==="647"?"flight_click":"partner_click";}'
+    r'else if(/aviasales\.|kiwi\.com|skyscanner\./.test(h))n="flight_click";'
+    r'else if(/booking\.com/.test(h))n="hotel_click";'
+    r'if(!n)return;var s=a.closest("[id]");'
+    r'gtag("event",n,{link_url:h.slice(0,300),placement:s?s.id:"",page_lang:document.documentElement.lang||"",'
+    r'link_text:(a.textContent||"").replace(/\s+/g," ").trim().slice(0,80)});}'
+    r'document.addEventListener("click",f,true);document.addEventListener("auxclick",f,true);})();</script>')
 
 
 def add_google_analytics(site_dir, ga_id):
@@ -515,9 +532,10 @@ def add_google_analytics(site_dir, ga_id):
             p = os.path.join(root, f)
             with open(p, encoding="utf-8") as fh:
                 h = fh.read()
-            if "googletagmanager.com/gtag/js" in h:
+            add = ("" if "googletagmanager.com/gtag/js" in h else tag) + ("" if 'id="rt-clicks"' in h else CLICK_TRACKER)
+            if not add:
                 continue
-            h2, k = re.subn(r"(<head\b[^>]*>)", lambda m: m.group(1) + tag, h, count=1, flags=re.I)
+            h2, k = re.subn(r"(<head\b[^>]*>)", lambda m: m.group(1) + add, h, count=1, flags=re.I)
             if k:
                 with open(p, "w", encoding="utf-8") as fh:
                     fh.write(h2)
