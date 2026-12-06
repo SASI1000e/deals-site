@@ -21,6 +21,7 @@ import rhodes_partner as RP
 import rhodes_flights as RF
 import rhodes_fly as RY
 import rhodes_places as RPL
+import rhodes_tours as RT
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -413,6 +414,12 @@ def build():
     polish_tour_pages(site)
     guide_urls.extend([site + "/guides/rhodes-immersive-360/",
                        site + "/guides/lindos-immersive-360/"])
+
+    def tour_gyg(query, slug, lang):   # GetYourGuide search in the visitor's language, tagged with the tour
+        loc = GYG_LOC.get(lang)
+        return ("https://www.getyourguide.com/" + (loc + "/" if loc else "") + "s/?"
+                + urlencode({"q": query, "partner_id": "UFE9XFV", "cmp": slug + ("" if lang == "en" else "-" + lang)}))
+    guide_urls += [site + "/" + u for u in RT.build_tours(RH_DIR, tour_gyg, RA.CAR_LANGS, LANGS)]
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
     guide_urls += RP.build_partner(css, site, SITE_DIR)
@@ -672,8 +679,11 @@ def lindos_booking(site):
              ("Guide", "Lindos guide: parking, beaches, timing", "When to go, where to park and what to skip.", "/guides/lindos-guide/", False)]
     lis = "".join('<li><a href="%s"%s><i>%s</i><b>%s</b><small>%s</small></a></li>'
                   % (esc(u), ' target="_blank" rel="sponsored noopener"' if ext else "", esc(k), esc(t), esc(d)) for k, t, d, u, ext in cards)
+    more = "".join('<li><a class="rt-more" href="/guides/%s/" data-t="%s"><b>%s</b></a></li>'
+                   % (t["slug"], esc(json.dumps(t["title"], ensure_ascii=False)), esc(t["title"]["en"])) for t in RT.load_tours())
     return ('<section class="rt-book" aria-labelledby="rt-book-h"><h2 id="rt-book-h">Plan your day in Lindos</h2>'
-            '<p>Seen enough on screen? These are the ways our group members get there.</p><ul>%s</ul></section>\n' % lis)
+            '<p>Seen enough on screen? These are the ways our group members get there.</p><ul>%s</ul></section>\n' % lis
+            + ('<section class="rt-book rt-more-tours" aria-labelledby="rt-more-h"><h2 id="rt-more-h">More 360° tours</h2><ul>%s</ul></section>\n' % more if more else ""))
 
 
 LINDOS_I18N_JS = r"""<script>
@@ -701,9 +711,11 @@ LINDOS_LABELS_JS = r"""<script>
   if(nav[0])nav[0].href='/guides/rhodes-immersive-360/?lang='+L;
   var ft=document.querySelectorAll('footer a'); if(ft[0])ft[0].href='/guides/rhodes-immersive-360/?lang='+L; if(ft[1]&&U.visitor)ft[1].textContent=U.visitor; if(ft[2]&&U.about)ft[2].textContent=U.about;
   txt('#rt-book-h',U.bookH); txt('.rt-book>p',U.bookP);
-  document.querySelectorAll('.rt-book li').forEach(function(li,i){var c=(U.cards||[])[i];if(!c)return;li.querySelector('i').textContent=c[0];li.querySelector('b').textContent=c[1];li.querySelector('small').textContent=c[2];});
-  var car=document.querySelector('.rt-book li:nth-child(4) a'); if(car&&links.car)car.href=links.car;
-  var gd=document.querySelector('.rt-book li:nth-child(5) a'); if(gd&&links.lindosGuide)gd.href=links.lindosGuide;
+  document.querySelectorAll('.rt-book:not(.rt-more-tours) li').forEach(function(li,i){var c=(U.cards||[])[i];if(!c)return;li.querySelector('i').textContent=c[0];li.querySelector('b').textContent=c[1];li.querySelector('small').textContent=c[2];});
+  var car=document.querySelector('.rt-book:not(.rt-more-tours) li:nth-child(4) a'); if(car&&links.car)car.href=links.car;
+  if(U.more)txt('#rt-more-h',U.more);
+  document.querySelectorAll('a.rt-more').forEach(function(a){try{var t=JSON.parse(a.getAttribute('data-t'));if(t[L])a.firstChild.textContent=t[L];}catch(e){} a.href=a.getAttribute('href').split('?')[0]+'?lang='+L;});
+  var gd=document.querySelector('.rt-book:not(.rt-more-tours) li:nth-child(5) a'); if(gd&&links.lindosGuide)gd.href=links.lindosGuide;
   var box=$('.rt-title'); if(!box)return;
   var sel=document.createElement('select'); sel.className='rt-lang'; sel.setAttribute('aria-label',U.lang);
   Object.keys(I).forEach(function(c){var o=document.createElement('option');o.value=c;o.lang=c;o.textContent=I[c].name;if(c===L)o.selected=true;sel.appendChild(o);});
@@ -721,6 +733,8 @@ def lindos_languages(page):
     with open(os.path.join(ROOT_DIR, "templates", "lindos-tour-i18n.json"), encoding="utf-8") as fh:
         texts = json.load(fh)
     stops = json.loads(re.search(r'<script id="stops" type="application/json">(.*?)</script>', page, re.S)[1])
+    with open(os.path.join(ROOT_DIR, "templates", "tours", "_ui.json"), encoding="utf-8") as fh:
+        more_label = json.load(fh)
     data = {}
     for code, _ in LANGS:
         t = texts.get(code)
@@ -739,7 +753,8 @@ def lindos_languages(page):
             links["car"] = "/%s/car-rental/" % code
         if code != "en" and os.path.isfile(os.path.join(RH_DIR, code, "guides", "index.html")):
             links["guides"] = "/%s/guides/" % code
-        data[code] = {"name": t["name"], "ui": t["ui"], "stops": rows, "links": links}
+        ui = dict(t["ui"], more=more_label.get(code, more_label["en"])["more"])
+        data[code] = {"name": t["name"], "ui": ui, "stops": rows, "links": links}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     page = page.replace('<details><summary lang="he">', '<details hidden><summary lang="he">', 1)
     page = page.replace('<small>Panorama by <span id="credit">', '<small><span id="by">Panorama by</span> <span id="credit">', 1)
@@ -766,6 +781,11 @@ def polish_tour_pages(site):
             page = fh.read()
         if slug == "rhodes-immersive-360":   # English is the default language now (the player switches it if needed)
             page = page.replace('<html lang="he" dir="rtl">', '<html lang="en" dir="ltr">', 1)
+            if 'id="rt-ui2"' not in page:   # compact header, a player bar under the panorama and a numbered stops strip
+                with open(os.path.join(ROOT_DIR, "templates", "oldtown-ui.css"), encoding="utf-8") as fh:
+                    page = page.replace("</head>", '<style id="rt-ui2">' + fh.read() + "</style>\n</head>", 1)
+                with open(os.path.join(ROOT_DIR, "templates", "oldtown-ui.js"), encoding="utf-8") as fh:
+                    page = page.replace("</body>", '<script id="rt-ui2-js">' + fh.read() + "</script>\n</body>", 1)
             if 'id="lindos-lang-link"' not in page:   # the Lindos tour opens in the language picked here
                 page = page.replace("</body>", '<script id="lindos-lang-link">(function(){var p=document.getElementById("language"),a=document.getElementById("lindos-tour-link");'
                                     'if(!p||!a)return;function f(){a.href="/guides/lindos-immersive-360/?lang="+p.value}p.addEventListener("change",f);setTimeout(f,0)})();</script>\n</body>', 1)
