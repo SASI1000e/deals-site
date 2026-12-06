@@ -28,6 +28,24 @@ TAGLINE = {   # what people search for: "virtual tour" + "audio guide"
     "da": "Virtuel tur med gratis lydguide", "no": "Virtuell tur med gratis lydguide", "fi": "Virtuaalikierros ja ilmainen ääniopas",
 }
 
+EMBED_TXT = {   # heading, text, copy button, copied, link to every tour
+    "en": ["Embed this tour on your website", "Free for hotels, blogs and travel sites. Paste this code into your page: the tour, the narration and the captions all work inside it.", "Copy code", "Copied ✓", "All tours to embed"],
+    "he": ["הטמיעו את הסיור באתר שלכם", "חינם לבתי מלון, בלוגים ואתרי תיירות. הדביקו את הקוד בעמוד שלכם, והסיור, הקריינות והכתוביות יעבדו בתוכו.", "העתקת הקוד", "הועתק ✓", "כל הסיורים להטמעה"],
+    "el": ["Ενσωματώστε την ξενάγηση στον ιστότοπό σας", "Δωρεάν για ξενοδοχεία, ιστολόγια και ταξιδιωτικούς ιστότοπους. Επικολλήστε τον κώδικα στη σελίδα σας: η ξενάγηση, η αφήγηση και οι υπότιτλοι λειτουργούν μέσα σε αυτήν.", "Αντιγραφή κώδικα", "Αντιγράφηκε ✓", "Όλες οι ξεναγήσεις για ενσωμάτωση"],
+    "fr": ["Intégrez cette visite à votre site", "Gratuit pour les hôtels, les blogs et les sites de voyage. Collez ce code dans votre page : la visite, la narration et les sous-titres fonctionnent à l'intérieur.", "Copier le code", "Copié ✓", "Toutes les visites à intégrer"],
+    "de": ["Diese Tour auf Ihrer Website einbinden", "Kostenlos für Hotels, Blogs und Reiseseiten. Fügen Sie den Code in Ihre Seite ein – Tour, Erzählung und Untertitel funktionieren darin.", "Code kopieren", "Kopiert ✓", "Alle Touren zum Einbinden"],
+    "it": ["Incorpora questo tour nel tuo sito", "Gratis per hotel, blog e siti di viaggio. Incolla il codice nella tua pagina: il tour, la narrazione e i sottotitoli funzionano al suo interno.", "Copia il codice", "Copiato ✓", "Tutti i tour da incorporare"],
+    "es": ["Inserta este tour en tu web", "Gratis para hoteles, blogs y webs de viajes. Pega este código en tu página: el tour, la narración y los subtítulos funcionan dentro.", "Copiar código", "Copiado ✓", "Todos los tours para insertar"],
+    "nl": ["Plaats deze tour op je website", "Gratis voor hotels, blogs en reissites. Plak deze code in je pagina: de tour, de vertelling en de ondertitels werken erin.", "Code kopiëren", "Gekopieerd ✓", "Alle tours om in te sluiten"],
+    "pl": ["Umieść tę wycieczkę na swojej stronie", "Za darmo dla hoteli, blogów i serwisów podróżniczych. Wklej ten kod na swojej stronie – wycieczka, narracja i napisy działają w środku.", "Kopiuj kod", "Skopiowano ✓", "Wszystkie wycieczki do osadzenia"],
+    "cs": ["Vložte tuto prohlídku na svůj web", "Zdarma pro hotely, blogy a cestovní weby. Vložte kód do své stránky – prohlídka, komentář i titulky v ní fungují.", "Kopírovat kód", "Zkopírováno ✓", "Všechny prohlídky k vložení"],
+    "hu": ["Ágyazd be ezt a túrát a weboldaladba", "Ingyenes szállodáknak, blogoknak és utazási oldalaknak. Másold be a kódot az oldaladba – a túra, a narráció és a feliratok benne is működnek.", "Kód másolása", "Másolva ✓", "Minden beágyazható túra"],
+    "sv": ["Bädda in turen på din webbplats", "Gratis för hotell, bloggar och resesajter. Klistra in koden på din sida – turen, berättelsen och textningen fungerar i den.", "Kopiera koden", "Kopierad ✓", "Alla turer att bädda in"],
+    "da": ["Indlejr turen på dit website", "Gratis for hoteller, blogs og rejsesider. Indsæt koden på din side – turen, fortællingen og underteksterne virker i den.", "Kopiér koden", "Kopieret ✓", "Alle ture til indlejring"],
+    "no": ["Bygg inn turen på nettstedet ditt", "Gratis for hoteller, blogger og reisesider. Lim inn koden på siden din – turen, fortellingen og tekstingen fungerer i den.", "Kopier koden", "Kopiert ✓", "Alle turer til innbygging"],
+    "fi": ["Upota kierros verkkosivustollesi", "Ilmainen hotelleille, blogeille ja matkailusivustoille. Liitä koodi sivullesi – kierros, kerronta ja tekstitys toimivat sen sisällä.", "Kopioi koodi", "Kopioitu ✓", "Kaikki upotettavat kierrokset"],
+}
+
 
 def tour_url(slug, code):
     return SITE + ("/guides/%s/" % slug if code == "en" else "/%s/guides/%s/" % (code, slug))
@@ -69,6 +87,7 @@ __ALTS__
 <meta property="og:url" content="__URL__"><meta property="og:image" content="__IMAGE__">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon-64.png">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 <style>
 :root{color-scheme:light;--ink:#102f46;--sea:#12677a;--paper:#f4f7f5;--light:#fff;--line:#d6e2e1;--sun:#f3c784;--night:#0b2638;--glass:rgba(8,28,44,.66);font:16px/1.5 Inter,system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--sea)}
@@ -164,6 +183,15 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 .mp a:hover,.mp a:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}.mp a:focus-visible{outline:3px solid #f3c784;outline-offset:2px}
 @media(max-width:700px){.mp-back{padding:0}.mp{border-radius:22px 22px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}.mp ul{grid-template-columns:repeat(2,minmax(0,1fr))}.mp a{min-height:104px}}
 @media(prefers-reduced-motion:reduce){.mp-back,.mp,.mp a{transition:none}}
+.credit{display:none;margin-inline-start:auto;color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;padding:.4rem .75rem;border-radius:100px;background:#ffffff1a}.credit:hover,.credit:focus-visible{background:#ffffff33}
+.emb{margin:1.6rem 0 0;background:var(--light);border-radius:1.1rem;box-shadow:0 10px 35px #193c4d0d;padding:clamp(1rem,3vw,1.6rem)}.emb h2{font-size:1.35rem;margin:0}.emb>p{margin:.3rem 0 .8rem;color:#4d6573;max-width:75ch}
+.emb textarea{display:block;width:100%;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#102f46;background:#f4f7f5;border:1px solid var(--line);border-radius:.7rem;padding:.7rem;resize:vertical;direction:ltr}
+.emb-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.7rem}.emb-row .btn{min-height:44px}#emb-ok{color:#1f7a4d;font-weight:700}#emb-all{margin-inline-start:auto;font-weight:600}
+html.embed .top,html.embed .story,html.embed .book,html.embed .more,html.embed .emb,html.embed footer{display:none}
+html.embed body{background:var(--night)}html.embed main{padding:0;max-width:none}
+html.embed .viewer{border-radius:0;box-shadow:none;height:100vh;height:100svh;display:flex;flex-direction:column}
+html.embed .scene{height:auto!important;min-height:0!important;flex:1}html.embed .bar2{position:static}html.embed .bar2 .hint{display:none}html.embed .credit{display:inline-flex}
+@media(max-width:700px){.emb{margin-inline:.7rem}}
 </style>
 </head>
 <body>
@@ -187,6 +215,7 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
     <button id="prev-scene" type="button" aria-label="Previous stop">←</button>
     <button id="next-scene" type="button" aria-label="Next stop">→</button>
     <span class="hint" id="hint">Drag to look around</span>
+    <a class="credit" id="credit" href="/" target="_blank" rel="noopener">Rhodes Travellers ↗</a>
   </div>
 </section>
 <article class="story">
@@ -196,6 +225,7 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 </article>
 <section class="book" aria-labelledby="book-h"><h2 id="book-h">Plan your visit</h2><p id="book-p"></p><ul class="cards" id="cards"></ul></section>
 <section class="more" aria-labelledby="more-h"><h2 id="more-h">More 360° tours</h2><ul class="tiles" id="more"></ul></section>
+<section class="emb" aria-labelledby="emb-h"><h2 id="emb-h">Embed this tour on your website</h2><p id="emb-p"></p><textarea id="emb-code" rows="5" readonly spellcheck="false" aria-labelledby="emb-h"></textarea><div class="emb-row"><button class="btn sun" id="emb-copy" type="button">Copy code</button><span id="emb-ok" role="status"></span><a id="emb-all" href="/embed/">All tours to embed</a></div></section>
 <footer>Panoramas © their authors on Google Maps · <a href="/">rhodestravelers.com</a></footer>
 </main>
 <div class="mp-back" id="more-panel" hidden><div class="mp" role="dialog" aria-modal="true" aria-labelledby="mp-h"><div class="mp-head"><h2 id="mp-h">More 360° tours</h2><button type="button" class="mp-x" id="mp-x" aria-label="×">×</button></div><ul id="mp-list"></ul></div></div>
@@ -205,9 +235,9 @@ footer{font-size:.85rem;margin:1.5rem 0 .5rem;text-align:center;color:#617681}
 <script>
 (function(){
 const byId=id=>document.getElementById(id), D=JSON.parse(byId('tour-data').textContent), I=JSON.parse(byId('tour-i18n').textContent);
-const PL=document.documentElement.dataset.lang||'en', q=new URLSearchParams(location.search).get('lang');
+const PL=document.documentElement.dataset.lang||'en', qs=new URLSearchParams(location.search), q=qs.get('lang'), EMB=qs.get('embed')==='1';
 const path=c=>(c==='en'?'':'/'+c)+'/guides/'+D.slug+'/';   // every language has its own address
-if(q&&I[q]&&q!==PL){ location.replace(path(q)+location.hash); return; }   // old ?lang=xx links
+if(q&&I[q]&&q!==PL){ location.replace(path(q)+(EMB?'?embed=1':'')+location.hash); return; }   // old ?lang=xx links
 const L=I[PL]?PL:'en', T=I[L], U=T.ui, rtl=L==='he';
 const tourUrl=s=>s==='rhodes-immersive-360'?'/guides/'+s+'/?lang='+L:(L==='en'?'':'/'+L)+'/guides/'+s+'/';
 document.documentElement.lang=L; document.documentElement.dir=rtl?'rtl':'ltr';
@@ -292,6 +322,13 @@ byId('prev-scene').onclick=()=>{ uncover(); stopAuto(); go(current-1,false); }; 
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,select,textarea')||!byId('more-panel').hidden) return; const f=rtl?-1:1;
   if(e.key==='ArrowRight'){ uncover(); stopAuto(); go(current+f,f>0);} if(e.key==='ArrowLeft'){ uncover(); stopAuto(); go(current-f,f<0);} });
 byId('cc').onclick=()=>{ captions=!captions; byId('cc').setAttribute('aria-pressed',String(captions)); byId('nikos').hidden=!captions||(voice.paused&&!auto); };
+// embedding: on other sites every link opens a new tab; the code below the tour is ready to copy
+if(EMB) document.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a&&a.href){ a.target='_blank'; a.rel='noopener'; } },true);
+const E=T.embed||[], pageUrl='https://rhodestravelers.com'+path(L), ex=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+byId('credit').href=pageUrl; set('emb-h',E[0]); set('emb-p',E[1]); set('emb-copy',E[2]); byId('emb-all').textContent=(E[4]||'')+(rtl?' ←':' →');
+byId('emb-code').value='<iframe src="'+pageUrl+'?embed=1" width="100%" height="560" style="border:0;border-radius:12px;max-width:100%" title="'+ex(T.title)+'" loading="lazy" allow="fullscreen; autoplay" allowfullscreen></iframe>\n'
+  +'<p style="margin:6px 0 0;font:14px/1.4 sans-serif"><a href="'+pageUrl+'">'+ex(T.title+': '+(T.tagline||''))+'</a> · Rhodes Travellers</p>';
+byId('emb-copy').onclick=async()=>{ const t=byId('emb-code'); try{ await navigator.clipboard.writeText(t.value); }catch(err){ t.select(); document.execCommand('copy'); } set('emb-ok',E[3]); setTimeout(()=>set('emb-ok',''),2500); };
 const RING='<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="6.5"/><path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="none"/></svg>';
 const mpb=byId('more-button'), mp=byId('more-panel'); let mpFrom=null; mpb.setAttribute('aria-label',U.more); mpb.title=U.more; set('mp-h',U.more);
 D.more.forEach(m=>{const li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), s=document.createElement('small');
@@ -377,6 +414,7 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
                      {"k": ex["guide"][0], "t": ex["guide"][1], "d": ex["guide"][2], "url": guide, "ext": False}]
             i18n[code] = {"name": names.get(code, code), "title": tour["title"].get(code, tour["title"]["en"]), "ui": ui, "links": links, "cards": cards,
                           "lindos": LINDOS_TITLE.get(code, "Lindos 360°"),
+                          "embed": EMBED_TXT.get(code, EMBED_TXT["en"]), "tagline": TAGLINE.get(code, TAGLINE["en"]),
                           "stops": [{"name": n, "tag": g, "story": s, "audio": (st.get("audio") or {}).get(code)}
                                     for (n, g, s), st in zip(rows, tour["stops"])]}
         pages[slug], datas[slug] = i18n, data
@@ -418,7 +456,111 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
             with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as fh:
                 fh.write(page)
             urls.append(url[len(SITE) + 1:])
+    urls.append(build_embed_hub(rh_dir, tours, names))
     return urls
+
+
+EMBED_FAQ = [
+    ("Is it really free?", "Yes. There is no sign-up and no fee. We only ask that you keep the short link under the tour."),
+    ("Will it slow down my page?", "No. The tour loads only when a visitor scrolls down to it."),
+    ("Does it work on phones?", "Yes. The player fits the width of the page; on phones a height of about 520 pixels works well."),
+    ("Can I change the size?", "Yes. Change the width and height in the code. 100% width and 560 pixels of height suit most pages."),
+    ("Which website builders does it work with?", "Any that accepts an HTML or embed block: WordPress, Wix, Squarespace, Webflow, Shopify and plain HTML pages."),
+    ("Who makes the tours?", "Rhodes Travellers, a community site for people travelling to Rhodes. The panoramas come from Google Maps and stay credited to their authors."),
+]
+EMBED_PAGE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Rhodes 360° Virtual Tours to Embed on Your Website | Rhodes Travellers</title>
+<meta name="description" content="Add a free 360° virtual tour of Rhodes, Lindos and more to your hotel, blog or travel site, with a narrated audio guide and captions in 15 languages. Copy one line of code.">
+<link rel="canonical" href="https://rhodestravelers.com/embed/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rhodes Travellers">
+<meta property="og:title" content="Free Rhodes 360° virtual tours for your website"><meta property="og:url" content="https://rhodestravelers.com/embed/">
+<meta property="og:image" content="https://rhodestravelers.com/img/lindos.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-64.png">
+<script type="application/ld+json">__LD__</script>
+<style>
+:root{--ink:#102f46;--sea:#12677a;--paper:#f4f7f5;--line:#d6e2e1;--sun:#f3c784;--night:#0b2638;font:16px/1.55 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--sea)}
+.top{display:flex;align-items:center;gap:1rem;background:var(--night);padding:.6rem clamp(.8rem,3vw,2.2rem)}.top a{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:700;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:clamp(1rem,3vw,2.2rem)}
+h1{font:600 clamp(2rem,4.6vw,3.1rem)/1.1 Georgia,serif;margin:.4rem 0 .6rem}.lede{font-size:1.12rem;max-width:70ch;color:#314d5a;margin:0}
+.steps{list-style:none;padding:0;margin:1.4rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;counter-reset:s}
+.steps li{background:#fff;border-radius:1rem;padding:1rem 1rem 1rem 3.4rem;position:relative;box-shadow:0 8px 26px #193c4d0d;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:1rem;top:1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.pick{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto;color:#fff}.pick label{font-weight:600;font-size:.9rem}.grid{margin-top:1.6rem!important}
+.pick select{min-height:44px;padding:.3rem .7rem;border-radius:.7rem;border:1px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
+.grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.card{background:#fff;border-radius:1.1rem;overflow:hidden;box-shadow:0 10px 30px #193c4d12;display:flex;flex-direction:column}
+.head{position:relative;min-height:118px;padding:1rem;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;align-content:end;overflow:hidden}
+.head::before{content:"360°";position:absolute;right:-6px;top:-14px;font:700 66px/1 Georgia,serif;color:#ffffff22}
+.head b{font-size:1.15rem}.head small{opacity:.92}
+.body{padding:1rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.body textarea{width:100%;font:12px/1.45 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:.6rem;resize:vertical;direction:ltr}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:auto}
+.btn{min-height:44px;padding:.45rem 1rem;border-radius:100px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sun{background:var(--sun);border-color:var(--sun)}.btn:focus-visible{outline:3px solid var(--sea);outline-offset:2px}.ok{color:#1f7a4d;font-weight:700}
+.faq{margin:2.4rem 0 0}.faq h2{font:600 1.7rem Georgia,serif}.faq details{background:#fff;border-radius:.9rem;padding:.8rem 1rem;margin:.5rem 0;box-shadow:0 6px 20px #193c4d0a}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:.5rem 0 0;color:#314d5a}
+footer{text-align:center;color:#617681;font-size:.85rem;margin:2rem 0 1rem}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/img/logo-160.webp" alt="" width="32" height="32">Rhodes Travellers</a><div class="pick"><label for="lang">Tour language</label><select id="lang"></select></div></header>
+<main>
+<h1>Free 360° tours of Rhodes for your website</h1>
+<p class="lede">Give your guests a walk through Rhodes before they arrive. __N__ virtual tours with real 360° panoramas, a narrated audio guide and captions in 15 languages, free to embed on any hotel, blog or travel site.</p>
+<ol class="steps"><li>Pick a tour, and the language of your visitors at the top of the page.</li><li>Copy the code.</li><li>Paste it into your page, in an HTML or embed block.</li></ol>
+<ul class="grid" id="grid"></ul>
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>__FAQ__</section>
+<footer>Panoramas © their authors on Google Maps · <a href="/">rhodestravelers.com</a></footer>
+</main>
+<script id="embed-data" type="application/json">__DATA__</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('embed-data').textContent), sel=document.getElementById('lang'), grid=document.getElementById('grid');
+const ex=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+D.langs.forEach(([c,n])=>{ const o=document.createElement('option'); o.value=c; o.textContent=n; sel.appendChild(o); });
+const pageUrl=(t,l)=>t.old?'https://rhodestravelers.com/guides/'+t.slug+'/'+(l==='en'?'':'?lang='+l):'https://rhodestravelers.com'+(l==='en'?'':'/'+l)+'/guides/'+t.slug+'/';
+const src=(t,l)=>pageUrl(t,l)+(pageUrl(t,l).includes('?')?'&':'?')+'embed=1';
+function code(t,l){ const title=t.title[l]||t.title.en; return '<iframe src="'+src(t,l)+'" width="100%" height="560" style="border:0;border-radius:12px;max-width:100%" title="'+ex(title)+'" loading="lazy" allow="fullscreen; autoplay" allowfullscreen></iframe>\n'
+  +'<p style="margin:6px 0 0;font:14px/1.4 sans-serif"><a href="'+pageUrl(t,l)+'">'+ex(title+': '+(D.tagline[l]||D.tagline.en))+'</a> · Rhodes Travellers</p>'; }
+function render(){ const l=sel.value; grid.innerHTML='';
+  D.tours.forEach(t=>{ const li=document.createElement('li'); li.className='card';
+    li.innerHTML='<div class="head" style="--c1:'+t.c[0]+';--c2:'+t.c[1]+'"><b></b><small></small></div><div class="body"><textarea rows="5" readonly spellcheck="false"></textarea><div class="row"><button class="btn sun" type="button">Copy code</button><a class="btn" target="_blank" rel="noopener">Preview ↗</a><span class="ok" role="status"></span></div></div>';
+    li.querySelector('b').textContent=t.title[l]||t.title.en; li.querySelector('small').textContent=t.n+' stops · audio guide';
+    const ta=li.querySelector('textarea'); ta.value=code(t,l); ta.setAttribute('aria-label','Embed code: '+(t.title[l]||t.title.en));
+    li.querySelector('a').href=src(t,l);
+    li.querySelector('button').onclick=async()=>{ try{ await navigator.clipboard.writeText(ta.value); }catch(e){ ta.select(); document.execCommand('copy'); } const ok=li.querySelector('.ok'); ok.textContent='Copied ✓'; setTimeout(()=>ok.textContent='',2500); };
+    grid.appendChild(li); }); }
+sel.onchange=render; render();
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def build_embed_hub(rh_dir, tours, names):
+    """/embed/: every tour with its embed code, for hotels, blogs and travel sites."""
+    items = [{"slug": slug, "title": title, "n": OLDER_STOPS[slug], "c": HOME_THEME.get(slug), "old": True} for slug, title in OLDER_TOURS]
+    items += [{"slug": t["slug"], "title": t["title"], "n": len(t["stops"]), "c": HOME_THEME.get(t["slug"], ("#0B2A4A", "#1B6C9E"))} for t in tours]
+    data = {"tours": items, "tagline": TAGLINE, "langs": [[c, names.get(c, c)] for c in LANG_ORDER]}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": "Free Rhodes 360° virtual tours to embed on your website", "url": SITE + "/embed/",
+         "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "url": SITE + "/"}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in EMBED_FAQ]}]}
+    faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in EMBED_FAQ)
+    page = (EMBED_PAGE.replace("__N__", {5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(len(items), str(len(items)))).replace("__FAQ__", faq)
+            .replace("__LD__", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
+    folder = os.path.join(rh_dir, "embed")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+    return "embed/"
 
 
 # --- home page: one section that gathers every 360° tour -------------------------------------
