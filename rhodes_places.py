@@ -7,7 +7,7 @@ Facts (address, phone, hours) come from each business's own website; description
 import html
 import json
 import os
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 import rhodes_articles as RA
 
@@ -267,6 +267,16 @@ CSS = """
   .pl-loc iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   /* bottom */
   .pl-more { max-width: 1040px; margin: 0 auto; padding: clamp(48px, 6vw, 72px) 20px 0; }
+  .pl-trip { max-width: 1000px; margin: 48px auto 0; padding: 22px 24px 16px; border-radius: 14px; background: #fff; color: #10304a; box-shadow: 0 0 0 1px rgba(16,48,74,.12), 0 6px 22px rgba(16,48,74,.08); }
+  .pl-trip h2 { margin: 0 0 14px; font: 700 21px var(--display, Georgia, serif); color: #0b4f80; }
+  .pl-trip-g { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .pl-trip a { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 12px; background: #eef6fa; color: #10304a; text-decoration: none; transition: transform .15s, background .15s; }
+  .pl-trip a:hover { background: #e1eff7; transform: translateY(-2px); }
+  .pl-trip svg { flex: none; width: 30px; height: 30px; fill: none; stroke: #0b4f80; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .pl-trip b { display: block; font-size: 16px; line-height: 1.25; } .pl-trip small { display: block; font-size: 13px; color: #44606f; margin-top: 2px; }
+  .pl-trip p { margin: 12px 2px 0; font-size: 12px; color: #6a7d88; }
+  main > .pl-trip { margin-left: 20px; margin-right: 20px; }
+  @media (min-width: 1040px) { main > .pl-trip { margin-left: auto; margin-right: auto; } }
   .pl-biz { max-width: 1000px; margin: 48px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 22px 26px; border-radius: 12px; background: var(--sea-tint); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
   .pl-biz b { display: block; font: 700 20px var(--display); color: var(--aegean); }
   .pl-biz span { color: var(--ink); font-size: 15.5px; }
@@ -1195,7 +1205,7 @@ def body_gf(p, lang, root, img, idx):
         "visit": esc(sp[4]), "s_loc_h": em_last(p["name"]), "name": esc(p["name"]), "s_loc": esc(ex(lang, "sec", "location")), "embed": esc(map_embed(p, lang)), "s_map": esc(ex(lang, "sec", "map")),
         "i_pin": icon("pin"), "i_clock": icon("clock"), "i_phone": icon("phone"), "l_addr": esc(u["address"]), "address": esc(p["address"]),
         "l_hours": esc(u["hours"]), "l_phone": esc(u["phone"]), "phone": esc(p["phone"]), "soc": soc, "s_mapnote": esc(ex(lang, "sec", "mapnote")),
-        "s_more": esc(ex(lang, "sec", "more")), "more": more, "biz": biz_cta(lang, img[:-4]), "note": esc(u["note"]),
+        "s_more": esc(ex(lang, "sec", "more")), "more": more, "biz": trip_box(p["area"], lang, p["slug"]) + biz_cta(lang, img[:-4]), "note": esc(u["note"]),
         "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
 
 
@@ -1288,7 +1298,7 @@ def body_rock(p, lang, root, img, idx):
         "tags": "".join("<li>%s</li>" % hl(k) for k in p.get("hl", [])), "videos": videos(p, lang, img),
         "s_photos": esc(ex(lang, "sec", "photos")), "gal": carousel(p, lang, img, alt), "s_loc": esc(ex(lang, "sec", "location")),
         "l_addr": esc(u["address"]), "address": esc(p["address"]), "l_phone": esc(u["phone"]), "phones": phones, "soc": soc,
-        "embed": esc(map_embed(p, lang)), "s_more": esc(ex(lang, "sec", "more")), "more": more, "biz": biz_cta(lang, img[:-4]),
+        "embed": esc(map_embed(p, lang)), "s_more": esc(ex(lang, "sec", "more")), "more": more, "biz": trip_box(p["area"], lang, p["slug"]) + biz_cta(lang, img[:-4]),
         "note": esc(u["note"]), "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
 
 
@@ -1363,7 +1373,7 @@ def body(p, lang, root, img, idx):
         "i_clock": icon("clock"), "i_pin": icon("pin"), "i_phone": icon("phone"), "i_kind": icon(p["cat"] if p["cat"] in ICON else "food"),
         "hl1": esc(" · ".join(ex(lang, "hl", k) for k in [k for k in p.get("hl", []) if k not in ("every_day", "all_day")][:2])),
         "daily": esc(u["daily"] if p.get("every_day", True) else u["hours"]), "hrs": esc(p["hours"].replace("-", "–")),
-        "img": img, "biz": biz_cta(lang, img[:-4]), "slug": p["slug"], "idx": idx, "root": root, "ab": arrow_back, "ap": arrow_prev, "an": arrow_next, "back": esc(BACK.get(lang, "Back")),
+        "img": img, "biz": trip_box(p["area"], lang, p["slug"]) + biz_cta(lang, img[:-4]), "slug": p["slug"], "idx": idx, "root": root, "ab": arrow_back, "ap": arrow_prev, "an": arrow_next, "back": esc(BACK.get(lang, "Back")),
         "home": esc(u["home"]), "places": esc(u["places"]), "partner": esc(u["partner"]), "name": esc(p["name"]), "kind": esc(u["kind"][p["kind"]]),
         "area": esc(area(p, lang)), "hours": hours, "hl": hl, "s_about": esc(ex(lang, "sec", "about")), "d1": esc(d1), "d2": esc(d2),
         "s_photos": esc(ex(lang, "sec", "photos")), "gal": gal, "videos": videos(p, lang, img), "s_loc": esc(ex(lang, "sec", "location")),
@@ -1371,6 +1381,50 @@ def body(p, lang, root, img, idx):
         "l_hours": esc(u["hours"]), "l_phone": esc(u["phone"]), "l_addr": esc(u["address"]), "tel": esc(tel), "phone": esc(p["phone"]),
         "call": esc(u["call"]), "maps": esc(maps(p)), "dir": esc(u["dir"]), "follow": follow(p, lang), "s_more": esc(ex(lang, "sec", "more")), "more": more,
         "note": esc(u["note"]), "s_close": esc(ex(lang, "sec", "close")), "s_prev": esc(ex(lang, "sec", "prev")), "s_next": esc(ex(lang, "sec", "next"))}
+
+
+# "Staying in Ixia?": hotels, day trips and a car for visitors of the Recommended pages (affiliate links)
+TRIP_TXT = {   # heading ({area}), hotels title/desc, tours title/desc, car title/desc, note
+    "en": ("Staying in {area}?", "Hotels in {area}", "Live prices for your dates", "Day trips from {area}", "Boats, islands and tours, many with hotel pickup", "Rent a car", "Free delivery · ask on WhatsApp", "Affiliate links: we may earn a small commission, at no extra cost to you."),
+    "he": ("מתארחים ב{area}?", "מלונות ב{area}", "מחירים עדכניים לתאריכים שלכם", "טיולי יום מ{area}", "שייט, איים וסיורים, רבים עם איסוף מהמלון", "השכרת רכב", "משלוח חינם · שאלו בוואטסאפ", "קישורי שותפים: ייתכן שנקבל עמלה קטנה, בלי עלות נוספת לכם."),
+    "el": ("Μένετε στην {area};", "Ξενοδοχεία στην {area}", "Τιμές σε πραγματικό χρόνο για τις ημερομηνίες σας", "Ημερήσιες εκδρομές από την {area}", "Σκάφη, νησιά και εκδρομές, πολλές με παραλαβή από το ξενοδοχείο", "Ενοικίαση αυτοκινήτου", "Δωρεάν παράδοση · ρωτήστε στο WhatsApp", "Σύνδεσμοι συνεργατών: μπορεί να κερδίσουμε μια μικρή προμήθεια, χωρίς επιπλέον κόστος για εσάς."),
+    "fr": ("Vous logez à {area} ?", "Hôtels à {area}", "Prix en direct pour vos dates", "Excursions au départ de {area}", "Bateaux, îles et visites, souvent avec prise en charge à l'hôtel", "Louer une voiture", "Livraison gratuite · demandez sur WhatsApp", "Liens affiliés : nous pouvons toucher une petite commission, sans frais pour vous."),
+    "de": ("Sie wohnen in {area}?", "Hotels in {area}", "Aktuelle Preise für Ihre Reisedaten", "Tagesausflüge ab {area}", "Boote, Inseln und Touren, viele mit Abholung am Hotel", "Mietwagen", "Kostenlose Zustellung · per WhatsApp anfragen", "Affiliate-Links: Wir erhalten eventuell eine kleine Provision, für Sie ohne Mehrkosten."),
+    "it": ("Alloggiate a {area}?", "Hotel a {area}", "Prezzi aggiornati per le vostre date", "Gite di un giorno da {area}", "Barche, isole e tour, molti con prelievo in hotel", "Noleggia un'auto", "Consegna gratuita · chiedi su WhatsApp", "Link di affiliazione: potremmo ricevere una piccola commissione, senza costi per voi."),
+    "es": ("¿Os alojáis en {area}?", "Hoteles en {area}", "Precios al momento para vuestras fechas", "Excursiones desde {area}", "Barcos, islas y tours, muchos con recogida en el hotel", "Alquilar coche", "Entrega gratuita · pregunta por WhatsApp", "Enlaces de afiliado: podemos recibir una pequeña comisión, sin coste para vosotros."),
+    "nl": ("Verblijf je in {area}?", "Hotels in {area}", "Actuele prijzen voor jouw data", "Dagtochten vanuit {area}", "Boten, eilanden en tours, vaak met ophalen bij je hotel", "Auto huren", "Gratis bezorging · vraag het via WhatsApp", "Affiliatelinks: we kunnen een kleine commissie ontvangen, zonder extra kosten voor jou."),
+    "pl": ("Mieszkacie w {area}?", "Hotele w {area}", "Aktualne ceny na wasze daty", "Wycieczki z {area}", "Rejsy, wyspy i wycieczki, wiele z odbiorem z hotelu", "Wynajmij auto", "Bezpłatna dostawa · zapytaj na WhatsAppie", "Linki partnerskie: możemy otrzymać niewielką prowizję, bez dodatkowych kosztów dla was."),
+    "cs": ("Bydlíte v {area}?", "Hotely v {area}", "Aktuální ceny pro vaše termíny", "Celodenní výlety z {area}", "Lodě, ostrovy a výlety, často s vyzvednutím v hotelu", "Půjčit auto", "Přistavení zdarma · zeptejte se přes WhatsApp", "Partnerské odkazy: můžeme získat malou provizi, bez navýšení ceny pro vás."),
+    "hu": ("{area} környékén szállsz meg?", "Szállodák: {area}", "Élő árak a dátumaidra", "Egynapos kirándulások innen: {area}", "Hajók, szigetek és túrák, sok szállodai felvétellel", "Autóbérlés", "Ingyenes kiszállítás · kérdezz WhatsAppon", "Partnerlinkek: kis jutalékot kaphatunk, neked nem kerül többe."),
+    "sv": ("Bor du i {area}?", "Hotell i {area}", "Aktuella priser för dina datum", "Dagsutflykter från {area}", "Båtar, öar och turer, många med upphämtning vid hotellet", "Hyr bil", "Gratis leverans · fråga på WhatsApp", "Affiliatelänkar: vi kan få en liten provision, utan extra kostnad för dig."),
+    "da": ("Bor du i {area}?", "Hoteller i {area}", "Aktuelle priser på dine datoer", "Dagsture fra {area}", "Både, øer og ture, mange med afhentning på hotellet", "Lej en bil", "Gratis levering · spørg på WhatsApp", "Affiliatelinks: vi kan få en lille provision, uden ekstra udgift for dig."),
+    "no": ("Bor du i {area}?", "Hoteller i {area}", "Oppdaterte priser for dine datoer", "Dagsturer fra {area}", "Båter, øyer og turer, mange med henting på hotellet", "Lei bil", "Gratis levering · spør på WhatsApp", "Affiliatelenker: vi kan få en liten provisjon, uten ekstra kostnad for deg."),
+    "fi": ("Majoitutko alueella {area}?", "Hotellit: {area}", "Ajantasaiset hinnat päivillesi", "Päiväretket: {area}", "Veneretkiä, saaria ja kierroksia, monissa nouto hotellilta", "Vuokraa auto", "Ilmainen toimitus · kysy WhatsAppissa", "Kumppanilinkit: voimme saada pienen palkkion, sinulle ei lisäkuluja."),
+}
+TRIP_GYG = {"de": "de-de", "fr": "fr-fr", "it": "it-it", "es": "es-es", "nl": "nl-nl", "sv": "sv-se", "no": "no-no", "da": "da-dk", "fi": "fi-fi",
+            "pl": "pl-pl", "cs": "cs-cz", "hu": "hu-hu", "el": "el-gr", "he": "he-il"}
+TRIP_EXP = {"de": "www.expedia.de", "fr": "www.expedia.fr", "it": "www.expedia.it", "es": "www.expedia.es", "nl": "www.expedia.nl",
+            "sv": "www.expedia.se", "no": "www.expedia.no", "da": "www.expedia.dk", "fi": "www.expedia.fi"}
+TRIP_ICON = {"hotel": '<path d="M3 20V7M3 14h18v6M21 14v-3a3 3 0 0 0-3-3h-7v6M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
+             "tour": '<path d="M3 17h18l-2 3H5zM6 17V9l6-5 6 5v8M10 17v-4h4v4"/>',
+             "car": '<path d="M5 16v3M19 16v3M3 16h18v-4l-2-5H5l-2 5zM7 12.5h.01M17 12.5h.01"/>'}
+
+
+def trip_box(area_key, lang, slug):
+    t = TRIP_TXT.get(lang, TRIP_TXT["en"])
+    a = AREA.get(area_key, {}).get(lang) or AREA.get(area_key, {}).get("en", "Rhodes")
+    sub = "places-%s%s" % (slug, "" if lang == "en" else "-" + lang)
+    hotels = RA.tp(RA.PROG["hotels"], RA.hotel_target("%s, Rhodes, Greece" % AREA.get(area_key, {}).get("en", "Rhodes"), TRIP_EXP.get(lang, "www.expedia.com")), sub)
+    lo = TRIP_GYG.get(lang)
+    tours = "https://www.getyourguide.com/" + (lo + "/" if lo else "") + "s/?" + urlencode(
+        {"q": "Rhodes day trips with hotel pickup", "partner_id": "UFE9XFV", "cmp": sub})
+    car = "/car-rental/" if lang == "en" or lang not in RA.CAR_LANGS else "/%s/car-rental/" % lang
+    svg = lambda k: '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % TRIP_ICON[k]
+    card = lambda href, k, title, desc, ext: ('<a href="%s"%s>%s<span><b>%s</b><small>%s</small></span></a>'
+                                              % (esc(href), ' target="_blank" rel="sponsored noopener"' if ext else "", svg(k), esc(title), esc(desc)))
+    return ('<aside class="pl-trip"><h2>%s</h2><div class="pl-trip-g">%s%s%s</div><p>%s</p></aside>'
+            % (esc(t[0].replace("{area}", a)), card(hotels, "hotel", t[1].replace("{area}", a), t[2], True),
+               card(tours, "tour", t[3].replace("{area}", a), t[4], True), card(car, "car", t[5], t[6], False), esc(t[7])))
 
 
 def biz_cta(lang, root):
@@ -1787,7 +1841,7 @@ def index_body(lang, root, img):
 })();
 </script>
 %s
-</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), cover_html(lang, root, img), esc(u["places"]), tabs, grid, biz_cta(lang, img[:-4]), esc(u["note"]), COVER_JS)
+</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), cover_html(lang, root, img), esc(u["places"]), tabs, grid, trip_box("ixia", lang, "index") + biz_cta(lang, img[:-4]), esc(u["note"]), COVER_JS)
 
 
 def schema(p, url, lang, site):
