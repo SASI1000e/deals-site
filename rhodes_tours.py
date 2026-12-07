@@ -501,7 +501,7 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
                 desc = "%s: %s · %s. %s" % (title, T["ui"]["stopsN"].replace("{n}", str(len(T["stops"]))), T["ui"]["audioGuide"], first)
             home = SITE + ("/" if code == "en" else "/%s/" % code)
             ld = {"@context": "https://schema.org", "@graph": [
-                {"@type": "TouristTrip", "name": title, "description": desc, "url": url, "image": "%s/%s" % (SITE, tour["image"]),
+                {"@type": "TouristTrip", "name": title, "description": desc, "url": url, "image": "%s/%s" % (SITE, tour_image(tour)),
                  "inLanguage": HREFLANG.get(code, code), "isAccessibleForFree": True, "touristType": "Sightseeing",
                  "provider": {"@type": "Organization", "name": "Rhodes Travellers", "url": SITE + "/"},
                  "itinerary": {"@type": "ItemList", "numberOfItems": len(T["stops"]), "itemListElement": [
@@ -514,7 +514,7 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
                     {"@type": "ListItem", "position": 3, "name": title, "item": url}]}]}
             page = (PAGE.replace("__HTITLE__", esc(htitle)).replace("__TITLE__", esc(title)).replace("__DESC__", esc(desc))
                     .replace("__LANG__", HREFLANG.get(code, code)).replace("__CODE__", code).replace("__DIR__", "rtl" if code == "he" else "ltr")
-                    .replace("__URL__", url).replace("__ALTS__", alts).replace("__IMAGE__", "%s/%s" % (SITE, tour["image"]))
+                    .replace("__URL__", url).replace("__ALTS__", alts).replace("__IMAGE__", "%s/%s" % (SITE, tour_image(tour)))
                     .replace("__LD__", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
                     .replace("__DATA__", json.dumps(datas[slug], ensure_ascii=False).replace("</", "<\\/"))
                     .replace("__I18N__", json.dumps(i18n, ensure_ascii=False).replace("</", "<\\/")))
@@ -672,6 +672,14 @@ CREDIT_LBL = {"en": "Photo credits", "he": "קרדיטים לצילומים", "e
 _COVERS = {}
 
 
+def tour_image(tour):
+    """The photo for a tour's link preview and structured data: its own Commons cover when there is one."""
+    slug = tour["slug"]
+    if slug in COVER_COMMONS and (cover_src(slug) or "").startswith("img/"):
+        return "img/t360-%s.jpg" % slug
+    return tour["image"]
+
+
 def commons_page(name):
     return "https://commons.wikimedia.org/wiki/File:" + quote(name.replace(" ", "_"))
 
@@ -688,13 +696,16 @@ def cover_src(slug):
         url = "https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=800" % quote(name.replace(" ", "_"))
         rel = "img/t360-%s-800.webp" % slug
         out = os.path.join(ROOT_DIR, "site", rel)
+        share = os.path.join(ROOT_DIR, "site", "img", "t360-%s.jpg" % slug)   # 1200px JPEG for link previews (og:image)
         try:
-            if not os.path.exists(out):
+            if not (os.path.exists(out) and os.path.exists(share)):
                 import io
                 import urllib.request
                 from PIL import Image
-                req = urllib.request.Request(url, headers={"User-Agent": "RhodesTravelersBuild/1.0 (https://rhodestravelers.com)"})
+                req = urllib.request.Request(url.replace("width=800", "width=1200"), headers={"User-Agent": "RhodesTravelersBuild/1.0 (https://rhodestravelers.com)"})
                 im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGB")
+                im.thumbnail((1200, 1200))
+                im.save(share, "JPEG", quality=82, optimize=True, progressive=True)
                 im.thumbnail((800, 800))
                 im.save(out, "WEBP", quality=78)
             src = rel
