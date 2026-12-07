@@ -5,7 +5,6 @@ Each build makes, in site/media/rental/:
   office-front.webp (2000 px) and office-front-s.webp (1100 px): the photo with the rods and the
   concrete post on the roof painted out, and the neighbouring building on the right replaced by sky,
   the distant shore and open ground;
-  flag-a.webp: the big MY WAY flag cut out of the photo, so the page can make it wave.
 Needs numpy, opencv-python-headless and Pillow; without them nothing is made and the page keeps its
 plain background.
 """
@@ -13,7 +12,7 @@ import glob
 import os
 
 SRC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets_src", "myway-office")
-OUTS = ("office-front.webp", "office-front-s.webp", "flag-a.webp")
+OUTS = ("office-front.webp", "office-front-s.webp")
 # office-clean.*: the photo after the steps below and an AI edit (Magnific) that took out the parked
 # cars, the man at the door and the pole; when it is there it is used as it is
 CLEAN = "office-clean"
@@ -30,6 +29,10 @@ def make_office_assets(out_dir):
             print("office photo: skipped (%s)" % e)
             return False
         res = Image.open(clean[0]).convert("RGB")
+        try:
+            res = remove_flag(res)
+        except Exception as e:   # numpy missing: keep the photo as it is
+            print("office photo: flag kept (%s)" % e)
         save_all(res, out_dir)
         print("office photo: made %s from %s" % (", ".join(OUTS), os.path.basename(clean[0])))
         return True
@@ -126,18 +129,86 @@ def make_office_assets(out_dir):
 
 
 def save_all(res, out_dir):
-    """The two background sizes and the waving flag, from the finished photo (any width, same framing)."""
-    from PIL import Image, ImageDraw, ImageFilter
+    """The two background sizes from the finished photo (any width, same framing)."""
+    from PIL import Image
     W, H = res.size
-    k = W / 2928.0   # the flag outline below is in the 2928 px original
     os.makedirs(out_dir, exist_ok=True)
     res.resize((2000, round(2000 * H / W)), Image.LANCZOS).save(os.path.join(out_dir, "office-front.webp"), "WEBP", quality=80)
     res.resize((1100, round(1100 * H / W)), Image.LANCZOS).save(os.path.join(out_dir, "office-front-s.webp"), "WEBP", quality=78)
-    box = tuple(round(v * k) for v in (190, 585, 405, 1240))
-    poly = [(205, 598), (255, 628), (355, 652), (372, 740), (392, 880), (392, 1000), (360, 1090), (334, 1150), (328, 1232), (240, 1222), (206, 1215)]
-    crop = res.crop(box).convert("RGBA")
-    m = Image.new("L", crop.size, 0)
-    ImageDraw.Draw(m).polygon([(x * k - box[0], y * k - box[1]) for x, y in poly], fill=255)
-    crop.putalpha(m.filter(ImageFilter.GaussianBlur(3 * k)))
-    s = 1100 / W * 2 * 0.92
-    crop.resize((round(crop.width * s), round(crop.height * s)), Image.LANCZOS).save(os.path.join(out_dir, "flag-a.webp"), "WEBP", quality=85)
+
+
+def remove_flag(res):
+    """Paint out the feather flag (and the car parked behind it) left of the building; coordinates for the 2000 px cleaned photo."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    a = np.array(res.convert("RGB")).astype(np.float32)
+    k = res.size[0] / 2000.0
+    K = lambda v: int(round(v * k))
+    X0 = K(141)
+    out = a.copy()
+    rng = np.random.default_rng(7)
+    m = Image.new("L", res.size, 0); dm = ImageDraw.Draw(m)
+    def tile(r0, r1, sx0, sx1, x1):
+        tex = a[r0:r1, sx0:sx1]
+        x, n = x1, 0
+        while x > X0:
+            t = tex[:, ::-1] if n % 2 == 0 else tex
+            w = min(t.shape[1], x - X0)
+            out[r0:r1, x - w:x] = t[:, t.shape[1] - w:]
+            x -= w; n += 1
+    # sky above the balcony line, then beside the balcony
+    for (r0, r1, sx0, sx1, x1) in ((K(392), K(424), K(280), K(312), K(372)), (K(424), K(505), K(280), K(312), K(314))):
+        for y in range(r0, r1):
+            out[y, X0:x1] = np.median(a[y, sx0:sx1], axis=0) + rng.normal(0, 1.0, (x1 - X0, 3))
+        dm.rectangle([X0 + 2, r0, x1 - 2, r1], fill=255)
+    # distant shore band, lot (gradient), ground
+    tile(K(505), K(556), K(278), K(352), K(356)); dm.rectangle([X0 + 2, K(505), K(354), K(556)], fill=255)
+    # the lot behind: concrete from in front of the building, a little darker towards the horizon
+    con = a[K(735):K(845), K(420):K(700)]
+    for y in range(K(556), K(716)):
+        row = con[(y - K(556)) % con.shape[0], :K(366) - X0]
+        t = (K(716) - y) / float(K(716) - K(556))
+        out[y, X0:K(366)] = row * (1 - 0.1 * t)
+    dm.rectangle([X0 + 2, K(556), K(364), K(716)], fill=255)
+    tile(K(716), K(850), K(282), K(366), K(372)); dm.rectangle([X0 + 2, K(716), K(370), K(846)], fill=255)
+    reg = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6 * k))
+    m = m.filter(ImageFilter.GaussianBlur(2.5 * k))
+    reg = reg.filter(ImageFilter.GaussianBlur(0.8 * k))
+    return Image.composite(reg, res.convert("RGB"), m)
+
+
+def make_car_cuts(src_dir, out_dir):
+    """Car pictures for the picker, cleaned for a photo background: see-through glass filled with tinted glass
+    and the cut-out edge softened, so no white fringe or holes show against the office. Returns True when done."""
+    try:
+        import numpy as np
+        from PIL import Image, ImageDraw, ImageFilter
+    except Exception as e:
+        print("car pictures: kept as they are (%s)" % e)
+        return False
+    if not os.path.isdir(src_dir):
+        return False
+    os.makedirs(out_dir, exist_ok=True)
+    glass = np.array([38, 46, 58], np.float32)
+    for f in sorted(os.listdir(src_dir)):
+        if not f.endswith(".webp"):
+            continue
+        dst = os.path.join(out_dir, f)
+        if os.path.exists(dst):
+            continue
+        im = Image.open(os.path.join(src_dir, f)).convert("RGBA")
+        a = np.array(im).astype(np.float32)
+        al = a[..., 3]
+        m = Image.fromarray(((al > 12) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
+        W, H = m.size
+        big = Image.new("L", (W + 2, H + 2), 0)
+        big.paste(m, (1, 1))
+        ImageDraw.floodfill(big, (0, 0), 128)
+        sil = np.array(big)[1:-1, 1:-1] != 128      # the car's outline, windows included
+        t = (al / 255.0)[..., None]
+        rgb = np.where(sil[..., None], a[..., :3] * t + glass * (1 - t), a[..., :3])
+        out = Image.fromarray(np.dstack([rgb, np.where(sil, 255, al)]).clip(0, 255).astype(np.uint8), "RGBA")
+        r, g, b, al2 = out.split()
+        al2 = al2.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.3))
+        Image.merge("RGBA", (r, g, b, al2)).save(dst, "WEBP", quality=88)
+    return True
