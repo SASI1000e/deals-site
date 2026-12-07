@@ -147,6 +147,8 @@ def build_cars(css, site, site_dir, templates_dir):
     h = h.replace("</footer>", "</footer>\n" + RT_FOOT, 1)
     h = h.replace("</body>", BEACON + "\n</body>", 1)
 
+    h = add_quote_help(h)
+
     from rhodes_office import make_office_assets, make_car_cuts
     office = make_office_assets(os.path.join(site_dir, "media", "rental"))
     if office and make_car_cuts(os.path.join(site_dir, "media", "rental", "cut"), os.path.join(site_dir, "media", "rental", "cut-s")):
@@ -166,6 +168,7 @@ def build_cars(css, site, site_dir, templates_dir):
     urls = [url]
     for l in langs:
         tr = json.load(open(os.path.join(templates_dir, "myway_i18n", l + ".json"), encoding="utf-8"))
+        tr = dict(EXTRA_TR.get(l, {}), **{k: v for k, v in tr.items() if v})
         lurl = "%s/%s/car-rental/" % (site.rstrip("/"), l)
         hl = localize(h, l, tr, url, lurl).replace("</head>", alts + "</head>", 1)
         if office:
@@ -182,6 +185,17 @@ def build_cars(css, site, site_dir, templates_dir):
 CAR_LANGS = ("he", "de")
 FOOT_TXT = {"he": "השכרת הרכב ב-Rhodes Travellers מסופקת על ידי חברת ההשכרה המקומית MY WAY Rent a Car.",
             "de": "Die Autovermietung auf Rhodes Travellers bietet das lokale Unternehmen MY WAY Rent a Car an."}
+# words the MY WAY dictionary leaves in English (filters, car badges) and the short perk under the car
+EXTRA_TR = {
+    "he": {"Any": "הכל", "Automatic": "אוטומטי", "Manual": "ידני", "Gearbox": "תיבת הילוכים", "Hybrid": "היברידי",
+           "Convertible": "גג נפתח", "Compact": "קומפקטי", "Diesel": "דיזל", "Petrol": "בנזין", "Estate": "סטיישן",
+           "Reply on WhatsApp": "מענה אישי בוואטסאפ",
+           "Price varies with the season and the number of rental days": "משתנה לפי עונת התיירות ומספר ימי ההשכרה"},
+    "de": {"Any": "Egal", "Automatic": "Automatik", "Manual": "Schaltgetriebe", "Gearbox": "Getriebe", "Hybrid": "Hybrid",
+           "Convertible": "Cabrio", "Compact": "Kompakt", "Diesel": "Diesel", "Petrol": "Benzin", "Estate": "Kombi",
+           "Reply on WhatsApp": "Persönliche Antwort per WhatsApp",
+           "Price varies with the season and the number of rental days": "Abhängig von Reisesaison und Mietdauer"},
+}
 LANGNOTE = {"he": " (Customer language: Hebrew)", "de": " (Customer language: German)"}
 
 
@@ -247,7 +261,7 @@ def localize(h, lang, tr, en_url, url):
 
 # ---------------- the real MY WAY office behind the car picker ----------------
 OFFICE_CSS = """<style id="office-stage">
-#cars .show{padding:0;overflow:hidden;border:0;border-radius:28px;background:linear-gradient(#eef4fb,#e3ecf7);box-shadow:0 30px 70px -30px rgba(7,35,75,.55)}
+#cars .show{padding:0;overflow:hidden;border:0;border-radius:28px;background:linear-gradient(180deg,#ffffff 0%,#eef5fe 40%,#d6e6fa 78%,#c3d9f6 100%);box-shadow:0 30px 70px -30px rgba(7,35,75,.55)}
 #cars .stage{height:clamp(420px,42vw,580px)!important;isolation:isolate;background:#8fb8e3;container-type:size}
 #cars .scene{--sw:max(168cqw,178.1cqh);position:absolute;z-index:-3;width:var(--sw);aspect-ratio:2928/1644;left:calc(50cqw - var(--sw)*var(--cx,.448));top:calc(var(--sw)/1.781*var(--ty,-.165));pointer-events:none;animation:ofcKB 40s ease-in-out infinite alternate;transform-origin:50% 40%}
 #cars .scene>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -258,6 +272,7 @@ OFFICE_CSS = """<style id="office-stage">
 #cars .stage::after{left:19%;right:19%;bottom:-4%;height:21%;border:2px solid rgba(255,255,255,.8);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.4) 55%,rgba(255,255,255,0));box-shadow:0 0 40px rgba(255,255,255,.5)}
 #cars .cf-item{top:77%!important;width:min(33%,410px)!important}
 #cars .cf-item img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.35))}
+@media (min-width:901px) and (max-width:1199px){#cars .cf-item{top:72%!important}}
 #cars .st-nav{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.7)}
 #cars .st-count{background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
 #cars .st-info{padding:12px 22px 16px!important;border-top:0}
@@ -292,4 +307,106 @@ def add_office(h, media, lang):
         return h
     h = h.replace(a, a + scene("") + scene(" blur") + '<div class="tint" aria-hidden="true"></div>' + pin, 1)
     h = h.replace("</head>", OFFICE_CSS + "</head>", 1)
+    # the type / gearbox filters move onto the photo, so the section is shorter
+    m = re.search(r'\n\s*<div class="pick">.*?</div></div>\s*</div>', h, re.S)
+    if m and h.count('<a class="ofc-map"') == 1:
+        pick = m.group(0).strip().replace('<div class="pick">', '<div class="pick on-cover">', 1)
+        h = h[:m.start()] + h[m.end():]
+        h = h.replace('<a class="ofc-map"', pick + '<a class="ofc-map"', 1)
+        h = h.replace("</head>", COVER_PICK_CSS + "</head>", 1)
+    return h
+
+
+COVER_PICK_CSS = """<style id="cover-pick">
+#cars .scene>img.bg{filter:blur(5px) saturate(.75)}
+#cars .scene.blur{display:none}
+#cars .stage .tint{background:linear-gradient(180deg,rgba(31,95,191,.55) 0%,rgba(120,170,235,.42) 38%,rgba(234,242,253,.8) 74%,#fff 100%)!important}
+#cars .pick.on-cover{position:absolute;z-index:24;top:14px;left:50%;transform:translateX(-50%);margin:0;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;
+ padding:5px;border-radius:16px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 26px -12px rgba(6,27,57,.45);max-width:calc(100% - 150px)}
+#cars .on-cover .pick-row{display:flex;gap:0;margin:0}
+#cars .on-cover .pick-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#cars .on-cover .chips{border:0;background:none;padding:0;gap:2px;flex-wrap:nowrap}
+#cars .on-cover .chips button{padding:8px 13px;font-size:.84rem;white-space:nowrap}
+#cars .on-cover .pick-row+.pick-row{border-inline-start:1px solid #d5e0ee;padding-inline-start:6px}
+#cars a.ofc-map{top:auto;bottom:16px;left:16px;transform:none}
+@media (max-width:1199px) and (min-width:901px){
+ #cars .on-cover .chips button{padding:7px 10px;font-size:.78rem}
+}
+@media (max-width:900px){
+ #cars .pick.on-cover{top:8px;left:8px;right:8px;transform:none;max-width:none;padding:4px;border-radius:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+ [dir=rtl] #cars .pick.on-cover{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+ #cars .pick.on-cover::-webkit-scrollbar{display:none}
+ #cars .on-cover .chips button{padding:7px 11px;font-size:.78rem}
+ #cars .st-count{display:none}
+ #cars a.ofc-map{bottom:10px;left:10px;inset-inline-start:auto;font-size:0;gap:0;padding:8px;border-radius:50%}
+ #cars a.ofc-map svg{width:20px;height:20px}
+}
+</style>"""
+
+
+# ---------------- easier to ask for a price: perks by the buttons, a quote bar on phones ----------------
+PERKS = '<ul class="si-perks"><li>Unlimited km</li><li>Free delivery</li><li>Reply on WhatsApp</li></ul>'
+QBAR = ('<div class="qbar" id="qbar" aria-hidden="true"><span class="qb-car"><small>Price on request</small><b></b></span>'
+        '<button type="button" class="btn primary" tabindex="-1">Get a quote</button></div>')
+QUOTE_CSS = """<style id="quote-help">
+.si-perks{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;font-weight:700;color:#0b6b3a}
+.si-perks li{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.si-perks li::before{content:"";width:14px;height:14px;flex-shrink:0;border-radius:50%;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.price-why{display:block;margin-top:2px;font-size:.72rem;font-weight:600;color:#5b6b80;line-height:1.35}
+.qbar{display:none}
+@media (min-width:901px){
+ #cars .st-info .si-c{flex-direction:column;align-items:center;gap:7px}
+ #cars .si-perks{margin:0;justify-content:center;gap:2px 10px;font-size:.72rem;max-width:300px}
+ #cars .si-perks li::before{width:12px;height:12px;background-size:8px}
+}
+@media (max-width:900px){
+ #cars .st-info .si-c{order:1}
+ #cars .st-info .st-specs{order:2}
+ #cars .si-perks{justify-content:center}
+ html.qb-on .a11y-btn{bottom:96px!important}
+ .qbar{display:flex;align-items:center;gap:12px;position:fixed;inset-inline:10px;bottom:10px;z-index:900;padding:10px 10px 10px 16px;border-radius:18px;
+  background:linear-gradient(135deg,#ffffff 0%,#eef5fe 50%,#d3e4fa 100%);box-shadow:0 12px 34px -8px rgba(6,27,57,.45);border:1px solid #c3d9f6;
+  transform:translateY(140%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+ [dir=rtl] .qbar{padding:10px 16px 10px 10px}
+ .qbar.on{transform:none;visibility:visible;transition:transform .3s ease}
+ .qbar .qb-car{flex:1;min-width:0;display:grid;line-height:1.2}
+ .qbar small{font-size:.72rem;color:#5b6b80;font-weight:700}
+ .qbar b{font-size:.95rem;color:#061b39;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .qbar .btn{flex:0 0 auto;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.qbar,.qbar.on{transition:none}}
+</style>"""
+QUOTE_JS = """<script>
+(function(){
+ var bar=document.getElementById('qbar'),stage=document.getElementById('stage'),info=document.getElementById('stInfo');
+ if(!bar||!stage||!info)return;
+ var mq=window.matchMedia('(max-width:900px)'),btn=bar.querySelector('button'),nm=bar.querySelector('b'),tick=0;
+ function name(){var b=info.querySelector('.brand'),h=info.querySelector('h3');nm.textContent=((b?b.textContent+' ':'')+(h?h.textContent:'')).trim();}
+ function upd(){tick=0;var H=window.innerHeight,r=stage.getBoundingClientRect(),a=info.querySelector('.car-actions'),ar=a?a.getBoundingClientRect():null;
+  var on=mq.matches&&r.bottom>60&&r.top<H-80&&!!ar&&ar.top>H-70;
+  if(on!==bar.classList.contains('on')){bar.classList.toggle('on',on);document.documentElement.classList.toggle('qb-on',on);bar.setAttribute('aria-hidden',on?'false':'true');btn.tabIndex=on?0:-1;}}
+ function q(){if(!tick){tick=1;requestAnimationFrame(upd);}}
+ btn.addEventListener('click',function(){var c=info.querySelector('.choose');if(c)c.click();});
+ if('MutationObserver' in window)new MutationObserver(function(){name();q();}).observe(info,{childList:true});
+ window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+ name();upd();
+})();
+</script>"""
+
+
+def add_quote_help(h):
+    """Three short perks by the quote buttons, the buttons right under the car name on phones, and a quote bar
+    that follows the visitor on phones while the buttons are still below the screen."""
+    n = h.count('<div class="si-c"><div class="car-actions">') + h.count('<div class=\\"si-c\\"><div class=\\"car-actions\\">')
+    if not n:
+        return h
+    h = h.replace('<div class="si-c"><div class="car-actions">', '<div class="si-c">' + PERKS + '<div class="car-actions">')
+    h = h.replace('<div class=\\"si-c\\"><div class=\\"car-actions\\">', '<div class=\\"si-c\\">' + PERKS.replace('"', '\\"') + '<div class=\\"car-actions\\">')
+    # why there is no fixed price, right under "Price on request"
+    why = "Price varies with the season and the number of rental days"
+    h = h.replace('<div class="price ask">Price on request</div>', '<div class="price ask">Price on request<small class="price-why">' + why + '</small></div>')
+    h = h.replace('<div class=\\"price ask\\">Price on request<\\/div>', '<div class=\\"price ask\\">Price on request<small class=\\"price-why\\">' + why + '<\\/small><\\/div>')
+    h = h.replace("</head>", QUOTE_CSS + "</head>", 1)
+    h = h.replace("</body>", QBAR + QUOTE_JS + "\n</body>", 1)
     return h
