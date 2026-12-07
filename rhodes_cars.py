@@ -168,7 +168,7 @@ def build_cars(css, site, site_dir, templates_dir):
     urls = [url]
     for l in langs:
         tr = json.load(open(os.path.join(templates_dir, "myway_i18n", l + ".json"), encoding="utf-8"))
-        tr = dict(EXTRA_TR.get(l, {}), **{k: v for k, v in tr.items() if v})
+        tr = dict({k: v for k, v in tr.items() if v}, **EXTRA_TR.get(l, {}))
         lurl = "%s/%s/car-rental/" % (site.rstrip("/"), l)
         hl = localize(h, l, tr, url, lurl).replace("</head>", alts + "</head>", 1)
         if office:
@@ -189,11 +189,11 @@ FOOT_TXT = {"he": "השכרת הרכב ב-Rhodes Travellers מסופקת על י
 EXTRA_TR = {
     "he": {"Any": "הכל", "Automatic": "אוטומטי", "Manual": "ידני", "Gearbox": "תיבת הילוכים", "Hybrid": "היברידי",
            "Convertible": "גג נפתח", "Compact": "קומפקטי", "Diesel": "דיזל", "Petrol": "בנזין", "Estate": "סטיישן",
-           "Reply on WhatsApp": "מענה אישי בוואטסאפ",
+           "Reply on WhatsApp": "מענה אישי בוואטסאפ", "Get a quote on WhatsApp": "קבלת הצעת מחיר בוואטסאפ", "70+ Google reviews": "יותר מ־70 ביקורות בגוגל",
            "Price varies with the season and the number of rental days": "משתנה לפי עונת התיירות ומספר ימי ההשכרה"},
     "de": {"Any": "Egal", "Automatic": "Automatik", "Manual": "Schaltgetriebe", "Gearbox": "Getriebe", "Hybrid": "Hybrid",
            "Convertible": "Cabrio", "Compact": "Kompakt", "Diesel": "Diesel", "Petrol": "Benzin", "Estate": "Kombi",
-           "Reply on WhatsApp": "Persönliche Antwort per WhatsApp",
+           "Reply on WhatsApp": "Persönliche Antwort per WhatsApp", "Get a quote on WhatsApp": "Angebot per WhatsApp anfragen", "70+ Google reviews": "70+ Google-Bewertungen",
            "Price varies with the season and the number of rental days": "Abhängig von Reisesaison und Mietdauer"},
 }
 LANGNOTE = {"he": " (Customer language: Hebrew)", "de": " (Customer language: German)"}
@@ -270,49 +270,40 @@ OFFICE_CSS = """<style id="office-stage">
 @keyframes ofcKB{from{transform:scale(1.01)}to{transform:scale(1.07) translate(-1%,.8%)}}
 #cars .stage::before{left:28%;right:28%;bottom:3%;height:11%;background:radial-gradient(closest-side,rgba(6,27,57,.5),rgba(6,27,57,.14) 60%,transparent)}
 #cars .stage::after{left:19%;right:19%;bottom:-4%;height:21%;border:2px solid rgba(255,255,255,.8);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.4) 55%,rgba(255,255,255,0));box-shadow:0 0 40px rgba(255,255,255,.5)}
-#cars .cf-item{top:77%!important;width:min(33%,410px)!important}
+#cars .cf-item{top:70%!important;width:min(46%,580px)!important}
 #cars .cf-item img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.35))}
-@media (min-width:901px) and (max-width:1199px){#cars .cf-item{top:72%!important}}
+@media (min-width:901px) and (max-width:1199px){#cars .cf-item{top:66%!important}}
 #cars .st-nav{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.7)}
 #cars .st-count{background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
 #cars .st-info{padding:12px 22px 16px!important;border-top:0}
-#cars a.ofc-map{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:22;display:flex;align-items:center;gap:7px;padding:7px 15px 7px 11px;border-radius:999px;background:rgba(255,255,255,.9);color:#0B2A4A;font:800 .84rem Manrope,Arial,sans-serif;white-space:nowrap;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
-#cars a.ofc-map svg{width:18px;height:18px;flex:none}
-#cars a.ofc-map:hover{background:#fff}
 @media (max-width:900px){
  #cars .show{border-radius:22px}
  #cars .stage{height:360px!important}
  #cars .scene{--sw:max(100cqw,178.1cqh);--cx:.47;--ty:-.06}
- #cars .cf-item{top:75%!important;width:68%!important}
+ #cars .cf-item{top:69%!important;width:92%!important}
  #cars .st-info{padding:12px 14px 16px!important}
- #cars a.ofc-map{font-size:.74rem;top:10px;padding:6px 11px 6px 9px;left:auto;transform:none;inset-inline-start:10px}
 }
 @media (prefers-reduced-motion:reduce){#cars .scene{animation:none}}
 </style>"""
-MAPS_URL = "https://www.google.com/maps/search/?api=1&query=My+Way+Rent+a+Car+Kremasti+Rhodes"
-MAPS_TXT = {"en": "Our branch on Google Maps", "he": "הסניף שלנו ב-Google Maps", "de": "Unsere Filiale auf Google Maps"}
-MAPS_PIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="#EA4335"/>'
-            '<circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>')
-
 
 def add_office(h, media, lang):
-    """Put the office photo behind the car picker and a Google Maps link on top. media = path to media/rental/."""
+    """Put the office photo behind the car picker. media = path to media/rental/."""
     def scene(cls):
         return ('<div class="scene%s" aria-hidden="true"><img class="bg" src="%soffice-front.webp" srcset="%soffice-front-s.webp 1100w, %soffice-front.webp 2000w" '
                 'sizes="(max-width:900px) 600px, 1200px" alt="" decoding="async">'
                 '</div>') % ((cls,) + (media,) * 3)
-    pin = ('<a class="ofc-map" href="%s" target="_blank" rel="noopener">%s%s ↗</a>' % (MAPS_URL, MAPS_PIN, MAPS_TXT.get(lang, MAPS_TXT["en"])))
     a = '<div class="stage cf" id="stage">'
     if h.count(a) != 1:
         return h
-    h = h.replace(a, a + scene("") + scene(" blur") + '<div class="tint" aria-hidden="true"></div>' + pin, 1)
+    h = h.replace(a, a + scene("") + scene(" blur") + '<div class="tint" aria-hidden="true"></div>', 1)
     h = h.replace("</head>", OFFICE_CSS + "</head>", 1)
     # the type / gearbox filters move onto the photo, so the section is shorter
     m = re.search(r'\n\s*<div class="pick">.*?</div></div>\s*</div>', h, re.S)
-    if m and h.count('<a class="ofc-map"') == 1:
+    tint = '<div class="tint" aria-hidden="true"></div>'
+    if m and h.count(tint) == 1:
         pick = m.group(0).strip().replace('<div class="pick">', '<div class="pick on-cover">', 1)
         h = h[:m.start()] + h[m.end():]
-        h = h.replace('<a class="ofc-map"', pick + '<a class="ofc-map"', 1)
+        h = h.replace(tint, tint + pick, 1)
         h = h.replace("</head>", COVER_PICK_CSS + "</head>", 1)
     return h
 
@@ -328,7 +319,6 @@ COVER_PICK_CSS = """<style id="cover-pick">
 #cars .on-cover .chips{border:0;background:none;padding:0;gap:2px;flex-wrap:nowrap}
 #cars .on-cover .chips button{padding:8px 13px;font-size:.84rem;white-space:nowrap}
 #cars .on-cover .pick-row+.pick-row{border-inline-start:1px solid #d5e0ee;padding-inline-start:6px}
-#cars a.ofc-map{top:auto;bottom:16px;left:16px;transform:none}
 @media (max-width:1199px) and (min-width:901px){
  #cars .on-cover .chips button{padding:7px 10px;font-size:.78rem}
 }
@@ -339,22 +329,39 @@ COVER_PICK_CSS = """<style id="cover-pick">
  #cars .pick.on-cover::-webkit-scrollbar{display:none}
  #cars .on-cover .chips button{padding:7px 11px;font-size:.78rem}
  #cars .st-count{display:none}
- #cars a.ofc-map{bottom:10px;left:10px;inset-inline-start:auto;font-size:0;gap:0;padding:8px;border-radius:50%}
- #cars a.ofc-map svg{width:20px;height:20px}
 }
 </style>"""
 
 
 # ---------------- easier to ask for a price: perks by the buttons, a quote bar on phones ----------------
-PERKS = '<ul class="si-perks"><li>Unlimited km</li><li>Free delivery</li><li>Reply on WhatsApp</li></ul>'
-QBAR = ('<div class="qbar" id="qbar" aria-hidden="true"><span class="qb-car"><small>Price on request</small><b></b></span>'
-        '<button type="button" class="btn primary" tabindex="-1">Get a quote</button></div>')
+PERKS = ('<a class="si-rate" href="#reviews"><span class="si-stars" aria-hidden="true">★★★★★</span><b>4.8</b><span>70+ Google reviews</span></a>'
+         '<ul class="si-perks"><li>Unlimited km</li><li>Free delivery</li><li>Reply on WhatsApp</li></ul>')
 QUOTE_CSS = """<style id="quote-help">
 .si-perks{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;font-weight:700;color:#0b6b3a}
 .si-perks li{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .si-perks li::before{content:"";width:14px;height:14px;flex-shrink:0;border-radius:50%;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.si-rate{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;font-size:.8rem;font-weight:700;color:#061b39;text-decoration:none}
+.si-rate .si-stars{color:#f5a623;letter-spacing:1px;font-size:.85rem}
+.si-rate b{font-weight:800}
+.si-rate span:last-child{color:#5b6b80;text-decoration:underline;text-decoration-color:#c3d0e0;text-underline-offset:3px}
+.si-rate:hover span:last-child{color:#0b4fb3}
+@media (max-width:900px){
+ #cars .sec-head .lead{display:none}
+ #cars .sec-head{margin-bottom:12px}
+ #cars .sec-head h2{margin-bottom:0}
+ #cars .si-rate{justify-content:center;width:100%}
+}
+@media (min-width:901px){#cars .si-rate{margin:0}}
+#cars .car-actions .btn.wa{padding:13px 24px;font-size:.98rem;box-shadow:0 10px 24px -10px rgba(22,128,61,.6)}
+@media (max-width:900px){#cars .car-actions{display:flex}#cars .car-actions .btn.wa{flex:1;justify-content:center}}
+#cars .cf-item .cf-name{transition:opacity .3s}
+#cars .cf-item:not(.side) .cf-name{opacity:0;visibility:hidden}
+@media (max-width:900px){
+ #cars .st-info .st-specs{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:4px 0 0}
+ #cars .st-info .st-specs li{background:none;border:0;padding:0;border-radius:0;font-size:.82rem;gap:6px;flex:0 0 auto;white-space:nowrap}
+ #cars .st-info .st-specs svg{width:17px;height:17px}
+}
 .price-why{display:block;margin-top:2px;font-size:.72rem;font-weight:600;color:#5b6b80;line-height:1.35}
-.qbar{display:none}
 @media (min-width:901px){
  #cars .st-info .si-c{flex-direction:column;align-items:center;gap:7px}
  #cars .si-perks{margin:0;justify-content:center;gap:2px 10px;font-size:.72rem;max-width:300px}
@@ -364,49 +371,25 @@ QUOTE_CSS = """<style id="quote-help">
  #cars .st-info .si-c{order:1}
  #cars .st-info .st-specs{order:2}
  #cars .si-perks{justify-content:center}
- html.qb-on .a11y-btn{bottom:96px!important}
- .qbar{display:flex;align-items:center;gap:12px;position:fixed;inset-inline:10px;bottom:10px;z-index:900;padding:10px 10px 10px 16px;border-radius:18px;
   background:linear-gradient(135deg,#ffffff 0%,#eef5fe 50%,#d3e4fa 100%);box-shadow:0 12px 34px -8px rgba(6,27,57,.45);border:1px solid #c3d9f6;
   transform:translateY(140%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
- [dir=rtl] .qbar{padding:10px 16px 10px 10px}
- .qbar.on{transform:none;visibility:visible;transition:transform .3s ease}
- .qbar .qb-car{flex:1;min-width:0;display:grid;line-height:1.2}
- .qbar small{font-size:.72rem;color:#5b6b80;font-weight:700}
- .qbar b{font-size:.95rem;color:#061b39;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .qbar .btn{flex:0 0 auto;white-space:nowrap}
 }
-@media (prefers-reduced-motion:reduce){.qbar,.qbar.on{transition:none}}
 </style>"""
-QUOTE_JS = """<script>
-(function(){
- var bar=document.getElementById('qbar'),stage=document.getElementById('stage'),info=document.getElementById('stInfo');
- if(!bar||!stage||!info)return;
- var mq=window.matchMedia('(max-width:900px)'),btn=bar.querySelector('button'),nm=bar.querySelector('b'),tick=0;
- function name(){var b=info.querySelector('.brand'),h=info.querySelector('h3');nm.textContent=((b?b.textContent+' ':'')+(h?h.textContent:'')).trim();}
- function upd(){tick=0;var H=window.innerHeight,r=stage.getBoundingClientRect(),a=info.querySelector('.car-actions'),ar=a?a.getBoundingClientRect():null;
-  var on=mq.matches&&r.bottom>60&&r.top<H-80&&!!ar&&ar.top>H-70;
-  if(on!==bar.classList.contains('on')){bar.classList.toggle('on',on);document.documentElement.classList.toggle('qb-on',on);bar.setAttribute('aria-hidden',on?'false':'true');btn.tabIndex=on?0:-1;}}
- function q(){if(!tick){tick=1;requestAnimationFrame(upd);}}
- btn.addEventListener('click',function(){var c=info.querySelector('.choose');if(c)c.click();});
- if('MutationObserver' in window)new MutationObserver(function(){name();q();}).observe(info,{childList:true});
- window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
- name();upd();
-})();
-</script>"""
-
-
 def add_quote_help(h):
-    """Three short perks by the quote buttons, the buttons right under the car name on phones, and a quote bar
-    that follows the visitor on phones while the buttons are still below the screen."""
+    """Three short perks by the quote button, and the button right under the car name on phones."""
     n = h.count('<div class="si-c"><div class="car-actions">') + h.count('<div class=\\"si-c\\"><div class=\\"car-actions\\">')
     if not n:
         return h
     h = h.replace('<div class="si-c"><div class="car-actions">', '<div class="si-c">' + PERKS + '<div class="car-actions">')
     h = h.replace('<div class=\\"si-c\\"><div class=\\"car-actions\\">', '<div class=\\"si-c\\">' + PERKS.replace('"', '\\"') + '<div class=\\"car-actions\\">')
+    # one button per car: the quote is asked for on WhatsApp, with the car already in the message
+    h = re.sub(r'<button type="button" class="btn primary choose">Get a quote</button>(<a class="btn wa" [^>]*>)(<svg.*?</svg>)WhatsApp</a>',
+               r'\1\2Get a quote on WhatsApp</a>', h)
+    h = re.sub(r'<button type=\\"button\\" class=\\"btn primary choose\\">Get a quote<\\/button>(<a class=\\"btn wa\\" [^>]*>)(<svg.*?<\\/svg>)WhatsApp<\\/a>',
+               r'\1\2Get a quote on WhatsApp<\\/a>', h)
     # why there is no fixed price, right under "Price on request"
     why = "Price varies with the season and the number of rental days"
     h = h.replace('<div class="price ask">Price on request</div>', '<div class="price ask">Price on request<small class="price-why">' + why + '</small></div>')
     h = h.replace('<div class=\\"price ask\\">Price on request<\\/div>', '<div class=\\"price ask\\">Price on request<small class=\\"price-why\\">' + why + '<\\/small><\\/div>')
     h = h.replace("</head>", QUOTE_CSS + "</head>", 1)
-    h = h.replace("</body>", QBAR + QUOTE_JS + "\n</body>", 1)
     return h
