@@ -602,6 +602,14 @@
     .dock .btn svg { flex: none; }
     body:has(.dock.show) #nk-w { bottom: calc(68px + env(safe-area-inset-bottom)); }
     body:has(.dock.show) .rt-a11y-btn { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    /* first screen on phones: two clear choices (car, things to do); 360° tours and the group are further down */
+    .hero .ctas + .ctas { display: none; }
+    .hero .ctas .btn { flex: 1 1 100%; justify-content: center; }
+    .hero .ctas .btn-ghost { background: #fff; color: #0b3a5b; border-color: #fff; font-weight: 700; }
+    /* bottom bar: car, things to do, hotels */
+    .dock .btn-bloom { flex-grow: 1.15; }
+    .dock .btn-dock3 { background: #fff; color: #0b3a5b; box-shadow: inset 0 0 0 2px #0b3a5b, 0 10px 30px rgba(8,28,50,.35); }
+    footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
@@ -944,7 +952,7 @@
   </div>
 </footer>
 
-<div class="dock" id="dock"><a class="btn btn-bloom" href="{ROOT}car-rental/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg><span data-k="dock_car">Rent a car</span></a><a class="btn btn-dock2" href="#do" data-i18n="s124">Find things to do</a></div>
+<div class="dock" id="dock"><a class="btn btn-bloom" href="{ROOT}car-rental/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg><span data-k="dock_car">Rent a car</span></a><a class="btn btn-dock2" href="#do" data-i18n="s124">Find things to do</a><a class="btn btn-dock3" href="#stay" data-i18n="s006">Where to stay</a></div>
 
 <script>
 (function () {
@@ -1554,7 +1562,7 @@
           if (en.target.classList.contains("hero")) dock.dataset.hero = en.isIntersecting ? "1" : "0";
           if (en.target.id === "do") dock.dataset.dovis = en.isIntersecting ? "1" : "0";
         });
-        dock.classList.toggle("show", dock.dataset.hero === "0" && dock.dataset.dovis !== "1");
+        dock.classList.toggle("show", dock.dataset.hero === "0");   // stays on below the first screen, also in Things to do
       });
       dio.observe(document.querySelector(".hero")); dio.observe(document.getElementById("do"));
     }
