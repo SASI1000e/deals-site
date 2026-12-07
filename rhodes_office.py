@@ -177,19 +177,49 @@ def remove_flag(res):
     return Image.composite(reg, res.convert("RGB"), m)
 
 
+# hand-drawn repairs, in the pixels of the 1100px-wide pictures in media/rental/cut/
+CAR_FIX = {
+    # the white bonnet was cut away together with the white studio background; windscreen see-through
+    "fiat-panda.webp": {"paint": [[(86, 322), (200, 271), (580, 289), (552, 315), (478, 339), (445, 346), (375, 341),
+                                   (325, 351), (300, 386), (190, 392), (150, 392), (100, 394), (88, 380)]],
+                        "glass": [[(310, 253), (372, 182), (423, 151), (463, 135), (500, 135), (474, 250)]]},
+    # studio white seen through the windscreen
+    "mercedes-vito.webp": {"glass": [[(346, 72), (381, 62), (369, 184), (260, 186), (271, 128)]]},
+    "suzuki-alto.webp": {"glass": [[(352, 200), (420, 156), (500, 131), (547, 119), (552, 128), (533, 202), (503, 228),
+                                    (478, 246), (352, 247)]]},
+}
+
+
+def _poly(poly, W, H):
+    from PIL import Image, ImageDraw
+    import numpy as np
+    pm = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(pm).polygon(poly, fill=255)
+    return np.array(pm) > 0
+
+
+def _grow(mask, px):
+    from PIL import Image, ImageFilter
+    import numpy as np
+    return np.array(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(px))) > 0
+
+
 def make_car_cuts(src_dir, out_dir):
-    """Car pictures for the picker, cleaned for a photo background: see-through glass filled with tinted glass
-    and the cut-out edge softened, so no white fringe or holes show against the office. Returns True when done."""
+    """Car pictures for the picker, cleaned for a photo background: see-through glass filled from the glass around it,
+    body paint that was cut away put back (CAR_FIX), and the cut-out edge softened. Returns True when done."""
     try:
         import numpy as np
         from PIL import Image, ImageDraw, ImageFilter
     except Exception as e:
         print("car pictures: kept as they are (%s)" % e)
         return False
+    try:
+        import cv2
+    except Exception:
+        cv2 = None
     if not os.path.isdir(src_dir):
         return False
     os.makedirs(out_dir, exist_ok=True)
-    glass = np.array([38, 46, 58], np.float32)
     for f in sorted(os.listdir(src_dir)):
         if not f.endswith(".webp"):
             continue
@@ -198,17 +228,47 @@ def make_car_cuts(src_dir, out_dir):
             continue
         im = Image.open(os.path.join(src_dir, f)).convert("RGBA")
         a = np.array(im).astype(np.float32)
-        al = a[..., 3]
+        rgb, al = a[..., :3].copy(), a[..., 3].copy()
+        H, W = al.shape
+        fix = CAR_FIX.get(f, {})
+        lum = rgb.mean(axis=2)
+        # 1) body paint that was cut away: plain paint, lightly shaded
+        for poly in fix.get("paint", []):
+            pm = _poly(poly, W, H)
+            hole = pm & (al < 250)
+            ref = _grow(pm, 41) & ~hole & (al > 250) & (lum > 185)
+            base = np.median(rgb[ref], axis=0) if ref.any() else np.array([232, 232, 232], np.float32)
+            hole |= _grow(hole, 9) & pm & (lum > 60) & (lum < base.mean() - 15)   # dark seam left by the cut
+            ys, xs = np.nonzero(pm)
+            y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+            yy, xx = np.mgrid[0:H, 0:W]
+            shade = 0.94 + 0.06 * np.clip((yy - y0) / max(1, y1 - y0), 0, 1) - 0.03 * np.clip((x1 - xx) / max(1, x1 - x0), 0, 1)
+            rgb = np.where(hole[..., None], base[None, None, :] * shade[..., None], rgb)
+            al = np.where(hole, 255, al)
+        # 2) the car's outline, windows included
         m = Image.fromarray(((al > 12) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
-        W, H = m.size
         big = Image.new("L", (W + 2, H + 2), 0)
         big.paste(m, (1, 1))
         ImageDraw.floodfill(big, (0, 0), 128)
-        sil = np.array(big)[1:-1, 1:-1] != 128      # the car's outline, windows included
-        t = (al / 255.0)[..., None]
-        rgb = np.where(sil[..., None], a[..., :3] * t + glass * (1 - t), a[..., :3])
-        out = Image.fromarray(np.dstack([rgb, np.where(sil, 255, al)]).clip(0, 255).astype(np.uint8), "RGBA")
-        r, g, b, al2 = out.split()
+        sil = np.array(big)[1:-1, 1:-1] != 128
+        band = _grow(~sil, 7)                      # the soft outer edge keeps its own transparency
+        mask = sil & ~band & (al < 250)            # see-through holes
+        for poly in fix.get("glass", []):          # studio white seen through glass
+            pm = _poly(poly, W, H)
+            g = _grow(pm & ((lum > 150) | (al < 250)), 5) & pm
+            mask |= g
+        if mask.any():
+            src = rgb.clip(0, 255).astype(np.uint8)
+            if cv2 is not None:
+                fill = cv2.inpaint(np.ascontiguousarray(src[..., ::-1]), (mask * 255).astype(np.uint8), 11,
+                                   cv2.INPAINT_TELEA)[..., ::-1].astype(np.float32)
+                fill = np.array(Image.fromarray(fill.astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5))).astype(np.float32)
+            else:
+                fill = np.broadcast_to(np.array([48, 54, 63], np.float32), rgb.shape)
+            rgb = np.where(mask[..., None], fill, rgb)
+            al = np.where(mask, 255, al)
+        out = Image.fromarray(np.dstack([rgb, al]).clip(0, 255).astype(np.uint8), "RGBA")
+        r, g_, b, al2 = out.split()
         al2 = al2.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.3))
-        Image.merge("RGBA", (r, g, b, al2)).save(dst, "WEBP", quality=88)
+        Image.merge("RGBA", (r, g_, b, al2)).save(dst, "WEBP", quality=88)
     return True
