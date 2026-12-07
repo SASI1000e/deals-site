@@ -50,6 +50,25 @@ NAV_GUIDE_LABELS = {
     "el": ("Χάρτης του νησιού", "Ταξιδιωτικοί οδηγοί"),
 }
 
+HOTELS_LABEL = {   # short label for the menu, quick links and bottom bar (was "Where to stay"; the section heading keeps it)
+    "en": "Hotels", "he": "מלונות", "el": "Ξενοδοχεία", "fr": "Hôtels", "de": "Hotels", "it": "Hotel", "es": "Hoteles", "nl": "Hotels",
+    "pl": "Hotele", "cs": "Hotely", "hu": "Szállodák", "sv": "Hotell", "da": "Hoteller", "no": "Hoteller", "fi": "Hotellit"}
+
+
+def relabel_hotels():
+    """Set the s006 label in the deployed i18n files (the page also reads them in the browser)."""
+    for f in os.listdir(I18N):
+        lang = f[:-5]
+        if not f.endswith(".json") or lang not in HOTELS_LABEL:
+            continue
+        path = os.path.join(I18N, f)
+        d = json.load(open(path, encoding="utf-8"))
+        if d.get("static", {}).get("s006") not in (None, HOTELS_LABEL[lang]):
+            d["static"]["s006"] = HOTELS_LABEL[lang]
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(d, fh, ensure_ascii=False, indent=1)
+
+
 HERO_TRUST = {   # trust line under the hero buttons
     "en": "127,000+ members in our Facebook group · Many tours with free cancellation",
     "he": "יותר מ־127,000 חברים בקבוצת הפייסבוק שלנו · הרבה סיורים עם ביטול חינם",
@@ -213,6 +232,7 @@ def build():
     cfg = json.load(open(os.path.join(ROOT_DIR, "config.json"), encoding="utf-8"))
     site = cfg.get("site_url", "https://sasi1000e.github.io/deals-site").rstrip("/")
     tpl = open(os.path.join(ROOT_DIR, "templates", "rhodes.html"), encoding="utf-8").read()
+    relabel_hotels()
     en = json.load(open(os.path.join(I18N, "en.json"), encoding="utf-8"))
     articles = RA.load_articles(os.path.join(ROOT_DIR, "templates", "articles"))
     FIRST = ["rhodes-airport-car-rental", "rhodes-all-inclusive-hotels", "rhodes-luxury-hotels", "rhodes-adults-only-hotels", "rhodes-hotels-with-water-parks", "driving-and-parking-in-rhodes", "rhodes-boat-trips", "rhodes-private-boat-hire", "where-to-stay-in-rhodes", "rhodes-scenic-drives"]
