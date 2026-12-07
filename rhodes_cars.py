@@ -182,28 +182,94 @@ def build_cars(css, site, site_dir, templates_dir):
 
 
 # ---------------- translated car rental pages: /<lang>/car-rental/ ----------------
-CAR_LANGS = ("he", "de")
+CAR_LANGS = ("he", "de", "fr", "it", "es", "nl", "sv", "no", "da", "fi", "pl", "cs", "hu", "el")
 FOOT_TXT = {"he": "השכרת הרכב ב-Rhodes Travellers מסופקת על ידי חברת ההשכרה המקומית MY WAY Rent a Car.",
-            "de": "Die Autovermietung auf Rhodes Travellers bietet das lokale Unternehmen MY WAY Rent a Car an."}
+            "de": "Die Autovermietung auf Rhodes Travellers bietet das lokale Unternehmen MY WAY Rent a Car an.",
+            "fr": "La location de voitures sur Rhodes Travellers est assurée par l’entreprise locale MY WAY Rent a Car.",
+            "it": "Il noleggio auto su Rhodes Travellers è offerto dall’azienda locale MY WAY Rent a Car.",
+            "es": "El alquiler de coches en Rhodes Travellers lo ofrece la empresa local MY WAY Rent a Car.",
+            "nl": "Autohuur op Rhodes Travellers wordt verzorgd door het lokale bedrijf MY WAY Rent a Car.",
+            "sv": "Biluthyrningen på Rhodes Travellers sköts av det lokala företaget MY WAY Rent a Car.",
+            "no": "Bilutleien på Rhodes Travellers leveres av det lokale selskapet MY WAY Rent a Car.",
+            "da": "Biludlejningen på Rhodes Travellers leveres af det lokale firma MY WAY Rent a Car.",
+            "fi": "Rhodes Travellersin autonvuokrauksesta vastaa paikallinen yritys MY WAY Rent a Car.",
+            "pl": "Wynajem samochodów na Rhodes Travellers zapewnia lokalna firma MY WAY Rent a Car.",
+            "cs": "Půjčovnu aut na Rhodes Travellers zajišťuje místní firma MY WAY Rent a Car.",
+            "hu": "A Rhodes Travellers autóbérlését a helyi MY WAY Rent a Car cég biztosítja.",
+            "el": "Την ενοικίαση αυτοκινήτων στο Rhodes Travellers παρέχει η τοπική εταιρεία MY WAY Rent a Car."}
 # words the MY WAY dictionary leaves in English (filters, car badges) and the short perk under the car
 EXTRA_TR = {
     "he": {"Any": "הכל", "Automatic": "אוטומטי", "Manual": "ידני", "Gearbox": "תיבת הילוכים", "Hybrid": "היברידי",
            "Convertible": "גג נפתח", "Compact": "קומפקטי", "Diesel": "דיזל", "Petrol": "בנזין", "Estate": "סטיישן",
            "Reply on WhatsApp": "מענה אישי בוואטסאפ", "Get a quote on WhatsApp": "קבלת הצעת מחיר בוואטסאפ", "70+ Google reviews": "יותר מ־70 ביקורות בגוגל",
-           "Price varies with the season and the number of rental days": "משתנה לפי עונת התיירות ומספר ימי ההשכרה"},
+           "Price varies with the season and the number of rental days": "משתנה לפי עונת התיירות ומספר ימי ההשכרה",
+           "Passengers": "נוסעים", "Transmission": "תיבת הילוכים", "Select": "בחירה", "Reviews": "ביקורות", "Rhodes Travellers guide": "המדריך של Rhodes Travellers", "Main": "ראשי", "Rhodes Travellers sections": "מדורי Rhodes Travellers", "A MY WAY Mercedes Vito outside the MY WAY office near Rhodes Airport": "מרצדס ויטו של MY WAY מול משרד MY WAY ליד שדה התעופה של רודוס", "A MY WAY Toyota C-HR delivered to a hotel in Rhodes": "טויוטה C-HR של MY WAY שנמסרה במלון ברודוס"},
     "de": {"Any": "Egal", "Automatic": "Automatik", "Manual": "Schaltgetriebe", "Gearbox": "Getriebe", "Hybrid": "Hybrid",
            "Convertible": "Cabrio", "Compact": "Kompakt", "Diesel": "Diesel", "Petrol": "Benzin", "Estate": "Kombi",
            "Reply on WhatsApp": "Persönliche Antwort per WhatsApp", "Get a quote on WhatsApp": "Angebot per WhatsApp anfragen", "70+ Google reviews": "70+ Google-Bewertungen",
-           "Price varies with the season and the number of rental days": "Abhängig von Reisesaison und Mietdauer"},
+           "Price varies with the season and the number of rental days": "Abhängig von Reisesaison und Mietdauer",
+           "Passengers": "Personen", "Transmission": "Getriebe", "Select": "Auswählen", "Reviews": "Bewertungen", "Rhodes Travellers guide": "Rhodes Travellers Reiseführer", "Main": "Hauptmenü", "Rhodes Travellers sections": "Bereiche von Rhodes Travellers", "A MY WAY Mercedes Vito outside the MY WAY office near Rhodes Airport": "Ein Mercedes Vito von MY WAY vor dem MY WAY Büro am Flughafen Rhodos", "A MY WAY Toyota C-HR delivered to a hotel in Rhodes": "Ein Toyota C-HR von MY WAY, geliefert an ein Hotel auf Rhodos"},
 }
-LANGNOTE = {"he": " (Customer language: Hebrew)", "de": " (Customer language: German)"}
+LANGNOTE = {"he": " (Customer language: Hebrew)", "de": " (Customer language: German)",
+            "fr": " (Customer language: French)",
+            "it": " (Customer language: Italian)",
+            "es": " (Customer language: Spanish)",
+            "nl": " (Customer language: Dutch)",
+            "sv": " (Customer language: Swedish)",
+            "no": " (Customer language: Norwegian)",
+            "da": " (Customer language: Danish)",
+            "fi": " (Customer language: Finnish)",
+            "pl": " (Customer language: Polish)",
+            "cs": " (Customer language: Czech)",
+            "hu": " (Customer language: Hungarian)",
+            "el": " (Customer language: Greek)"}
+# bar and footer words for car-page languages that have no translated guides (those come from rhodes_articles.LOC);
+# taken from each language's own pages on the site
+CAR_LOC = {
+    "fr": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – page d’accueil", "fb": "Rhodes Travellers sur Facebook", "nav_aria": "Rubriques", "places_nav": "Recommandés",
+           "nav": ("Préparer son voyage", "Guides", "Vols", "Escapades", "Location de voitures", "Activités"),
+           "legal": ("À propos", "Confidentialité", "Conditions d’utilisation", "Accessibilité")},
+    "it": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – pagina iniziale", "fb": "Rhodes Travellers su Facebook", "nav_aria": "Sezioni", "places_nav": "Consigliati",
+           "nav": ("Organizza il viaggio", "Guide", "Voli", "Fughe", "Noleggio auto", "Cosa fare"),
+           "legal": ("Chi siamo", "Privacy", "Condizioni d’uso", "Accessibilità")},
+    "es": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – página de inicio", "fb": "Rhodes Travellers en Facebook", "nav_aria": "Secciones", "places_nav": "Recomendados",
+           "nav": ("Planifica tu viaje", "Guías", "Vuelos", "Escapadas", "Alquiler de coches", "Qué hacer"),
+           "legal": ("Quiénes somos", "Privacidad", "Condiciones de uso", "Accesibilidad")},
+    "nl": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – startpagina", "fb": "Rhodes Travellers op Facebook", "nav_aria": "Rubrieken", "places_nav": "Aanbevolen",
+           "nav": ("Reisplanner", "Gidsen", "Vluchten", "Uitjes", "Autohuur", "Wat te doen"),
+           "legal": ("Over ons", "Privacy", "Gebruiksvoorwaarden", "Toegankelijkheid")},
+    "sv": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – startsida", "fb": "Rhodes Travellers på Facebook", "nav_aria": "Avsnitt", "places_nav": "Rekommenderat",
+           "nav": ("Reseplanerare", "Guider", "Flyg", "Kortresor", "Hyrbil", "Upplevelser"),
+           "legal": ("Om oss", "Integritet", "Användarvillkor", "Tillgänglighet")},
+    "no": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – forside", "fb": "Rhodes Travellers på Facebook", "nav_aria": "Seksjoner", "places_nav": "Anbefalt",
+           "nav": ("Reiseplanlegger", "Guider", "Fly", "Kortferier", "Leiebil", "Opplevelser"),
+           "legal": ("Om oss", "Personvern", "Bruksvilkår", "Tilgjengelighet")},
+    "da": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – forside", "fb": "Rhodes Travellers på Facebook", "nav_aria": "Sektioner", "places_nav": "Anbefalet",
+           "nav": ("Rejseplanlægger", "Guides", "Fly", "Kortferier", "Billeje", "Oplevelser"),
+           "legal": ("Om os", "Privatliv", "Brugsvilkår", "Tilgængelighed")},
+    "fi": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – etusivu", "fb": "Rhodes Travellers Facebookissa", "nav_aria": "Osiot", "places_nav": "Suositellut",
+           "nav": ("Matkasuunnittelija", "Oppaat", "Lennot", "Pikalomat", "Autonvuokraus", "Tekemistä"),
+           "legal": ("Tietoa meistä", "Tietosuoja", "Käyttöehdot", "Saavutettavuus")},
+    "pl": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – strona główna", "fb": "Rhodes Travellers na Facebooku", "nav_aria": "Sekcje", "places_nav": "Polecane",
+           "nav": ("Planer podróży", "Przewodniki", "Loty", "Wypady", "Wynajem samochodów", "Atrakcje"),
+           "legal": ("O nas", "Prywatność", "Warunki korzystania", "Dostępność")},
+    "cs": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – domovská stránka", "fb": "Rhodes Travellers na Facebooku", "nav_aria": "Sekce", "places_nav": "Doporučujeme",
+           "nav": ("Plánovač cesty", "Průvodce", "Letenky", "Výlety", "Půjčovna aut", "Zážitky"),
+           "legal": ("O nás", "Ochrana soukromí", "Podmínky použití", "Přístupnost")},
+    "hu": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – kezdőlap", "fb": "Rhodes Travellers a Facebookon", "nav_aria": "Rovatok", "places_nav": "Ajánlott",
+           "nav": ("Útitervező", "Útikalauzok", "Repülőjegyek", "Kiruccanások", "Autóbérlés", "Programok"),
+           "legal": ("Rólunk", "Adatvédelem", "Felhasználási feltételek", "Akadálymentesség")},
+    "el": {"dir": "ltr", "own_a11y": False, "brand_aria": "Rhodes Travellers – αρχική σελίδα", "fb": "Το Rhodes Travellers στο Facebook", "nav_aria": "Ενότητες", "places_nav": "Προτεινόμενα",
+           "nav": ("Σχεδιασμός ταξιδιού", "Οδηγοί", "Πτήσεις", "Αποδράσεις", "Ενοικίαση αυτοκινήτου", "Δραστηριότητες"),
+           "legal": ("Σχετικά", "Απόρρητο", "Όροι χρήσης", "Προσβασιμότητα")},
+}
 
 
 def localize(h, lang, tr, en_url, url):
     """The English car page (one folder deep) -> /<lang>/car-rental/ (two folders deep), translated with tr."""
     import html as _h
     from rhodes_articles import LOC
-    L = LOC[lang]
+    L = LOC[lang] if lang in LOC else CAR_LOC[lang]
     tr = {k: v for k, v in tr.items() if v}
     h = h.replace('"../', '"../../').replace("'../", "'../../").replace("(../", "(../../").replace(" ../", " ../../")
     h = h.replace('<html lang="en" dir="ltr">', '<html lang="%s" dir="%s">' % (lang, L["dir"]), 1)
@@ -319,6 +385,7 @@ COVER_PICK_CSS = """<style id="cover-pick">
 #cars .on-cover .chips{border:0;background:none;padding:0;gap:2px;flex-wrap:nowrap}
 #cars .on-cover .chips button{padding:8px 13px;font-size:.84rem;white-space:nowrap}
 #cars .on-cover .pick-row+.pick-row{border-inline-start:1px solid #d5e0ee;padding-inline-start:6px}
+@media (min-width:901px){#cars .pick.on-cover{flex-wrap:wrap;justify-content:center;row-gap:2px}#cars .on-cover .chips{flex-wrap:wrap;justify-content:center}}
 @media (max-width:1199px) and (min-width:901px){
  #cars .on-cover .chips button{padding:7px 10px;font-size:.78rem}
 }
@@ -361,6 +428,8 @@ QUOTE_CSS = """<style id="quote-help">
  #cars .st-info .st-specs li{background:none;border:0;padding:0;border-radius:0;font-size:.82rem;gap:6px;flex:0 0 auto;white-space:nowrap}
  #cars .st-info .st-specs svg{width:17px;height:17px}
 }
+.top nav a{white-space:nowrap}
+@media (max-width:1399px){.top nav{gap:16px}.top nav a:last-child{display:none}}
 .price-why{display:block;margin-top:2px;font-size:.72rem;font-weight:600;color:#5b6b80;line-height:1.35}
 @media (min-width:901px){
  #cars .st-info .si-c{flex-direction:column;align-items:center;gap:7px}
