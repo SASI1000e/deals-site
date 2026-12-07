@@ -85,6 +85,8 @@
   .fb-btn:hover { filter: brightness(1.1); }
   .btn.btn-car { font-size: 18px; font-weight: 700; padding: 15px 28px; box-shadow: 0 10px 28px rgba(184,50,106,.4); }
   .btn.btn-car:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .hero .hero-trust { display: flex; max-width: none; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 14.5px; font-weight: 600; color: rgba(255,255,255,.94); text-shadow: 0 1px 8px rgba(0,0,0,.35); animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .hero-trust svg { flex: none; }
   .fb-hero { font-size: 14.5px; padding: 9px 16px; background: #1565D8; }
   .lang { display: inline-flex; align-items: center; gap: 6px; color: #fff; flex-shrink: 0; position: relative; }
   .lang select { font: 600 14px var(--text); color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
@@ -603,7 +605,7 @@
     body:has(.dock.show) #nk-w { bottom: calc(68px + env(safe-area-inset-bottom)); }
     body:has(.dock.show) .rt-a11y-btn { bottom: calc(76px + env(safe-area-inset-bottom)); }
     /* first screen on phones: two clear choices (car, things to do); 360° tours and the group are further down */
-    .hero .ctas + .ctas { display: none; }
+    .hero .ctas + .ctas, .hero .hero-trust + .ctas { display: none; }
     .hero .ctas .btn { flex: 1 1 100%; justify-content: center; }
     .hero .ctas .btn-ghost { background: #fff; color: #0b3a5b; border-color: #fff; font-weight: 700; }
     /* bottom bar: car, things to do, hotels */
@@ -759,6 +761,28 @@
     <p class="fly-guide"><a href="{ROOT}flights/" data-k="fly_guide">Flights to Rhodes guide: direct routes, airport and getting to your hotel</a></p>
   </section>
 
+  <!-- STAY -->
+  <section class="section wrap" id="stay">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="s113">Where to stay</h2>
+        <p data-i18n="s114">Choose the area first, then the hotel. Add your dates to see live prices.</p>
+      </div>
+    </div>
+    <div class="hguides">
+      <a class="hguide" href="{ROOT}guides/rhodes-adults-only-hotels/"><img src="{ROOT}img/hero-lindos-1600.jpg" alt="" loading="lazy" width="1600" height="727"><span><b data-k="hg_a">Adults-only hotels</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-all-inclusive-hotels/"><img src="{ROOT}img/tsambika.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_b">All-inclusive hotels</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-hotels-with-water-parks/"><img src="{ROOT}img/aqbay.jpg" alt="" loading="lazy" width="1400" height="1050"><span><b data-k="hg_c">Hotels with water parks</b><small data-k="hg_more">See the guide</small></span></a>
+      <a class="hguide" href="{ROOT}guides/rhodes-luxury-hotels/"><img src="{ROOT}img/lindos.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_d">Luxury hotels</b><small data-k="hg_more">See the guide</small></span></a>
+    </div>
+    <div class="dates">
+      <label><span data-i18n="s115">Check-in</span> <input type="date" id="checkin"></label>
+      <label><span data-i18n="s116">Check-out</span> <input type="date" id="checkout"></label>
+      <small id="dates-note" data-i18n="s117">Optional</small>
+    </div>
+    <div class="areas" id="areas"></div>
+  </section>
+
   <!-- ISLAND GUIDE -->
   <section class="section wrap" id="guide">
     <div class="section-head">
@@ -876,28 +900,6 @@
       </div>
     </div>
     <div role="tabpanel" aria-label="Itinerary"><ol class="days" id="days"></ol></div>
-  </section>
-
-  <!-- STAY -->
-  <section class="section wrap" id="stay">
-    <div class="section-head">
-      <div>
-        <h2 data-i18n="s113">Where to stay</h2>
-        <p data-i18n="s114">Choose the area first, then the hotel. Add your dates to see live prices.</p>
-      </div>
-    </div>
-    <div class="hguides">
-      <a class="hguide" href="{ROOT}guides/rhodes-adults-only-hotels/"><img src="{ROOT}img/hero-lindos-1600.jpg" alt="" loading="lazy" width="1600" height="727"><span><b data-k="hg_a">Adults-only hotels</b><small data-k="hg_more">See the guide</small></span></a>
-      <a class="hguide" href="{ROOT}guides/rhodes-all-inclusive-hotels/"><img src="{ROOT}img/tsambika.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_b">All-inclusive hotels</b><small data-k="hg_more">See the guide</small></span></a>
-      <a class="hguide" href="{ROOT}guides/rhodes-hotels-with-water-parks/"><img src="{ROOT}img/aqbay.jpg" alt="" loading="lazy" width="1400" height="1050"><span><b data-k="hg_c">Hotels with water parks</b><small data-k="hg_more">See the guide</small></span></a>
-      <a class="hguide" href="{ROOT}guides/rhodes-luxury-hotels/"><img src="{ROOT}img/lindos.jpg" alt="" loading="lazy" width="1400" height="933"><span><b data-k="hg_d">Luxury hotels</b><small data-k="hg_more">See the guide</small></span></a>
-    </div>
-    <div class="dates">
-      <label><span data-i18n="s115">Check-in</span> <input type="date" id="checkin"></label>
-      <label><span data-i18n="s116">Check-out</span> <input type="date" id="checkout"></label>
-      <small id="dates-note" data-i18n="s117">Optional</small>
-    </div>
-    <div class="areas" id="areas"></div>
   </section>
 
   <!-- ARRIVE -->
@@ -1072,11 +1074,14 @@
     var toursBox = document.getElementById("tours"), filter = "all";
     function inSeason(s, m) { return !s || m == null || (m >= s[0] && m <= s[1]); }
     function seasonText(s) { return s ? f(get("season_runs"), { from: cap(MS[s[0]]), to: cap(MS[s[1]]) }) : get("season_all"); }
+    var NOW_M = new Date().getMonth();   // in winter the year-round tours come first, summer boats follow
+    var ORDER = TOURS.map(function (x, i) { return i; }).sort(function (a, b) {
+      return (inSeason(TOURS[a].season, NOW_M) ? 0 : 1) - (inSeason(TOURS[b].season, NOW_M) ? 0 : 1) || a - b; });
     function renderTours() {
       toursBox.textContent = "";
-      TOURS.forEach(function (x, i) {
-        var tt = get("tours")[i];
-        var a = ext(el("a", "tour" + (x.feature ? " feature" : "") + (x.img ? "" : " text")));
+      ORDER.forEach(function (i, pos) {
+        var x = TOURS[i], tt = get("tours")[i];
+        var a = ext(el("a", "tour" + ((x.img && pos === 0) ? " feature" : "") + (x.img ? "" : " text")));
         a.href = gyg(x.q);
         a.hidden = filter !== "all" && x.cat.split(" ").indexOf(filter) < 0;
         var ph = el("div", "ph");
