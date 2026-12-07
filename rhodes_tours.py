@@ -747,11 +747,54 @@ RING = ('<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" s
         '<path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="none"/></svg>')
 
 
+MAP_SPOTS = {   # where each tour sits on the illustrated cover (img/places/rhodes-360-cover.webp): x %, y %, label side
+    "lindos-immersive-360": (15, 15, ""), "monolithos-360": (29.5, 10, ""), "filerimos-360": (45, 14, ""), "rhodes-immersive-360": (62.5, 20, ""),
+    "tsambika-360": (78.5, 13, "l"), "symi-360": (91, 40, "l"), "kallithea-springs-360": (46.5, 35, ""), "butterfly-valley-360": (12.5, 63, ""),
+    "seven-springs-360": (28.5, 68, ""), "rhodes-villages-360": (51, 63, ""), "anthony-quinn-bay-360": (68, 74, ""), "prasonisi-360": (88, 71, "l")}
+MAP_CSS = """
+.t360-map{position:relative;margin:0 0 18px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(11,42,74,.55)}
+.t360-map .sc{overflow-x:auto;scrollbar-width:none}
+.t360-map .sc::-webkit-scrollbar{display:none}
+.t360-map .in{position:relative;min-width:860px;aspect-ratio:2/1}
+.t360-map .in>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t360-map a{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;direction:ltr}
+.t360-map a.l{flex-direction:row-reverse}
+.t360-map a .core{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(11,42,74,.55);border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 0 0 4px rgba(63,154,214,.35),0 4px 12px rgba(0,0,0,.35);backdrop-filter:blur(3px);flex:none}
+.t360-map a .core::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:t360p 2.4s ease-out infinite;animation-delay:calc(var(--n)*.2s)}
+@keyframes t360p{from{transform:scale(.8);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.t360-map a svg{width:22px;height:22px}
+.t360-map a .lab{padding:5px 11px;border-radius:999px;background:rgba(14,26,43,.72);font:700 13px/1.2 var(--sans,system-ui);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25);backdrop-filter:blur(3px)}
+.t360-map a:hover .core,.t360-map a:focus-visible .core{background:#0B4F80;transform:scale(1.12)}
+.t360-map a:hover .lab,.t360-map a:focus-visible .lab{background:#0B4F80}
+.t360-map a .core{transition:transform .15s,background .15s}
+.t360-map .hint{display:none;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:4px 14px;border-radius:999px;background:rgba(14,26,43,.72);color:#fff;font-size:20px;line-height:1.2;pointer-events:none;transition:opacity .4s;animation:t360h 1.6s ease-in-out infinite alternate}
+@keyframes t360h{from{transform:translateX(-62%)}to{transform:translateX(-38%)}}
+@media (max-width:900px){.t360-map .hint{display:block}.t360-map.moved .hint{opacity:0}}
+@media (prefers-reduced-motion:reduce){.t360-map a .core::after{animation:none}}
+"""
+
+
+def map_html(lang, root, tiles):
+    dots = []
+    for n, (slug, title, href) in enumerate(tiles):
+        if slug not in MAP_SPOTS:
+            continue
+        x, y, side = MAP_SPOTS[slug]
+        name = title.get(lang, title["en"]).replace("360°", "").strip(" ·-")
+        dots.append('<a href="%s"%s style="left:%s%%;top:%s%%;--n:%d"><span class="core">%s</span><span class="lab" dir="auto">%s</span></a>'
+                    % (href, ' class="l"' if side == "l" else "", x, y, n, RING, esc(name)))
+    return ('<div class="t360-map"><div class="sc"><div class="in"><img src="%simg/places/rhodes-360-cover.webp" srcset="%simg/places/rhodes-360-cover-s.webp 1200w, %simg/places/rhodes-360-cover.webp 2048w" '
+            'sizes="(max-width: 900px) 860px, 1200px" alt="" width="2048" height="1024" loading="lazy" decoding="async">%s</div></div><span class="hint" aria-hidden="true">⟷</span></div>'
+            '<script>addEventListener("DOMContentLoaded",function(){var s=document.querySelector(".t360-map .sc");if(s&&s.scrollWidth>s.clientWidth){s.scrollLeft=(s.scrollWidth-s.clientWidth)/2*(getComputedStyle(s).direction==="rtl"?-1:1);setTimeout(function(){s.addEventListener("scroll",function(){s.parentNode.classList.add("moved")},{once:true,passive:true})},400)}});</script>'
+            % (root, root, root, "".join(dots)))
+
+
 def home_section(lang, root):
     """The 'Rhodes in 360°' section for the home page in one language (root is '' or '../')."""
     h2, sub, stops_t, audio, new = HOME_TXT.get(lang, HOME_TXT["en"])
     tiles = [(s, t, OLDER_STOPS[s], False) for s, t in OLDER_TOURS] + [(t["slug"], t["title"], len(t["stops"]), t.get("new", True)) for t in load_tours()]
-    cards = []
+    cards, spots = [], []
     for slug, title, n, is_new in tiles:
         c1, c2 = HOME_THEME.get(slug, ("#0B2A4A", "#1B6C9E"))
         href = "%sguides/%s/?lang=%s" % (root, slug, lang) if slug == "rhodes-immersive-360" else tour_url(slug, lang)[len(SITE):]
@@ -760,13 +803,14 @@ def home_section(lang, root):
         if src:
             src = src if src.startswith("http") else root + src
             img = '<img src="%s" alt="" width="800" height="600" loading="lazy" decoding="async">' % esc(src)
+        spots.append((slug, title, href))
         cards.append('<a href="%s"%s style="--c1:%s;--c2:%s">%s%s%s<b>%s</b><small>%s · %s</small></a>'
                      % (href, ' class="ph"' if img else "", c1, c2, img, RING, '<span class="t360-new">%s</span>' % esc(new) if is_new else "",
                         esc(title.get(lang, title["en"])), esc(stops_t.replace("{n}", str(n))), esc(audio)))
     credits = "; ".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (commons_page(f), esc("%s, %s" % (who, lic)))
                         for slug, (f, who, lic) in COVER_COMMONS.items() if cover_src(slug))
     return ('  <section class="section wrap" id="tours-360">\n    <div class="section-head"><div class="t360-head"><img src="%simg/nikos-face.webp" alt="" width="56" height="56" loading="lazy">'
-            '<div><h2>%s</h2><p>%s</p></div></div></div>\n    <div class="t360">%s</div>\n    %s\n  </section>\n<style>%s</style>\n'
-            % (root, esc(h2), esc(sub), "".join(cards),
+            '<div><h2>%s</h2><p>%s</p></div></div></div>\n    %s\n    <div class="t360">%s</div>\n    %s\n  </section>\n<style>%s</style>\n'
+            % (root, esc(h2), esc(sub), map_html(lang, root, spots), "".join(cards),
                '<details class="t360-credits"><summary>%s</summary>%s</details>' % (esc(CREDIT_LBL.get(lang, CREDIT_LBL["en"])), credits) if credits else "",
-               HOME_CSS))
+               HOME_CSS + MAP_CSS))
