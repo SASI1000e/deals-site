@@ -657,6 +657,54 @@ HOME_THEME = {   # a colour per tour, so the tiles read apart without photos
     "anthony-quinn-bay-360": ("#0E5E6F", "#3FB6C4"), "kallithea-springs-360": ("#1F4E79", "#7FB3D5"),
     "tsambika-360": ("#8A5A1E", "#E8B86D"), "prasonisi-360": ("#155E63", "#F2C14E"),
 }
+COVER_LOCAL = {   # cover photo per tile: photos already on the site (img/<name>-800.webp)
+    "rhodes-immersive-360": "knights", "lindos-immersive-360": "lindos", "butterfly-valley-360": "petaloudes",
+    "symi-360": "symi", "anthony-quinn-bay-360": "aqbay", "kallithea-springs-360": "kallithea",
+    "tsambika-360": "tsambika", "prasonisi-360": "prasonisi"}
+COVER_COMMONS = {   # the rest come from Wikimedia Commons: (file, author, licence)
+    "seven-springs-360": ("Epta Piges, Rhodes May 2016 - the dam 02.jpg", "Kritzolina", "CC BY-SA 4.0"),
+    "filerimos-360": ("Filerimos Cross 18 m high on Filerimos Hill 267 m high Kremasti Rhodes 7 September 2017.jpg", "Pjotr Mahhonin", "CC BY-SA 4.0"),
+    "rhodes-villages-360": ("Rhodos, Koskinou, Houses&Streets.jpg", "Georg Karl Ell", "CC BY-SA 4.0"),
+    "monolithos-360": ("Monolithos - panoramio.jpg", "Pavel Vlček", "CC BY-SA 3.0")}
+CREDIT_LBL = {"en": "Photo credits", "he": "קרדיטים לצילומים", "el": "Πηγές φωτογραφιών", "fr": "Crédits photo", "de": "Bildnachweise",
+              "it": "Crediti fotografici", "es": "Créditos de las fotos", "nl": "Fotoverantwoording", "pl": "Autorzy zdjęć", "cs": "Autoři fotografií",
+              "hu": "Fotók forrása", "sv": "Fotografer", "da": "Fotokreditering", "no": "Fotokreditering", "fi": "Kuvien lähteet"}
+_COVERS = {}
+
+
+def commons_page(name):
+    return "https://commons.wikimedia.org/wiki/File:" + quote(name.replace(" ", "_"))
+
+
+def cover_src(slug):
+    """Path (under the site root) or URL of a tile's cover photo, or None. Commons photos are saved once per build as img/t360-<slug>-800.webp."""
+    if slug in _COVERS:
+        return _COVERS[slug]
+    src = None
+    if slug in COVER_LOCAL:
+        src = "img/%s-800.webp" % COVER_LOCAL[slug]
+    elif slug in COVER_COMMONS:
+        name = COVER_COMMONS[slug][0]
+        url = "https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=800" % quote(name.replace(" ", "_"))
+        rel = "img/t360-%s-800.webp" % slug
+        out = os.path.join(ROOT_DIR, "site", rel)
+        try:
+            if not os.path.exists(out):
+                import io
+                import urllib.request
+                from PIL import Image
+                req = urllib.request.Request(url, headers={"User-Agent": "RhodesTravelersBuild/1.0 (https://rhodestravelers.com)"})
+                im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGB")
+                im.thumbnail((800, 800))
+                im.save(out, "WEBP", quality=78)
+            src = rel
+        except Exception as e:   # no network or no Pillow: show the photo straight from Commons
+            print("cover %s: %s" % (slug, e))
+            src = url
+    _COVERS[slug] = src
+    return src
+
+
 HOME_CSS = """
 .t360-head{display:flex;gap:14px;align-items:center}
 .t360-head img{width:56px;height:56px;border-radius:50%;border:2px solid var(--stone-tint);flex:none}
@@ -673,6 +721,16 @@ HOME_CSS = """
 .t360 a{transition:transform .15s,box-shadow .15s}
 @media (max-width:760px){.t360 a:first-child{grid-column:auto}.t360{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.t360 a{scroll-snap-align:start;min-height:150px}}
 @media (prefers-reduced-motion:reduce){.t360 a{transition:none}.t360 a:hover{transform:none}}
+.t360 a.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.t360 a.ph::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 48%,rgba(0,0,0,.08) 75%,rgba(0,0,0,.25) 100%)}
+.t360 a.ph::before{z-index:1;color:rgba(255,255,255,.22)}
+.t360 a.ph>svg,.t360 a.ph>b,.t360 a.ph>small,.t360 a.ph>.t360-new{position:relative;z-index:2}
+.t360 a.ph>svg{position:absolute;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.t360 a.ph>.t360-new{position:absolute}
+.t360 a.ph>b{text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.t360-credits{margin-top:10px;color:var(--muted);font-size:12.5px}
+.t360-credits a{color:inherit}
+.t360-credits summary{cursor:pointer}
 """
 RING = ('<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="6.5"/>'
         '<path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="none"/></svg>')
@@ -686,9 +744,18 @@ def home_section(lang, root):
     for slug, title, n, is_new in tiles:
         c1, c2 = HOME_THEME.get(slug, ("#0B2A4A", "#1B6C9E"))
         href = "%sguides/%s/?lang=%s" % (root, slug, lang) if slug == "rhodes-immersive-360" else tour_url(slug, lang)[len(SITE):]
-        cards.append('<a href="%s" style="--c1:%s;--c2:%s">%s%s<b>%s</b><small>%s · %s</small></a>'
-                     % (href, c1, c2, RING, '<span class="t360-new">%s</span>' % esc(new) if is_new else "",
+        src = cover_src(slug)
+        img = ""
+        if src:
+            src = src if src.startswith("http") else root + src
+            img = '<img src="%s" alt="" width="800" height="600" loading="lazy" decoding="async">' % esc(src)
+        cards.append('<a href="%s"%s style="--c1:%s;--c2:%s">%s%s%s<b>%s</b><small>%s · %s</small></a>'
+                     % (href, ' class="ph"' if img else "", c1, c2, img, RING, '<span class="t360-new">%s</span>' % esc(new) if is_new else "",
                         esc(title.get(lang, title["en"])), esc(stops_t.replace("{n}", str(n))), esc(audio)))
+    credits = "; ".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (commons_page(f), esc("%s, %s" % (who, lic)))
+                        for slug, (f, who, lic) in COVER_COMMONS.items() if cover_src(slug))
     return ('  <section class="section wrap" id="tours-360">\n    <div class="section-head"><div class="t360-head"><img src="%simg/nikos-face.webp" alt="" width="56" height="56" loading="lazy">'
-            '<div><h2>%s</h2><p>%s</p></div></div></div>\n    <div class="t360">%s</div>\n  </section>\n<style>%s</style>\n'
-            % (root, esc(h2), esc(sub), "".join(cards), HOME_CSS))
+            '<div><h2>%s</h2><p>%s</p></div></div></div>\n    <div class="t360">%s</div>\n    %s\n  </section>\n<style>%s</style>\n'
+            % (root, esc(h2), esc(sub), "".join(cards),
+               '<details class="t360-credits"><summary>%s</summary>%s</details>' % (esc(CREDIT_LBL.get(lang, CREDIT_LBL["en"])), credits) if credits else "",
+               HOME_CSS))
