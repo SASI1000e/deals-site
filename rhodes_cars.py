@@ -372,6 +372,7 @@ def add_office(h, media, lang):
         h = h.replace(tint, tint + pick, 1)
         h = h.replace("</head>", COVER_PICK_CSS + "</head>", 1)
     h = h.replace("</head>", SHOWROOM_CSS + "</head>", 1)
+    h = h.replace("</body>", NAME_NEAR_JS + "</body>", 1)
     h = h.replace('<a href="#cars">', '<a href="#show">')   # lands on the showroom, which fits one screen
     return h
 
@@ -417,7 +418,7 @@ SHOWROOM_CSS = """<style id="showroom">
 #cars .cf-item.side{opacity:.38!important;filter:blur(2.2px) saturate(.45) brightness(1.08)!important;scale:.86}
 #cars .cf-item.side .cf-name{display:none!important}
 #cars .cf-item:not(.side)::after{content:'';position:absolute;left:8%;right:8%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(6,27,57,.38),rgba(6,27,57,0) 70%);z-index:-1;filter:blur(4px)}
-#cars .cf-item:not(.side) .cf-name{opacity:1!important;visibility:visible!important;position:absolute!important;top:-100px;left:50%!important;right:auto!important;transform:translateX(-50%)!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;color:#fff!important;font-size:2.1rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 18px rgba(6,27,57,.35);text-align:center;pointer-events:none}
+#cars .cf-item:not(.side) .cf-name{opacity:1!important;visibility:visible!important;position:absolute!important;top:calc(var(--e,0) * 100% - 52px);left:50%!important;right:auto!important;transform:translateX(-50%)!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;color:#fff!important;font-size:2.1rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 18px rgba(6,27,57,.35);text-align:center;pointer-events:none}
 #cars .cf-item.side:not([style*="z-index: 8"]){opacity:0!important;pointer-events:none!important}
 #cars .st-nav:focus:not(:focus-visible){outline:none!important;box-shadow:none!important;border-color:rgba(255,255,255,.7)!important}
 @media (min-width:901px){
@@ -429,16 +430,27 @@ SHOWROOM_CSS = """<style id="showroom">
  #cars .on-cover .pick-row+.pick-row{border-inline-start:1px solid rgba(18,58,114,.18);padding-inline-start:4px;margin-inline-start:2px}
  #cars .stage{height:clamp(380px,calc(100svh - 322px),580px)!important}
  #cars .cf-item{top:65%!important;width:min(46%,580px,calc((100svh - 305px) * 1.05))!important}
- #cars .cf-item:not(.side) .cf-name{top:-62px;font-size:clamp(1.5rem,calc((100svh - 305px) * .0042),2.1rem)}
+ #cars .cf-item:not(.side) .cf-name{top:calc(var(--e,0) * 100% - 50px);font-size:clamp(1.5rem,calc((100svh - 305px) * .0042),2.1rem)}
 }
-@media (max-width:1199px) and (min-width:901px){#cars .on-cover .chips button{padding:6px 9px;font-size:.74rem}#cars .pick.on-cover,#cars .on-cover .chips{flex-wrap:wrap!important;justify-content:center}#cars .pick.on-cover{border-radius:18px}#cars .cf-item:not(.side) .cf-name{top:-50px;font-size:1.45rem}}
+@media (max-width:1199px) and (min-width:901px){#cars .on-cover .chips button{padding:6px 9px;font-size:.74rem}#cars .pick.on-cover,#cars .on-cover .chips{flex-wrap:wrap!important;justify-content:center}#cars .pick.on-cover{border-radius:18px}#cars .cf-item:not(.side) .cf-name{top:calc(var(--e,0) * 100% - 42px);font-size:1.45rem}}
 @media (min-width:1200px){html[lang=el] #cars .on-cover .chips button{padding:7px 8px;font-size:.72rem}}
 @media (max-width:900px){
  #cars .on-cover .chips button[aria-pressed=true]{background:linear-gradient(180deg,#2a6fd6,#1550b0);color:#fff}
- #cars .cf-item:not(.side) .cf-name{top:-44px;font-size:1.15rem}
+ #cars .cf-item:not(.side) .cf-name{top:calc(var(--e,0) * 100% - 34px);font-size:1.15rem}
 }
 </style>"""
 
+
+# the car pictures sit at the bottom of a 16:10 box, so a wide car leaves empty space on top:
+# --e = that empty share, so the name above the car sits right over its roof
+NAME_NEAR_JS = """<script>
+(function(){var st=document.getElementById("stage");if(!st)return;
+function set(){st.querySelectorAll(".cf-item").forEach(function(it){var im=it.querySelector("img"),n=it.querySelector(".cf-name");if(!im||!n)return;
+ var f=function(){var r=im.naturalHeight/im.naturalWidth;if(r)n.style.setProperty("--e",Math.max(0,1-1.6*r).toFixed(3));};
+ f();if(!n.dataset.e){n.dataset.e=1;im.addEventListener("load",f);}});}
+set();new MutationObserver(set).observe(st,{childList:true});})();
+</script>
+"""
 
 # ---------------- easier to ask for a price: perks by the buttons, a quote bar on phones ----------------
 PERKS = ('<a class="si-rate" href="#reviews"><span class="si-stars" aria-hidden="true">★★★★★</span><b>4.8</b><span>70+ Google reviews</span></a>'
