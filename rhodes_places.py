@@ -680,6 +680,16 @@ CSS = """
   .pcv-vc-go { position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; padding: 5px 11px; border-radius: 99px;
     background: rgba(255,255,255,.94); color: #1F5FAD; font-weight: 700; font-size: 12px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
   .pcv-vc-go:hover { background: #fff; }
+  .pcv-vc-360 { position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 12px;
+    background: linear-gradient(135deg, #0B4F80, #3F9AD6); color: #fff; font-weight: 700; font-size: 13px; line-height: 1.2; text-align: center; text-decoration: none; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  .pcv-vc-360[hidden] { display: none; }
+  .pcv-vc-360 svg { width: 22px; height: 22px; flex: none; }
+  .pcv-vc-360:hover { filter: brightness(1.08); }
+  .pcv-vc.has360 .pcv-vc-cr { bottom: 92px; }
+  .pli-360 { display: inline-flex; align-items: center; gap: 8px; margin: 14px auto 4px; padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, #0B4F80, #3F9AD6);
+    color: #fff !important; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 6px 18px rgba(11,79,128,.28); font-family: var(--sans, system-ui); }
+  .pli-360 svg { width: 26px; height: 26px; }
+  .pli-360:hover { filter: brightness(1.08); }
   .pcv-vc-scr > img.pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; transform-origin: var(--o, 50% 50%); }
   .pcv-vc-scr > img.pic.on { opacity: 1; animation: pcvKen 6s ease-out both; }
   @keyframes pcvKen { from { transform: scale(1.02); } to { transform: scale(1.14); } }
@@ -1498,6 +1508,25 @@ COVER_PLACES = {   # guide spots: name per language (English if missing)
                               "es": "Casco antiguo", "fi": "Vanhakaupunki", "fr": "Vieille ville", "hu": "Óváros", "it": "Città vecchia", "nl": "Oude stad",
                               "no": "Gamlebyen", "pl": "Stare Miasto", "sv": "Gamla stan"},
 }
+COVER_360 = {"rhodes-old-town-guide": "rhodes-immersive-360", "lindos-guide": "lindos-immersive-360", "rhodes-7-day-itinerary": "butterfly-valley-360"}   # guide spot -> its 360° tour
+T360_BTN = {   # button in a guide spot's card; {x} = the place's name
+    "he": "לגלות את {x} ב־360°", "en": "{x} in 360°", "de": "{x} in 360°", "fr": "{x} à 360°", "it": "{x} a 360°", "es": "{x} en 360°",
+    "nl": "{x} in 360°", "pl": "{x} w 360°", "cs": "{x} v 360°", "hu": "{x} 360°-ban", "sv": "{x} i 360°", "da": "{x} i 360°", "no": "{x} i 360°",
+    "fi": "{x} 360°-kuvina", "el": "{x} σε 360°"}
+T360_ALL = {   # button above the picture: to every 360° tour on the home page
+    "he": "לגלות את רודוס ב־360°", "en": "Explore Rhodes in 360°", "de": "Rhodos in 360° entdecken", "fr": "Explorer Rhodes à 360°", "it": "Esplora Rodi a 360°",
+    "es": "Explora Rodas en 360°", "nl": "Verken Rhodos in 360°", "pl": "Odkryj Rodos w 360°", "cs": "Prozkoumejte Rhodos v 360°", "hu": "Fedezd fel Rodoszt 360°-ban",
+    "sv": "Utforska Rhodos i 360°", "da": "Udforsk Rhodos i 360°", "no": "Utforsk Rhodos i 360°", "fi": "Tutustu Rodokseen 360°", "el": "Εξερευνήστε τη Ρόδο σε 360°"}
+RING360 = ('<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="17" cy="17" rx="15" ry="6.5"/>'
+           '<path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg>')
+
+
+def t360_href(slug, lang):
+    if slug == "rhodes-immersive-360":
+        return "/guides/rhodes-immersive-360/?lang=%s" % lang
+    return ("/guides/%s/" % slug) if lang == "en" else "/%s/guides/%s/" % (lang, slug)
+
+
 # (key, x %, y %) on the 2:1 cover image; guides are keys of COVER_PLACES
 COVER_SPOTS = [("rhodes-7-day-itinerary", 12, 56), ("lindos-guide", 21, 21), ("myway", 41, 46), ("rock-island", 54, 37),
                ("el-greco", 56, 64), ("da-romeo", 68, 55), ("rhodes-old-town-guide", 68, 26), ("golden-fish", 74, 75), ("ixia-beach", 80, 38)]
@@ -1604,6 +1633,8 @@ def cover_html(lang, root, img):
             extra += ' data-reel="%s"' % "|".join(img + "places/" + x for x in COVER_REEL[k])
         if k in COVER_PICS:
             extra += ' data-pics="%s"' % esc("|".join("%s%s~%s~%s" % (img, f, c, x) for f, c, x in COVER_PICS[k]))
+        if k in COVER_360:
+            extra += ' data-t360="%s" data-t360t="%s"' % (esc(t360_href(COVER_360[k], lang)), esc(T360_BTN.get(lang, T360_BTN["en"]).replace("{x}", nm)))
         if k in COVER_VIDEO:
             extra += ' data-vid="%s"' % "|".join("%splaces/vid/%s.mp4" % (img, x) for x in COVER_VIDEO[k])
             if k in COVER_TV:
@@ -1618,8 +1649,8 @@ def cover_html(lang, root, img):
             '<div class="pcv-pop" aria-live="polite"><div class="pcv-pop-img"><img class="pcv-pop-logo" alt=""></div><div class="pcv-pop-b"><b></b><span></span><em></em><a href="#"></a></div>'
             '<button type="button" class="pcv-pop-x" aria-label="Close">✕</button></div>'
             '<div class="pcv-vc" role="dialog"><div class="pcv-vc-scr"><div class="pcv-bars"></div><button type="button" class="pcv-vc-x" aria-label="Close">✕</button>'
-            '<a class="pcv-vc-go" href="#"></a><small class="pcv-vc-cr"></small></div></div></section>'
-            % (esc(hint), esc(open_t), esc(read_t), img, img, img, cover_scene(img) + "".join(dots), esc(hint)))
+            '<a class="pcv-vc-360" href="#" hidden>%s<span></span></a><a class="pcv-vc-go" href="#"></a><small class="pcv-vc-cr"></small></div></div></section>'
+            % (esc(hint), esc(open_t), esc(read_t), img, img, img, cover_scene(img) + "".join(dots), esc(hint), RING360))
 
 
 COVER_JS = r"""<script>
@@ -1628,7 +1659,7 @@ COVER_JS = r"""<script>
   var inn = cv.querySelector(".pcv-in"), sc = cv.querySelector(".pcv-scroll"), pop = cv.querySelector(".pcv-pop"), cover = inn.querySelector(".pcv-kb > img");
   var pi = pop.querySelector(".pcv-pop-img"), logo = pi.querySelector(".pcv-pop-logo"), pb = pop.querySelector(".pcv-pop-b");
   var touch = matchMedia("(hover: none)").matches, cur = null, hideT = 0;
-  var vc = cv.querySelector(".pcv-vc"), vs = vc.querySelector(".pcv-vc-scr"), vbars = vs.querySelector(".pcv-bars"), vgo = vc.querySelector(".pcv-vc-go"), vlist = [], vk = 0;
+  var vc = cv.querySelector(".pcv-vc"), vs = vc.querySelector(".pcv-vc-scr"), vbars = vs.querySelector(".pcv-bars"), vgo = vc.querySelector(".pcv-vc-go"), v360 = vc.querySelector(".pcv-vc-360"), vlist = [], vk = 0;
   var lite = navigator.connection && navigator.connection.saveData;
   var tv = cv.querySelector(".pcv-tv"), tvl = [], tvk = 0;
   function el(d) { return !d ? pop : d.dataset.pics ? vc : !d.dataset.vid || lite ? pop : d.dataset.tv && tv ? tv : vc; }
@@ -1644,6 +1675,8 @@ COVER_JS = r"""<script>
     }
     vs.style.backgroundImage = ""; vc.setAttribute("aria-label", d.querySelector(".nm").textContent);
     vgo.textContent = cv.dataset.read; vgo.href = d.href;
+    if (d.dataset.t360) { v360.href = d.dataset.t360; v360.lastChild.textContent = d.dataset.t360t; v360.hidden = false; vc.classList.add("has360"); }
+    else { v360.hidden = true; vc.classList.remove("has360"); }
     var n = vc._p.length, k = -1;
     function step() {
       k = (k + 1) % n;
@@ -1684,7 +1717,7 @@ COVER_JS = r"""<script>
       var c = d._c, im = c && c.querySelector(".plc-img img"); vs.style.backgroundImage = im ? "url('" + im.currentSrc + "')" : "";
       vc.setAttribute("aria-label", c ? c.querySelector("b").textContent : d.querySelector(".nm").textContent);
     }
-    vgo.textContent = cv.dataset.open; vgo.href = d.href;
+    vgo.textContent = cv.dataset.open; vgo.href = d.href; v360.hidden = true; vc.classList.remove("has360");
     vplay();
   }
   function vload(v) { if (v && !v.src) { v.src = v.dataset.src; v.preload = "auto"; } }
@@ -1821,6 +1854,7 @@ def index_body(lang, root, img):
   <div class="crumbs"><a href="%s">%s</a></div>
   <h1>%s</h1>
   <p>%s</p>
+  <a class="pli-360" href="%s#tours-360">%s<span>%s</span></a>
 </header>
 %s
 <div class="wrap" style="padding-bottom:40px">
@@ -1841,7 +1875,7 @@ def index_body(lang, root, img):
 })();
 </script>
 %s
-</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), cover_html(lang, root, img), esc(u["places"]), tabs, grid, trip_box("ixia", lang, "index") + biz_cta(lang, img[:-4]), esc(u["note"]), COVER_JS)
+</main>""" % (root, esc(u["home"]), esc(u["places"]), esc(ex(lang, "index_lede")), root, RING360, esc(T360_ALL.get(lang, T360_ALL["en"])), cover_html(lang, root, img), esc(u["places"]), tabs, grid, trip_box("ixia", lang, "index") + biz_cta(lang, img[:-4]), esc(u["note"]), COVER_JS)
 
 
 def schema(p, url, lang, site):
