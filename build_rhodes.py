@@ -654,6 +654,59 @@ def externalize_media(page, out_dir, url_dir):
     return page
 
 
+OLDTOWN_OFFERS = [   # one GetYourGuide search per Old Town stop, in tour order
+    "Rhodes Old Town walking tour", "Palace of the Grand Master Rhodes", "Rhodes Old Town walking tour", "Rhodes Old Town walking tour",
+    "Archaeological Museum of Rhodes", "Street of the Knights Rhodes", "Rhodes Old Town food tour", "Rhodes Old Town food tour",
+    "Rhodes Old Town history tour", "Rhodes Jewish heritage tour", "Rhodes Old Town walking tour", "Rhodes Mandraki cruises", "Rhodes boat trip"]
+AD_TXT = {"en": "Affiliate link", "he": "קישור שותפים", "el": "Σύνδεσμος συνεργάτη", "fr": "Lien affilié", "de": "Affiliate-Link", "it": "Link di affiliazione",
+          "es": "Enlace de afiliado", "nl": "Affiliatelink", "pl": "Link partnerski", "cs": "Partnerský odkaz", "hu": "Partnerlink", "sv": "Affiliatelänk",
+          "da": "Affiliatelink", "no": "Affiliatelenke", "fi": "Kumppanilinkki"}
+
+
+def oldtown_offers(page):
+    """The Old Town offer box: a search that fits each stop, in the visitor's language (it was Hebrew/English only)."""
+    data = {"q": OLDTOWN_OFFERS, "loc": GYG_LOC, "ad": AD_TXT, "txt": {k: v[:2] for k, v in RT.OFFER_TXT.items()}}
+    js = ("<script id=\"rt-offers\">window.RTO=(function(D){var t=function(l){return D.txt[l]||D.txt.en};return{"
+          "title:function(l,s){return t(l)[1].replace('{stop}',s)},btn:function(l){return t(l)[0]+' \u2197'},ad:function(l){return D.ad[l]||D.ad.en},"
+          "url:function(l,i){var q=D.q[i]||D.q[0],c='rhodes-immersive-360-s'+(i+1)+(l==='en'?'':'-'+l),lo=D.loc[l];"
+          "return 'https://www.getyourguide.com/'+(lo?lo+'/':'')+'s/?'+new URLSearchParams({q:q,partner_id:'UFE9XFV',cmp:c})}}})(%s);</script>"
+          % json.dumps(data, ensure_ascii=False))
+    subs = [(r"byId\('offerTitle'\)\.textContent = harbor\s*\?\s*\([^;]*?\)\s*:\s*\([^;]*?\);", "byId('offerTitle').textContent = RTO.title(lang, selected.titles[step]);"),
+            (r"byId\('adLabel'\)\.textContent = hebrew \? '[^']*' : 'Affiliate link';", "byId('adLabel').textContent = RTO.ad(lang);"),
+            (r"byId\('activity'\)\.textContent = harbor \? \([^;]*?\) : \([^;]*?\);", "byId('activity').textContent = RTO.btn(lang);"),
+            (r"byId\('activity'\)\.href = 'https://www\.getyourguide\.com/' \+ \(hebrew \? 'he-il/' : ''\) \+ 's/\?' \+ new URLSearchParams\(\{[^}]*\}\);",
+             "byId('activity').href = RTO.url(lang, step);")]
+    for pat, new in subs:
+        page, n = re.subn(pat, lambda m: new, page, count=1)
+        if not n:   # the player changed: leave its own offer as it was
+            print("Old Town offers: pattern not found, skipped")
+            return page
+    return page.replace("</head>", js + "\n</head>", 1)
+
+
+def shrink_sprites(page, out_dir, url_dir):
+    """A small round photo cut from a big picture (CSS background-size + position) gets its own tiny file:
+    the Old Town tour drew Kapetan Nikos at 46 px from a 1536 px picture of about 250 KB."""
+    try:
+        from PIL import Image
+    except ImportError:   # Pillow missing: keep the big picture, the page still works
+        return page
+
+    def cut(m):
+        ew, eh, src, px, py, bw = int(m[2]), int(m[3]), m[4], float(m[5]), float(m[6]), int(m[7])
+        path = os.path.join(out_dir, os.path.basename(src))
+        if not os.path.exists(path):
+            return m[0]
+        im = Image.open(path)
+        sc = bw / im.width
+        ox, oy = (ew - bw) * px / 100, (eh - im.height * sc) * py / 100
+        box = (round(-ox / sc), round(-oy / sc), round((ew - ox) / sc), round((eh - oy) / sc))
+        name = os.path.splitext(os.path.basename(src))[0] + "-%d.webp" % ew
+        im.convert("RGBA").crop(box).resize((ew * 2, eh * 2), Image.LANCZOS).save(os.path.join(out_dir, name), "WEBP", quality=85)
+        return m[1] + "url(%s%s) center/cover no-repeat" % (url_dir, name)
+    return re.sub(r"(width:(\d+)px;height:(\d+)px;[^}]*?)url\((/guides/[\w-]+/media/\w+\.webp)\) ([\d.]+)% ([\d.]+)% / (\d+)px auto no-repeat", cut, page)
+
+
 def share_tags(page, site, slug):
     meta = TOUR_PAGES[slug]
     url = "%s/guides/%s/" % (site, slug)
@@ -804,6 +857,8 @@ def polish_tour_pages(site):
                                 "<title>Rhodes Old Town 360°: Virtual Tour with Free Audio Guide | Rhodes Travellers</title>", 1)
             # the first stop opens facing d'Amboise Gate (the entrance to the Old Town), not the moat
             page = page.replace("!2d28.22283875415959!3f0!4f0!5f0", "!2d28.22283875415959!3f102!4f10!5f0.4", 1)
+            if 'id="rt-offers"' not in page:
+                page = oldtown_offers(page)
             if 'id="rt-ui2"' not in page:   # compact header, a player bar under the panorama and a numbered stops strip
                 with open(os.path.join(ROOT_DIR, "templates", "oldtown-ui.css"), encoding="utf-8") as fh:
                     page = page.replace("</head>", '<style id="rt-ui2">' + fh.read() + "</style>\n</head>", 1)
@@ -852,6 +907,7 @@ def polish_tour_pages(site):
             page = lindos_languages(page)
         page = share_tags(page, site, slug)
         page = externalize_media(page, os.path.join(folder, "media"), "/guides/%s/media/" % slug)
+        page = shrink_sprites(page, os.path.join(folder, "media"), "/guides/%s/media/" % slug)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(page)
 
