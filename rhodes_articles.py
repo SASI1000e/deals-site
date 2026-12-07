@@ -122,6 +122,74 @@ def hotel_target(dest, domain):
     return "https://%s/Hotel-Search?" % domain + urlencode({"destination": dest, "adults": "2"})
 
 
+# ---------------- link from a guide to its 360° tours ----------------
+TOUR_BOX_TXT = {
+    "en": ("Take the 360° virtual tour", "Look around in real panoramas before you go, with a free audio guide in 15 languages."),
+    "he": ("סיור וירטואלי ב־360°", "הסתכלו מסביב בפנורמות אמיתיות עוד לפני שאתם מגיעים, עם מדריך קולי חינם ב־15 שפות."),
+    "el": ("Εικονική περιήγηση 360°", "Δείτε γύρω σας σε αληθινά πανοράματα πριν πάτε, με δωρεάν ηχητική ξενάγηση σε 15 γλώσσες."),
+    "fr": ("Visite virtuelle à 360°", "Regardez autour de vous dans de vrais panoramas avant de partir, avec un audioguide gratuit en 15 langues."),
+    "de": ("Virtuelle 360°-Tour", "Schauen Sie sich vorab in echten Panoramen um, mit kostenlosem Audioguide in 15 Sprachen."),
+    "it": ("Tour virtuale a 360°", "Guardatevi intorno in veri panorami prima di partire, con un'audioguida gratuita in 15 lingue."),
+    "es": ("Tour virtual 360°", "Mirad alrededor en panoramas reales antes de ir, con una audioguía gratuita en 15 idiomas."),
+    "nl": ("Virtuele 360°-tour", "Kijk vooraf rond in echte panorama's, met een gratis audiogids in 15 talen."),
+    "pl": ("Wirtualna wycieczka 360°", "Rozejrzyjcie się w prawdziwych panoramach przed wyjazdem, z darmowym audioprzewodnikiem w 15 językach."),
+    "cs": ("Virtuální prohlídka 360°", "Rozhlédněte se ve skutečných panoramatech ještě před cestou, s audioprůvodcem zdarma v 15 jazycích."),
+    "hu": ("360°-os virtuális túra", "Nézz körül valódi panorámákban még indulás előtt, ingyenes audioguide-dal 15 nyelven."),
+    "sv": ("Virtuell 360°-tur", "Se dig omkring i riktiga panoramabilder innan du åker, med en gratis ljudguide på 15 språk."),
+    "da": ("Virtuel 360°-tur", "Se dig omkring i ægte panoramaer, før du tager af sted, med en gratis lydguide på 15 sprog."),
+    "no": ("Virtuell 360°-tur", "Se deg rundt i ekte panoramabilder før du drar, med en gratis lydguide på 15 språk."),
+    "fi": ("Virtuaalikierros 360°", "Katsele ympärillesi aidoissa panoraamoissa jo ennen matkaa, ilmaisen ääniopastuksen kanssa 15 kielellä."),
+}
+EXTRA_TOURS = {   # guides that cover a tour's place without being its main guide
+    "best-beaches-in-rhodes": ["anthony-quinn-bay-360", "tsambika-360", "prasonisi-360"],
+    "rhodes-boat-trips": ["symi-360", "anthony-quinn-bay-360"],
+    "rhodes-with-kids": ["tsambika-360"],
+    "rhodes-7-day-itinerary": ["rhodes-immersive-360", "lindos-immersive-360", "symi-360"],
+}
+TOUR_BOX_CSS = ('<style>.tour360{margin:22px 0 28px;padding:18px 18px 16px;border-radius:18px;background:var(--sea-tint,#eef6fa)}'
+                '.tour360 h2{margin:0 0 4px!important;font-size:20px!important}.tour360>p{margin:0 0 12px!important;font-size:15.5px!important}'
+                '.tour360 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}'
+                '.tour360 li{margin:0!important;padding:0!important}.tour360 li::before{display:none!important}'
+                '.tour360 a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:#fff!important;text-decoration:none!important;'
+                'background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .15s}'
+                '.tour360 a:hover{transform:translateY(-2px)}.tour360 svg{flex:none;width:34px;height:34px}'
+                '.tour360 b{display:block;font-size:16px;line-height:1.25}.tour360 small{display:block;opacity:.92;font-size:13px}</style>')
+_TOURS = None
+
+
+def tour_box(slug, lang="en"):
+    """A box near the top of a guide that links to the 360° tours of the places it covers."""
+    global _TOURS
+    import rhodes_tours as RT
+    if _TOURS is None:
+        info, by_guide = {}, {}
+        for s, t in RT.OLDER_TOURS:
+            info[s] = (t, RT.OLDER_STOPS.get(s, 0))
+        by_guide["rhodes-old-town-guide"] = ["rhodes-immersive-360"]
+        for t in RT.load_tours():
+            info[t["slug"]] = (t["title"], len(t["stops"]))
+            by_guide.setdefault(t["guide"], []).append(t["slug"])
+        _TOURS = (info, by_guide)
+    info, by_guide = _TOURS
+    slugs = []
+    for s in by_guide.get(slug, []) + EXTRA_TOURS.get(slug, []):
+        if s in info and s not in slugs:
+            slugs.append(s)
+    if not slugs:
+        return ""
+    head, lede = TOUR_BOX_TXT.get(lang, TOUR_BOX_TXT["en"])
+    home = RT.HOME_TXT.get(lang, RT.HOME_TXT["en"])
+    cards = []
+    for s in slugs:
+        title, n = info[s]
+        url = ("/guides/%s/" % s + ("?lang=%s" % lang if lang != "en" else "")) if s == "rhodes-immersive-360" else "../%s/" % s
+        c1, c2 = RT.HOME_THEME.get(s, ("#0B2A4A", "#1B6C9E"))
+        cards.append('<li><a href="%s" style="--c1:%s;--c2:%s">%s<span><b>%s</b><small>%s · %s</small></span></a></li>'
+                     % (esc(url), c1, c2, RT.RING, esc(title.get(lang, title["en"])), esc(home[2].replace("{n}", str(n))), esc(home[3])))
+    return ('%s<aside class="tour360" aria-label="%s"><h2>%s</h2><p>%s</p><ul>%s</ul></aside>'
+            % (TOUR_BOX_CSS, esc(head), esc(head), esc(lede), "".join(cards)))
+
+
 def tp(prog, url, sub):
     trs, p, c = prog
     return "https://tp.media/r?" + urlencode({"campaign_id": c, "marker": MARKER, "p": p, "sub_id": sub, "trs": trs, "u": url})
@@ -573,7 +641,7 @@ def build_articles(articles, css, site, rh_dir):
                     % "".join('<li><a href="#%s">%s</a></li>' % (esc(i), esc(t)) for i, t in toc_items)) if len(toc_items) >= 3 else ""
         # put the table of contents after the quick answer (or first paragraph)
         cut = body_html.find("</div>", body_html.find('<div class="quick">')) + 6 if '<div class="quick">' in body_html else body_html.find("</p>") + 4
-        body_html = body_html[:cut] + toc_html + body_html[cut:]
+        body_html = body_html[:cut] + toc_html + tour_box(a["slug"]) + body_html[cut:]
         graph = [
             {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/img/" + img,
              "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": "en", "mainEntityOfPage": url,
@@ -695,7 +763,7 @@ def build_articles_loc(lang, articles_l, css, site, rh_dir):
         toc_html = ('<nav class="toc" aria-label="%s"><b>%s</b><ol>%s</ol></nav>'
                     % (T["toc"], T["toc"], "".join('<li><a href="#%s">%s</a></li>' % (esc(i), esc(t)) for i, t in toc_items))) if len(toc_items) >= 3 else ""
         cut = body_html.find("</div>", body_html.find('<div class="quick">')) + 6 if '<div class="quick">' in body_html else body_html.find("</p>") + 4
-        body_html = body_html[:cut] + toc_html + body_html[cut:]
+        body_html = body_html[:cut] + toc_html + tour_box(a["slug"], lang) + body_html[cut:]
         graph = [
             {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/img/" + img,
              "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": lang, "mainEntityOfPage": url,
