@@ -179,10 +179,6 @@ def remove_flag(res):
 
 # hand-drawn repairs, in the pixels of the 1100px-wide pictures in media/rental/cut/
 CAR_FIX = {
-    # the white bonnet was cut away together with the white studio background; windscreen see-through
-    "fiat-panda.webp": {"paint": [[(86, 322), (200, 271), (580, 289), (552, 315), (478, 339), (445, 346), (375, 341),
-                                   (325, 351), (300, 386), (190, 392), (150, 392), (100, 394), (88, 380)]],
-                        "glass": [[(310, 253), (372, 182), (423, 151), (463, 135), (500, 135), (474, 250)]]},
     # studio white seen through the windscreen
     "mercedes-vito.webp": {"glass": [[(346, 72), (381, 62), (369, 184), (260, 186), (271, 128)]]},
     "suzuki-alto.webp": {"glass": [[(352, 200), (420, 156), (500, 131), (547, 119), (552, 128), (533, 202), (503, 228),
