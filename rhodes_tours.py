@@ -816,39 +816,61 @@ MAP_CSS = """
 .t360-card .wa{display:block;text-align:center;padding:7px 10px;border-radius:10px;background:#1C9E4F;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
 .t360-card .wa[hidden]{display:none}
 .t360-card .go{margin-top:6px;display:block;text-align:center;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#0B4F80,#3F9AD6);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none}
-.t360-map .hint{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:4px 14px;border-radius:999px;background:rgba(14,26,43,.72);color:#fff;font-size:20px;line-height:1.2;pointer-events:none;transition:opacity .4s;animation:t360h 1.6s ease-in-out infinite alternate;z-index:4}
-@keyframes t360h{from{transform:translateX(-62%)}to{transform:translateX(-38%)}}
-@media (max-width:900px){.t360-map .hint{display:block}.t360-map.moved .hint{opacity:0}}
+@media (max-width:700px){
+.t360-map{border-radius:18px;background:#0E1A2B}
+.t360-map .in{min-width:640px}
+.t360-map a.spot{width:26px;height:26px;margin:-13px 0 0 -13px}
+.t360-map a.spot svg{width:16px;height:16px}
+.t360-map a.lab{font-size:11.5px;padding:3px 8px}
+.t360-map a.spot .glow{width:120px;height:120px;margin:-75px 0 0 -60px}
+.t360-card{position:relative;width:auto;left:auto!important;top:auto!important;bottom:auto!important;translate:none!important;border-radius:0;box-shadow:none;
+  display:grid;grid-template-columns:42% 1fr;opacity:1;visibility:visible;transform:none;transition:none}
+.t360-card .ph{height:auto;min-height:150px}
+.t360-card .tx{padding:10px 12px 12px;align-content:center}
+.t360-card b{font-size:15.5px}
+.t360-card .go,.t360-card .wa{padding:9px 8px;font-size:13px}
+.t360-card .go{margin-top:4px}
+}
 @media (prefers-reduced-motion:reduce){.t360-map *,.t360-map *::after{animation:none!important}.t360-map .gull,.t360-map .bf,.t360-map .kite{display:none}}
 """
 MAP_JS = r"""<script>addEventListener("DOMContentLoaded",function(){
 var m=document.querySelector(".t360-map");if(!m)return;
 var s=m.querySelector(".sc"),dots=[].slice.call(m.querySelectorAll("a.spot[data-img]")),cw=null,card=m.querySelector(".t360-card"),ci=card.querySelector("img"),cb=card.querySelector("b"),cs=card.querySelector("small"),cg=card.querySelector(".go");
-var touch=matchMedia("(hover: none)").matches,k=-1,busy=false,seen=false,cur=null;
-if(s.scrollWidth>s.clientWidth){s.scrollLeft=(s.scrollWidth-s.clientWidth)/2*(getComputedStyle(s).direction==="rtl"?-1:1);setTimeout(function(){s.addEventListener("scroll",function(){m.classList.add("moved")},{once:true,passive:true})},400)}
+var touch=matchMedia("(hover: none)").matches,phone=matchMedia("(max-width: 700px)"),k=-1,busy=false,seen=false,cur=null;
+var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(s.scrollWidth>s.clientWidth){s.scrollLeft=(s.scrollWidth-s.clientWidth)/2*(getComputedStyle(s).direction==="rtl"?-1:1)}
 function on(d){var k2=d&&d.dataset.k;[].forEach.call(m.querySelectorAll("[data-k]"),function(x){x.classList.toggle("on",x.dataset.k===k2)})}
-function show(d){
+function pan(d){   /* phones: bring the place to the middle of the picture, sideways only */
+  var sr=s.getBoundingClientRect(),dr=d.getBoundingClientRect(),dx=dr.left+dr.width/2-(sr.left+sr.width/2);
+  if(Math.abs(dx)>8)s.scrollBy({left:dx,behavior:calm?"auto":"smooth"});
+}
+function fill(d){
   on(d);cur=d;ci.src=d.dataset.img;cb.textContent=d.getAttribute("aria-label");cs.textContent=d.dataset.n;cg.href=d.href;cw=cw||card.querySelector(".wa");if(d.dataset.car){cw.href=d.dataset.car;cw.hidden=false}else cw.hidden=true;
-  var mr=m.getBoundingClientRect(),dr=d.getBoundingClientRect(),cx=dr.left+dr.width/2-mr.left,cy=dr.top+dr.height/2-mr.top,cs2=card.style;
-  if(mr.width<640){cs2.left="50%";cs2.top="";cs2.bottom="12px";cs2.translate="-50% 0"}
-  else{var r=cx<mr.width/2;cs2.bottom="";cs2.left=(r?cx+32:cx-32)+"px";var hh=card.offsetHeight/2+10;cs2.top=Math.min(Math.max(cy,hh),mr.height-hh)+"px";cs2.translate=(r?"0":"-100%")+" -50%"}
+}
+function show(d){
+  fill(d);var cs2=card.style;
+  if(phone.matches){cs2.left=cs2.top=cs2.bottom=cs2.translate="";pan(d)}
+  else{var mr=m.getBoundingClientRect(),dr=d.getBoundingClientRect(),cx=dr.left+dr.width/2-mr.left,cy=dr.top+dr.height/2-mr.top,r=cx<mr.width/2;
+    cs2.bottom="";cs2.left=(r?cx+32:cx-32)+"px";var hh=card.offsetHeight/2+10;cs2.top=Math.min(Math.max(cy,hh),mr.height-hh)+"px";cs2.translate=(r?"0":"-100%")+" -50%"}
   card.classList.add("show");
 }
-function hide(){card.classList.remove("show");cur=null}
+function hide(){if(!phone.matches){card.classList.remove("show");cur=null}}
 dots.forEach(function(d){
   var els=[d].concat([].slice.call(m.querySelectorAll('a.lab[data-k="'+d.dataset.k+'"]')));
   els.forEach(function(e2){
     e2.addEventListener("mouseenter",function(){if(!touch){busy=true;show(d)}});
     e2.addEventListener("focus",function(){if(!touch){busy=true;show(d)}});
-    e2.addEventListener("click",function(e){if(touch&&cur!==d){e.preventDefault();busy=true;show(d)}});
+    e2.addEventListener("click",function(e){if((touch||phone.matches)&&cur!==d){e.preventDefault();busy=true;show(d)}});
   });
 });
 m.addEventListener("mouseleave",function(){if(!touch){busy=false;hide()}});
 card.addEventListener("mouseenter",function(){busy=true});
-m.addEventListener("click",function(e){if(touch&&!e.target.closest("a.spot,a.lab")&&!e.target.closest(".t360-card")){busy=false;hide()}});
-function tick(){if(busy||!seen||document.hidden)return;k=(k+1)%dots.length;on(dots[k])}
-if("IntersectionObserver" in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(m);else seen=true;
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,2600);
+s.addEventListener("touchstart",function(){busy=true},{passive:true});
+m.addEventListener("click",function(e){if(touch&&!phone.matches&&!e.target.closest("a.spot,a.lab")&&!e.target.closest(".t360-card")){busy=false;hide()}});
+if(phone.matches){var first=dots.filter(function(d){return d.dataset.k==="rhodes-immersive-360"})[0]||dots[0];k=dots.indexOf(first);fill(first);card.classList.add("show")}
+function tick(){if(busy||!seen||document.hidden)return;k=(k+1)%dots.length;if(phone.matches)show(dots[k]);else on(dots[k])}
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.5}).observe(m);else seen=true;
+if(!calm)setInterval(tick,phone.matches?3600:2600);
 });</script>"""
 
 
@@ -882,7 +904,7 @@ def map_html(lang, root, tiles):
             '<div class="tx"><b></b><small></small><a class="go" href="#">%s ▶</a><a class="wa" href="#" target="_blank" rel="noopener" hidden>%s · WhatsApp</a></div></div>'
             % (esc(START_TXT.get(lang, START_TXT["en"])), esc(car_lbl)))
     return ('<div class="t360-map"><div class="sc"><div class="in"><div class="kb"><img src="%srhodes-360-cover.webp" srcset="%srhodes-360-cover-s.webp 1200w, %srhodes-360-cover.webp 2048w" '
-            'sizes="(max-width: 900px) 860px, 1200px" alt="" width="2048" height="1024" loading="lazy" decoding="async">%s%s</div></div></div>%s<span class="hint" aria-hidden="true">⟷</span></div>%s'
+            'sizes="(max-width: 900px) 860px, 1200px" alt="" width="2048" height="1024" loading="lazy" decoding="async">%s%s</div></div></div>%s</div>%s'
             % (p, p, p, life, "".join(dots), card, MAP_JS))
 
 
