@@ -91,7 +91,7 @@ TRUST_SVG = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
 
 TOUR_HOME_LABELS = {
     "en": "Explore Rhodes in 360°",
-    "he": "לסיור ברודוס ב־360°",
+    "he": "לגלות את רודוס ב־360°",
     "de": "Rhodos in 360° entdecken",
     "fr": "Explorer Rhodes à 360°",
     "it": "Esplora Rodi a 360°",
@@ -289,11 +289,8 @@ def build():
 
         if lang == "he":
             h = h.replace('href="{ROOT}accessibility/">Accessibility</a>', 'href="accessibility/">הצהרת נגישות</a>', 1)
-        tour_cta = ('<a class="btn btn-ghost" href="{ROOT}guides/rhodes-immersive-360/?lang={TOUR_LANG}">%s</a>'
-                    % esc(TOUR_HOME_LABELS[lang]))
-        lindos_tour_label = "סיור 360° בלינדוס" if lang == "he" else "Lindos Immersive 360°"
-        tour_cta += ('<a class="btn btn-ghost" href="{ROOT}guides/lindos-immersive-360/?lang={TOUR_LANG}">%s</a>'
-                     % esc(lindos_tour_label))
+        # one button to the "Rhodes in 360°" section, where every tour has its own tile
+        tour_cta = '<a class="btn btn-ghost" href="#tours-360">%s</a>' % esc(TOUR_HOME_LABELS[lang])
         h = h.replace('<div class="ctas" style="margin-top:14px">',
                       '<p class="hero-trust">%s<span>%s</span></p><div class="ctas" style="margin-top:14px">' % (TRUST_SVG, esc(HERO_TRUST[lang])) + tour_cta, 1)
         h = h.replace("{ROOT}", root).replace("{TOUR_LANG}", lang)
