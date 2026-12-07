@@ -361,7 +361,7 @@ def add_office(h, media, lang):
     a = '<div class="stage cf" id="stage">'
     if h.count(a) != 1:
         return h
-    h = h.replace(a, a + scene("") + scene(" blur") + '<div class="tint" aria-hidden="true"></div>', 1)
+    h = h.replace(a, a + '<div class="tint" aria-hidden="true"></div>', 1)   # showroom backdrop, no office photo
     h = h.replace("</head>", OFFICE_CSS + "</head>", 1)
     # the type / gearbox filters move onto the photo, so the section is shorter
     m = re.search(r'\n\s*<div class="pick">.*?</div></div>\s*</div>', h, re.S)
@@ -371,6 +371,8 @@ def add_office(h, media, lang):
         h = h[:m.start()] + h[m.end():]
         h = h.replace(tint, tint + pick, 1)
         h = h.replace("</head>", COVER_PICK_CSS + "</head>", 1)
+    h = h.replace("</head>", SHOWROOM_CSS + "</head>", 1)
+    h = h.replace('<a href="#cars">', '<a href="#show">')   # lands on the showroom, which fits one screen
     return h
 
 
@@ -396,6 +398,44 @@ COVER_PICK_CSS = """<style id="cover-pick">
  #cars .pick.on-cover::-webkit-scrollbar{display:none}
  #cars .on-cover .chips button{padding:7px 11px;font-size:.78rem}
  #cars .st-count{display:none}
+}
+</style>"""
+
+
+# ---------------- showroom: blue-white studio behind the cars, the car in focus, all in one screen ----------------
+SHOWROOM_CSS = """<style id="showroom">
+#cars .stage .tint{display:none!important}
+#cars .stage{background:
+ radial-gradient(ellipse 34% 46% at 50% 58%,rgba(255,255,255,.55),rgba(170,205,250,.25) 45%,rgba(255,255,255,0) 72%),
+ radial-gradient(ellipse 55% 20% at 50% 86%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+ linear-gradient(180deg,#0c3477 0%,#1a54ad 30%,#5f95df 54%,#cddff6 63%,#eef4fc 64%,#ffffff 100%)!important}
+#cars .stage::before{content:'';position:absolute;inset:0;left:0;right:0;bottom:auto;height:auto;pointer-events:none;z-index:0;border-radius:0;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 11%,rgba(255,255,255,.10) 11% 11.4%);
+ -webkit-mask:linear-gradient(180deg,#000 0 62%,transparent 62%);mask:linear-gradient(180deg,#000 0 62%,transparent 62%)}
+#cars .stage::after{content:'';position:absolute;left:0;right:0;top:62%;bottom:auto;height:2px;border:0;border-radius:0;box-shadow:none;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
+#cars .cf-item img{-webkit-box-reflect:below -6px linear-gradient(transparent 72%,rgba(255,255,255,.28))}
+#cars .cf-item.side{opacity:.38!important;filter:blur(2.2px) saturate(.45) brightness(1.08)!important;scale:.86}
+#cars .cf-item.side .cf-name{display:none!important}
+#cars .cf-item:not(.side)::after{content:'';position:absolute;left:8%;right:8%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(6,27,57,.38),rgba(6,27,57,0) 70%);z-index:-1;filter:blur(4px)}
+#cars .cf-item:not(.side) .cf-name{opacity:1!important;visibility:visible!important;position:absolute!important;top:-118px;left:50%!important;right:auto!important;transform:translateX(-50%)!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;color:#fff!important;font-size:2.1rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 18px rgba(6,27,57,.35);text-align:center;pointer-events:none}
+#cars .cf-item:not(.side) .cf-name::before{content:'MY WAY \\00B7  RHODES';display:block;font-size:.72rem;letter-spacing:.22em;font-weight:700;color:rgba(255,255,255,.72);margin-bottom:3px;text-shadow:none}
+@media (min-width:901px){
+ #cars .pick.on-cover{flex-wrap:nowrap!important;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 30px -14px rgba(6,27,57,.55),inset 0 1px 0 rgba(255,255,255,.9);max-width:calc(100% - 120px);top:16px}
+ #cars .on-cover .chips{flex-wrap:nowrap!important;gap:0}
+ #cars .on-cover .chips button{padding:7px 12px;font-size:.8rem;font-weight:700;border-radius:999px;color:#123a72;line-height:1.2;transition:background .2s,color .2s}
+ #cars .on-cover .chips button:hover{background:rgba(31,95,191,.1)}
+ #cars .on-cover .chips button[aria-pressed=true]{background:linear-gradient(180deg,#2a6fd6,#1550b0);color:#fff;box-shadow:0 4px 10px -4px rgba(21,80,176,.7)}
+ #cars .on-cover .pick-row+.pick-row{border-inline-start:1px solid rgba(18,58,114,.18);padding-inline-start:4px;margin-inline-start:2px}
+ #cars .stage{height:clamp(380px,calc(100svh - 322px),580px)!important}
+ #cars .cf-item{top:65%!important;width:min(46%,580px,calc((100svh - 305px) * 1.05))!important}
+ #cars .cf-item:not(.side) .cf-name{top:-78px;font-size:clamp(1.5rem,calc((100svh - 305px) * .0042),2.1rem)}
+}
+@media (max-width:1199px) and (min-width:901px){#cars .on-cover .chips button{padding:6px 9px;font-size:.74rem}#cars .pick.on-cover,#cars .on-cover .chips{flex-wrap:wrap!important;justify-content:center}#cars .pick.on-cover{border-radius:18px}#cars .cf-item:not(.side) .cf-name{top:-62px;font-size:1.45rem}}
+@media (min-width:1200px){html[lang=el] #cars .on-cover .chips button{padding:7px 8px;font-size:.72rem}}
+@media (max-width:900px){
+ #cars .on-cover .chips button[aria-pressed=true]{background:linear-gradient(180deg,#2a6fd6,#1550b0);color:#fff}
+ #cars .cf-item:not(.side) .cf-name{top:-58px;font-size:1.15rem}
+ #cars .cf-item:not(.side) .cf-name::before{font-size:.6rem;margin-bottom:2px}
 }
 </style>"""
 
