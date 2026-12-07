@@ -60,7 +60,9 @@ jobs:
           key: voice-${{ github.run_id }}
           restore-keys: voice-
       - name: Build Rhodes guide pages (all languages)
-        run: python build_rhodes.py
+        run: |
+          pip install --quiet Pillow || true
+          python build_rhodes.py
       - name: Kapetan Nikos narration in every language (free Microsoft neural voices)
         id: voices
         continue-on-error: true
