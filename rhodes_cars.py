@@ -134,6 +134,9 @@ def build_cars(css, site, site_dir, templates_dir):
     # any other relative page link left -> the same page on the MY WAY site
     h = re.sub(r'href="([a-z][a-z0-9-]*/)index\.html"', r'href="https://www.rhodesrentalcar.com/\1"', h)
 
+    # one WhatsApp button is enough: the header and the car card already have one, so no floating round button
+    h = re.sub(r'<a class="fab" [^>]*>.*?</a>\s*', "", h, count=1, flags=re.S)
+
     # WhatsApp messages say where the customer came from, so MY WAY can count enquiries from this site
     h = h.replace("Hi%20MY%20WAY%21", "Hi%20MY%20WAY%21%20%28via%20Rhodes%20Travellers%29")
     h = h.replace("Hi MY WAY! I would like", "Hi MY WAY! (via Rhodes Travellers) I would like")
@@ -144,6 +147,9 @@ def build_cars(css, site, site_dir, templates_dir):
     h = h.replace("</footer>", "</footer>\n" + RT_FOOT, 1)
     h = h.replace("</body>", BEACON + "\n</body>", 1)
 
+    from rhodes_office import make_office_assets
+    office = make_office_assets(os.path.join(site_dir, "media", "rental"))
+
     langs = [l for l in CAR_LANGS if os.path.exists(os.path.join(templates_dir, "myway_i18n", l + ".json"))]
     alts = '<link rel="alternate" hreflang="en" href="%s">\n' % url + "".join(
         '<link rel="alternate" hreflang="%s" href="%s/%s/car-rental/">\n' % (l, site.rstrip("/"), l) for l in langs) + \
@@ -151,12 +157,15 @@ def build_cars(css, site, site_dir, templates_dir):
     out = os.path.join(site_dir, "car-rental")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(h.replace("</head>", alts + "</head>", 1) if langs else h)
+        he = add_office(h, ASSETS, "en") if office else h
+        f.write(he.replace("</head>", alts + "</head>", 1) if langs else he)
     urls = [url]
     for l in langs:
         tr = json.load(open(os.path.join(templates_dir, "myway_i18n", l + ".json"), encoding="utf-8"))
         lurl = "%s/%s/car-rental/" % (site.rstrip("/"), l)
         hl = localize(h, l, tr, url, lurl).replace("</head>", alts + "</head>", 1)
+        if office:
+            hl = add_office(hl, "../" + ASSETS, l)
         d = os.path.join(site_dir, l, "car-rental")
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
@@ -231,3 +240,67 @@ def localize(h, lang, tr, en_url, url):
         parts[i] = seg
     return "".join(parts)
 
+
+# ---------------- the real MY WAY office behind the car picker ----------------
+OFFICE_CSS = """<style id="office-stage">
+#cars .show{padding:0;overflow:hidden;border:0;border-radius:28px;background:linear-gradient(#eef4fb,#e3ecf7);box-shadow:0 30px 70px -30px rgba(7,35,75,.55)}
+#cars .stage{height:clamp(360px,36vw,500px)!important;isolation:isolate;background:#8fb8e3;container-type:size}
+#cars .scene{--sw:max(118cqw,178.1cqh);position:absolute;z-index:-3;width:var(--sw);aspect-ratio:2928/1644;left:calc(50cqw - var(--sw)*var(--cx,.45));top:calc(var(--sw)/1.781*var(--ty,-.105));pointer-events:none;animation:ofcKB 40s ease-in-out infinite alternate;transform-origin:50% 40%}
+#cars .scene>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cars .scene.blur{z-index:-2;filter:blur(8px) saturate(1.05);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 50%,#000 66%);mask-image:linear-gradient(to bottom,transparent 0,transparent 50%,#000 66%)}
+#cars .stage .tint{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(8,30,60,.16) 0,rgba(8,30,60,0) 16%,rgba(8,30,60,0) 48%,rgba(238,244,251,.85) 64%,#eef4fb 80%,#eef4fb 100%)}
+@keyframes ofcKB{from{transform:scale(1.01)}to{transform:scale(1.07) translate(-1%,.8%)}}
+/* waving flags: the flag cut from the photo, rippled in place */
+#cars .flag{position:absolute;filter:url(#ofcWave);will-change:transform}
+#cars .flag img{width:100%;height:100%;display:block}
+#cars .flag::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;mix-blend-mode:soft-light;
+  background:linear-gradient(100deg,transparent 0 20%,rgba(0,0,0,.55) 32%,transparent 44%,rgba(255,255,255,.7) 56%,transparent 70%) 0 0/300% 100%;animation:ofcFold 2.6s linear infinite}
+#cars .flag.a{left:6.49%;top:35.58%;width:7.34%;height:39.84%;transform-origin:8% 50%;animation:ofcFlapA 2.2s ease-in-out infinite}
+#cars .flag.b{left:16.8%;top:43.31%;width:3.89%;height:12.65%;transform-origin:92% 50%;animation:ofcFlapB 1.9s ease-in-out infinite}
+@keyframes ofcFlapA{0%,100%{transform:skewY(0) scaleX(1)}30%{transform:skewY(-2.2deg) scaleX(.95)}60%{transform:skewY(1.4deg) scaleX(1.02)}}
+@keyframes ofcFlapB{0%,100%{transform:skewY(0) scaleX(1)}40%{transform:skewY(2.4deg) scaleX(.93)}70%{transform:skewY(-1.2deg) scaleX(1.03)}}
+@keyframes ofcFold{from{background-position:100% 0}to{background-position:-50% 0}}
+#cars .stage::before{left:28%;right:28%;bottom:8%;height:14%;background:radial-gradient(closest-side,rgba(6,27,57,.5),rgba(6,27,57,.14) 60%,transparent)}
+#cars .stage::after{left:20%;right:20%;bottom:2%;height:24%;border:2px solid rgba(255,255,255,.8);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.4) 55%,rgba(255,255,255,0));box-shadow:0 0 40px rgba(255,255,255,.5)}
+#cars .cf-item{top:70%!important;width:min(28%,340px)!important}
+#cars .cf-item img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.35))}
+#cars .st-nav{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.7)}
+#cars .st-count{background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
+#cars .st-info{padding:12px 22px 16px!important;border-top:0}
+#cars a.ofc-map{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:22;display:flex;align-items:center;gap:7px;padding:7px 15px 7px 11px;border-radius:999px;background:rgba(255,255,255,.9);color:#0B2A4A;font:800 .84rem Manrope,Arial,sans-serif;white-space:nowrap;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#cars a.ofc-map svg{width:18px;height:18px;flex:none}
+#cars a.ofc-map:hover{background:#fff}
+@media (max-width:900px){
+ #cars .show{border-radius:22px}
+ #cars .stage{height:330px!important}
+ #cars .scene{--sw:max(100cqw,178.1cqh);--cx:.47;--ty:-.06}
+ #cars .cf-item{top:70%!important;width:62%!important}
+ #cars .st-info{padding:12px 14px 16px!important}
+ #cars a.ofc-map{font-size:.74rem;top:10px;padding:6px 11px 6px 9px;left:auto;transform:none;inset-inline-start:10px}
+}
+@media (prefers-reduced-motion:reduce){#cars .scene,#cars .flag,#cars .flag::after{animation:none}#cars .flag{filter:none}}
+</style>"""
+OFFICE_WAVE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ofcWave" x="-10%" y="-5%" width="120%" height="110%">'
+        '<feTurbulence type="fractalNoise" baseFrequency="0.035 0.012" numOctaves="2" seed="4" result="n">'
+        '<animate attributeName="baseFrequency" dur="5s" values="0.035 0.012;0.045 0.016;0.035 0.012" repeatCount="indefinite"/></feTurbulence>'
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>')
+MAPS_URL = "https://www.google.com/maps/search/?api=1&query=My+Way+Rent+a+Car+Kremasti+Rhodes"
+MAPS_TXT = {"en": "Our branch on Google Maps", "he": "הסניף שלנו ב-Google Maps", "de": "Unsere Filiale auf Google Maps"}
+MAPS_PIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="#EA4335"/>'
+            '<circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>')
+
+
+def add_office(h, media, lang):
+    """Put the office photo (with waving flags) behind the car picker and a Google Maps link on top. media = path to media/rental/."""
+    def scene(cls):
+        return ('<div class="scene%s" aria-hidden="true"><img class="bg" src="%soffice-front.webp" srcset="%soffice-front-s.webp 1100w, %soffice-front.webp 2000w" '
+                'sizes="(max-width:900px) 600px, 1200px" alt="" decoding="async">'
+                '<span class="flag a" style="--m:url(%sflag-a.webp)"><img src="%sflag-a.webp" alt=""></span>'
+                '<span class="flag b" style="--m:url(%sflag-b.webp)"><img src="%sflag-b.webp" alt=""></span></div>') % ((cls,) + (media,) * 7)
+    pin = ('<a class="ofc-map" href="%s" target="_blank" rel="noopener">%s%s ↗</a>' % (MAPS_URL, MAPS_PIN, MAPS_TXT.get(lang, MAPS_TXT["en"])))
+    a = '<div class="stage cf" id="stage">'
+    if h.count(a) != 1:
+        return h
+    h = h.replace(a, a + scene("") + scene(" blur") + '<div class="tint" aria-hidden="true"></div>' + pin, 1)
+    h = h.replace("</head>", OFFICE_CSS + "</head>", 1)
+    return h.replace("</body>", OFFICE_WAVE + "\n</body>", 1)
