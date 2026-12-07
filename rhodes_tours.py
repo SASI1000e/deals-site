@@ -747,47 +747,143 @@ RING = ('<svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#fff" s
         '<path d="M17 4v8M14 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="none"/></svg>')
 
 
-MAP_SPOTS = {   # where each tour sits on the illustrated cover (img/places/rhodes-360-cover.webp): x %, y %, label side
-    "lindos-immersive-360": (15, 15, ""), "monolithos-360": (29.5, 10, ""), "filerimos-360": (45, 14, ""), "rhodes-immersive-360": (62.5, 20, ""),
-    "tsambika-360": (78.5, 13, "l"), "symi-360": (91, 40, "l"), "kallithea-springs-360": (46.5, 35, ""), "butterfly-valley-360": (12.5, 63, ""),
-    "seven-springs-360": (28.5, 68, ""), "rhodes-villages-360": (51, 63, ""), "anthony-quinn-bay-360": (68, 74, ""), "prasonisi-360": (88, 71, "l")}
+MAP_SPOTS = {   # each tour on the illustrated cover (img/places/rhodes-360-cover.webp): spot at the foot of the place (x %, y %), name in an empty patch of sky, sea or trees (x %, y %)
+    "lindos-immersive-360": (15, 20.5, 6, 10), "monolithos-360": (29, 23, 29.5, 3.5), "filerimos-360": (45.5, 23.5, 37.5, 5.5),
+    "rhodes-immersive-360": (63, 29.5, 55, 9), "tsambika-360": (80, 22, 88, 14), "symi-360": (91, 47.5, 91, 57),
+    "kallithea-springs-360": (46.5, 47.5, 46.5, 55.5), "butterfly-valley-360": (13, 64.5, 12, 54), "seven-springs-360": (28, 74, 33, 59),
+    "rhodes-villages-360": (47, 84, 47, 95), "anthony-quinn-bay-360": (68, 77, 69, 93), "prasonisi-360": (85, 80, 93, 89)}
+START_TXT = {"en": "Start the tour", "he": "להתחיל את הסיור", "el": "Ξεκινήστε την περιήγηση", "fr": "Commencer la visite", "de": "Tour starten",
+             "it": "Inizia il tour", "es": "Empezar el recorrido", "nl": "Start de tour", "pl": "Rozpocznij wycieczkę", "cs": "Začít prohlídku",
+             "hu": "Túra indítása", "sv": "Starta turen", "da": "Start turen", "no": "Start turen", "fi": "Aloita kierros"}
+MAP_BF = ('<svg viewBox="0 0 40 30" aria-hidden="true"><g class="wl"><path d="M20 15C13 3 3 1 2 9c-1 6 9 8 18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
+          '<path d="M20 16c-7 1-13 5-11 10 2 4 9-2 11-10z" fill="#E36E12" stroke="#2B1A0C" stroke-width="1.5"/></g>'
+          '<g class="wr"><path d="M20 15c7-12 17-14 18-6 1 6-9 8-18 6z" fill="#F28C1E" stroke="#2B1A0C" stroke-width="1.5"/>'
+          '<path d="M20 16c7 1 13 5 11 10-2 4-9-2-11-10z" fill="#E36E12" stroke="#2B1A0C" stroke-width="1.5"/></g>'
+          '<ellipse cx="20" cy="16" rx="1.2" ry="6.5" fill="#2B1A0C"/></svg>')
 MAP_CSS = """
-.t360-map{position:relative;margin:0 0 18px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(11,42,74,.55)}
+.t360-map{position:relative;margin:0 0 18px;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(11,42,74,.55);background:#2a8fc4}
 .t360-map .sc{overflow-x:auto;scrollbar-width:none}
 .t360-map .sc::-webkit-scrollbar{display:none}
-.t360-map .in{position:relative;min-width:860px;aspect-ratio:2/1}
-.t360-map .in>img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.t360-map a{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;direction:ltr}
-.t360-map a.l{flex-direction:row-reverse}
-.t360-map a .core{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(11,42,74,.55);border:2px solid rgba(255,255,255,.9);
-  box-shadow:0 0 0 4px rgba(63,154,214,.35),0 4px 12px rgba(0,0,0,.35);backdrop-filter:blur(3px);flex:none}
-.t360-map a .core::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:t360p 2.4s ease-out infinite;animation-delay:calc(var(--n)*.2s)}
-@keyframes t360p{from{transform:scale(.8);opacity:.9}to{transform:scale(1.6);opacity:0}}
-.t360-map a svg{width:22px;height:22px}
-.t360-map a .lab{padding:5px 11px;border-radius:999px;background:rgba(14,26,43,.72);font:700 13px/1.2 var(--sans,system-ui);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25);backdrop-filter:blur(3px)}
-.t360-map a:hover .core,.t360-map a:focus-visible .core{background:#0B4F80;transform:scale(1.12)}
-.t360-map a:hover .lab,.t360-map a:focus-visible .lab{background:#0B4F80}
-.t360-map a .core{transition:transform .15s,background .15s}
-.t360-map .hint{display:none;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:4px 14px;border-radius:999px;background:rgba(14,26,43,.72);color:#fff;font-size:20px;line-height:1.2;pointer-events:none;transition:opacity .4s;animation:t360h 1.6s ease-in-out infinite alternate}
+.t360-map .in{position:relative;min-width:860px;aspect-ratio:2/1;overflow:hidden}
+.t360-map .kb{position:absolute;inset:0;animation:t360kb 38s ease-in-out infinite alternate;transform-origin:50% 45%}
+@keyframes t360kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.2%,.6%)}}
+.t360-map .kb>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* living scene */
+.t360-map .gull{position:absolute;width:5.5%;top:6%;left:-8%;opacity:.95;animation:t360g 24s linear infinite;pointer-events:none}
+.t360-map .gull.b{width:4%;top:13%;animation-duration:31s;animation-delay:-14s}
+.t360-map .gull img{width:100%;display:block;animation:t360flap .9s ease-in-out infinite alternate}
+@keyframes t360g{from{transform:translate(0,0)}50%{transform:translate(900%,30%)}to{transform:translate(1900%,-10%)}}
+@keyframes t360flap{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
+.t360-map .bf{position:absolute;width:2.2%;pointer-events:none;animation:t360bf 7s ease-in-out infinite}
+.t360-map .bf svg{width:100%;display:block}
+.t360-map .bf .wl{transform-origin:20px 15px;animation:t360w .28s ease-in-out infinite alternate}
+.t360-map .bf .wr{transform-origin:20px 15px;animation:t360w .28s ease-in-out infinite alternate-reverse}
+@keyframes t360w{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes t360bf{0%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(120%,-90%) rotate(10deg)}50%{transform:translate(240%,-20%) rotate(-6deg)}75%{transform:translate(110%,70%) rotate(8deg)}to{transform:translate(0,0) rotate(-8deg)}}
+.t360-map .gl{position:absolute;width:.9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff,rgba(255,255,255,0) 70%);pointer-events:none;animation:t360gl 3.2s ease-in-out infinite;opacity:0}
+@keyframes t360gl{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1.3)}}
+.t360-map .fall{position:absolute;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.55) 6px 9px);background-size:100% 30px;animation:t360f .7s linear infinite;mix-blend-mode:screen;opacity:.7;border-radius:2px}
+@keyframes t360f{from{background-position:0 0}to{background-position:0 30px}}
+.t360-map .kite{position:absolute;width:1.6%;pointer-events:none;animation:t360k 4s ease-in-out infinite alternate}
+@keyframes t360k{from{transform:translate(0,0) rotate(-10deg)}to{transform:translate(60%,-60%) rotate(12deg)}}
+/* spots */
+.t360-map a.spot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;z-index:3;
+  background:rgba(11,42,74,.6);border:2px solid #fff;box-shadow:0 0 0 3px rgba(63,154,214,.45),0 4px 10px rgba(0,0,0,.4);transition:transform .2s,background .2s}
+.t360-map a.spot svg{width:19px;height:19px}
+.t360-map a.spot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:t360p 2.4s ease-out infinite;animation-delay:calc(var(--n)*.2s)}
+@keyframes t360p{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.t360-map a.spot.on,.t360-map a.spot:hover,.t360-map a.spot:focus-visible{background:#0B4F80;transform:scale(1.15);z-index:5}
+.t360-map a.lab{position:absolute;z-index:4;transform:translate(-50%,-50%);padding:4px 10px;border-radius:999px;background:rgba(14,26,43,.8);color:#fff;text-decoration:none;
+  font:700 12.5px/1.25 var(--sans,system-ui);white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);transition:background .2s,transform .2s}
+.t360-map a.lab.on,.t360-map a.lab:hover,.t360-map a.lab:focus-visible{background:#0B4F80;transform:translate(-50%,-50%) scale(1.08)}
+.t360-map svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.t360-map svg.lines line{stroke:rgba(255,255,255,.9);stroke-width:1.6;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.t360-map svg.lines line.on{stroke:#FFE9A8;stroke-width:2.6;stroke-dasharray:none}
+.t360-map a.spot .glow{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-95px 0 0 -75px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(rgba(255,244,200,.55),rgba(255,244,200,0) 65%);opacity:0;transition:opacity .4s;z-index:-1}
+.t360-map a.spot.on .glow,.t360-map a.spot:hover .glow{opacity:1}
+/* preview card: the real place, panning like a 360° view */
+.t360-card{position:absolute;z-index:6;width:220px;border-radius:16px;overflow:hidden;background:#0E1A2B;color:#fff;box-shadow:0 22px 48px -16px rgba(0,0,0,.7),0 0 0 3px #fff;
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transition:opacity .2s,transform .25s,visibility 0s .25s}
+.t360-card.show{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s}
+.t360-card .ph{position:relative;height:124px;overflow:hidden}
+.t360-card .ph img{position:absolute;top:0;left:0;height:100%;width:170%;max-width:none;object-fit:cover;animation:t360pan 9s ease-in-out infinite alternate}
+@keyframes t360pan{from{transform:translateX(0)}to{transform:translateX(-41%)}}
+.t360-card .ph i{position:absolute;top:8px;inset-inline-start:8px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.55);font:700 11px/1.4 var(--sans,system-ui);font-style:normal}
+.t360-card .tx{padding:10px 12px 12px;display:grid;gap:3px}
+.t360-card b{font-size:15px;line-height:1.25}
+.t360-card small{font-size:12.5px;opacity:.8}
+.t360-card .wa{display:block;text-align:center;padding:7px 10px;border-radius:10px;background:#1C9E4F;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+.t360-card .wa[hidden]{display:none}
+.t360-card .go{margin-top:6px;display:block;text-align:center;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#0B4F80,#3F9AD6);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none}
+.t360-map .hint{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:4px 14px;border-radius:999px;background:rgba(14,26,43,.72);color:#fff;font-size:20px;line-height:1.2;pointer-events:none;transition:opacity .4s;animation:t360h 1.6s ease-in-out infinite alternate;z-index:4}
 @keyframes t360h{from{transform:translateX(-62%)}to{transform:translateX(-38%)}}
 @media (max-width:900px){.t360-map .hint{display:block}.t360-map.moved .hint{opacity:0}}
-@media (prefers-reduced-motion:reduce){.t360-map a .core::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.t360-map *,.t360-map *::after{animation:none!important}.t360-map .gull,.t360-map .bf,.t360-map .kite{display:none}}
 """
+MAP_JS = r"""<script>addEventListener("DOMContentLoaded",function(){
+var m=document.querySelector(".t360-map");if(!m)return;
+var s=m.querySelector(".sc"),dots=[].slice.call(m.querySelectorAll("a.spot[data-img]")),cw=null,card=m.querySelector(".t360-card"),ci=card.querySelector("img"),cb=card.querySelector("b"),cs=card.querySelector("small"),cg=card.querySelector(".go");
+var touch=matchMedia("(hover: none)").matches,k=-1,busy=false,seen=false,cur=null;
+if(s.scrollWidth>s.clientWidth){s.scrollLeft=(s.scrollWidth-s.clientWidth)/2*(getComputedStyle(s).direction==="rtl"?-1:1);setTimeout(function(){s.addEventListener("scroll",function(){m.classList.add("moved")},{once:true,passive:true})},400)}
+function on(d){var k2=d&&d.dataset.k;[].forEach.call(m.querySelectorAll("[data-k]"),function(x){x.classList.toggle("on",x.dataset.k===k2)})}
+function show(d){
+  on(d);cur=d;ci.src=d.dataset.img;cb.textContent=d.getAttribute("aria-label");cs.textContent=d.dataset.n;cg.href=d.href;cw=cw||card.querySelector(".wa");if(d.dataset.car){cw.href=d.dataset.car;cw.hidden=false}else cw.hidden=true;
+  var mr=m.getBoundingClientRect(),dr=d.getBoundingClientRect(),cx=dr.left+dr.width/2-mr.left,cy=dr.top+dr.height/2-mr.top,cs2=card.style;
+  if(mr.width<640){cs2.left="50%";cs2.top="";cs2.bottom="12px";cs2.translate="-50% 0"}
+  else{var r=cx<mr.width/2;cs2.bottom="";cs2.left=(r?cx+32:cx-32)+"px";var hh=card.offsetHeight/2+10;cs2.top=Math.min(Math.max(cy,hh),mr.height-hh)+"px";cs2.translate=(r?"0":"-100%")+" -50%"}
+  card.classList.add("show");
+}
+function hide(){card.classList.remove("show");cur=null}
+dots.forEach(function(d){
+  var els=[d].concat([].slice.call(m.querySelectorAll('a.lab[data-k="'+d.dataset.k+'"]')));
+  els.forEach(function(e2){
+    e2.addEventListener("mouseenter",function(){if(!touch){busy=true;show(d)}});
+    e2.addEventListener("focus",function(){if(!touch){busy=true;show(d)}});
+    e2.addEventListener("click",function(e){if(touch&&cur!==d){e.preventDefault();busy=true;show(d)}});
+  });
+});
+m.addEventListener("mouseleave",function(){if(!touch){busy=false;hide()}});
+card.addEventListener("mouseenter",function(){busy=true});
+m.addEventListener("click",function(e){if(touch&&!e.target.closest("a.spot,a.lab")&&!e.target.closest(".t360-card")){busy=false;hide()}});
+function tick(){if(busy||!seen||document.hidden)return;k=(k+1)%dots.length;on(dots[k])}
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(m);else seen=true;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(tick,2600);
+});</script>"""
 
 
 def map_html(lang, root, tiles):
-    dots = []
-    for n, (slug, title, href) in enumerate(tiles):
+    car_lbl = OFFER_TXT.get(lang, OFFER_TXT["en"])[2]
+    dots, labs, lines = [], [], []
+    for n, (slug, title, href, src, stops) in enumerate(tiles):
         if slug not in MAP_SPOTS:
             continue
-        x, y, side = MAP_SPOTS[slug]
+        x, y, lx, ly = MAP_SPOTS[slug]
         name = title.get(lang, title["en"]).replace("360°", "").strip(" ·-")
-        dots.append('<a href="%s"%s style="left:%s%%;top:%s%%;--n:%d"><span class="core">%s</span><span class="lab" dir="auto">%s</span></a>'
-                    % (href, ' class="l"' if side == "l" else "", x, y, n, RING, esc(name)))
-    return ('<div class="t360-map"><div class="sc"><div class="in"><img src="%simg/places/rhodes-360-cover.webp" srcset="%simg/places/rhodes-360-cover-s.webp 1200w, %simg/places/rhodes-360-cover.webp 2048w" '
-            'sizes="(max-width: 900px) 860px, 1200px" alt="" width="2048" height="1024" loading="lazy" decoding="async">%s</div></div><span class="hint" aria-hidden="true">⟷</span></div>'
-            '<script>addEventListener("DOMContentLoaded",function(){var s=document.querySelector(".t360-map .sc");if(s&&s.scrollWidth>s.clientWidth){s.scrollLeft=(s.scrollWidth-s.clientWidth)/2*(getComputedStyle(s).direction==="rtl"?-1:1);setTimeout(function(){s.addEventListener("scroll",function(){s.parentNode.classList.add("moved")},{once:true,passive:true})},400)}});</script>'
-            % (root, root, root, "".join(dots)))
+        en = title["en"].replace(" 360°", "")
+        car = "" if slug == "symi-360" else CAR_WHATSAPP + quote("Hi MY WAY! (via Rhodes Travellers) I'd like a quote for a rental car to visit %s. My dates are: " % en)
+        dots.append('<a class="spot" href="%s" data-k="%s" data-img="%s" data-n="%s" data-car="%s" style="left:%s%%;top:%s%%;--n:%d" aria-label="%s"><span class="glow"></span>%s</a>'
+                    % (href, slug, esc(src or ""), esc(stops), esc(car), x, y, n, esc(name), RING))
+        labs.append('<a class="lab" href="%s" data-k="%s" style="left:%s%%;top:%s%%" dir="auto" tabindex="-1">%s</a>' % (href, slug, lx, ly, esc(name)))
+        lines.append('<line data-k="%s" x1="%s" y1="%s" x2="%s" y2="%s"/>' % (slug, x * 2, y, lx * 2, ly))
+    dots = labs + dots
+    dots.insert(0, '<svg class="lines" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">%s</svg>' % "".join(lines))
+    p = root + "img/places/"
+    life = ('<span class="gull"><img src="%scover-gull-a.webp" alt="" width="123" height="49" loading="lazy"></span>'
+            '<span class="gull b"><img src="%scover-gull-a.webp" alt="" width="123" height="49" loading="lazy"></span>' % (p, p)
+            + "".join('<span class="bf" style="left:%s%%;top:%s%%;animation-delay:%ss;animation-duration:%ss">%s</span>' % (x, y, d, t, MAP_BF)
+                      for x, y, d, t in ((9, 56, 0, 7), (17, 62, -2.5, 8.5), (6, 70, -5, 6.5)))
+            + "".join('<span class="gl" style="left:%s%%;top:%s%%;animation-delay:%ss"></span>' % (x, y, d)
+                      for x, y, d in ((5, 40, 0), (60, 58, -.8), (75, 88, -1.6), (92, 60, -2.2), (38, 93, -.4), (96, 30, -1.2), (55, 95, -2.8), (70, 50, -2)))
+            + '<span class="fall" style="left:24.6%;top:64.5%;width:8.4%;height:6%"></span><span class="fall" style="left:10.6%;top:67%;width:3.4%;height:7%"></span>'
+            + "".join('<svg class="kite" style="left:%s%%;top:%s%%;animation-delay:%ss" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 12C4 4 16 4 18 12" fill="none" stroke="%s" stroke-width="4" stroke-linecap="round"/></svg>' % (x, y, d, c)
+                      for x, y, d, c in ((80.5, 63, 0, "#FF5A36"), (93, 66, -1.5, "#FFB020"), (88, 61, -2.6, "#1E9BD7"))))
+    card = ('<div class="t360-card" aria-hidden="true"><div class="ph"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" decoding="async"><i>360°</i></div>'
+            '<div class="tx"><b></b><small></small><a class="go" href="#">%s ▶</a><a class="wa" href="#" target="_blank" rel="noopener" hidden>%s · WhatsApp</a></div></div>'
+            % (esc(START_TXT.get(lang, START_TXT["en"])), esc(car_lbl)))
+    return ('<div class="t360-map"><div class="sc"><div class="in"><div class="kb"><img src="%srhodes-360-cover.webp" srcset="%srhodes-360-cover-s.webp 1200w, %srhodes-360-cover.webp 2048w" '
+            'sizes="(max-width: 900px) 860px, 1200px" alt="" width="2048" height="1024" loading="lazy" decoding="async">%s%s</div></div></div>%s<span class="hint" aria-hidden="true">⟷</span></div>%s'
+            % (p, p, p, life, "".join(dots), card, MAP_JS))
 
 
 def home_section(lang, root):
@@ -803,7 +899,7 @@ def home_section(lang, root):
         if src:
             src = src if src.startswith("http") else root + src
             img = '<img src="%s" alt="" width="800" height="600" loading="lazy" decoding="async">' % esc(src)
-        spots.append((slug, title, href))
+        spots.append((slug, title, href, src, "%s · %s" % (stops_t.replace("{n}", str(n)), audio)))
         cards.append('<a href="%s"%s style="--c1:%s;--c2:%s">%s%s%s<b>%s</b><small>%s · %s</small></a>'
                      % (href, ' class="ph"' if img else "", c1, c2, img, RING, '<span class="t360-new">%s</span>' % esc(new) if is_new else "",
                         esc(title.get(lang, title["en"])), esc(stops_t.replace("{n}", str(n))), esc(audio)))
