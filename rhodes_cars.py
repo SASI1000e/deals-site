@@ -147,8 +147,12 @@ def build_cars(css, site, site_dir, templates_dir):
     h = h.replace("</footer>", "</footer>\n" + RT_FOOT, 1)
     h = h.replace("</body>", BEACON + "\n</body>", 1)
 
-    from rhodes_office import make_office_assets
+    from rhodes_office import make_office_assets, make_car_cuts
     office = make_office_assets(os.path.join(site_dir, "media", "rental"))
+    if office and make_car_cuts(os.path.join(site_dir, "media", "rental", "cut"), os.path.join(site_dir, "media", "rental", "cut-s")):
+        h = h.replace(ASSETS + "cut/", ASSETS + "cut-s/")   # cleaned car pictures for the photo background
+        # cars further out sit closer together, so the row reads as one group
+        h = h.replace("translateX('+(dir*o*gap)+'%)", "translateX('+(dir*(a<=1?o*gap:(o<0?-1:1)*(gap+(a-1)*gap*.6)))+'%)")
 
     langs = [l for l in CAR_LANGS if os.path.exists(os.path.join(templates_dir, "myway_i18n", l + ".json"))]
     alts = '<link rel="alternate" hreflang="en" href="%s">\n' % url + "".join(
@@ -245,22 +249,14 @@ def localize(h, lang, tr, en_url, url):
 OFFICE_CSS = """<style id="office-stage">
 #cars .show{padding:0;overflow:hidden;border:0;border-radius:28px;background:linear-gradient(#eef4fb,#e3ecf7);box-shadow:0 30px 70px -30px rgba(7,35,75,.55)}
 #cars .stage{height:clamp(420px,42vw,580px)!important;isolation:isolate;background:#8fb8e3;container-type:size}
-#cars .scene{--sw:max(118cqw,178.1cqh);position:absolute;z-index:-3;width:var(--sw);aspect-ratio:2928/1644;left:calc(50cqw - var(--sw)*var(--cx,.45));top:calc(var(--sw)/1.781*var(--ty,-.105));pointer-events:none;animation:ofcKB 40s ease-in-out infinite alternate;transform-origin:50% 40%}
+#cars .scene{--sw:max(168cqw,178.1cqh);position:absolute;z-index:-3;width:var(--sw);aspect-ratio:2928/1644;left:calc(50cqw - var(--sw)*var(--cx,.448));top:calc(var(--sw)/1.781*var(--ty,-.165));pointer-events:none;animation:ofcKB 40s ease-in-out infinite alternate;transform-origin:50% 40%}
 #cars .scene>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cars .scene.blur{z-index:-2;filter:blur(8px) saturate(1.05);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 64%,#000 80%);mask-image:linear-gradient(to bottom,transparent 0,transparent 64%,#000 80%)}
-#cars .stage .tint{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(8,30,60,.16) 0,rgba(8,30,60,0) 16%,rgba(8,30,60,0) 68%,rgba(238,244,251,.8) 82%,#eef4fb 95%,#eef4fb 100%)}
+#cars .stage .tint{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to right,rgba(238,244,251,.8) 0,rgba(238,244,251,0) 9%,rgba(238,244,251,0) 91%,rgba(238,244,251,.8) 100%),linear-gradient(to bottom,rgba(8,30,60,.16) 0,rgba(8,30,60,0) 16%,rgba(8,30,60,0) 68%,rgba(238,244,251,.8) 82%,#eef4fb 95%,#eef4fb 100%)}
 @keyframes ofcKB{from{transform:scale(1.01)}to{transform:scale(1.07) translate(-1%,.8%)}}
-/* waving flags: the flag cut from the photo, rippled in place */
-#cars .flag{position:absolute;filter:url(#ofcWave);will-change:transform}
-#cars .flag img{width:100%;height:100%;display:block}
-#cars .flag::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;mix-blend-mode:soft-light;
-  background:linear-gradient(100deg,transparent 0 20%,rgba(0,0,0,.55) 32%,transparent 44%,rgba(255,255,255,.7) 56%,transparent 70%) 0 0/300% 100%;animation:ofcFold 2.6s linear infinite}
-#cars .flag.a{left:6.49%;top:35.58%;width:7.34%;height:39.84%;transform-origin:8% 50%;animation:ofcFlapA 2.2s ease-in-out infinite}
-@keyframes ofcFlapA{0%,100%{transform:skewY(0) scaleX(1)}30%{transform:skewY(-2.2deg) scaleX(.95)}60%{transform:skewY(1.4deg) scaleX(1.02)}}
-@keyframes ofcFold{from{background-position:100% 0}to{background-position:-50% 0}}
 #cars .stage::before{left:28%;right:28%;bottom:3%;height:11%;background:radial-gradient(closest-side,rgba(6,27,57,.5),rgba(6,27,57,.14) 60%,transparent)}
 #cars .stage::after{left:19%;right:19%;bottom:-4%;height:21%;border:2px solid rgba(255,255,255,.8);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.4) 55%,rgba(255,255,255,0));box-shadow:0 0 40px rgba(255,255,255,.5)}
-#cars .cf-item{top:79%!important;width:min(29%,360px)!important}
+#cars .cf-item{top:77%!important;width:min(33%,410px)!important}
 #cars .cf-item img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.35))}
 #cars .st-nav{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.7)}
 #cars .st-count{background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
@@ -272,16 +268,12 @@ OFFICE_CSS = """<style id="office-stage">
  #cars .show{border-radius:22px}
  #cars .stage{height:360px!important}
  #cars .scene{--sw:max(100cqw,178.1cqh);--cx:.47;--ty:-.06}
- #cars .cf-item{top:76%!important;width:62%!important}
+ #cars .cf-item{top:75%!important;width:68%!important}
  #cars .st-info{padding:12px 14px 16px!important}
  #cars a.ofc-map{font-size:.74rem;top:10px;padding:6px 11px 6px 9px;left:auto;transform:none;inset-inline-start:10px}
 }
-@media (prefers-reduced-motion:reduce){#cars .scene,#cars .flag,#cars .flag::after{animation:none}#cars .flag{filter:none}}
+@media (prefers-reduced-motion:reduce){#cars .scene{animation:none}}
 </style>"""
-OFFICE_WAVE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ofcWave" x="-10%" y="-5%" width="120%" height="110%">'
-        '<feTurbulence type="fractalNoise" baseFrequency="0.035 0.012" numOctaves="2" seed="4" result="n">'
-        '<animate attributeName="baseFrequency" dur="5s" values="0.035 0.012;0.045 0.016;0.035 0.012" repeatCount="indefinite"/></feTurbulence>'
-        '<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>')
 MAPS_URL = "https://www.google.com/maps/search/?api=1&query=My+Way+Rent+a+Car+Kremasti+Rhodes"
 MAPS_TXT = {"en": "Our branch on Google Maps", "he": "הסניף שלנו ב-Google Maps", "de": "Unsere Filiale auf Google Maps"}
 MAPS_PIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="#EA4335"/>'
@@ -289,16 +281,15 @@ MAPS_PIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7
 
 
 def add_office(h, media, lang):
-    """Put the office photo (with waving flags) behind the car picker and a Google Maps link on top. media = path to media/rental/."""
+    """Put the office photo behind the car picker and a Google Maps link on top. media = path to media/rental/."""
     def scene(cls):
         return ('<div class="scene%s" aria-hidden="true"><img class="bg" src="%soffice-front.webp" srcset="%soffice-front-s.webp 1100w, %soffice-front.webp 2000w" '
                 'sizes="(max-width:900px) 600px, 1200px" alt="" decoding="async">'
-                '<span class="flag a" style="--m:url(%sflag-a.webp)"><img src="%sflag-a.webp" alt=""></span>'
-                '</div>') % ((cls,) + (media,) * 5)
+                '</div>') % ((cls,) + (media,) * 3)
     pin = ('<a class="ofc-map" href="%s" target="_blank" rel="noopener">%s%s ↗</a>' % (MAPS_URL, MAPS_PIN, MAPS_TXT.get(lang, MAPS_TXT["en"])))
     a = '<div class="stage cf" id="stage">'
     if h.count(a) != 1:
         return h
     h = h.replace(a, a + scene("") + scene(" blur") + '<div class="tint" aria-hidden="true"></div>' + pin, 1)
     h = h.replace("</head>", OFFICE_CSS + "</head>", 1)
-    return h.replace("</body>", OFFICE_WAVE + "\n</body>", 1)
+    return h
