@@ -417,6 +417,7 @@ SHOWROOM_CSS = """<style id="showroom">
 #cars .cf-item img{-webkit-box-reflect:below -6px linear-gradient(transparent 72%,rgba(255,255,255,.28))}
 #cars .cf-item.side{opacity:.38!important;filter:blur(2.2px) saturate(.45) brightness(1.08)!important;scale:.86}
 #cars .cf-item.side .cf-name{display:none!important}
+#cars .thumbs{display:none!important}
 #cars .cf-item:not(.side)::after{content:'';position:absolute;left:8%;right:8%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(6,27,57,.38),rgba(6,27,57,0) 70%);z-index:-1;filter:blur(4px)}
 #cars .cf-item:not(.side) .cf-name{opacity:1!important;visibility:visible!important;position:absolute!important;top:calc(var(--e,0) * 100% - 52px);left:50%!important;right:auto!important;transform:translateX(-50%)!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;color:#fff!important;font-size:2.1rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 18px rgba(6,27,57,.35);text-align:center;pointer-events:none}
 #cars .cf-item.side:not([style*="z-index: 8"]){opacity:0!important;pointer-events:none!important}
