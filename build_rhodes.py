@@ -50,6 +50,26 @@ NAV_GUIDE_LABELS = {
     "el": ("Χάρτης του νησιού", "Ταξιδιωτικοί οδηγοί"),
 }
 
+HERO_TRUST = {   # trust line under the hero buttons
+    "en": "127,000+ members in our Facebook group · Many tours with free cancellation",
+    "he": "יותר מ־127,000 חברים בקבוצת הפייסבוק שלנו · הרבה סיורים עם ביטול חינם",
+    "el": "Πάνω από 127.000 μέλη στην ομάδα μας στο Facebook · Πολλές εκδρομές με δωρεάν ακύρωση",
+    "fr": "Plus de 127 000 membres dans notre groupe Facebook · Beaucoup d'excursions avec annulation gratuite",
+    "de": "Über 127.000 Mitglieder in unserer Facebook-Gruppe · Viele Touren mit kostenloser Stornierung",
+    "it": "Oltre 127.000 membri nel nostro gruppo Facebook · Molti tour con cancellazione gratuita",
+    "es": "Más de 127.000 miembros en nuestro grupo de Facebook · Muchos tours con cancelación gratuita",
+    "nl": "Meer dan 127.000 leden in onze Facebookgroep · Veel tours met gratis annuleren",
+    "pl": "Ponad 127 000 członków w naszej grupie na Facebooku · Wiele wycieczek z bezpłatnym anulowaniem",
+    "cs": "Přes 127 000 členů v naší skupině na Facebooku · Mnoho výletů se zrušením zdarma",
+    "hu": "Több mint 127 000 tag a Facebook-csoportunkban · Sok túra ingyenes lemondással",
+    "sv": "Över 127 000 medlemmar i vår Facebookgrupp · Många turer med gratis avbokning",
+    "da": "Over 127.000 medlemmer i vores Facebookgruppe · Mange ture med gratis afbestilling",
+    "no": "Over 127 000 medlemmer i Facebook-gruppen vår · Mange turer med gratis avbestilling",
+    "fi": "Yli 127 000 jäsentä Facebook-ryhmässämme · Monilla retkillä ilmainen peruutus",
+}
+TRUST_SVG = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+             'stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>')
+
 TOUR_HOME_LABELS = {
     "en": "Explore Rhodes in 360°",
     "he": "לסיור ברודוס ב־360°",
@@ -255,7 +275,7 @@ def build():
         tour_cta += ('<a class="btn btn-ghost" href="{ROOT}guides/lindos-immersive-360/?lang={TOUR_LANG}">%s</a>'
                      % esc(lindos_tour_label))
         h = h.replace('<div class="ctas" style="margin-top:14px">',
-                      '<div class="ctas" style="margin-top:14px">' + tour_cta, 1)
+                      '<p class="hero-trust">%s<span>%s</span></p><div class="ctas" style="margin-top:14px">' % (TRUST_SVG, esc(HERO_TRUST[lang])) + tour_cta, 1)
         h = h.replace("{ROOT}", root).replace("{TOUR_LANG}", lang)
         # asset paths for language sub-folders
         if root:
