@@ -5,7 +5,7 @@ Each build makes, in site/media/rental/:
   office-front.webp (2000 px) and office-front-s.webp (1100 px): the photo with the rods and the
   concrete post on the roof painted out, and the neighbouring building on the right replaced by sky,
   the distant shore and open ground;
-  flag-a.webp, flag-b.webp: the two MY WAY flags cut out of the photo, so the page can make them wave.
+  flag-a.webp: the big MY WAY flag cut out of the photo, so the page can make it wave.
 Needs numpy, opencv-python-headless and Pillow; without them nothing is made and the page keeps its
 plain background.
 """
@@ -13,11 +13,25 @@ import glob
 import os
 
 SRC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets_src", "myway-office")
-OUTS = ("office-front.webp", "office-front-s.webp", "flag-a.webp", "flag-b.webp")
+OUTS = ("office-front.webp", "office-front-s.webp", "flag-a.webp")
+# office-clean.*: the photo after the steps below and an AI edit (Magnific) that took out the parked
+# cars, the man at the door and the pole; when it is there it is used as it is
+CLEAN = "office-clean"
 
 
 def make_office_assets(out_dir):
     if all(os.path.exists(os.path.join(out_dir, f)) for f in OUTS):
+        return True
+    clean = sorted(glob.glob(os.path.join(SRC_DIR, CLEAN + ".*")))
+    if clean:
+        try:
+            from PIL import Image
+        except Exception as e:
+            print("office photo: skipped (%s)" % e)
+            return False
+        res = Image.open(clean[0]).convert("RGB")
+        save_all(res, out_dir)
+        print("office photo: made %s from %s" % (", ".join(OUTS), os.path.basename(clean[0])))
         return True
     srcs = sorted(glob.glob(os.path.join(SRC_DIR, "*.png")) + glob.glob(os.path.join(SRC_DIR, "*.jpg")))
     if not srcs:
@@ -106,20 +120,24 @@ def make_office_assets(out_dir):
     mask[802:880, :] = np.minimum(mask[802:880, :], ramp[None, :])
     res = Image.fromarray(np.clip(img * (1 - mask[..., None]) + fill * mask[..., None], 0, 255).astype(np.uint8))
 
+    save_all(res, out_dir)
+    print("office photo: made %s" % ", ".join(OUTS))
+    return True
+
+
+def save_all(res, out_dir):
+    """The two background sizes and the waving flag, from the finished photo (any width, same framing)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = res.size
+    k = W / 2928.0   # the flag outline below is in the 2928 px original
     os.makedirs(out_dir, exist_ok=True)
     res.resize((2000, round(2000 * H / W)), Image.LANCZOS).save(os.path.join(out_dir, "office-front.webp"), "WEBP", quality=80)
     res.resize((1100, round(1100 * H / W)), Image.LANCZOS).save(os.path.join(out_dir, "office-front-s.webp"), "WEBP", quality=78)
-
-    # 3) the two flags, cut out with soft edges (positions in the page CSS match these boxes)
-    def flag(box, poly, name):
-        bx0, by0 = box[0], box[1]
-        crop = res.crop(box).convert("RGBA")
-        m = Image.new("L", crop.size, 0)
-        ImageDraw.Draw(m).polygon([(x - bx0, y - by0) for x, y in poly], fill=255)
-        crop.putalpha(m.filter(ImageFilter.GaussianBlur(3)))
-        s = 1100 / W * 2 * 0.92
-        crop.resize((round(crop.width * s), round(crop.height * s)), Image.LANCZOS).save(os.path.join(out_dir, name), "WEBP", quality=85)
-    flag((190, 585, 405, 1240), [(205, 598), (255, 628), (355, 652), (372, 740), (392, 880), (392, 1000), (360, 1090), (334, 1150), (328, 1232), (240, 1222), (206, 1215)], "flag-a.webp")
-    flag((492, 712, 606, 920), [(500, 722), (562, 722), (596, 760), (600, 900), (568, 915), (538, 860), (512, 790), (502, 750)], "flag-b.webp")
-    print("office photo: made %s" % ", ".join(OUTS))
-    return True
+    box = tuple(round(v * k) for v in (190, 585, 405, 1240))
+    poly = [(205, 598), (255, 628), (355, 652), (372, 740), (392, 880), (392, 1000), (360, 1090), (334, 1150), (328, 1232), (240, 1222), (206, 1215)]
+    crop = res.crop(box).convert("RGBA")
+    m = Image.new("L", crop.size, 0)
+    ImageDraw.Draw(m).polygon([(x * k - box[0], y * k - box[1]) for x, y in poly], fill=255)
+    crop.putalpha(m.filter(ImageFilter.GaussianBlur(3 * k)))
+    s = 1100 / W * 2 * 0.92
+    crop.resize((round(crop.width * s), round(crop.height * s)), Image.LANCZOS).save(os.path.join(out_dir, "flag-a.webp"), "WEBP", quality=85)
