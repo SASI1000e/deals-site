@@ -61,7 +61,7 @@ jobs:
           restore-keys: voice-
       - name: Build Rhodes guide pages (all languages)
         run: |
-          pip install --quiet Pillow numpy opencv-python-headless || true
+          pip install --quiet Pillow numpy opencv-python-headless imageio-ffmpeg || true
           python build_rhodes.py
       - name: Kapetan Nikos narration in every language (free Microsoft neural voices)
         id: voices
