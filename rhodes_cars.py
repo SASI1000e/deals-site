@@ -149,7 +149,8 @@ def build_cars(css, site, site_dir, templates_dir):
 
     h = add_quote_help(h)
 
-    from rhodes_office import make_office_assets, make_car_cuts
+    from rhodes_office import make_office_assets, make_car_cuts, make_mobile_hero
+    make_mobile_hero(os.path.join(site_dir, "media", "rental"))
     office = make_office_assets(os.path.join(site_dir, "media", "rental"))
     if office and make_car_cuts(os.path.join(site_dir, "media", "rental", "cut"), os.path.join(site_dir, "media", "rental", "cut-s")):
         h = h.replace(ASSETS + "cut/", ASSETS + "cut-s/")   # cleaned car pictures for the photo background
