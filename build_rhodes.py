@@ -1436,7 +1436,7 @@ def add_rhodes_activities(page, lang, root, url, site, booking_label, originals)
         d: card.querySelector('p').textContent, time: card.querySelector('.meta span').textContent};
     });
     function renderTours() {""", 1)
-    page = page.replace('        var tt = get("tours")[i];', '        var tt = featuredBookings[i];', 1)
+    page = page.replace('tt = get("tours")[i];', 'tt = featuredBookings[i];', 1)
     page = page.replace('        a.href = gyg(x.q);', '        a.href = tt.href;', 1)
     page = page.replace('        a.appendChild(el("h3", null, tt.t));\n        a.appendChild(el("p", null, tt.d));',
                         """        var tourTitle = el("h3", null, tt.t);
