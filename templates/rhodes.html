@@ -616,6 +616,14 @@
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f1d7cadb527c4a8ca39943a8f48789b6"}'></script>
 <script src="{ROOT}a11y.js?v=5" defer></script>
+<style id="phone-rows">
+/* phones: long card lists become one swipeable row each, so the page is about 20 screens instead of 56 */
+@media (max-width:700px){
+ #do .tours,#guides .guide-cards,#beaches .beaches,#partners .pl-cards{display:grid!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:84%!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:12px!important;margin-inline:-16px;padding:2px 16px 12px;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain}
+ #do .tours::-webkit-scrollbar,#guides .guide-cards::-webkit-scrollbar,#beaches .beaches::-webkit-scrollbar,#partners .pl-cards::-webkit-scrollbar{display:none}
+ #do .tours>*,#guides .guide-cards>*,#beaches .beaches>*,#partners .pl-cards>*{scroll-snap-align:start;grid-column:auto!important;grid-row:auto!important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to main content</a>
