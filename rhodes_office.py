@@ -268,3 +268,34 @@ def make_car_cuts(src_dir, out_dir):
         al2 = al2.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.3))
         Image.merge("RGBA", (r, g_, b, al2)).save(dst, "WEBP", quality=88)
     return True
+
+
+# phones get a lighter copy of the hero video (540 px wide, ~0.5 MB instead of 1.3 MB);
+# made with the ffmpeg that comes with the imageio-ffmpeg package, or the system one
+HERO_SRC, HERO_MOBILE = "office-hero-16s-optimized.mp4", "office-hero-16s-mobile.mp4"
+
+
+def make_mobile_hero(out_dir):
+    import shutil, subprocess
+    src, dst = os.path.join(out_dir, HERO_SRC), os.path.join(out_dir, HERO_MOBILE)
+    if os.path.exists(dst) or not os.path.exists(src):
+        return os.path.exists(dst)
+    exe = shutil.which("ffmpeg")
+    if not exe:
+        try:
+            import imageio_ffmpeg
+            exe = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception as e:
+            print("mobile hero video: skipped (%s)" % e)
+            return False
+    cmd = [exe, "-y", "-v", "error", "-i", src, "-vf", "scale=540:-2,fps=24", "-c:v", "libx264", "-preset", "veryfast",
+           "-crf", "29", "-profile:v", "main", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", dst]
+    try:
+        subprocess.run(cmd, check=True, timeout=300)
+    except Exception as e:
+        print("mobile hero video: failed (%s)" % e)
+        if os.path.exists(dst):
+            os.remove(dst)
+        return False
+    print("mobile hero video: %d KB" % (os.path.getsize(dst) // 1024))
+    return True
