@@ -44,8 +44,13 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".rt-share{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid rgba(11,58,91,.22);" +
-    "background:#fff;color:#0b3a5b;font:600 14px/1.2 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,box-shadow .15s}" +
+    ".rt-share{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid rgba(11,58,91,.2);" +
+    "background:rgba(255,255,255,.92);color:#0b3a5b;font:600 13px/1.2 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,box-shadow .15s}" +
+    ".rt-share svg{width:15px!important;height:15px!important}" +
+    ".rt-share-mini{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid currentColor;background:transparent;" +
+    "color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none;margin-inline-start:8px;vertical-align:middle}" +
+    ".rt-share-mini svg{width:16px!important;height:16px!important}" +
+    ".rt-share-pair{display:inline-flex;align-items:center}" +
     ".rt-share:hover{background:#eef5fd;box-shadow:0 4px 14px -8px rgba(11,58,91,.5)}" +
     ".rt-share-row{margin:12px 0 4px;display:flex}" +
     ".rt-share-ico{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;" +
@@ -167,8 +172,23 @@
     if (logo && logo.getAttribute("href") === "/") logo.setAttribute("href", home);
     return;
   }
-  // guides, places and the car-rental page: a "Share" button under the main title
-  var kind = /^\/guides\//.test(path) ? "guide" : /^\/places\//.test(path) ? "place" : /^\/car-rental\//.test(path) ? "car_rental" : "";
+  // places: a small round button next to "Back" at the top of the page
+  var back = /^\/places\/[^/]+\//.test(path) && document.querySelector(".gf-back,.rk-back,.pl-back");
+  if (back) {
+    var cs = getComputedStyle(back);
+    var mb = document.createElement("button");
+    mb.type = "button"; mb.className = "rt-share-mini"; mb.setAttribute("aria-label", t[0]); mb.title = t[0];
+    mb.style.color = cs.color; mb.style.borderColor = cs.borderTopColor !== "rgba(0, 0, 0, 0)" && cs.borderTopWidth !== "0px" ? cs.borderTopColor : cs.color;
+    if (cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)") mb.style.background = cs.backgroundColor;
+    mb.innerHTML = ICON;
+    mb.addEventListener("click", function (e) { e.preventDefault(); share(mb, canonical(), pageTitle(), "place"); });
+    var pair = document.createElement("span");
+    pair.className = "rt-share-pair";
+    back.parentNode.insertBefore(pair, back);
+    pair.appendChild(back); pair.appendChild(mb);
+  }
+  // guides and the car-rental page: a small "Share" button under the main title
+  var kind = /^\/guides\//.test(path) ? "guide" : /^\/car-rental\//.test(path) ? "car_rental" : "";
   if (kind && h1) {
     var row = document.createElement("div");
     row.className = "rt-share-row";
