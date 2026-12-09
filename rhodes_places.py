@@ -299,7 +299,7 @@ CSS = """
   .gf-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.35) 60%, rgba(0,0,0,.55)), linear-gradient(180deg, rgba(0,0,0,0) 60%, #000); }
   [dir="rtl"] .gf-hero::before { background: linear-gradient(270deg, rgba(0,0,0,.78), rgba(0,0,0,.35) 60%, rgba(0,0,0,.55)), linear-gradient(180deg, rgba(0,0,0,0) 60%, #000); }
   .gf-in { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-  .gf-hero .gf-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; padding-top: 70px; padding-bottom: 70px; }
+  .gf-hero > .gf-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; padding-top: 70px; padding-bottom: 70px; }
   .gf-top { position: absolute; top: 18px; inset-inline: 0; }
   .gf-top .gf-in { display: flex; align-items: center; gap: 12px; }
   .gf-back { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(251,191,36,.45); color: var(--gold); font-weight: 400; font-size: 14px; text-decoration: none; letter-spacing: .04em; }
@@ -378,7 +378,7 @@ CSS = """
   .gf .pl-vid span { background: var(--gold); color: #0A0A0A; }
   .gf .pl-arrows { justify-content: center; } .gf .pl-arrows button { background: #111; color: #fff; border-color: rgba(255,255,255,.2); }
   @media (max-width: 900px) {
-    .gf-hero .gf-in { grid-template-columns: 1fr; text-align: center; justify-items: center; padding-top: 96px; }
+    .gf-hero > .gf-in { grid-template-columns: 1fr; text-align: center; justify-items: center; padding-top: 96px; }
     .gf-lede { margin-inline: auto; }
     .gf-btns { justify-content: center; }
     .gf-side { display: none; }
