@@ -290,7 +290,8 @@ def build():
         if lang == "he":
             h = h.replace('href="{ROOT}accessibility/">Accessibility</a>', 'href="accessibility/">הצהרת נגישות</a>', 1)
         # one button to the "Rhodes in 360°" section, where every tour has its own tile
-        tour_cta = '<a class="btn btn-ghost" href="#tours-360">%s</a>' % esc(TOUR_HOME_LABELS[lang])
+        tour_cta = ('<a class="btn btn-ghost t360-cta" href="#tours-360"><img class="t360-cta-art" src="img/places/rhodes-360-strip.webp" alt="" '
+                    'width="720" height="240" loading="lazy" decoding="async"><span>%s</span></a>' % esc(TOUR_HOME_LABELS[lang]))
         h = h.replace('<div class="ctas" style="margin-top:14px">',
                       '<p class="hero-trust">%s<span>%s</span></p><div class="ctas" style="margin-top:14px">' % (TRUST_SVG, esc(HERO_TRUST[lang])) + tour_cta, 1)
         h = h.replace("{ROOT}", root).replace("{TOUR_LANG}", lang)
@@ -528,6 +529,7 @@ def build():
     add_missing_language_pickers(SITE_DIR, tpl, language_labels)
     import rhodes_img
     rhodes_img.optimize(SITE_DIR)
+    make_360_strip(SITE_DIR)
     ga = add_google_analytics(SITE_DIR, cfg.get("ga_measurement_id", ""))
     print("Google Analytics tag and click tracking added to %d pages" % ga)
     print("Rhodes pages built: %d languages, sitemap.xml, robots.txt, llms.txt (%s)" % (len(LANGS), site))
@@ -550,6 +552,26 @@ CLICK_TRACKER = (
     r'document.addEventListener("click",f,true);document.addEventListener("auxclick",f,true);})();</script>')
 
 
+def make_360_strip(site_dir):
+    """A light 720x240 band of the illustrated 360° cover, for the 360° button in the phone cover."""
+    src = os.path.join(site_dir, "img", "places", "rhodes-360-cover-s.webp")
+    dst = os.path.join(site_dir, "img", "places", "rhodes-360-strip.webp")
+    if os.path.exists(dst) or not os.path.exists(src):
+        return
+    try:
+        from PIL import Image
+        im = Image.open(src).convert("RGB")
+        w, h = im.size
+        band = im.crop((0, int(h * .22), w, int(h * .22) + w // 3)).resize((720, 240), Image.LANCZOS)
+        band.save(dst, "WEBP", quality=72, method=6)
+        print("360 strip: %d KB" % (os.path.getsize(dst) // 1024))
+    except Exception as e:
+        print("360 strip: skipped (%s)" % e)
+
+
+SHARE_TAG = '<script src="/share.js?v=1" defer></script>'
+
+
 def add_google_analytics(site_dir, ga_id):
     """Puts the Google Analytics tag right after <head> on every page of the site.
     Skips the old /rhodes/ redirect pages so a visit is not counted twice."""
@@ -570,6 +592,13 @@ def add_google_analytics(site_dir, ga_id):
             with open(p, encoding="utf-8") as fh:
                 h = fh.read()
             add = ("" if "googletagmanager.com/gtag/js" in h else tag) + ("" if 'id="rt-clicks"' in h else CLICK_TRACKER)
+            # share buttons (guides, places, 360° tours, car rental, the 360° tiles on the home page)
+            if "/share.js" not in h and (os.sep + "embed" + os.sep) not in (p + os.sep) and "</body>" in h:
+                h = h.replace("</body>", SHARE_TAG + "</body>", 1)
+                if not add:
+                    with open(p, "w", encoding="utf-8") as fh:
+                        fh.write(h)
+                    continue
             if not add:
                 continue
             h2, k = re.subn(r"(<head\b[^>]*>)", lambda m: m.group(1) + add, h, count=1, flags=re.I)
