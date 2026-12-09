@@ -597,10 +597,11 @@ CSS = """
     .pl-gal { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .mg-info { grid-template-columns: 1fr; }
     .pl-loc { min-height: 260px; }
-    .pl-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; }
+    .pl-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; transform: translateY(calc(100% + 28px)); opacity: 0; pointer-events: none; transition: transform .25s ease, opacity .25s ease; }
+    .pl-dock.on { transform: none; opacity: 1; pointer-events: auto; }
     .pl-dock a { justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
     .pl .pl-dock .btn-bloom { background: var(--p-acc); color: var(--p-acc-ink); border-color: var(--p-acc); }
-    body:has(.pl-dock) .rt-a11y-btn { bottom: 84px !important; }
+    body:has(.pl-dock.on) .rt-a11y-btn { bottom: 84px !important; }
   }
   @media (prefers-reduced-motion: reduce) { .pl-gal img { transition: none; } }
 
@@ -1060,6 +1061,15 @@ def follow(p, lang):
         return ""
     return '<div class="pl-follow">%s</div>' % "".join('<a href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (esc(h), n) for h, n in links)
 
+
+# phones: the Call / Directions bar at the bottom is hidden while the page's own Call / Directions buttons
+# are on screen (in the cover on some pages, further down on others), so the same two buttons never show twice
+DOCK_JS = """<script>(function(){var d=document.querySelector(".pl-dock");if(!d)return;
+var h=[].filter.call(document.querySelectorAll("a.pl-call"),function(a){return !d.contains(a);})[0];
+if(!h||!("IntersectionObserver" in window)){d.classList.add("on");return;}
+var far=h.getBoundingClientRect().top+scrollY>innerHeight;
+new IntersectionObserver(function(e){d.classList.toggle("on",!e[0].isIntersecting&&(far||e[0].boundingClientRect.top<0));}).observe(h.parentNode);})();</script>
+"""
 
 JS = """<script>
 (function () {
@@ -1906,7 +1916,7 @@ def build_places(css, site, site_dir):
                 title = "%s – %s | Rhodes Travellers" % (p["name"], p["text"][lang][0])
                 desc = p["text"][lang][1][:155]
                 head = alts + schema(p, url, lang, site) + '<meta property="og:image" content="%s/img/places/%s-0.jpg">\n' % (site, p["slug"])
-                main = body(p, lang, root, img, "../") + JS
+                main = body(p, lang, root, img, "../") + JS + DOCK_JS
             else:
                 title = "%s | Rhodes Travellers" % UI[lang]["places"]
                 desc = ex(lang, "index_lede")[:155]
