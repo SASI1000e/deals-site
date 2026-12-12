@@ -721,8 +721,8 @@ def page_shell_loc(lang, css, title, desc, canonical, head_extra, body, picker="
     n, g = L["nav"], L["legal"]
     nav_en = ('<nav aria-label="Sections"><a href="{r}">Trip planner</a><a href="{r}guides/">Guides</a><a href="{r}places/">Recommended</a><a href="{r}flights/">Flights</a>'
               '<a href="{r}fly/">Getaways</a><a href="{r}car-rental/">Car rental</a><a href="{r}#do">Things to do</a></nav>').format(r=r)
-    nav_l = ('<nav aria-label="{a}"><a href="{r}{l}/">{n[0]}</a><a href="{r}{g}guides/">{n[1]}</a><a href="{r}{l}/places/">{pn}</a><a href="{r}flights/">{n[2]}</a>'
-             '<a href="{r}{l}/fly/">{n[3]}</a><a href="{r}{c}car-rental/">{n[4]}</a><a href="{r}{l}/#do">{n[5]}</a></nav>').format(r=r, l=lang, n=[esc(x) for x in n], a=esc(L["nav_aria"]), c=(lang + "/") if lang in CAR_LANGS else "", g=(lang + "/") if LANG_SLUGS.get(lang) else "", pn=esc(L.get("places_nav", "Recommended")))
+    nav_l = ('<nav aria-label="{a}"><a href="{r}{l}/">{n[0]}</a><a href="{r}{g}guides/">{n[1]}</a><a href="{r}{l}/places/">{pn}</a><a href="{r}{fl}">{n[2]}</a>'
+             '<a href="{r}{l}/fly/">{n[3]}</a><a href="{r}{c}car-rental/">{n[4]}</a><a href="{r}{l}/#do">{n[5]}</a></nav>').format(r=r, l=lang, n=[esc(x) for x in n], a=esc(L["nav_aria"]), c=(lang + "/") if lang in CAR_LANGS else "", g=(lang + "/") if LANG_SLUGS.get(lang) else "", pn=esc(L.get("places_nav", "Recommended")), fl="he/guides/flights-to-rhodes/" if lang == "he" else "flights/")
     legal_en = ('<p class="legal-links"><a href="{r}about/">About</a> · <a href="{r}privacy/">Privacy</a> · <a href="{r}terms/">Terms</a> · '
                 '<a href="{r}accessibility/">Accessibility</a> · <a href="{r}partner/">Advertise with us</a></p>').format(r=r)
     legal_l = ('<p class="legal-links"><a href="{r}about/">{g[0]}</a> · <a href="{r}privacy/">{g[1]}</a> · <a href="{r}terms/">{g[2]}</a> · '
