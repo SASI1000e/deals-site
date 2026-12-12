@@ -505,7 +505,7 @@ def build():
 
     # robots.txt (takes effect once the site sits at the root of its own domain)
     with open(os.path.join(SITE_DIR, "robots.txt"), "w", encoding="utf-8") as fh:
-        fh.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % site)
+        fh.write("User-agent: *\nAllow: /\nDisallow: /fly/deals.json\nDisallow: /deals.json\n\nSitemap: %s/sitemap.xml\n" % site)
 
     # llms.txt: a plain summary for AI assistants
     L = ["# Rhodes Travellers: trip planner for Rhodes, Greece", "",
@@ -952,7 +952,7 @@ def polish_tour_pages(site):
                     page = page.replace("</body>", '<script id="rt-more-js">' + fh.read().replace("__MORE__", json.dumps(more, ensure_ascii=False)) + "</script>\n</body>", 1)
             if 'id="lindos-lang-link"' not in page:   # the Lindos tour opens in the language picked here
                 page = page.replace("</body>", '<script id="lindos-lang-link">(function(){var p=document.getElementById("language"),a=document.getElementById("lindos-tour-link");'
-                                    'if(!p||!a)return;function f(){a.href="/guides/lindos-immersive-360/?lang="+p.value}p.addEventListener("change",f);setTimeout(f,0)})();</script>\n</body>', 1)
+                                    'if(!p||!a)return;function f(){a.href=(p.value==="en"?"":"/"+p.value)+"/guides/lindos-immersive-360/"}p.addEventListener("change",f);setTimeout(f,0)})();</script>\n</body>', 1)
         if slug == "lindos-immersive-360":
             page = page.replace("| Rhodes Travelers", "| Rhodes Travellers")
             if 'class="rt-top"' not in page:
