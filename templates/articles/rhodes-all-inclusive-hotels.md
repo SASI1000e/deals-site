@@ -1,6 +1,6 @@
 ---
-title: Best All-Inclusive Hotels in Rhodes for Families and Couples
-description: The best all-inclusive hotels in Rhodes compared: Kiotari, Kolymbia, Faliraki, Lardos, Ixia and Ialyssos, with honest pros and cons and who each suits.
+title: Best All-Inclusive Hotels in Rhodes: Family, Adults-Only and Water Park Resorts
+description: Compare the best all-inclusive resorts in Rhodes by area and beach: picks for families, couples and adults-only, plus hotels with water parks and slides.
 image: tsambika.jpg
 image_alt: Aerial view of the long sandy Tsambika beach below a hill with a monastery
 updated: 2026-11-30
