@@ -4,6 +4,7 @@ import json
 import os
 import rhodes_articles as RA
 import rhodes_flights_content as C
+import rhodes_flights_he as HE
 
 esc = lambda s: html.escape(str(s), quote=True)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -180,4 +181,4 @@ def build_flights(css, site, site_dir, cache_dir):
     d = os.path.join(site_dir, "flights")
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
-    return [url]
+    return [url] + HE.build_flights_he(css, site, site_dir)
