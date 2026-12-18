@@ -179,6 +179,9 @@ def build_cars(css, site, site_dir, templates_dir):
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(hl)
         urls.append(lurl)
+    # car-type pages (convertible, 7–9 seater, automatic) for the languages that have their texts
+    from rhodes_car_types import build_car_types
+    urls += build_car_types(site, site_dir, [("en", url)] + [(l, "%s/%s/car-rental/" % (site.rstrip("/"), l)) for l in langs])
     return urls
 
 
