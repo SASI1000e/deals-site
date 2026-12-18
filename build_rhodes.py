@@ -492,6 +492,23 @@ def build():
     for a in articles:
         redirect("guides/" + a["slug"], "guides/" + a["slug"] + "/")
 
+    # broken addresses Google found (links cut short on other sites, and old addresses from before this site):
+    # each gets a small page that sends the visitor on to the page it most likely meant
+    ALIASES = {"car-": "car-rental/", "guides/rhodes-": "guides/", "guides/lindos": "guides/lindos-guide/",
+               "guides/symi-day-": "guides/symi-day-trip-from-rhodes/", "he/guides/rhodes-hotels-with-": "he/guides/rhodes-hotels-with-water-parks/",
+               "img": "", "Hotel-Search": "", "search/results": "", "go/package/search/FlightHotel": "", "rhodes_gr": ""}
+    for path, target in ALIASES.items():
+        d = os.path.join(SITE_DIR, *path.split("/"))
+        if os.path.exists(os.path.join(d, "index.html")):
+            continue
+        os.makedirs(d, exist_ok=True)
+        to = "%s/%s" % (site, target)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write('<!doctype html><html><head><meta charset="utf-8"><title>Rhodes Travellers</title>'
+                     '<link rel="canonical" href="%s"><meta name="robots" content="noindex">'
+                     '<meta http-equiv="refresh" content="0; url=%s"><script>location.replace("%s")</script></head>'
+                     '<body><a href="%s">Rhodes Travellers</a></body></html>' % (to, to, to, to))
+
     # sitemap with language alternates
     urls = []
     alt = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
