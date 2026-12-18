@@ -9,6 +9,7 @@ import glob
 import html
 import json
 import os
+import re
 from urllib.parse import quote, urlencode
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -236,6 +237,14 @@ html.embed body{background:var(--night)}html.embed main{padding:0;max-width:none
 html.embed .viewer{border-radius:0;box-shadow:none;height:100vh;height:100svh;display:flex;flex-direction:column}
 html.embed .scene{height:auto!important;min-height:0!important;flex:1}html.embed .bar2{position:static}html.embed .bar2 .hint{display:none}html.embed .credit{display:inline-flex}
 @media(max-width:700px){.emb{margin-inline:.7rem}}
+.all-stops{margin:1.6rem .7rem 0;background:var(--light);border-radius:1.1rem;box-shadow:0 10px 35px #193c4d0d;padding:clamp(1rem,3vw,1.6rem)}
+.all-stops h2{font-size:1.45rem;margin:0 0 .6rem}
+.all-stops ol{margin:0;padding-inline-start:1.3rem;display:grid;gap:1rem;max-width:80ch}
+.all-stops li::marker{font-weight:700;color:#1B6C9E}
+.all-stops h3{font-size:1.08rem;margin:0}
+.all-stops .as-tag{margin:.1rem 0 .25rem;font-size:.82rem;font-weight:600;color:#617681}
+.all-stops li p{margin:.2rem 0 0;line-height:1.55;color:#24424f}
+html.embed .all-stops{display:none}
 </style>
 </head>
 <body>
@@ -270,6 +279,7 @@ html.embed .scene{height:auto!important;min-height:0!important;flex:1}html.embed
 </article>
 <section class="book" aria-labelledby="book-h"><h2 id="book-h">Plan your visit</h2><p id="book-p"></p><ul class="cards" id="cards"></ul></section>
 <section class="more" aria-labelledby="more-h"><h2 id="more-h">More 360° tours</h2><ul class="tiles" id="more"></ul></section>
+<section class="all-stops" aria-labelledby="as-h"><h2 id="as-h">__STOPS_H__</h2><ol>__STOPS__</ol></section>
 <section class="emb" aria-labelledby="emb-h"><h2 id="emb-h">Embed this tour on your website</h2><p id="emb-p"></p><textarea id="emb-code" rows="5" readonly spellcheck="false" aria-labelledby="emb-h"></textarea><div class="emb-row"><button class="btn sun" id="emb-copy" type="button">Copy code</button><span id="emb-ok" role="status"></span><a id="emb-all" href="/embed/">All tours to embed</a></div></section>
 <footer>Panoramas © their authors on Google Maps · <a href="/">rhodestravelers.com</a></footer>
 </main>
@@ -431,6 +441,30 @@ SAIL_TXT = {"en": "Sailing to {name}", "he": "מפליגים אל {name}", "el":
             "da": "Vi sejler til {name}", "no": "Vi seiler til {name}", "fi": "Purjehditaan kohteeseen: {name}"}   # stops marked "by": "boat"
 
 
+STOPS_H = {"en": "The tour, stop by stop", "he": "הסיור, תחנה אחרי תחנה", "el": "Η περιήγηση, στάση προς στάση", "fr": "La visite, étape par étape",
+           "de": "Die Tour, Station für Station", "it": "Il tour, tappa per tappa", "es": "El recorrido, parada a parada", "nl": "De tour, stop voor stop",
+           "pl": "Wycieczka, przystanek po przystanku", "cs": "Prohlídka zastávku po zastávce", "hu": "A túra megállóról megállóra",
+           "sv": "Turen, stopp för stopp", "da": "Turen, stop for stop", "no": "Turen, stopp for stopp", "fi": "Kierros pysäkki pysäkiltä"}
+
+
+STATIC_IDS = (("hint", "drag"), ("listen", "listen"), ("auto", "auto"), ("prev", "prev"), ("next", "next"), ("source", "open"),
+              ("start", "start"), ("explore", "explore"), ("intro-p", "intro"), ("book-h", "bookH"), ("more-h", "more"), ("mp-h", "more"), ("n-old", "oldTown"), ("n-car", "car"), ("n-guides", "guides"))
+
+
+def static_ui(page, ui):
+    """the player's buttons and headings already in the page's language in the HTML (the script sets the same words later)"""
+    for el, key in STATIC_IDS:
+        if isinstance(ui.get(key), str) and ui[key]:
+            page = re.sub(r'(id="%s"[^>]*>)[^<]*' % el, lambda m: m.group(1) + esc(ui[key]), page, count=1)
+    return page
+
+
+def stops_html(stops):
+    """every stop's name and Kapetan Nikos's text as plain page text, in the page's language (readable without the player, and by Google)"""
+    return "".join('<li><h3>%s</h3>%s<p>%s</p></li>' % (esc(st["name"]), ('<p class="as-tag">%s</p>' % esc(st["tag"])) if st.get("tag") else "", esc(st["story"]))
+                   for st in stops)
+
+
 def build_tours(rh_dir, gyg_url, car_langs, languages):
     """Write every tour page; returns the list of page URLs (for the sitemap)."""
     tours = load_tours()
@@ -515,9 +549,11 @@ def build_tours(rh_dir, gyg_url, car_langs, languages):
             page = (PAGE.replace("__HTITLE__", esc(htitle)).replace("__TITLE__", esc(title)).replace("__DESC__", esc(desc))
                     .replace("__LANG__", HREFLANG.get(code, code)).replace("__CODE__", code).replace("__DIR__", "rtl" if code == "he" else "ltr")
                     .replace("__URL__", url).replace("__ALTS__", alts).replace("__IMAGE__", "%s/%s" % (SITE, tour_image(tour)))
+                    .replace("__STOPS_H__", esc(STOPS_H.get(code, STOPS_H["en"]))).replace("__STOPS__", stops_html(T["stops"]))
                     .replace("__LD__", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
                     .replace("__DATA__", json.dumps(datas[slug], ensure_ascii=False).replace("</", "<\\/"))
                     .replace("__I18N__", json.dumps(i18n, ensure_ascii=False).replace("</", "<\\/")))
+            page = static_ui(page, T["ui"])
             folder = os.path.join(rh_dir, "guides", slug) if code == "en" else os.path.join(rh_dir, code, "guides", slug)
             os.makedirs(folder, exist_ok=True)
             with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as fh:
