@@ -56,8 +56,12 @@ body.playing{overflow:hidden;position:fixed;inset:0}body.playing>:not(#walk):not
  var q=new URLSearchParams(location.search).get('lang'),s=document.getElementById('lang');
  if(q&&q!=='__CODE__'){var o=[].filter.call(s.options,function(o){return q==='en'?o.value==='/guides/rhodes-walk/':o.value.indexOf('/'+q+'/')===0})[0];if(o){location.replace(o.value);return}}
  var b=document.getElementById('go'),t=b.textContent;
+ var load=function(){return import('/walk/app.js?v=__VER__')},ready=0,early=function(){if(!ready++)load().then(function(m){m.prepare()}).catch(function(){})},c=navigator.connection||{};
+ // fetch the code while the visitor reads, and the figure as soon as a finger or the mouse nears the button
+ ['pointerenter','touchstart','focus'].forEach(function(e){b.addEventListener(e,early,{passive:true})});
+ if(!c.saveData&&!/2g/.test(c.effectiveType||''))addEventListener('load',function(){setTimeout(function(){load().catch(function(){})},600)});
  b.onclick=function(){b.disabled=true;b.textContent='__LOADING__';
-  import('/walk/app.js?v=__VER__').then(function(m){document.body.classList.add('playing');history.pushState({walk:1},'');m.start(document.getElementById('walk'))})
+  load().then(function(m){document.body.classList.add('playing');history.pushState({walk:1},'');m.start(document.getElementById('walk'))})
   .catch(function(){b.disabled=false;b.textContent=t})};
  addEventListener('popstate',function(){if(document.body.classList.contains('playing'))location.reload()});
 })();
