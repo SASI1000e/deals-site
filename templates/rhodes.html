@@ -1631,5 +1631,36 @@
   fit(); window.addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);
 })();
 </script>
+<style id="dock-slim">
+  /* phones: one slim bar instead of three big floating buttons; it slides away while you scroll down */
+  @media (max-width: 640px) {
+    .dock { left: 50%; right: auto; width: min(calc(100% - 28px), 380px); transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .dock.show { gap: 3px; padding: 3px; border-radius: 999px; background: rgba(9,34,58,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 6px 18px rgba(8,28,50,.28); animation: none; transition: transform .25s ease, opacity .25s ease; }
+    .dock.show.away { transform: translate(-50%, calc(100% + 16px)); opacity: 0; pointer-events: none; }
+    .dock .btn, .dock .btn-dock2, .dock .btn-dock3 { min-height: 32px; padding: 4px 8px; gap: 4px; font-size: 12.5px; font-weight: 600; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 0; border-radius: 999px; box-shadow: none; }
+    .dock .btn-bloom { flex-grow: 1.1; }
+    .dock .btn-dock2, .dock .btn-dock3 { background: transparent; color: #fff; }
+    .dock .btn-dock3 { background: rgba(255,255,255,.14); }
+    .dock .btn > span { overflow: hidden; text-overflow: ellipsis; }
+    .dock .btn svg { width: 14px; height: 14px; }
+    body:has(.dock.show:not(.away)) #nk-w { bottom: calc(50px + env(safe-area-inset-bottom)); }
+    body:has(.dock.show:not(.away)) .rt-a11y-btn { bottom: calc(54px + env(safe-area-inset-bottom)); }
+    footer { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  }
+</style>
+<script>
+(function () {
+  var d = document.getElementById("dock"); if (!d) return;
+  var y = window.scrollY, t = 0;
+  window.addEventListener("scroll", function () {
+    var n = window.scrollY, dy = n - y;
+    if (Math.abs(dy) < 6) return;
+    clearTimeout(t);
+    d.classList.toggle("away", dy > 0 && n > 200);
+    y = n;
+    t = setTimeout(function () { d.classList.remove("away"); }, 1200);   // comes back when you stop scrolling
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
