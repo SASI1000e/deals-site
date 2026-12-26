@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="__LANG__" dir="__DIR__" data-lang="__CODE__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__HTITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+__ALTS__
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rhodes Travellers"><meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__"><meta property="og:image" content="https://rhodestravelers.com/img/rhodes-walk.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-64.png"><meta name="theme-color" content="#0b2638">
+<link rel="preload" as="image" href="/img/rhodes-walk-1600.webp" imagesrcset="/img/rhodes-walk-800.webp 800w, /img/rhodes-walk-1600.webp 1600w" imagesizes="100vw">
+<script type="application/ld+json">__LD__</script>
+<style>
+:root{--ink:#102f46;--sea:#12677a;--paper:#f4f7f5;--line:#d6e2e1;--night:#0b2638;font:16px/1.6 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--sea)}
+.top{display:flex;align-items:center;gap:1rem;background:var(--night);padding:.55rem clamp(.8rem,3vw,2.2rem)}
+.top a{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:700;text-decoration:none}.top img{border-radius:50%}
+.top select{margin-inline-start:auto;min-height:44px;font:inherit;font-size:.92rem;padding:.35rem .8rem;border:1px solid #ffffff55;border-radius:100px;background:#17384d;color:#fff}
+.hero h1,.txt h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:0;letter-spacing:-.02em}
+.hero{position:relative;display:grid;align-content:end;min-height:min(78svh,760px);padding:clamp(1.1rem,4vw,3.4rem);color:#fff;overflow:hidden;background:var(--night)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#071c2bf0 8%,#071c2b8c 45%,#071c2b00 82%)}
+.hero>div{position:relative;z-index:1;max-width:760px}.hero h1{font-size:clamp(2.1rem,5.4vw,4rem)}.hero p{font-size:1.1rem;margin:.6rem 0 1.2rem;max-width:58ch}.hero small{color:#ffc27d;font-weight:700}
+.hero .rt-share{margin-bottom:.8rem}.go{min-height:56px;padding:.7rem 1.9rem;border:2px solid #fff;border-radius:100px;background:#ff8a1f;color:#1b1206;font:800 1.12rem Inter,system-ui,sans-serif;cursor:pointer}.go:hover{background:#ffa04a}.go:disabled{opacity:.75;cursor:progress}.go:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #61e6c5;outline-offset:3px}
+.txt{max-width:1080px;margin:auto;padding:clamp(1.4rem,4vw,3rem) clamp(1rem,3vw,2rem)}.txt h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:.6rem}
+.stops{margin:1rem 0 3rem;padding:0;list-style:none;counter-reset:s}.stops li{counter-increment:s;position:relative;padding:1.3rem 0 1.4rem;padding-inline-start:4rem;border-top:1px solid var(--line)}
+.stops li::before{content:counter(s);position:absolute;inset-inline-start:0;top:1.35rem;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:700}
+.stops h3{margin:0;font-size:1.25rem;line-height:1.3}.stops p{margin:.35rem 0;max-width:72ch}.stops .when{color:#a14a00;font-weight:700;font-size:.92rem;margin:.1rem 0}.stops .lead{font-family:Georgia,serif;font-style:italic;font-size:1.1rem}
+:lang(he) .lead{font-style:normal}
+.years{list-style:none;margin:1rem 0 2.6rem;padding:0}.years li{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}.years b{color:#a14a00}
+.next{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.next a{display:inline-flex;min-height:48px;align-items:center;padding:.5rem 1.3rem;border-radius:100px;border:1px solid var(--sea);background:#fff;font-weight:650;text-decoration:none}.next small{color:#56707c}
+.foot{padding:1.4rem;text-align:center;color:#56707c;font-size:.88rem}
+body.playing{overflow:hidden;position:fixed;inset:0}body.playing>:not(#walk):not(script){display:none}
+@media(max-width:600px){.stops li{padding-inline-start:0;padding-top:4.4rem}.years li{grid-template-columns:1fr;gap:.1rem}.go{width:100%}}
+</style>
+<link rel="stylesheet" href="/walk/walk.css?v=__VER__">
+</head>
+<body>
+<header class="top"><a href="__HOME__"><img src="/img/logo-160.webp" alt="" width="32" height="32">Rhodes Travellers</a><select id="lang" aria-label="Language" onchange="location.href=this.value">__OPTIONS__</select></header>
+<section class="hero"><img src="/img/rhodes-walk-1600.webp" srcset="/img/rhodes-walk-800.webp 800w, /img/rhodes-walk-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900"><div><small>__META__</small><h1>__TITLE__</h1><p>__DESC__</p><button class="go" id="go" type="button">__START__</button></div></section>
+<main class="txt">
+<h2>__STOPS_H__</h2>
+<ol class="stops">__STOPS__</ol>
+<h2>__TIME_H__</h2><p>__TIME_P__</p>
+<ol class="years">__YEARS__</ol>
+<p class="next"><a href="__BOOK_URL__" target="_blank" rel="noopener sponsored">__BOOK__</a><small>__AD__</small><a href="__OLD_URL__">__OLD__</a></p>
+</main>
+<footer class="foot">© Rhodes Travellers · © OpenStreetMap contributors</footer>
+<div id="walk"></div>
+<script id="tour-i18n" type="application/json">__DATA__</script>
+<script>
+(function(){
+ // old-style links with ?lang=xx go to that language's own page
+ var q=new URLSearchParams(location.search).get('lang'),s=document.getElementById('lang');
+ if(q&&q!=='__CODE__'){var o=[].filter.call(s.options,function(o){return q==='en'?o.value==='/guides/rhodes-walk/':o.value.indexOf('/'+q+'/')===0})[0];if(o){location.replace(o.value);return}}
+ var b=document.getElementById('go'),t=b.textContent;
+ b.onclick=function(){b.disabled=true;b.textContent='__LOADING__';
+  import('/walk/app.js?v=__VER__').then(function(m){document.body.classList.add('playing');history.pushState({walk:1},'');m.start(document.getElementById('walk'))})
+  .catch(function(){b.disabled=false;b.textContent=t})};
+ addEventListener('popstate',function(){if(document.body.classList.contains('playing'))location.reload()});
+})();
+</script>
+</body>
+</html>

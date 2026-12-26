@@ -1,0 +1,112 @@
+Spaziergang durch die Altstadt von Rhodos in 3D
+Gehen Sie im Browser zu Fuß durch das mittelalterliche Rhodos: 15 Stationen, echte Gassen und Läden, die Geschichte jedes Ortes und ein kostenloser Audioguide.
+Stadtrundgang
+Karte
+Menü
+Echte Ansicht: Wo bin ich?
+Echt
+Echte Ansicht schließen
+Guide an
+Guide aus
+Ton
+Stumm
+Geschichte
+Kino
+Foto
+Meine Reise
+Einstellungen
+Sie sind hier
+Nächstgelegene Station
+Station
+Nächste Station
+{m} m, etwa {n} Min. zu Fuß
+{a} von {b} Stationen besucht
+gelaufen
+Geschichte lesen
+Achten Sie auf
+Besucht, weitergehen
+Sie haben den Rundgang geschafft.
+Unterwegs
+2.400 Jahre in einem Spaziergang
+Jede Straße hier hatte mehrere Leben. Das ist die kurze Fassung. Die lange liegt unter Ihren Füßen.
+Sprechen
+Hinsetzen
+Aufstehen
+Auf den Turm steigen
+Hinuntergehen
+Die Stadt erwacht…
+Wählen Sie eine niedrigere Stufe, wenn es ruckelt.
+Ihre Figur
+Mann
+Frau
+Echte Fotos von Google. Sie gehen und drehen sich mit Ihnen.
+Ansicht wechseln
+Vollbild
+Pfeiltasten oder W A S D zum Gehen · Umschalt zum Laufen · Ziehen zum Umsehen · V Ich-Ansicht · C Kino
+Rhodes Travellers
+Führungen und Tickets
+Oben auf dem Uhrturm. Ziehen Sie, um sich umzusehen.
+Wählen Sie Ihr Eis
+Wählen Sie etwas Süßes
+Pistazie, Zitrone, Zartbitterschokolade, Erdbeere, Vanille und Honig, Mango, Lutscher, Tüte Bonbons, Baumstriezel, Eis in der Waffel
+Niedrig, Mittel, Hoch, Ultra
+Quellen
+##
+D’Amboise-Tor
+Großmeisterpalast
+Süleyman-Moschee
+Uhrturm Roloi
+Archäologisches Museum
+Ritterstraße
+Eine Gasse in der Altstadt
+Hippokrates-Platz
+Marinetor
+Platz der jüdischen Märtyrer
+Argyrokastro-Platz
+Mustafa-Pascha-Moschee
+Recep-Pascha-Moschee
+Marienkirche der Burg
+Johannestor
+##
+Das Pflaster hallt unter Ihren Schuhen. Vor Ihnen drängen zwei dicke runde Türme den Weg in einen einzigen dunklen Bogen.|Die Johanniter vollendeten dieses Tor 1512. Sie bauten es niedrig, rund und sehr dick, denn Kanonen hatten den Krieg verändert. Zehn Jahre später lagerte das Heer von Sultan Süleyman etwa sechs Monate lang vor diesen Mauern. Am 1. Januar 1523 zogen die letzten Ritter aus der Stadt und segelten davon.|den trockenen Graben unter der Brücke.
+Der Platz öffnet sich, und der Palast füllt den Himmel.|Hier residierte der Großmeister, das Oberhaupt des Ordens. Es war auch die letzte Zuflucht, falls die Stadt fallen sollte. 1856 traf ein Blitz vergessenes Schießpulver unter einer nahen Kirche, und die Explosion zerstörte einen großen Teil des Palastes. Italienische Architekten bauten ihn von 1937 bis 1940 wieder auf. Sie sehen also eine mittelalterliche Festung und zugleich den modernen Traum davon.|die Zwillingstürme am Haupttor.
+Rosafarbene Mauern, ein schlankes Minarett, und hinter Ihnen fällt die lange Einkaufsstraße ab.|Nach der Eroberung von 1522 bauten die Osmanen hier eine Moschee zu Ehren von Sultan Süleyman. Das heutige Gebäude stammt aus dem Jahr 1808. Fast vier Jahrhunderte lang war Rhodos eine osmanische Stadt mit Bädern, Holzbalkonen und dem Ruf des Muezzins. Die Bibliothek gegenüber bewahrt seit 1793 alte Handschriften.|die Farbe der Mauern, die sich mit dem Licht verändert.
+Ein paar Schritte bergauf, und die Dächer bleiben unter Ihnen.|Schon im siebten Jahrhundert soll hier ein Wachturm gestanden haben. Der heutige Turm wurde in den 1850er-Jahren wieder aufgebaut, zur Zeit von Fethi Pascha. Er steht auf einem der höchsten Punkte der Altstadt. Von oben lesen Sie die ganze Geschichte mit einer Kopfdrehung: Palast, Kuppeln, Minarette und Hafen.|die Tür am Fuß des Turms. Sie können hinaufsteigen.
+Dicke Mauern, eine schwere Tür, plötzlich Schatten.|Bevor sie Soldaten wurden, pflegten die Johanniter Kranke. Dieses große Hospital begannen sie 1440 und vollendeten es 1489. Müde Pilger auf dem Weg ins Heilige Land fanden hier ein Bett und einen Arzt. Heute ist in den Sälen das Archäologische Museum. Das beliebteste Stück ist eine kleine Aphrodite aus Marmor, die aus dem Meer kam.|die Apsis der Kapelle über dem Eingang.
+Gehen Sie hier langsam. Die Straße steigt schnurgerade an, mit Wappen über den Türen.|Sie folgt einer antiken Straße vom Hafen zur Akropolis. Die Ritter kamen aus dem ganzen katholischen Europa und waren nach Sprache in sogenannte Zungen eingeteilt. Jede Zunge hatte ihre eigene Herberge, in der man sich traf und aß, und ihren eigenen Mauerabschnitt zu verteidigen. Die Herberge Frankreichs, 1492 begonnen, ist die prächtigste.|die Lilien Frankreichs an der Fassade.
+Einmal abbiegen, und der Lärm der Läden ist weg. Eine Katze, eine Tür, ein Topf Basilikum.|408 vor Christus gründeten drei alte Städte der Insel gemeinsam Rhodos und gaben ihm gerade Straßen. Manche Gassen folgen noch heute diesen Linien. Viele haben gar keinen Namen. Wenn Sie sich verlaufen, fragen Sie einfach nach der Sokratous-Straße. Die ganze ummauerte Stadt gehört seit 1988 zum UNESCO-Welterbe.|die Bögen zwischen den Häusern. Sie stützen die Mauern, wenn die Erde bebt.
+Alle Straßen scheinen hier zu enden. Wasser im Brunnen, rufende Kellner, ein Dutzend Sprachen auf einmal.|Das Steinhaus mit der Außentreppe ist die Kastellania, vollendet 1507. Hier war das Gericht, in dem die Kaufleute ihre Streitigkeiten klärten. Griechen, Lateiner und Juden lebten und handelten in diesem unteren Viertel, während die Ritter hinter ihren eigenen Mauern weiter oben blieben. Heute ist darin eine Bibliothek.|die Treppe. Steigen Sie hinauf und schauen Sie auf den Platz zurück.
+Man riecht das Meer, bevor man es sieht. Zwei starke Türme, und dazwischen das Licht des Hafens.|Wer mit dem Schiff kam, betrat hier die Stadt: Pilger, Händler, Seeleute und die Neuigkeiten. Das Tor wurde 1478 vollendet, zwei Jahre vor der ersten großen osmanischen Belagerung. Irgendwo am Hafen stand der Koloss, ein riesiger Sonnengott aus Bronze. Ein Erdbeben stürzte ihn um, und niemand kennt die genaue Stelle.|die Jungfrau Maria mit zwei Heiligen über dem Bogen.
+Die Bäume sind alt, und der Schatten ist tief. Sprechen Sie hier etwas leiser.|Das war das Herz des jüdischen Viertels, La Juderia. Juden lebten mehr als zweitausend Jahre auf Rhodos. Am 23. Juli 1944 brachten die deutschen Besatzer 1.673 von ihnen auf Schiffe, der Beginn der Fahrt nach Auschwitz. Nur etwa 150 kamen zurück. Der Platz trägt das Andenken derer, die nicht zurückkamen.|die sechs Sprachen auf der schwarzen Säule.
+Eine Ecke, an der viele vorbeigehen. Alter Stein, ein Brunnen und kaum ein Laut.|Die Ritter ließen sich hier nieder, kurz nachdem sie Rhodos 1309 eingenommen hatten, und ihr erstes Hospital stand an diesem Platz. Der Brunnen ist weiter gereist als die meisten Touristen: Sein Becken ist ein altes Taufbecken, das italienische Archäologen im Süden der Insel fanden.|die Haufen runder Steinkugeln, gemacht für Kanonen und Katapulte.
+Eine hohe ockerfarbene Moschee, alte Bäume, Menschen auf Bänken, die es nicht eilig haben.|Die Moschee stammt von 1765. Daneben liegen die türkischen Bäder. Der Badetag war mehr als Waschen: Hier traf man die Nachbarn und hörte das Neueste. Abseits der Hauptstraße wird die Altstadt wieder zum Dorf, mit Wäsche, Rollern und Kindern nach der Schule. Hier wohnen wirklich Menschen.|die niedrigen Kuppeln der Bäder.
+Die Gassen werden stiller, und plötzlich ein weiter Platz und eine Kuppel, die bessere Tage gesehen hat.|Die Moschee wurde 1588 gebaut und war eine der schönsten der Stadt. Heute ist sie geschlossen und wartet auf die Restaurierung, und die Spitze ihres Minaretts fehlt. Unter den Osmanen durften Christen Läden innerhalb der Mauern haben, mussten aber draußen wohnen. So entstanden die griechischen Vororte rund um die Altstadt.|die schlanken Säulen der Vorhalle.
+Drei hohe Bögen, und dahinter nur Himmel. Treten Sie ein: Es gibt kein Dach und keine Tür.|Das war die große katholische Kirche der Unterstadt, im 14. Jahrhundert für die Bewohner gebaut und nicht für die Ritter auf dem Hügel. Bomben im Zweiten Weltkrieg brachten das meiste zum Einsturz. Die drei Apsiden stehen noch, und an manchen Sommerabenden werden sie zur Bühne für Musik.|die Höhe der Bögen, und stellen Sie sich das Gewölbe darüber vor.
+Das letzte Tor des Rundgangs. Hinter Ihnen liegt die ganze Stadt, vor Ihnen die Mauer, die sie schützte.|Die Südmauern sahen einige der härtesten Kämpfe der beiden Belagerungen, 1480 und 1522. Sie haben nun 2.400 Jahre zu Fuß durchquert: griechische Straßen, eine Ritterfestung, einen osmanischen Markt und eine Stadt, die immer noch lebt. Gehen Sie langsam durch die Pythagora-Straße zurück zum Hippokrates-Platz und trinken Sie etwas Kühles.|die dicken Außenmauern, die das Tor vor Kanonen verbergen.
+##
+Antoniustor|An diesem inneren Tor stellen oft Maler ihre Staffeleien auf.
+Kleovoulou-Platz|Links zu den Rittern, rechts zum Markt.
+Dreifaltigkeitskirche|Eine kleine Kapelle neben der Herberge Frankreichs.
+Unsere Liebe Frau der Burg|Byzantinische Kirche, dann Kathedrale, dann Moschee. Ein Haus, viele Leben.
+Freiheitstor|Der bequeme Weg hinein vom Mandraki-Hafen.
+Bibliothek des Hafiz Ahmed Agha|Hinter dieser Mauer: ein kleiner Garten und Handschriften, seit 1793.
+Mehmet-Agha-Moschee|Hier ragt die Moschee über die Straße und die Käufer hinaus.
+Sokratous-Straße|Die alte Basarstraße, noch immer die belebteste. Lassen Sie sich Zeit.
+Ibrahim-Pascha-Moschee|Um 1540 gebaut. Die älteste Moschee der Insel.
+Kahal Shalom|Die älteste Synagoge Griechenlands, erbaut 1577.
+Marientor|Ein ruhiger Weg hinaus zum Handelshafen.
+Die alte Windmühle|Eine mittelalterliche Mühle. Der Wind war der billigste Arbeiter der Stadt.
+Sankt Phanourios|Eine winzige alte Kirche, leicht zu übersehen. Achten Sie auf die niedrige Tür.
+Im Graben|1522 hätte hier niemand überlebt. Die Steinkugeln sind Kanonenkugeln.
+##
+408 v. Chr.|Drei Städte gründen eine neue, Rhodos, mit geraden Straßen.
+um 280 v. Chr.|Der Koloss ist fertig. Etwa 54 Jahre später stürzt ihn ein Erdbeben um.
+1309|Die Johanniter machen Rhodos zu ihrer Heimat.
+1480|Die erste große osmanische Belagerung. Die Stadt hält stand.
+1522|Nach etwa sechs Monaten nimmt Sultan Süleyman Rhodos ein.
+1856|Ein Blitz entzündet vergessenes Schießpulver und zerstört den Palast.
+1912|Italien besetzt die Insel und restauriert viele Gebäude.
+1944|Die jüdische Gemeinde wird deportiert. Nur sehr wenige kehren zurück.
+1947|Rhodos kommt zu Griechenland.
+1988|Die Altstadt wird UNESCO-Welterbe.
+Heute|Noch immer leben, kochen und beten Menschen in diesen Mauern. Und jetzt sind Sie hier.
