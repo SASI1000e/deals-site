@@ -32,7 +32,16 @@ __ALTS__
 .years{list-style:none;margin:1rem 0 2.6rem;padding:0}.years li{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}.years b{color:#a14a00}
 .next{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.next a{display:inline-flex;min-height:48px;align-items:center;padding:.5rem 1.3rem;border-radius:100px;border:1px solid var(--sea);background:#fff;font-weight:650;text-decoration:none}.next small{color:#56707c}
 .foot{padding:1.4rem;text-align:center;color:#56707c;font-size:.88rem}
-body.playing{overflow:hidden;position:fixed;inset:0}body.playing>:not(#walk):not(script){display:none}
+body.playing{overflow:hidden;position:fixed;inset:0}body.playing>:not(#walk):not(#boot):not(script){display:none}
+#boot{position:fixed;inset:0;z-index:99;display:grid;align-content:end;justify-items:center;padding:clamp(1.4rem,5vw,4rem) 1.4rem calc(clamp(2rem,9vh,5.5rem) + env(safe-area-inset-bottom));background:#0b2638;color:#fff;text-align:center;overflow:hidden;transition:opacity .7s}
+#boot[hidden]{display:none}#boot.out{opacity:0;pointer-events:none}
+#boot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:boot 26s ease-out both}@keyframes boot{from{transform:scale(1)}to{transform:scale(1.09)}}
+#boot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#071c2bf5 12%,#071c2ba6 48%,#071c2b26)}
+#boot>div{position:relative;z-index:1;width:min(560px,100%)}#boot h2{font:normal clamp(1.7rem,5vw,2.6rem)/1.15 Georgia,serif;margin:0 0 1.1rem}
+#boot .bar{height:8px;border-radius:8px;background:#ffffff2e;overflow:hidden}#boot .bar i{display:block;height:100%;border-radius:8px;background:#ff8a1f;transform:scaleX(.03);transform-origin:left;transition:transform .5s ease-out}[dir=rtl] #boot .bar i{transform-origin:right}
+#boot .pc{display:block;margin:.5rem 0 1.3rem;font-weight:700;font-variant-numeric:tabular-nums}#boot p{margin:0;min-height:6.4em;font-size:1.02rem;line-height:1.55;transition:opacity .35s}#boot p b{display:block;color:#ffb066}
+@media(max-width:600px){#boot p{min-height:12.5em}}
+@media(prefers-reduced-motion:reduce){#boot img{animation:none}}
 @media(max-width:600px){.top{gap:.5rem}.top a:first-child span{display:none}.top .all{padding:.3rem .8rem;font-size:.86rem}.top select{max-width:7.4rem}.stops li{padding-inline-start:0;padding-top:4.4rem}.years li{grid-template-columns:1fr;gap:.1rem}.go{width:100%}}
 </style>
 <link rel="stylesheet" href="/walk/walk.css?v=__VER__">
@@ -49,20 +58,27 @@ body.playing{overflow:hidden;position:fixed;inset:0}body.playing>:not(#walk):not
 </main>
 <footer class="foot">© Rhodes Travellers · © OpenStreetMap contributors</footer>
 <div id="walk"></div>
+<div id="boot" hidden><img src="/img/rhodes-walk-1600.webp" srcset="/img/rhodes-walk-800.webp 800w, /img/rhodes-walk-1600.webp 1600w" sizes="100vw" alt=""><div><h2>__LOADING__</h2><div class="bar" role="progressbar" aria-label="__LOADING__" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="pc" dir="ltr">0%</span><p></p></div></div>
 <script id="tour-i18n" type="application/json">__DATA__</script>
 <script>
 (function(){
  // old-style links with ?lang=xx go to that language's own page
  var q=new URLSearchParams(location.search).get('lang'),s=document.getElementById('lang');
  if(q&&q!=='__CODE__'){var o=[].filter.call(s.options,function(o){return q==='en'?o.value==='/guides/rhodes-walk/':o.value.indexOf('/'+q+'/')===0})[0];if(o){location.replace(o.value);return}}
- var b=document.getElementById('go'),t=b.textContent;
+ var b=document.getElementById('go');
  var load=function(){return import('/walk/app.js?v=__VER__')},ready=0,early=function(){if(!ready++)load().then(function(m){m.prepare()}).catch(function(){})},c=navigator.connection||{};
  // fetch the code while the visitor reads, and the figure as soon as a finger or the mouse nears the button
  ['pointerenter','touchstart','focus'].forEach(function(e){b.addEventListener(e,early,{passive:true})});
  if(!c.saveData&&!/2g/.test(c.effectiveType||''))addEventListener('load',function(){setTimeout(function(){load().catch(function(){})},600)});
- b.onclick=function(){b.disabled=true;b.textContent='__LOADING__';
-  load().then(function(m){document.body.classList.add('playing');history.pushState({walk:1},'');m.start(document.getElementById('walk'))})
-  .catch(function(){b.disabled=false;b.textContent=t})};
+ // the loading screen: a real progress bar, and the history of the town a line at a time
+ var boot=document.getElementById('boot'),bar=boot.querySelector('.bar'),pc=boot.querySelector('.pc'),line=boot.querySelector('p'),top=0,timer,
+  facts=JSON.parse(document.getElementById('tour-i18n').textContent)['__CODE__'].timeline.filter(function(y){return y[0]!=='1944'}),at=0;
+ function fact(){line.style.opacity=0;setTimeout(function(){var y=facts[at++%facts.length],h=document.createElement('b');h.textContent=y[0];line.replaceChildren(h,y[1]);line.style.opacity=1},at?350:0)}
+ function shut(){clearInterval(timer);window.walkBoot=null;boot.classList.add('out');setTimeout(function(){boot.hidden=true;boot.classList.remove('out')},750)}
+ function step(p,done){top=Math.max(top,done?1:Math.min(.99,p));bar.firstChild.style.transform='scaleX('+Math.max(.03,top)+')';pc.textContent=Math.round(top*100)+'%';bar.setAttribute('aria-valuenow',Math.round(top*100));if(done&&window.walkBoot){window.walkBoot=null;setTimeout(shut,250)}}
+ b.onclick=function(){b.disabled=true;top=at=0;boot.hidden=false;fact();timer=setInterval(fact,4500);window.walkBoot=step;step(.05);
+  load().then(function(m){step(.15);m.prepare();document.body.classList.add('playing');history.pushState({walk:1},'');requestAnimationFrame(function(){setTimeout(function(){m.start(document.getElementById('walk'))},30)})})
+  .catch(function(){shut();b.disabled=false})};
  addEventListener('popstate',function(){if(document.body.classList.contains('playing'))location.reload()});
 })();
 </script>
