@@ -1,0 +1,112 @@
+Spacer 3D po Starym Mieście na Rodos
+Przejdź się po średniowiecznym Rodos w przeglądarce: 15 przystanków, prawdziwe ulice i sklepy, historia każdego miejsca i darmowy audioprzewodnik.
+Spacer
+Mapa
+Menu
+Prawdziwy widok: gdzie jestem?
+Widok
+Zamknij prawdziwy widok
+Przewodnik wł.
+Przewodnik wył.
+Dźwięk
+Wycisz
+Historia
+Kino
+Zdjęcie
+Moja podróż
+Ustawienia
+Jesteś tutaj
+Najbliższy przystanek
+Przystanek
+Następny przystanek
+{m} m, około {n} min pieszo
+{a} z {b} przystanków
+pieszo
+Przeczytaj historię
+Zwróć uwagę na
+Odwiedzone, idziemy dalej
+To już koniec spaceru.
+Po drodze
+2400 lat w jednym spacerze
+Każda ulica miała tu kilka żyć. To wersja krótka. Długa leży pod twoimi stopami.
+Porozmawiaj
+Usiądź
+Wstań
+Wejdź na wieżę
+Zejdź
+Miasto się budzi…
+Wybierz niższy poziom, jeśli obraz się zacina.
+Twój podróżnik
+Mężczyzna
+Kobieta
+Prawdziwe zdjęcia Google. Idą i obracają się razem z tobą.
+Zmień widok
+Pełny ekran
+Strzałki lub W A S D, by iść · Shift, by biec · Przeciągnij, by się rozejrzeć · V z pierwszej osoby · C kino
+Rhodes Travellers
+Wycieczki i bilety
+Szczyt wieży zegarowej. Przeciągnij, by się rozejrzeć.
+Wybierz lody
+Wybierz coś słodkiego
+Pistacja, Cytryna, Gorzka czekolada, Truskawka, Wanilia z miodem, Mango, Lizak, Torebka cukierków, Kurtosz, Lody w rożku
+Niski, Średni, Wysoki, Ultra
+Źródła
+##
+Brama d’Amboise
+Pałac Wielkiego Mistrza
+Meczet Sulejmana
+Wieża zegarowa Roloi
+Muzeum Archeologiczne
+Ulica Rycerska
+Zaułek Starego Miasta
+Plac Hipokratesa
+Brama Morska
+Plac Żydowskich Męczenników
+Plac Argyrokastro
+Meczet Mustafy Paszy
+Meczet Redżepa Paszy
+Kościół Marii Panny w Burgu
+Brama Świętego Jana
+##
+Bruk dźwięczy pod butami. Przed tobą dwie grube okrągłe wieże ściskają drogę w jeden ciemny łuk.|Rycerze Świętego Jana ukończyli tę bramę w 1512 roku. Zbudowali ją niską, okrągłą i bardzo grubą, bo armaty zmieniły wojnę. Dziesięć lat później armia sułtana Sulejmana obozowała pod tymi murami przez około pół roku. Pierwszego stycznia 1523 roku ostatni rycerze wyszli z miasta i odpłynęli.|suchą fosę pod mostem.
+Plac się otwiera, a pałac wypełnia niebo.|To była siedziba Wielkiego Mistrza, głowy zakonu, i ostatnie schronienie, gdyby miasto padło. W 1856 roku piorun trafił w zapomniany proch pod pobliskim kościołem, a wybuch zniszczył dużą część pałacu. Włoscy architekci odbudowali go w latach 1937–1940. Patrzysz więc na średniowieczną twierdzę, a zarazem na współczesny sen o niej.|bliźniacze wieże przy głównej bramie.
+Różowe mury, smukły minaret i długa ulica handlowa opadająca za twoimi plecami.|Po zdobyciu miasta w 1522 roku Osmanowie zbudowali tu meczet ku czci sułtana Sulejmana. Ten, który widzisz, odbudowano w 1808 roku. Przez prawie cztery stulecia Rodos było miastem osmańskim, z łaźniami, drewnianymi balkonami i wezwaniem na modlitwę. Biblioteka po drugiej stronie ulicy przechowuje dawne rękopisy od 1793 roku.|kolor murów, który zmienia się ze światłem.
+Kilka kroków pod górę i dachy zostają w dole.|Podobno wieża strażnicza stała tu już w siódmym wieku. Dzisiejszą odbudowano w latach pięćdziesiątych dziewiętnastego wieku, za czasów Fethiego Paszy. Stoi w jednym z najwyższych punktów Starego Miasta. Z góry całą historię widać jednym obrotem głowy: pałac, kopuły, minarety i port.|drzwi u stóp wieży. Można wejść na górę.
+Grube mury, ciężkie drzwi, nagły cień.|Zanim zostali żołnierzami, Rycerze Świętego Jana opiekowali się chorymi. Ten wielki szpital zaczęli budować w 1440 roku, a skończyli w 1489. Zmęczeni pielgrzymi w drodze do Ziemi Świętej znajdowali tu łóżko i lekarza. Dziś w salach mieści się Muzeum Archeologiczne. Najbardziej lubianym eksponatem jest mała marmurowa Afrodyta, która wyszła z morza.|absydę kaplicy nad wejściem.
+Idź tu powoli. Ulica wznosi się prosto jak strzała, a nad drzwiami widać herby.|Biegnie śladem starożytnej drogi z portu na akropol. Rycerze przybywali z całej katolickiej Europy i dzielili się według mowy na tak zwane języki. Każdy język miał własną gospodę, gdzie się spotykano i jadano, oraz własny odcinek muru do obrony. Gospoda Francji, rozpoczęta w 1492 roku, jest najbogatsza.|francuskie lilie wyrzeźbione na fasadzie.
+Jeden zakręt i gwar sklepów znika. Kot, drzwi, doniczka bazylii.|W 408 roku przed naszą erą trzy dawne miasta wyspy wspólnie założyły Rodos i dały mu proste ulice. Niektóre zaułki wciąż biegną tymi liniami. Wiele z nich nie ma nawet nazwy. Jeśli się zgubisz, zapytaj po prostu o ulicę Sokratesa. Całe miasto w murach jest na liście światowego dziedzictwa UNESCO od 1988 roku.|łuki między domami. Pomagają murom przetrwać trzęsienia ziemi.
+Wszystkie ulice zdają się tu kończyć. Woda w fontannie, nawoływania kelnerów, kilkanaście języków naraz.|Kamienny budynek z zewnętrznymi schodami to Kastellania, ukończona w 1507 roku. Był to sąd, w którym kupcy rozstrzygali spory. Grecy, łacinnicy i Żydzi mieszkali i handlowali w tej dolnej dzielnicy, a rycerze trzymali się swoich murów wyżej. Dziś mieści się tu biblioteka.|schody. Wejdź na górę i spójrz na plac.
+Morze czuć, zanim się je zobaczy. Dwie mocne wieże, a między nimi światło portu.|Każdy, kto przypływał statkiem, wchodził tędy: pielgrzymi, kupcy, marynarze i wieści. Bramę ukończono w 1478 roku, dwa lata przed pierwszym wielkim oblężeniem osmańskim. Gdzieś przy porcie stał Kolos, ogromny bóg słońca z brązu. Obaliło go trzęsienie ziemi i nikt nie zna dokładnego miejsca.|Matkę Boską z dwoma świętymi nad łukiem.
+Drzewa są stare, a cień głęboki. Mów tu trochę ciszej.|Tu biło serce dzielnicy żydowskiej, La Juderia. Żydzi mieszkali na Rodos ponad dwa tysiące lat. 23 lipca 1944 roku niemieccy okupanci wsadzili 1673 z nich na łodzie i tak zaczęła się droga do Auschwitz. Wróciło tylko około 150 osób. Plac nosi pamięć tych, którzy nie wrócili.|sześć języków na czarnej kolumnie.
+Zakątek, który wielu mija bez słowa. Stary kamień, fontanna i prawie żadnego dźwięku.|Rycerze osiedli tu wkrótce po zajęciu Rodos w 1309 roku i na tym placu stał ich pierwszy szpital. Fontanna podróżowała więcej niż niejeden turysta: jej misa to stara chrzcielnica, którą włoscy archeolodzy znaleźli na południu wyspy.|stosy kamiennych kul, robionych do armat i katapult.
+Wysoki meczet w kolorze ochry, stare drzewa, ludzie na ławkach, którym się nie spieszy.|Meczet pochodzi z 1765 roku. Obok stoją łaźnie tureckie. Dzień kąpieli to było coś więcej niż mycie: spotykało się tu sąsiadów i słuchało nowin. Z dala od głównej ulicy Stare Miasto znów staje się wsią, z praniem, skuterami i dziećmi po szkole. Tu naprawdę mieszkają ludzie.|niskie kopuły łaźni.
+Zaułki cichną i nagle szeroki plac oraz kopuła, która widziała lepsze dni.|Meczet zbudowano w 1588 roku i należał do najpiękniejszych w mieście. Dziś jest zamknięty i czeka na remont, a szczytu minaretu brakuje. Pod rządami Osmanów chrześcijanie mogli mieć sklepy w murach, ale mieszkać musieli na zewnątrz. Tak powstały greckie przedmieścia wokół Starego Miasta.|smukłe kolumny portyku.
+Trzy wysokie łuki, a za nimi tylko niebo. Wejdź do środka: nie ma dachu ani drzwi.|To był wielki katolicki kościół dolnego miasta, zbudowany w czternastym wieku dla mieszkańców, a nie dla rycerzy na wzgórzu. Bomby drugiej wojny światowej zburzyły większość tego, co zostało. Trzy absydy wciąż stoją, a w niektóre letnie wieczory stają się sceną dla muzyki.|wysokość łuków i wyobraź sobie sklepienie nad nimi.
+Ostatnia brama spaceru. Za tobą całe miasto, przed tobą mur, który go strzegł.|Południowe mury widziały jedne z najcięższych walk obu oblężeń, w 1480 i 1522 roku. Właśnie przeszedłeś pieszo 2400 lat: greckie ulice, twierdzę rycerzy, osmański targ i miasto, które wciąż żyje. Wróć powoli ulicą Pitagorasa na plac Hipokratesa i napij się czegoś zimnego.|grube zewnętrzne mury, które ukrywają bramę przed armatami.
+##
+Brama Świętego Antoniego|Przy tej wewnętrznej bramie malarze często rozstawiają sztalugi.
+Plac Kleovoulou|W lewo do rycerzy, w prawo na targ.
+Kościół Świętej Trójcy|Mała kaplica obok gospody Francji.
+Matka Boska Zamkowa|Kościół bizantyjski, potem katedra, potem meczet. Jeden budynek, wiele żyć.
+Brama Wolności|Wygodne wejście od portu Mandraki.
+Biblioteka Hafiza Ahmeda Agi|Za tym murem: mały ogród i rękopisy, od 1793 roku.
+Meczet Mehmeta Agi|Tu meczet wychyla się nad ulicę, ponad głowami kupujących.
+Ulica Sokratesa|Dawna ulica bazarowa, wciąż najruchliwsza. Nie spiesz się.
+Meczet Ibrahima Paszy|Zbudowany około 1540 roku. Najstarszy meczet na wyspie.
+Kahal Shalom|Najstarsza synagoga w Grecji, z 1577 roku.
+Brama Marii Panny|Ciche wyjście do portu handlowego.
+Stary wiatrak|Średniowieczny młyn. Wiatr był najtańszym robotnikiem w mieście.
+Święty Fanurios|Maleńki stary kościół, łatwo go przeoczyć. Szukaj niskich drzwi.
+W fosie|W 1522 roku nikt by tu nie przeżył. Kamienne kule to pociski armatnie.
+##
+408 p.n.e.|Trzy miasta zakładają jedno nowe, Rodos, o prostych ulicach.
+ok. 280 p.n.e.|Kolos jest gotowy. Około 54 lata później obala go trzęsienie ziemi.
+1309|Rycerze Świętego Jana osiadają na Rodos.
+1480|Pierwsze wielkie oblężenie osmańskie. Miasto się broni.
+1522|Po około pół roku sułtan Sulejman zdobywa Rodos.
+1856|Piorun zapala zapomniany proch i niszczy pałac.
+1912|Włochy zajmują wyspę i odnawiają wiele budynków.
+1944|Społeczność żydowska zostaje deportowana. Wracają nieliczni.
+1947|Rodos łączy się z Grecją.
+1988|Stare Miasto trafia na listę światowego dziedzictwa UNESCO.
+Dziś|Ludzie wciąż tu mieszkają, gotują i modlą się w murach. A teraz jesteś tu i ty.
