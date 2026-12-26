@@ -22,6 +22,7 @@ import rhodes_flights as RF
 import rhodes_fly as RY
 import rhodes_places as RPL
 import rhodes_tours as RT
+import rhodes_walk as RW
 from urllib.parse import urlencode, quote
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -329,7 +330,7 @@ def build():
         faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(f["q"]), esc(f["a"])) for f in get("faq"))
         h = h.replace('<div class="faq" id="faq-list"></div>', '<div class="faq" id="faq-list">%s</div>' % faq_html)
 
-        h = h.replace("  <!-- FLIGHTS -->", RT.home_section(lang, root) + "\n  <!-- FLIGHTS -->", 1)   # every 360° tour, under Things to do
+        h = h.replace("  <!-- FLIGHTS -->", RT.home_section(lang, root).replace('<div class="t360-map', RW.banner(lang, root) + '<div class="t360-map', 1) + "\n  <!-- FLIGHTS -->", 1)   # every 360° tour, under Things to do
 
         # partner places (labelled "Partner"; own pages in en/he/de, others link to the English page)
         pl_prefix = ("" if lang in RPL.UI and lang != "en" else root) + "places/" if lang in RPL.UI else root + "places/"
@@ -459,6 +460,7 @@ def build():
         return ("https://www.getyourguide.com/" + (loc + "/" if loc else "") + "s/?"
                 + urlencode({"q": query, "partner_id": "UFE9XFV", "cmp": slug + ("" if lang == "en" else "-" + lang)}))
     guide_urls += [site + "/" + u for u in RT.build_tours(RH_DIR, tour_gyg, RA.CAR_LANGS, LANGS)]
+    guide_urls += [site + "/" + u for u in RW.build_walk(RH_DIR, tour_gyg, LANGS, AD_TXT)]
     guide_urls += RL.build_legal(css, site, SITE_DIR)
     guide_urls += RC.build_cars(css, site, SITE_DIR, os.path.join(ROOT_DIR, "templates"))
     guide_urls += RP.build_partner(css, site, SITE_DIR)
@@ -960,7 +962,7 @@ def polish_tour_pages(site):
             if 'id="rt-more"' not in page:   # a "More 360° tours" panel: every other tour, from the header and the footer
                 with open(os.path.join(ROOT_DIR, "templates", "tours", "_ui.json"), encoding="utf-8") as fh:
                     more_ui = json.load(fh)
-                more = {"tours": [{"slug": t["slug"], "title": t["title"], "n": len(t["stops"]),
+                more = {"tours": [RW.more_tile()] + [{"slug": t["slug"], "title": t["title"], "n": len(t["stops"]),
                                    "c": RT.HOME_THEME.get(t["slug"], ("#0B2A4A", "#1B6C9E"))} for t in RT.load_tours()],
                         "ui": {k: [v["more"], RT.HOME_TXT.get(k, RT.HOME_TXT["en"])[2]] for k, v in more_ui.items()}}
                 with open(os.path.join(ROOT_DIR, "templates", "oldtown-more.css"), encoding="utf-8") as fh:
