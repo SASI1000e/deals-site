@@ -62,7 +62,8 @@ def build_walk(rh_dir, gyg_url, languages, ad_txt):
                           "look": look[:1].upper() + look[1:], "story": story, "audio": audio})
         home = "/" if code == "en" else "/%s/" % code
         book = gyg_url("Rhodes Old Town walking tour", SLUG, code)
-        data = {code: {"ui": ui, "home": home, "book": book, "stops": stops, "notes": notes, "timeline": years}}
+        back = [home + "#tours-360", RT.HOME_TXT[code][0]]
+        data = {code: {"ui": ui, "home": home, "all": back, "book": book, "stops": stops, "notes": notes, "timeline": years}}
         url, title = RT.tour_url(SLUG, code), ui[0]
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "TouristTrip", "name": title, "description": ui[1], "url": url, "image": SITE + "/img/rhodes-walk.jpg", "inLanguage": RT.HREFLANG.get(code, code),
@@ -75,7 +76,7 @@ def build_walk(rh_dir, gyg_url, languages, ad_txt):
         lst = "".join('<li><h3>%s</h3><p class="when">%s</p><p class="lead">%s</p><p>%s</p><p class="look"><b>%s:</b> %s</p></li>'
                       % (esc(s["name"]), esc(s["when"]), esc(s["lead"]), esc(s["body"]), esc(ui[25]), esc(s["look"])) for s in stops)
         old = dict(RT.OLDER_TOURS)["rhodes-immersive-360"]
-        rep = {"HTITLE": esc(title + " | Rhodes Travellers"), "TITLE": esc(title), "DESC": esc(ui[1]), "LANG": RT.HREFLANG.get(code, code), "CODE": code,
+        rep = {"HTITLE": esc(title + " | Rhodes Travellers"), "TITLE": esc(title), "DESC": esc(ui[1]), "LANG": RT.HREFLANG.get(code, code), "CODE": code, "ALL_URL": back[0], "ALL": esc(back[1]), "ARROW": "→" if code == "he" else "←",
                "DIR": "rtl" if code == "he" else "ltr", "URL": url, "ALTS": alts, "OPTIONS": options(code), "HOME": home, "VER": ver,
                "START": esc(RT.START_TXT.get(code, RT.START_TXT["en"])), "META": esc("%s · %s · %s" % (RT.HOME_TXT[code][2].replace("{n}", "15"), RT.HOME_TXT[code][3], "3D")),
                "STOPS_H": esc(RT.STOPS_H.get(code, RT.STOPS_H["en"])), "STOPS": lst, "TIME_H": esc(ui[29]), "TIME_P": esc(ui[30]),
