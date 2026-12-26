@@ -68,8 +68,8 @@ async function loadHuman(tools,name,tris,hero){
  return {root,clips:bakeClips(root),wig:meshes.some(m=>/wig/i.test(m.name)||m.userData.wig)};}
 // Rocketbox people: photo-textured bodies with real folds. Bones take the names the motion uses, arms are raised to the shared T-pose, and every vertex knows whether it is skin, hand or foot.
 const BOXBONES={Pelvis:'Hips',Spine:'Spine',Spine1:'Spine1',Spine2:'Spine2',Neck:'Neck',Head:'Head',LEye:'LeftEye',REye:'RightEye',L_Clavicle:'LeftShoulder',L_UpperArm:'LeftArm',L_Forearm:'LeftForeArm',L_Hand:'LeftHand',L_Thigh:'LeftUpLeg',L_Calf:'LeftLeg',L_Foot:'LeftFoot',R_Clavicle:'RightShoulder',R_UpperArm:'RightArm',R_Forearm:'RightForeArm',R_Hand:'RightHand',R_Thigh:'RightUpLeg',R_Calf:'RightLeg',R_Foot:'RightFoot'};
-async function loadBox(tools,id,hero){
- const gltf=await tools.loader.loadAsync(BOXES+id+'.mid.glb'),root=gltf.scene,meshes=[];root.traverse(o=>{const n=o.name.replace(/^Bip01[ _]?/,'').replace(/ /g,'_');if(BOXBONES[n])o.name=BOXBONES[n];if(o.isMesh)meshes.push(o);});root.updateMatrixWorld(true);
+async function loadBox(tools,id,hero,early){
+ const gltf=await (early?tools.loader.parseAsync((await early).slice(0),BOXES):tools.loader.loadAsync(BOXES+id+'.mid.glb')),root=gltf.scene,meshes=[];root.traverse(o=>{const n=o.name.replace(/^Bip01[ _]?/,'').replace(/ /g,'_');if(BOXBONES[n])o.name=BOXBONES[n];if(o.isMesh)meshes.push(o);});root.updateMatrixWorld(true);
  const part=new Map();let top=0;const v=new T.Vector3(),M=new T.Matrix4();
  for(const m of meshes){if(!m.isSkinnedMesh){m.removeFromParent();continue;}
   m.geometry.morphAttributes={};m.morphTargetInfluences=undefined;m.morphTargetDictionary=undefined;m.frustumCulled=false;m.castShadow=m.receiveShadow=true;
@@ -119,6 +119,10 @@ function dress(root,look,RoundedBox){
  const phone=new T.Group();const body=new T.Mesh(new RoundedBox(.152,.074,.009,2,.004),std(0x15181c,.25,.5));const screen=new T.Mesh(new T.PlaneGeometry(.142,.066),new T.MeshBasicMaterial({color:0x9cc7e6}));screen.position.z=-.0052;screen.rotation.y=Math.PI;phone.add(body,screen);phone.visible=false;return {phone};}
 // ---- World ------------------------------------------------------------------
 export const places=[{name:'Times Square',x:0,z:0,price:0,description:'Discover the heart of Manhattan.'},{name:'Midtown Café',x:12,z:-25,price:8,description:'Coffee and a moment to recharge.'},{name:'Broadway Theatre',x:-12,z:35,price:45,description:'Enjoy a Broadway show.'},{name:'City Hotel',x:12,z:75,price:120,description:'Rest after a day in the city.'}];
+// Started as early as possible: the code and the visitor's own figure, side by side instead of one after the other
+let ahead=null;
+export function warm(body){if(ahead?.body===body)return ahead;const link=(u)=>{const l=document.createElement('link');l.rel='preconnect';l.href=u;l.crossOrigin='anonymous';document.head.append(l);};if(!ahead)['https://dl.polyhaven.org','https://upload.wikimedia.org','https://cdn.jsdelivr.net','https://ch-bas.github.io'].forEach(link);
+ ahead={body,code:Promise.all([import('three/examples/jsm/loaders/GLTFLoader.js'),import('three/examples/jsm/libs/meshopt_decoder.module.js'),import('three/examples/jsm/geometries/RoundedBoxGeometry.js'),import('three/examples/jsm/utils/SkeletonUtils.js')]),simple:import(/* @vite-ignore */SIMPLIFIER).then(m=>m.MeshoptSimplifier.ready.then(()=>m.MeshoptSimplifier)).catch(()=>null),figure:fetch(BOXES+body+'.mid.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})};ahead.figure.catch(()=>{});ahead.code.catch(()=>{});return ahead;}
 export function createWorld(host,report,controls,destination="ny",quality="high"){
  const Q={...(QUALITY[quality]||QUALITY.high)};const hand=controls.current.touch;if(hand){const phone=hand==='phone';Q.ratio=Math.min(Math.max(Q.ratio,1.25),phone?1.6:1.5);Q.people=Math.min(Q.people,phone?28:46);Q.models=Math.min(Q.models,phone?5:8);Q.shadow=Math.min(Q.shadow,2048);Q.ao=Q.ao&&!phone;Q.tris=Math.min(Q.tris,phone?7000:10000);}
  const rhodes=destination==="rhodes", locations=rhodes?rhodesPlaces:places;let dead=false;
@@ -134,7 +138,7 @@ export function createWorld(host,report,controls,destination="ny",quality="high"
  if(!rhodes){for(const side of [-1,1])box(side*15,.05,0,10,.3,250,walk);for(let z=-120;z<125;z+=8)box(0,.01,z,.12,.025,3,yellow);}
  const win=new T.MeshStandardMaterial({color:0x41637e,metalness:.55,roughness:.25,emissive:0x29476a,emissiveIntensity:.4});
  const lit=new T.MeshStandardMaterial({color:0xffd79a,emissive:0xffae55,emissiveIntensity:1.2});
- let updateDetails=()=>{}; if(rhodes){updateDetails=rhodesTown(scene,box,mat,{quality,renderer});}else{updateDetails=cityDetails(scene,box,mat,places);
+ let open;const gate=new Promise(r=>{open=r;setTimeout(r,7000);});let updateDetails=()=>{}; if(rhodes){warm({...LOOK,...controls.current.look}.body);updateDetails=rhodesTown(scene,box,mat,{quality,renderer,gate});}else{updateDetails=cityDetails(scene,box,mat,places);
  const windows=[];const litWindows=[];const dummy=new T.Object3D();
  for(const side of [-1,1])for(let z=-108;z<=108;z+=24){
   const h=22+rand()*65,x=side*30;box(x,h/2,z,20,h,21,mat([0x606b78,0x8d8179,0x465563,0xada49a][Math.floor(rand()*4)]));
@@ -217,12 +221,12 @@ else if(cloth){float l=dot(c,vec3(.3,.5,.2));diffuseColor.rgb=mix(mix(c,mix(vec3
 const vec3 k=vec3(.57735);float a=cos(uHue),b=sin(uHue);vec3 rot=max(c*a+cross(k,c)*b+k*dot(k,c)*(1.-a),0.);rot=mix(vec3(dot(rot,vec3(.3,.59,.11))),rot,.78);diffuseColor.rgb=mix(mix(c,rot,cool),c*uTint,grey);}`);};m.customProgramCacheKey=()=>'crowd';made.set(o.material,m);}o.material=m;});}
  const agents=[];const tools={};
  async function people(){
-  const [{GLTFLoader},{MeshoptDecoder},{RoundedBoxGeometry},{clone}]=await Promise.all([import('three/examples/jsm/loaders/GLTFLoader.js'),import('three/examples/jsm/libs/meshopt_decoder.module.js'),import('three/examples/jsm/geometries/RoundedBoxGeometry.js'),import('three/examples/jsm/utils/SkeletonUtils.js')]);
+  const look0={...LOOK,...controls.current.look},early=warm(look0.body),[{GLTFLoader},{MeshoptDecoder},{RoundedBoxGeometry},{clone}]=await early.code;
   tools.loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  try{const m=await import(/* @vite-ignore */SIMPLIFIER);await m.MeshoptSimplifier.ready;tools.simplifier=m.MeshoptSimplifier;}catch{/* full detail models still work */}
   const look={...LOOK,...controls.current.look};
-  try{let h;try{h=await loadBox(tools,look.body,true);}catch(e){console.warn('Using the fallback avatar',e);h=await loadHuman(tools,look.avatar,Q.tris,true);}if(dead)return;const extra=dress(h.root,look,RoundedBoxGeometry);player.phone=extra.phone;player.g.add(player.phone);player.actor=new Actor(player.g,h.root,h.clips);if(h.box){player.actor.box=true;player.actor.size=h.tall/1.81;clothe(h.root,0,0);}else{let hm=null;h.root.traverse(o=>{if(o.isSkinnedMesh&&(!hm||o.geometry.attributes.position.count>hm.geometry.attributes.position.count))hm=o});if(hm){hm.material=hm.material.clone();hm.material.onBeforeCompile=underRobe;hm.material.customProgramCacheKey=()=>'hero';}}player.hand=[h.root.getObjectByName('LeftHand'),h.root.getObjectByName('RightHand')];standIn?.removeFromParent();standIn=null;controls.current.loaded=true;}
+  try{let h;try{h=await loadBox(tools,look.body,true,early.figure);}catch(e){console.warn('Using the fallback avatar',e);h=await loadHuman(tools,look.avatar,Q.tris,true);}if(dead)return;const extra=dress(h.root,look,RoundedBoxGeometry);player.phone=extra.phone;player.g.add(player.phone);player.actor=new Actor(player.g,h.root,h.clips);if(h.box){player.actor.box=true;player.actor.size=h.tall/1.81;clothe(h.root,0,0);}else{let hm=null;h.root.traverse(o=>{if(o.isSkinnedMesh&&(!hm||o.geometry.attributes.position.count>hm.geometry.attributes.position.count))hm=o});if(hm){hm.material=hm.material.clone();hm.material.onBeforeCompile=underRobe;hm.material.customProgramCacheKey=()=>'hero';}}player.hand=[h.root.getObjectByName('LeftHand'),h.root.getObjectByName('RightHand')];standIn?.removeFromParent();standIn=null;controls.current.loaded=true;}
   catch(e){console.warn('Character model unavailable',e);}
+  open();tools.simplifier=await early.simple;
   const caps=[0xe9e2d2,0xb9965f,0xd9c79a,0x4a4238].map(c=>new T.MeshStandardMaterial({color:c,roughness:.95,side:T.DoubleSide})),packs=[0x2b3a4c,0x7a3b32,0x4b4f3a,0x222428].map(c=>new T.MeshStandardMaterial({color:c,roughness:.9}));
   const sunHat=new T.LatheGeometry([[0,.112],[.055,.109],[.095,.09],[.112,.02],[.12,0],[.178,-.018]].map(q=>new T.Vector2(...q)),22);const pack=new RoundedBoxGeometry(.27,.38,.15,2,.05);
   tools.wear=(actor,k)=>{const r=actor.root,g0=actor.g;g0.updateMatrixWorld(true);const on=(g,m,bone,dy,dz)=>{const b=r.getObjectByName(bone);if(!b)return;const o=new T.Mesh(g,m),q=b.getWorldPosition(new T.Vector3());r.worldToLocal(q);o.position.set(q.x,q.y+dy,q.z+dz);o.name='modern';r.add(o);o.updateMatrixWorld(true);b.attach(o);o.castShadow=true;};if(k%5===1&&!actor.wig)on(sunHat,caps[(k>>2)%4],'HeadEnd',-.095,-.02);if(k%6===0)on(pack,packs[(k/6|0)%4],'Spine2',.03,-.165);};
