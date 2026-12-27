@@ -144,7 +144,7 @@ EXTRA_TOURS = {   # guides that cover a tour's place without being its main guid
     "best-beaches-in-rhodes": ["anthony-quinn-bay-360", "tsambika-360", "prasonisi-360"],
     "rhodes-boat-trips": ["symi-360", "anthony-quinn-bay-360"],
     "rhodes-with-kids": ["tsambika-360"],
-    "rhodes-7-day-itinerary": ["rhodes-immersive-360", "lindos-immersive-360", "symi-360"],
+    "rhodes-7-day-itinerary": ["rhodes-walk", "rhodes-immersive-360", "lindos-immersive-360", "symi-360"],
 }
 TOUR_BOX_CSS = ('<style>.tour360{margin:22px 0 28px;padding:18px 18px 16px;border-radius:18px;background:var(--sea-tint,#eef6fa)}'
                 '.tour360 h2{margin:0 0 4px!important;font-size:20px!important}.tour360>p{margin:0 0 12px!important;font-size:15.5px!important}'
@@ -165,7 +165,12 @@ def tour_box(slug, lang="en"):
         info, by_guide = {}, {}
         for s, t in RT.OLDER_TOURS:
             info[s] = (t, RT.OLDER_STOPS.get(s, 0))
-        by_guide["rhodes-old-town-guide"] = ["rhodes-immersive-360"]
+        by_guide["rhodes-old-town-guide"] = ["rhodes-walk", "rhodes-immersive-360"]
+        walk, folder = {}, os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "walk")
+        for c in RT.LANG_ORDER:   # the 3D walk: its title is the first line of templates/walk/<lang>.txt
+            with open(os.path.join(folder, c + ".txt"), encoding="utf-8") as fh:
+                walk[c] = fh.readline().strip()
+        info["rhodes-walk"] = (walk, 15)
         for t in RT.load_tours():
             info[t["slug"]] = (t["title"], len(t["stops"]))
             by_guide.setdefault(t["guide"], []).append(t["slug"])
@@ -644,7 +649,7 @@ def build_articles(articles, css, site, rh_dir):
         body_html = body_html[:cut] + toc_html + tour_box(a["slug"]) + body_html[cut:]
         graph = [
             {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/img/" + img,
-             "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": "en", "mainEntityOfPage": url,
+             "datePublished": a.get("published") or a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": "en", "mainEntityOfPage": url,
              "author": {"@type": "Organization", "name": "Rhodes Travellers", "url": site + "/"},
              "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "logo": {"@type": "ImageObject", "url": site + "/img/apple-touch-icon.png"}, "sameAs": [GROUP_URL]},
              "about": {"@type": "TouristDestination", "name": "Rhodes", "containedInPlace": {"@type": "Country", "name": "Greece"}}},
@@ -766,7 +771,7 @@ def build_articles_loc(lang, articles_l, css, site, rh_dir):
         body_html = body_html[:cut] + toc_html + tour_box(a["slug"], lang) + body_html[cut:]
         graph = [
             {"@type": "Article", "headline": a["title"], "description": a["description"], "image": site + "/img/" + img,
-             "datePublished": a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": lang, "mainEntityOfPage": url,
+             "datePublished": a.get("published") or a.get("updated", ""), "dateModified": a.get("updated", ""), "inLanguage": lang, "mainEntityOfPage": url,
              "author": {"@type": "Organization", "name": "Rhodes Travellers", "url": site + "/"},
              "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "logo": {"@type": "ImageObject", "url": site + "/img/apple-touch-icon.png"}, "sameAs": [GROUP_URL]},
              "about": {"@type": "TouristDestination", "name": T["place"], "containedInPlace": {"@type": "Country", "name": T["country"]}}},
