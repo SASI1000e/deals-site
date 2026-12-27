@@ -102,8 +102,9 @@ const look=new T.Vector3(size,grime,sat);m.onBeforeCompile=s=>{s.uniforms.uLook=
 // Each picture is downloaded, decoded and sent to the graphics card once, however many materials use it. The relief maps wait
 // for `gate` (the visitor is standing in the street) so that they do not hold up the first view.
 // `begin` counts what the first view needs, for the loading screen.
+// The colour pictures come from this site, a third of the size (rhodes_walk.py makes them), or from Poly Haven if one is missing.
 const begin={all:0,done:0},needed=p=>{begin.all++;const end=()=>{begin.done++;};p.then(end,end);return p;};
-const shared=new Map(),picture=(url,use,later)=>{let q=shared.get(url);if(!q){q=(later?gate:Promise.resolve()).then(()=>new Promise((ok,no)=>loader.load(url,ok,undefined,no)));shared.set(url,q);if(!later)needed(q);}q.then(t=>{if(!dead){const c=t.clone();c.needsUpdate=true;use(c);}}).catch(()=>{});};
+const shared=new Map(),picture=(url,use,later)=>{let q=shared.get(url);if(!q){q=(later?gate:Promise.resolve()).then(()=>{const get=u=>new Promise((ok,no)=>loader.load(u,ok,undefined,no)),id=/([a-z0-9_]+)_diff_1k\.jpg$/.exec(url)?.[1];return id?get('/walk/tex/'+id+'.webp').catch(()=>get(url)):get(url);});shared.set(url,q);if(!later)needed(q);}q.then(t=>{if(!dead){const c=t.clone();c.needsUpdate=true;use(c);}}).catch(()=>{});};
 const dot=(...c)=>{const t=new T.DataTexture(new Uint8Array([...c,255]),1,1);t.needsUpdate=true;return t;},FLAT=dot(127,127,255),EVEN=dot(255,232,0),PLAIN=dot(255,255,255);PLAIN.colorSpace=T.SRGBColorSpace;
 // Until its picture arrives a wall wears its plain colour, through the same graphics program, so the street can open before the downloads end
 function pbr(id,m,repeat){m.map=PLAIN;const get=(suffix,srgb,use)=>picture(PH+'Textures/jpg/1k/'+id+'/'+id+'_'+suffix+'_1k.jpg',t=>{if(m.userData.done)return;if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=aniso;if(repeat)t.repeat.set(...repeat);use(t);},!srgb);
