@@ -51,6 +51,14 @@ Wybierz coś słodkiego
 Pistacja, Cytryna, Gorzka czekolada, Truskawka, Wanilia z miodem, Mango, Lizak, Torebka cukierków, Kurtosz, Lody w rożku
 Niski, Średni, Wysoki, Ultra
 Źródła
+Idź własnym ciałem
+Maszeruj w miejscu i machaj rękami, a twój podróżnik idzie. Podnieś prawą lub lewą rękę, by skręcić. Stań nieruchomo, by się zatrzymać.
+Obraz z kamery zostaje na twoim urządzeniu. Nic nie jest nagrywane ani wysyłane.
+Włącz kamerę
+Wyłącz kamerę
+Nie udało się otworzyć kamery. Zezwól na nią w przeglądarce i spróbuj ponownie.
+Odsuń się, aż będzie widać ramiona
+Dotknij miejsca na ziemi, by tam pójść
 ##
 Brama d’Amboise
 Pałac Wielkiego Mistrza

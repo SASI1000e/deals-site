@@ -51,6 +51,14 @@ Vyberte si sladkost
 Pistácie, Citron, Hořká čokoláda, Jahoda, Vanilka s medem, Mango, Lízátko, Sáček bonbonů, Trdelník, Zmrzlina v kornoutu
 Nízká, Střední, Vysoká, Ultra
 Zdroje
+Chůze vlastním tělem
+Pochodujte na místě a mávejte rukama a váš cestovatel jde. Zvednutím pravé nebo levé ruky zatočíte. Když se zastavíte, zastaví se také.
+Obraz z kamery zůstává ve vašem zařízení. Nic se nenahrává ani neodesílá.
+Zapnout kameru
+Vypnout kameru
+Kameru se nepodařilo otevřít. Povolte ji v prohlížeči a zkuste to znovu.
+Ustupte, až budou vidět vaše ramena
+Klepněte na místo na zemi a postava tam dojde
 ##
 Brána d’Amboise
 Palác velmistrů

@@ -51,6 +51,14 @@ Valitse makea
 Pistaasi, Sitruuna, Tumma suklaa, Mansikka, Vanilja ja hunaja, Mango, Tikkari, Karkkipussi, Savupiippukakku, Jäätelötötterö
 Matala, Keski, Korkea, Ultra
 Lähteet
+Kävele omalla kehollasi
+Marssi paikallasi ja heiluta käsiäsi, niin matkaajasi kävelee. Nosta oikea tai vasen käsi kääntyäksesi. Pysähdy seisomalla paikallasi.
+Kameran kuva pysyy laitteessasi. Mitään ei tallenneta eikä lähetetä.
+Käynnistä kamera
+Sammuta kamera
+Kameraa ei voitu avata. Salli se selaimessa ja yritä uudelleen.
+Astu taaksepäin, kunnes olkapääsi näkyvät
+Napauta kohtaa maassa, niin kävelet sinne
 ##
 D’Amboisen portti
 Suurmestarin palatsi

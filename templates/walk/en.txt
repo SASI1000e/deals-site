@@ -51,6 +51,14 @@ Choose your sweets
 Pistachio, Lemon, Dark chocolate, Strawberry, Vanilla and honey, Mango, Lollipop, Bag of sweets, Chimney cake, Ice cream cone
 Low, Medium, High, Ultra
 Credits
+Walk with your body
+March on the spot and swing your arms, and your traveller walks. Raise your right or left hand to turn. Stand still to stop.
+The camera picture stays on your device. Nothing is recorded or sent.
+Turn on the camera
+Turn off the camera
+The camera could not be opened. Allow it in the browser and try again.
+Step back until your shoulders are in view
+Tap or click a spot on the ground to walk there
 ##
 D'Amboise Gate
 Grand Master's Palace
