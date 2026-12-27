@@ -29,7 +29,7 @@ WHEN = ["1512", "1856 · 1937–1940", "1522 · 1808", "1850+", "1440–1489", "
 def read(lang):
     with open(os.path.join(TEXT_DIR, lang + ".txt"), encoding="utf-8") as fh:
         ui, names, stories, notes, years = [p.strip("\n").split("\n") for p in re.split(r"^##\n", fh.read(), flags=re.M)]
-    assert (len(ui), len(names), len(stories), len(notes)) == (53, 15, 15, 14), lang
+    assert (len(ui), len(names), len(stories), len(notes)) == (61, 15, 15, 14), lang
     return ui, names, [s.split("|") for s in stories], [n.split("|") for n in notes], [y.split("|") for y in years]
 
 
