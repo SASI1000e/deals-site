@@ -42,7 +42,31 @@ def nikos_clips(rh_dir):
         return {}
 
 
+TEXTURES = "sandstone_blocks_04 sandstone_blocks_05 sandstone_blocks_08 beige_wall_001 cobblestone_floor_08 large_pebbles leafy_grass wood_shutter".split()
+
+
+def make_textures(folder):
+    """The stone, plaster and grass pictures of the 3D walk (Poly Haven, CC0) as WebP, a third of the size.
+    One that cannot be made is left out: the player then takes the original."""
+    import io
+    import urllib.request
+    os.makedirs(folder, exist_ok=True)
+    for name in TEXTURES:
+        out = os.path.join(folder, name + ".webp")
+        if os.path.exists(out):
+            continue
+        url = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/%s/%s_diff_1k.jpg" % (name, name)
+        try:
+            from PIL import Image
+            req = urllib.request.Request(url, headers={"User-Agent": "RhodesTravelersBuild/1.0 (https://rhodestravelers.com)"})
+            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGB")
+            im.save(out, "WEBP", quality=85, method=6)
+        except Exception as e:
+            print("walk texture %s: %s" % (name, e))
+
+
 def build_walk(rh_dir, gyg_url, languages, ad_txt):
+    make_textures(os.path.join(ROOT_DIR, "site", "walk", "tex"))
     names, clips, urls = dict(languages), nikos_clips(rh_dir), []
     with open(os.path.join(TEXT_DIR, "page.html"), encoding="utf-8") as fh:
         page_t = fh.read()
