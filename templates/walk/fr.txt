@@ -51,6 +51,14 @@ Choisissez une friandise
 Pistache, Citron, Chocolat noir, Fraise, Vanille et miel, Mangue, Sucette, Sachet de bonbons, Gâteau à la broche, Cornet de glace
 Bas, Moyen, Élevé, Ultra
 Crédits
+Marcher avec le corps
+Marchez sur place en balançant les bras, et votre voyageur avance. Levez la main droite ou gauche pour tourner. Restez immobile pour vous arrêter.
+L’image de la caméra reste sur votre appareil. Rien n’est enregistré ni envoyé.
+Activer la caméra
+Couper la caméra
+Impossible d’ouvrir la caméra. Autorisez-la dans le navigateur et réessayez.
+Reculez jusqu’à ce qu’on voie vos épaules
+Touchez un endroit au sol pour y aller à pied
 ##
 Porte d’Amboise
 Palais des Grands Maîtres

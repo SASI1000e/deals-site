@@ -51,6 +51,14 @@ Elige un dulce
 Pistacho, Limón, Chocolate negro, Fresa, Vainilla y miel, Mango, Piruleta, Bolsa de caramelos, Pastel de chimenea, Cucurucho de helado
 Bajo, Medio, Alto, Ultra
 Créditos
+Camina con el cuerpo
+Marcha en el sitio moviendo los brazos y tu viajero camina. Levanta la mano derecha o izquierda para girar. Quédate quieto para parar.
+La imagen de la cámara se queda en tu dispositivo. No se graba ni se envía nada.
+Encender la cámara
+Apagar la cámara
+No se pudo abrir la cámara. Permítela en el navegador e inténtalo de nuevo.
+Aléjate un poco hasta que se vean tus hombros
+Toca un punto del suelo para ir andando hasta allí
 ##
 Puerta de Amboise
 Palacio del Gran Maestre

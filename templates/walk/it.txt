@@ -51,6 +51,14 @@ Scegliete un dolce
 Pistacchio, Limone, Cioccolato fondente, Fragola, Vaniglia e miele, Mango, Lecca-lecca, Sacchetto di caramelle, Dolce a camino, Cono gelato
 Basso, Medio, Alto, Ultra
 Crediti
+Cammina con il corpo
+Marciate sul posto muovendo le braccia e il vostro viaggiatore cammina. Alzate la mano destra o sinistra per girare. State fermi per fermarvi.
+L’immagine della videocamera resta sul vostro dispositivo. Nulla viene registrato o inviato.
+Accendi la videocamera
+Spegni la videocamera
+Non è stato possibile aprire la videocamera. Autorizzatela nel browser e riprovate.
+Fate un passo indietro finché si vedono le spalle
+Toccate un punto a terra per andarci a piedi
 ##
 Porta d’Amboise
 Palazzo del Gran Maestro

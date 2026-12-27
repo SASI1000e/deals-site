@@ -51,6 +51,14 @@ Vælg noget sødt
 Pistacie, Citron, Mørk chokolade, Jordbær, Vanilje og honning, Mango, Slikkepind, Pose slik, Skorstenskage, Isvaffel
 Lav, Mellem, Høj, Ultra
 Kilder
+Gå med kroppen
+Gå på stedet og sving med armene, så går din rejsende. Ræk højre eller venstre hånd op for at dreje. Stå stille for at stoppe.
+Kamerabilledet bliver på din enhed. Intet optages eller sendes.
+Tænd kameraet
+Sluk kameraet
+Kameraet kunne ikke åbnes. Tillad det i browseren, og prøv igen.
+Træd tilbage, til dine skuldre kan ses
+Tryk på et sted på jorden for at gå derhen
 ##
 D’Amboise-porten
 Stormesterens palads

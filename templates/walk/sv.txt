@@ -51,6 +51,14 @@ Välj något sött
 Pistage, Citron, Mörk choklad, Jordgubb, Vanilj och honung, Mango, Klubba, Påse godis, Skorstenskaka, Glasstrut
 Låg, Medel, Hög, Ultra
 Källor
+Gå med kroppen
+Gå på stället och sväng med armarna, så går din resenär. Räck upp höger eller vänster hand för att svänga. Stå still för att stanna.
+Kamerabilden stannar på din enhet. Inget spelas in eller skickas.
+Slå på kameran
+Stäng av kameran
+Kameran kunde inte öppnas. Tillåt den i webbläsaren och försök igen.
+Backa tills dina axlar syns
+Tryck på en plats på marken för att gå dit
 ##
 D’Amboiseporten
 Stormästarens palats

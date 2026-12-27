@@ -51,6 +51,14 @@ Válassz édességet
 Pisztácia, Citrom, Étcsokoládé, Eper, Vanília mézzel, Mangó, Nyalóka, Zacskó cukorka, Kürtőskalács, Fagyitölcsér
 Alacsony, Közepes, Magas, Ultra
 Források
+Séta a testeddel
+Lépkedj helyben és lengesd a karod, és az utazód elindul. Emeld fel a jobb vagy a bal kezed a forduláshoz. Állj meg, ha meg akarsz állni.
+A kamera képe az eszközödön marad. Semmit sem rögzítünk vagy küldünk el.
+Kamera bekapcsolása
+Kamera kikapcsolása
+Nem sikerült megnyitni a kamerát. Engedélyezd a böngészőben, és próbáld újra.
+Lépj hátrébb, amíg látszik a vállad
+Koppints egy pontra a földön, és odasétálsz
 ##
 D’Amboise-kapu
 A nagymesterek palotája
