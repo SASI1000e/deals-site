@@ -67,14 +67,15 @@ const solids=[],seats=[],stalls=[],posts=[];
 function canvasTexture(w,h,draw,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=aniso;return t;}
 const blocks=paving=>canvasTexture(512,512,x=>{x.fillStyle='#807361';x.fillRect(0,0,512,512);const h=paving?32:64,w=paving?42:100;for(let y=0;y<512;y+=h)for(let i=-w;i<512;i+=w){const a=i+(Math.floor(y/h)%2)*w/2;const v=145+Math.floor(rnd()*55);x.fillStyle='rgb('+(v+25)+','+(v+12)+','+v+')';x.fillRect(a+2,y+2,w-4,h-4);for(let j=0;j<35;j++){x.fillStyle=rnd()<.5?'#ffffff18':'#35271619';x.fillRect(a+rnd()*w,y+rnd()*h,3,2)}}});
 // Projects textures in world metres so stones keep their real size on every wall, and adds large-scale weathering.
-function worldMapped(m,size,{grime=0,local=false,sat=1}={}){m.onBeforeCompile=s=>{
- s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>',`#include <project_vertex>
+function worldMapped(m,size,{grime=0,local=false,sat=1}={}){// Scale, dirt and colour strength are settings of one shared program: compiling a program for every kind of stone took most of the loading time
+const look=new T.Vector3(size,grime,sat);m.onBeforeCompile=s=>{s.uniforms.uLook={value:look};
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform vec3 uLook;').replace('#include <project_vertex>',`#include <project_vertex>
  mat4 wm=modelMatrix;
  #ifdef USE_INSTANCING
  wm=modelMatrix*instanceMatrix;
  #endif
  vWP=(wm*vec4(transformed,1.)).xyz;
- ${local?'':`vec3 wn=abs(normalize(mat3(wm)*objectNormal));vec2 wuv=(wn.y>.72?vWP.xz:wn.x>wn.z?vWP.zy:vWP.xy)/${size.toFixed(3)};
+ ${local?'':`vec3 wn=abs(normalize(mat3(wm)*objectNormal));vec2 wuv=(wn.y>.72?vWP.xz:wn.x>wn.z?vWP.zy:vWP.xy)/uLook.x;
  #ifdef USE_MAP
  vMapUv=wuv;
  #endif
@@ -88,16 +89,16 @@ function worldMapped(m,size,{grime=0,local=false,sat=1}={}){m.onBeforeCompile=s=
  vAoMapUv=wuv;
  #endif`}`);
  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
- varying vec3 vWP;
+ varying vec3 vWP;uniform vec3 uLook;
  float h3(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.5453);}
  float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`).replace('#include <map_fragment>',`${grime?`vec2 sh=vec2(0.),dux=vec2(0.),duy=vec2(0.);
  #ifdef USE_MAP
  sh.x=floor(h3(vec3(floor(vMapUv.y),floor(vMapUv.y)*.37,3.))*16.)/16.;dux=dFdx(vMapUv);duy=dFdy(vMapUv);diffuseColor*=textureGrad(map,vMapUv+sh,dux,duy);
  #endif`:'#include <map_fragment>'}
- float wz=n3(vWP*.33)*.6+n3(vWP*1.3)*.4;diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,${sat.toFixed(2)})*mix(.84,1.16,wz);${grime?`{float mac=n3(vWP*.085),str=n3(vec3(vWP.x*1.9,vWP.y*.17,vWP.z*1.9)),spot=n3(vWP*2.7);diffuseColor.rgb*=mix(vec3(.86,.87,.88),vec3(1.1,1.07,1.02),mac);diffuseColor.rgb*=1.-smoothstep(.56,.86,str)*.3*(.6+.4*spot);}`:''}
- ${grime?`diffuseColor.rgb*=mix(vec3(${(1-grime).toFixed(2)},${(1-grime*1.05).toFixed(2)},${(1-grime*1.15).toFixed(2)}),vec3(1.),smoothstep(0.,1.6,vWP.y-12.*smoothstep(110.,-130.,vWP.x)+wz*.9-.35));`:''}`);};
+ float wz=n3(vWP*.33)*.6+n3(vWP*1.3)*.4;diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,uLook.z)*mix(.84,1.16,wz);${grime?`{float mac=n3(vWP*.085),str=n3(vec3(vWP.x*1.9,vWP.y*.17,vWP.z*1.9)),spot=n3(vWP*2.7);diffuseColor.rgb*=mix(vec3(.86,.87,.88),vec3(1.1,1.07,1.02),mac);diffuseColor.rgb*=1.-smoothstep(.56,.86,str)*.3*(.6+.4*spot);}`:''}
+ ${grime?`diffuseColor.rgb*=mix((1.-uLook.y*vec3(1.,1.05,1.15)),vec3(1.),smoothstep(0.,1.6,vWP.y-12.*smoothstep(110.,-130.,vWP.x)+wz*.9-.35));`:''}`);};
  m.userData.shifted=!!grime;const inner=m.onBeforeCompile;if(grime)m.onBeforeCompile=s=>{inner(s);for(const [c,a,b] of [['normal_fragment_maps','texture2D( normalMap, vNormalMapUv )','textureGrad( normalMap, vNormalMapUv+sh, dux, duy )'],['roughnessmap_fragment','texture2D( roughnessMap, vRoughnessMapUv )','textureGrad( roughnessMap, vRoughnessMapUv+sh, dux, duy )'],['aomap_fragment','texture2D( aoMap, vAoMapUv )','textureGrad( aoMap, vAoMapUv+sh, dux, duy )']])s.fragmentShader=s.fragmentShader.replace('#include <'+c+'>',T.ShaderChunk[c].replace(a,b));};
- m.customProgramCacheKey=()=>'w'+size+grime+local+sat;return m;}
+ m.customProgramCacheKey=()=>'w'+!!grime+local;return m;}
 // Each picture is downloaded, decoded and sent to the graphics card once, however many materials use it. The relief maps wait
 // for `gate` (the visitor is standing in the street) so that they do not hold up the first view.
 // `begin` counts what the first view needs, for the loading screen.
