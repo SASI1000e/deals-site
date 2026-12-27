@@ -1914,6 +1914,8 @@ def build_places(css, site, site_dir):
             img = "../" * (deep + (0 if lang == "en" else 1)) + "img/"
             if p:
                 title = "%s – %s | Rhodes Travellers" % (p["name"], p["text"][lang][0])
+                if (p["slug"], lang) == ("golden-fish", "el"):   # Greeks look for its phone number
+                    title = "Golden Fish Ρόδος: τηλέφωνο, ωράριο και σούσι στην Ιξιά"
                 desc = p["text"][lang][1][:155]
                 head = alts + schema(p, url, lang, site) + '<meta property="og:image" content="%s/img/places/%s-0.jpg">\n' % (site, p["slug"])
                 main = body(p, lang, root, img, "../") + JS + DOCK_JS

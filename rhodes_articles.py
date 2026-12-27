@@ -719,6 +719,19 @@ def car_box_for(lang):
     return box
 
 
+# Shorter titles for pages that Google already shows on its first two pages: it cuts a title at about 60 characters.
+# The heading on the page stays as it is.
+SEARCH_TITLES = {
+    ("it", "rhodes-all-inclusive-hotels"): "I migliori hotel all inclusive a Rodi: 8 a confronto",
+    ("sv", "rhodes-all-inclusive-hotels"): "Bästa all inclusive-hotellen på Rhodos: 8 jämförda",
+    ("fi", "rhodes-all-inclusive-hotels"): "Rodoksen parhaat all inclusive -hotellit: 8 vertailussa",
+    ("nl", "shopping-in-rhodes"): "Winkelen in Rhodos-stad en Lindos: straten en souvenirs",
+    ("nl", "where-to-stay-in-rhodes"): "Waar verblijf je op Rhodos? 8 gebieden vergeleken",
+    ("nl", "driving-and-parking-in-rhodes"): "Autorijden op Rhodos: verkeersregels, boetes en parkeren",
+    ("fr", "rhodes-old-town-guide"): "Vieille ville de Rhodes : que voir en une journée",
+}
+
+
 def page_shell_loc(lang, css, title, desc, canonical, head_extra, body, picker=""):
     """The English shell, translated, for a page under /<lang>/guides/... (three levels deep)."""
     L, r = LOC[lang], "../../../"
@@ -804,7 +817,7 @@ def build_articles_loc(lang, articles_l, css, site, rh_dir):
               credit, body_html, car_box, T["more"], guide_cards(articles_l, "../", "../../../", exclude=a["slug"], limit=3))
         out = os.path.join(rh_dir, lang, "guides", a["slug"])
         os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell_loc(lang, css, a["title"] + " | Rhodes Travellers", a["description"], url, head, body, guide_language_picker(lang, a["slug"])))
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page_shell_loc(lang, css, SEARCH_TITLES.get((lang, a["slug"]), a["title"] + " | Rhodes Travellers"), a["description"], url, head, body, guide_language_picker(lang, a["slug"])))
 
     # guides index (one level higher, so fix the relative paths)
     lst = {"@context": "https://schema.org", "@type": "ItemList", "name": T["index_title"],
