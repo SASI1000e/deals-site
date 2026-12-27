@@ -368,11 +368,15 @@ def build():
 
         # structured data
         ld = {"@context": "https://schema.org", "@graph": [
+            # the site and who runs it, as items of their own: Google takes the site name from WebSite
+            {"@type": "WebSite", "@id": site + "/#website", "name": "Rhodes Travellers", "alternateName": "rhodestravelers.com", "url": site + "/",
+             "publisher": {"@id": site + "/#organization"}, "inLanguage": [HREFLANG.get(c, c) for c, _ in LANGS]},
+            {"@type": "Organization", "@id": site + "/#organization", "name": "Rhodes Travellers", "url": site + "/",
+             "logo": site + "/img/apple-touch-icon.png", "email": "info@rhodestravelers.com", "sameAs": [GROUP_URL]},
             {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": lang,
-             "isPartOf": {"@type": "WebSite", "name": "Rhodes Travellers", "url": page_url(site, "en")},
+             "isPartOf": {"@id": site + "/#website"},
              "primaryImageOfPage": site + "/img/hero-lindos-1600.jpg",
-             "publisher": {"@type": "Organization", "name": "Rhodes Travellers", "url": page_url(site, "en"),
-                           "logo": site + "/img/apple-touch-icon.png", "sameAs": [GROUP_URL]},
+             "publisher": {"@id": site + "/#organization"},
              "about": {"@type": "TouristDestination", "name": "Rhodes", "alternateName": ["Rodos", "Ρόδος"],
                        "geo": {"@type": "GeoCoordinates", "latitude": 36.17, "longitude": 27.92},
                        "containedInPlace": {"@type": "Country", "name": "Greece"},
@@ -516,7 +520,11 @@ def build():
     alt = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HREFLANG.get(c, c), page_url(site, c)) for c, _ in LANGS)
     for c, _ in LANGS:
         urls.append("  <url>\n    <loc>%s</loc>%s\n    <changefreq>weekly</changefreq>\n  </url>" % (page_url(site, c), alt))
-    urls += ["  <url>\n    <loc>%s</loc>\n    <changefreq>monthly</changefreq>\n  </url>" % u for u in guide_urls]
+    # <lastmod> only where the real date of the last edit is known (the "updated" line of a guide)
+    edited = {site + "/guides/%s/" % a["slug"]: a.get("updated", "") for a in articles}
+    edited.update({"%s/%s/guides/%s/" % (site, l, a["slug"]): a.get("updated", "") for l, lst in articles_loc.items() for a in lst})
+    urls += ["  <url>\n    <loc>%s</loc>%s\n    <changefreq>monthly</changefreq>\n  </url>"
+             % (u, "\n    <lastmod>%s</lastmod>" % edited[u] if re.fullmatch(r"\d{4}-\d\d-\d\d", edited.get(u, "")) else "") for u in guide_urls]
     urls.append("  <url>\n    <loc>%s/deals/</loc>\n    <changefreq>hourly</changefreq>\n  </url>" % site)
     with open(os.path.join(SITE_DIR, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -541,7 +549,14 @@ def build():
           "- Airport transfers and eSIM for Greece.", "", "## FAQ", ""]
     L += ["- **%s** %s" % (f["q"], f["a"]) for f in en["faq"]]
     if articles:
-        L += ["", "## Guides (English)", ""] + ["- [%s](%s): %s" % (a["title"], site + "/guides/" + a["slug"] + "/", a["description"]) for a in articles]
+        L += ["", "## Guides (English)", "", "Most guides also exist in the other languages, at /<language code>/guides/<name>/.", ""]
+        L += ["- [%s](%s): %s Updated %s." % (a["title"], site + "/guides/" + a["slug"] + "/", a["description"], a.get("updated", "")) for a in articles]
+    with open(os.path.join(ROOT_DIR, "templates", "walk", "en.txt"), encoding="utf-8") as fh:
+        walk_title, walk_desc = fh.read().splitlines()[:2]
+    L += ["", "## Free virtual tours (in the browser, no app)", "", "- [%s](%s/guides/rhodes-walk/): %s" % (walk_title, site, walk_desc)]
+    L += ["- [%s](%s)" % (t["title"]["en"], RT.tour_url(t["slug"], "en")) for t in RT.load_tours()]
+    L += ["", "## Local services", "", "- [Car rental in Rhodes with MY WAY, a partner of this site](%s/car-rental/)" % site,
+          "- [Recommended places: partner restaurants and bars](%s/places/)" % site]
     L += ["", "## Community and contact", "", "- [Rhodes Travellers on Facebook](%s)" % GROUP_URL, "- Advertising and business partnerships: info@rhodestravelers.com", ""]
     with open(os.path.join(SITE_DIR, "llms.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
