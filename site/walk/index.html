@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The tour page counts the visit, so build_rhodes.py must not add its tags here (it skips files that mention them):
+     googletagmanager.com/gtag/js, id="rt-clicks", /share.js -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk through Rhodes Old Town in 3D</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Walk through Rhodes Old Town in 3D">
+<meta property="og:description" content="15 stops, free audio guide, right in your browser.">
+<script>
+  // Short link: rhodestravelers.com/walk
+  // Sends visitors to the tour, tagged so Google Analytics counts them separately.
+  var params = new URLSearchParams(location.search);
+  params.set('utm_source', 'facebook');
+  params.set('utm_medium', 'social');
+  params.set('utm_campaign', 'rhodes_walk');
+  location.replace('/guides/rhodes-walk/?' + params.toString());
+</script>
+<noscript>
+  <meta http-equiv="refresh" content="0; url=/guides/rhodes-walk/?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=rhodes_walk">
+</noscript>
+</head>
+<body>
+<p><a href="/guides/rhodes-walk/?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=rhodes_walk">Start the walk through Rhodes Old Town</a></p>
+</body>
+</html>
