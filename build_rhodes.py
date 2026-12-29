@@ -290,6 +290,7 @@ def build():
 
         if lang == "he":
             h = h.replace('href="{ROOT}accessibility/">Accessibility</a>', 'href="accessibility/">הצהרת נגישות</a>', 1)
+            h = h.replace('href="{ROOT}flights/" data-k="fly_guide"', 'href="guides/flights-to-rhodes/" data-k="fly_guide"', 1)
         # one button to the "Rhodes in 360°" section, where every tour has its own tile
         tour_cta = ('<a class="btn btn-ghost t360-cta" href="#tours-360"><img class="t360-cta-art" src="img/places/rhodes-360-strip.webp" alt="" '
                     'width="720" height="240" loading="lazy" decoding="async"><span>%s</span></a>' % esc(TOUR_HOME_LABELS[lang]))
