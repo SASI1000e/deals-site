@@ -64,7 +64,7 @@ TEXT = {
             "tips": [("Easier on the hills", "The roads to Lindos, Monolithos and the mountain villages climb a lot. With an automatic they are relaxed."),
                      ("Ask early in summer", "Automatic cars are the most requested in July and August."),
                      ("Hybrids use less fuel", "The Toyota Yaris Cross and Toyota C-HR are automatic hybrids with low fuel use.")],
-            "faq": [("Do you have automatic cars?", "Yes. 19 of our 31 models are automatic: small cars, family cars, hybrid SUVs, two convertibles and two 9 seat vans."),
+            "faq": [("Do you have automatic cars?", "Yes. 19 of our 31 models are automatic: small cars, family cars, hybrid SUVs, two open-top cars, a 7 seat van (Mercedes Vito) and a 9 seat van (Nissan Primastar)."),
                     ("Is an automatic more expensive?", "The price depends on the car, the season and the number of rental days. Send your dates on WhatsApp and we reply with a personal quote."),
                     ("Can I rent an automatic with no deposit?", "Many of our cars, automatics included, need no deposit. Your written quote says clearly whether a deposit applies.")],
         },
@@ -103,16 +103,26 @@ TEXT = {
         },
         "automatic": {
             "link": "השכרת רכב אוטומטי",
-            "title": "השכרת רכב אוטומטי ברודוס – 19 רכבים אוטומטיים, משלוח חינם לשדה התעופה | MY WAY",
-            "desc": "השכרת רכב אוטומטי ברודוס: רכבים קטנים, רכבים משפחתיים, SUV היברידיים, קבריולט וואנים עם תיבה אוטומטית. משלוח חינם לשדה התעופה או למלון. הצעת מחיר בוואטסאפ.",
+            "title": "רכב אוטומטי ברודוס: איזה דגם מתאים לכם וכמה מזוודות נכנסות | MY WAY",
+            "desc": "19 דגמים אוטומטיים ברודוס, לפי מספר נוסעים ומזוודות. משלוח חינם לשדה התעופה או למלון, והצעת מחיר בוואטסאפ.",
             "eyebrow": "השכרת רכב אוטומטי · רודוס, יוון",
             "h1": "השכרת רכב אוטומטי<br><em>ברודוס.</em>",
-            "lead": "רוב צי הרכב שלנו אוטומטי, מרכבים עירוניים קטנים ועד SUV היברידיים, קבריולט וואנים של 9 מקומות. משלוח חינם לשדה התעופה או למלון, וקילומטרים ללא הגבלה.",
+            "lead": "מחפשים רכב אוטומטי ברודוס? בחרו לפי מספר הנוסעים והמזוודות. את הרכב מקבלים בשדה התעופה או במלון, בלי תשלום על המשלוח ועם קילומטרים ללא הגבלה.",
+            "table": ("איזה רכב אוטומטי מתאים לכם?", ("מי נוסע", "דגמים אוטומטיים", "מקום למזוודות"), [
+                ("זוג עם מעט ציוד", "Škoda Citigo, Peugeot 108", "2 טרולים"),
+                ("זוג או משפחה קטנה", "Citroën C3, Opel Corsa", "2 בינוניות + טרולי"),
+                ("משפחה עם מזוודות", "Fiat Tipo, Peugeot 308", "2 גדולות + 2 טרולים"),
+                ("הרבה ציוד או עגלה", "Ford Focus סטיישן", "3 גדולות + טרולי"),
+                ("רוצים רכב היברידי", "Toyota Yaris Cross, Toyota C-HR", "גדולה + 2 טרולים"),
+                ("עד 7 נוסעים", "Mercedes Vito", "4 גדולות"),
+                ("עד 9 נוסעים", "Nissan Primastar", "6 גדולות")],
+                "נפח המטען משוער, כשכל המושבים תפוסים. הדגמים בכפוף לזמינות."),
             "tips_h": "כדאי לדעת לפני שמזמינים",
             "tips": [("נוח יותר בעליות", "הדרכים ללינדוס, למונוליתוס ולכפרי ההר מטפסות הרבה. עם תיבה אוטומטית הנסיעה רגועה."),
                      ("לבקש מוקדם בקיץ", "רכבים אוטומטיים הם המבוקשים ביותר ביולי ובאוגוסט."),
                      ("היברידי חוסך דלק", "טויוטה יאריס קרוס וטויוטה C-HR הם רכבים היברידיים אוטומטיים עם צריכת דלק נמוכה.")],
-            "faq": [("יש לכם רכבים אוטומטיים?", "כן. 19 מתוך 31 הדגמים שלנו אוטומטיים: רכבים קטנים, משפחתיים, SUV היברידיים, שני קבריולט ושני ואנים של 9 מקומות."),
+            "faq": [("יש לכם רכבים אוטומטיים?", "כן. 19 מתוך 31 הדגמים שלנו אוטומטיים: רכבים קטנים, משפחתיים, SUV היברידיים, שני רכבים עם גג נפתח, ואן ל-7 נוסעים (Mercedes Vito) וואן ל-9 נוסעים (Nissan Primastar)."),
+                    ("איזה רכב אוטומטי מתאים לזוג עם שני ילדים?", "אם יש לכם שתי מזוודות גדולות, Fiat Tipo או Peugeot 308 הם בחירה טובה: שתי מזוודות גדולות ושני טרולים. עם עגלה או הרבה ציוד עדיף Ford Focus סטיישן. מושבי בטיחות ובוסטרים ניתנים בחינם, לפי בקשה."),
                     ("רכב אוטומטי יקר יותר?", "המחיר תלוי ברכב, בעונה ובמספר ימי ההשכרה. שלחו לנו את התאריכים בוואטסאפ ונחזור עם הצעת מחיר אישית."),
                     ("אפשר לשכור רכב אוטומטי בלי פיקדון?", "רבים מהרכבים שלנו, כולל אוטומטיים, לא דורשים פיקדון. הצעת המחיר הכתובה מציינת בבירור אם יש פיקדון.")],
         },
@@ -125,6 +135,12 @@ TEXT.update(_MORE)
 CSS = """<style id="car-types">
 .ct-tips{padding:8px 0 40px}
 .ct-tips h2{margin:0 0 16px}
+.ct-table{padding:8px 0 40px}
+.ct-table h2{margin:0 0 16px}
+.ct-table .scr{overflow-x:auto}
+.ct-table table{width:100%;border-collapse:collapse;background:#fff}
+.ct-table th,.ct-table td{text-align:start;padding:12px 14px;border-bottom:1px solid rgba(11,58,91,.15);vertical-align:top}
+.ct-table p{font-size:14px;margin:10px 0 0}
 .ct-links{padding:6px 0 34px}
 .ct-links .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .ct-links b{font-size:14px;margin-inline-end:4px}
@@ -146,6 +162,16 @@ def _links_row(lang, cur, prefix):
     if cur:
         a.append('<a href="%s">%s</a>' % (prefix, _esc(t["all"])))
     return '<section class="ct-links"><div class="wrap"><b>%s</b>%s</div></section>' % (_esc(t["more"]), "".join(a))
+
+
+def _table(t):
+    """optional comparison table: (heading, column names, rows, note)"""
+    if not t:
+        return ""
+    head, cols, rows, note = t
+    return ('<section class="ct-table"><div class="wrap"><h2>%s</h2><div class="scr"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div><p>%s</p></div></section>\n'
+            % (_esc(head), "".join('<th scope="col">%s</th>' % _esc(c) for c in cols),
+               "".join('<tr><th scope="row">%s</th>%s</tr>' % (_esc(r[0]), "".join("<td>%s</td>" % _esc(c) for c in r[1:])) for r in rows), _esc(note)))
 
 
 def _deeper(h):
@@ -215,7 +241,7 @@ def build_car_types(site, site_dir, page_langs):
                            for i, (a, b) in enumerate(c["tips"]))
             tips_sec = ('<section class="ct-tips"><div class="wrap"><h2>%s</h2></div><div class="promise"><ul class="wrap">%s</ul></div></section>\n'
                         % (_esc(c["tips_h"]), tips))
-            h = h[:qa] + cars + "<!--ct-links-->\n" + tips_sec + h[qa:]
+            h = h[:qa] + _table(c.get("table")) + cars + "<!--ct-links-->\n" + tips_sec + h[qa:]
             # the questions section shows this car type's questions
             fa = h.find('<section class="faq" id="faq">')
             if fa >= 0:
