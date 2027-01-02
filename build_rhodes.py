@@ -19,6 +19,7 @@ import rhodes_legal as RL
 import rhodes_cars as RC
 import rhodes_partner as RP
 import rhodes_flights as RF
+import rhodes_guide as RG
 import rhodes_fly as RY
 import rhodes_places as RPL
 import rhodes_tours as RT
@@ -472,6 +473,7 @@ def build():
     guide_urls += RF.build_flights(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
     guide_urls += RY.build_fly(css, site, SITE_DIR, os.path.join(ROOT_DIR, "cache"))
     guide_urls += RPL.build_places(css, site, SITE_DIR)
+    guide_urls += RG.build_guide(css, site, SITE_DIR)
     # flight cards for the home page search (loaded only when the visitor presses Search)
     _today = os.path.join(ROOT_DIR, "cache", "rhodes_today.json")   # "Rhodes today" block on the home page
     if os.path.exists(_today):
