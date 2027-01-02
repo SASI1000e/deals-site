@@ -1,17 +1,21 @@
-"""Free Rhodes guide (PDF, sent on WhatsApp): landing page in 5 languages and a banner that leads to it.
+"""Free Rhodes guide: a digital version, a PDF to download, a landing page in 5 languages and a banner that leads to it.
 
-Pages: /guides/free-rhodes-guide/ and /<he|de|it|sv>/guides/free-rhodes-guide/.
+Source files: templates/guide/ (<lang>.html, pictures, fonts, and each PDF in two parts, <LANG>.pdf.1 and .2, joined here).
+Digital guide and PDFs: /rhodes-guide/<lang>/ and /rhodes-guide/My-Way-Rhodes-Guide-<LANG>.pdf.
+Landing pages: /guides/free-rhodes-guide/ and /<he|de|it|sv>/guides/free-rhodes-guide/.
 Banner: on every home page (under the quick links) and inside every guide (above the car rental box).
 Visitors in other languages get the English page, and the banner says so. Used by build_rhodes.py.
 The WhatsApp message starts with the code "Website guide", so each request shows where it came from.
 """
-import html, os, re
+import html, os, re, shutil
 from urllib.parse import quote
 import rhodes_articles as RA
 
 SLUG = "free-rhodes-guide"
+PDF = "My-Way-Rhodes-Guide-%s.pdf"
 PHONE, PHONE_TXT = "306996846590", "+30 699 684 6590"
-PAGES = (1, 7, 12)   # pages of the PDF shown as pictures: site/img/guide/<lang>-<page>.webp
+PAGES = (1, 7, 3)   # pictures on the landing page: site/img/guide/<lang>-<1 cover, 7 beaches, 3 map>.webp
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "guide")
 
 
 def esc(s):
@@ -19,46 +23,86 @@ def esc(s):
 
 
 T = {
- "en": dict(title="Free Rhodes guide for your phone", h1="Your free Rhodes guide",
-   desc="A free Rhodes guide for your phone: beaches, villages, parking, road rules and two day trips, with directions in one tap. We send it on WhatsApp.",
-   lede="Beaches, villages, parking and two full day trips. Tap a place and the directions open on your phone.",
-   cta="Get it on WhatsApp", note="Free. No email, no sign-up. We send the file on WhatsApp.",
-   msg="Hi! Website guide. Please send me the free Rhodes guide.",
-   inside="What is inside", items=[("Beaches", "Sand or pebbles, calm or windy, and where to snorkel."), ("Two day trips", "The east coast and the west coast, each with a full route."), ("Villages and castles", "Where to stop, what to see and where to park."), ("Driving and parking", "What the white, blue and yellow lines mean, and the main road rules."), ("Food and rainy days", "What to taste, where to shop and what to do with kids."), ("Cars for your group", "Seats and luggage for each car, from small cars to 9 seats.")],
-   how="How to get it", steps=["Press the button. WhatsApp opens with the message ready.", "Send the message.", "We reply with the guide. Save it on your phone for the trip."],
-   who="Made by Rhodes Travellers and our car rental, MY WAY Rent a Car.", cars="See the cars", alt=("Cover of the free Rhodes guide", "Guide page with the best beaches in Rhodes", "Guide page with villages in Rhodes")),
- "he": dict(title="מדריך רודוס חינם לטלפון", h1="המדריך החינמי שלכם לרודוס",
-   desc="מדריך רודוס חינם לטלפון: חופים, כפרים, חניה, חוקי נהיגה ושני ימי טיול, עם ניווט בלחיצה אחת. שולחים אותו בוואטסאפ.",
-   lede="חופים, כפרים, חניה ושני ימי טיול מלאים. לוחצים על מקום, והניווט נפתח בטלפון.",
-   cta="שלחו לי את המדריך", note="חינם. בלי מייל ובלי הרשמה. שולחים את הקובץ בוואטסאפ.",
-   msg="היי! Website guide. אשמח לקבל את המדריך החינמי לרודוס.",
-   inside="מה יש במדריך", items=[("חופים", "חול או חלוקי נחל, ים רגוע או רוח, ואיפה כדאי לשנרקל."), ("שני ימי טיול", "החוף המזרחי והחוף המערבי, כל אחד עם מסלול מלא."), ("כפרים וטירות", "איפה לעצור, מה לראות ואיפה לחנות."), ("נהיגה וחניה", "מה אומרים הקווים הלבנים, הכחולים והצהובים, וחוקי הנהיגה העיקריים."), ("אוכל וימי גשם", "מה לטעום, איפה לעשות קניות ומה לעשות עם ילדים."), ("רכב שמתאים לכם", "מספר מקומות ומזוודות לכל רכב, מרכב קטן ועד 9 מקומות.")],
-   how="איך מקבלים אותו", steps=["לוחצים על הכפתור. וואטסאפ נפתח עם הודעה מוכנה.", "שולחים את ההודעה.", "אנחנו עונים עם המדריך. שמרו אותו בטלפון לטיול."],
-   who="המדריך נוצר על ידי Rhodes Travellers וחברת השכרת הרכב שלנו, MY WAY Rent a Car.", cars="לכל הרכבים", alt=("שער המדריך החינמי לרודוס", "עמוד החופים במדריך", "עמוד הכפרים במדריך")),
- "de": dict(title="Kostenloser Rhodos-Guide fürs Handy", h1="Dein kostenloser Rhodos-Guide",
-   desc="Kostenloser Rhodos-Guide fürs Handy: Strände, Dörfer, Parken, Verkehrsregeln und zwei Tagestouren, mit Navigation per Fingertipp. Wir schicken ihn per WhatsApp.",
-   lede="Strände, Dörfer, Parken und zwei komplette Tagestouren. Tippe auf einen Ort, und die Navigation öffnet sich auf deinem Handy.",
-   cta="Per WhatsApp bekommen", note="Kostenlos. Ohne E-Mail, ohne Anmeldung. Wir schicken die Datei per WhatsApp.",
-   msg="Hallo! Website guide. Bitte schickt mir den kostenlosen Rhodos-Guide auf Deutsch.",
-   inside="Das steht drin", items=[("Strände", "Sand oder Kies, ruhig oder windig, und wo man gut schnorchelt."), ("Zwei Tagestouren", "Die Ostküste und die Westküste, jeweils mit kompletter Route."), ("Dörfer und Burgen", "Wo sich ein Stopp lohnt, was es zu sehen gibt und wo du parkst."), ("Fahren und Parken", "Was weiße, blaue und gelbe Linien bedeuten, und die wichtigsten Verkehrsregeln."), ("Essen und Regentage", "Was du probieren solltest, wo du einkaufst und was Kindern Spaß macht."), ("Autos für deine Gruppe", "Sitze und Gepäck für jedes Auto, vom Kleinwagen bis zum 9-Sitzer.")],
-   how="So bekommst du ihn", steps=["Tippe auf den Button. WhatsApp öffnet sich mit der fertigen Nachricht.", "Schick die Nachricht ab.", "Wir antworten mit dem Guide. Speichere ihn für die Reise auf deinem Handy."],
-   who="Erstellt von Rhodes Travellers und unserer Autovermietung MY WAY Rent a Car.", cars="Autos ansehen", alt=("Titelseite des kostenlosen Rhodos-Guides", "Seite mit den besten Stränden", "Seite mit Dörfern auf Rhodos")),
- "it": dict(title="Guida gratuita di Rodi per il telefono", h1="La tua guida gratuita di Rodi",
-   desc="Guida gratuita di Rodi per il telefono: spiagge, villaggi, parcheggi, regole stradali e due gite di un giorno, con indicazioni in un tocco. Te la mandiamo su WhatsApp.",
-   lede="Spiagge, villaggi, parcheggi e due gite complete di un giorno. Tocca un posto e le indicazioni si aprono sul telefono.",
-   cta="Ricevila su WhatsApp", note="Gratis. Senza email e senza registrazione. Ti mandiamo il file su WhatsApp.",
-   msg="Ciao! Website guide. Vorrei ricevere la guida gratuita di Rodi in italiano.",
-   inside="Cosa contiene", items=[("Spiagge", "Sabbia o ciottoli, mare calmo o vento, e dove fare snorkeling."), ("Due gite di un giorno", "La costa est e la costa ovest, ognuna con il percorso completo."), ("Villaggi e castelli", "Dove fermarsi, cosa vedere e dove parcheggiare."), ("Guida e parcheggio", "Cosa significano le strisce bianche, blu e gialle, e le principali regole stradali."), ("Cibo e giorni di pioggia", "Cosa assaggiare, dove fare shopping e cosa fare con i bambini."), ("Auto per il tuo gruppo", "Posti e bagagli per ogni auto, dalle piccole fino a 9 posti.")],
-   how="Come riceverla", steps=["Premi il pulsante. WhatsApp si apre con il messaggio pronto.", "Invia il messaggio.", "Ti rispondiamo con la guida. Salvala sul telefono per il viaggio."],
-   who="Creata da Rhodes Travellers e dal nostro autonoleggio, MY WAY Rent a Car.", cars="Vedi le auto", alt=("Copertina della guida gratuita di Rodi", "Pagina con le spiagge più belle", "Pagina con i villaggi di Rodi")),
- "sv": dict(title="Gratis Rhodosguide till mobilen", h1="Din gratis Rhodosguide",
-   desc="Gratis Rhodosguide till mobilen: stränder, byar, parkering, trafikregler och två dagsutflykter, med vägbeskrivning i ett tryck. Vi skickar den på WhatsApp.",
-   lede="Stränder, byar, parkering och två kompletta dagsutflykter. Tryck på en plats så öppnas vägbeskrivningen i mobilen.",
-   cta="Få den på WhatsApp", note="Gratis. Ingen e-post, ingen registrering. Vi skickar filen på WhatsApp.",
-   msg="Hej! Website guide. Skicka gärna den gratis Rhodosguiden på svenska.",
-   inside="Det här finns i guiden", items=[("Stränder", "Sand eller sten, lugnt eller blåsigt, och var du kan snorkla."), ("Två dagsutflykter", "Östkusten och västkusten, båda med komplett rutt."), ("Byar och borgar", "Var du ska stanna, vad du kan se och var du parkerar."), ("Köra och parkera", "Vad vita, blå och gula linjer betyder, och de viktigaste trafikreglerna."), ("Mat och regndagar", "Vad du ska smaka på, var du kan shoppa och vad barnen gillar."), ("Bilar för ditt sällskap", "Platser och bagage för varje bil, från små bilar till 9 platser.")],
-   how="Så får du den", steps=["Tryck på knappen. WhatsApp öppnas med ett färdigt meddelande.", "Skicka meddelandet.", "Vi svarar med guiden. Spara den i mobilen inför resan."],
-   who="Gjord av Rhodes Travellers och vår biluthyrning, MY WAY Rent a Car.", cars="Se bilarna", alt=("Omslaget till den gratis Rhodosguiden", "Sida med de bästa stränderna", "Sida med byar på Rhodos")),
+ "en": dict(title='Free Rhodes guide for your phone',
+   h1='Your free Rhodes guide',
+   desc='A free Rhodes guide for your phone, with an island map: beaches, villages, parking, road rules and two day trips. Open it online or download the PDF.',
+   lede='An island map, beaches, villages, parking and two full day trips. Tap a place and the directions open on your phone.',
+   cta='Open the guide',
+   note='Free. No email, no sign-up.',
+   msg='Hi! Website guide. I would like a car in Rhodes. My dates are:',
+   inside='What is inside',
+   items=[('Island map', '21 places on one map. Tap a place for directions.'), ('Beaches', 'Sand or pebbles, calm or windy, and where to snorkel.'), ('Two day trips', 'The east coast and the west coast, each with a full route.'), ('Villages and castles', 'Where to stop, what to see and where to park.'), ('Driving and parking', 'What the white, blue and yellow lines mean, and the main road rules.'), ('Food and rainy days', 'What to taste, where to shop and what to do with kids.')],
+   how='Need a car too?',
+   who='Made by Rhodes Travellers and our car rental, MY WAY Rent a Car.',
+   cars='See the cars',
+   alt=('Cover of the free Rhodes guide', 'Guide page with the best beaches in Rhodes', 'Guide page with a map of Rhodes'),
+   pdf='Download PDF',
+   car='Tell us your dates and how many you are. We reply on WhatsApp with a car and a price.',
+   wa='Ask on WhatsApp'),
+ "he": dict(title='מדריך רודוס חינם לטלפון',
+   h1='המדריך החינמי שלכם לרודוס',
+   desc='מדריך רודוס חינם לטלפון, עם מפת האי: חופים, כפרים, חניה, חוקי נהיגה ושני ימי טיול. פותחים אונליין או מורידים PDF.',
+   lede='מפת האי, חופים, כפרים, חניה ושני ימי טיול מלאים. לוחצים על מקום, והניווט נפתח בטלפון.',
+   cta='לפתוח את המדריך',
+   note='חינם. בלי מייל ובלי הרשמה.',
+   msg='היי! Website guide. אשמח לרכב ברודוס. התאריכים שלי:',
+   inside='מה יש במדריך',
+   items=[('מפת האי', '21 מקומות על מפה אחת. לוחצים על מקום, והניווט נפתח.'), ('חופים', 'חול או חלוקי נחל, ים רגוע או רוח, ואיפה כדאי לשנרקל.'), ('שני ימי טיול', 'החוף המזרחי והחוף המערבי, כל אחד עם מסלול מלא.'), ('כפרים וטירות', 'איפה לעצור, מה לראות ואיפה לחנות.'), ('נהיגה וחניה', 'מה אומרים הקווים הלבנים, הכחולים והצהובים, וחוקי הנהיגה העיקריים.'), ('אוכל וימי גשם', 'מה לטעום, איפה לעשות קניות ומה לעשות עם ילדים.')],
+   how='צריכים גם רכב?',
+   who='המדריך נוצר על ידי Rhodes Travellers וחברת השכרת הרכב שלנו, MY WAY Rent a Car.',
+   cars='לכל הרכבים',
+   alt=('שער המדריך החינמי לרודוס', 'עמוד החופים במדריך', 'עמוד המפה של רודוס במדריך'),
+   pdf='הורדת PDF',
+   car='כתבו לנו מתי אתם מגיעים וכמה אתם. נענה בוואטסאפ עם רכב ומחיר.',
+   wa='לשאול בוואטסאפ'),
+ "de": dict(title='Kostenloser Rhodos-Guide fürs Handy',
+   h1='Dein kostenloser Rhodos-Guide',
+   desc='Kostenloser Rhodos-Guide fürs Handy, mit Inselkarte: Strände, Dörfer, Parken, Verkehrsregeln und zwei Tagestouren. Online öffnen oder als PDF laden.',
+   lede='Inselkarte, Strände, Dörfer, Parken und zwei komplette Tagestouren. Tippe auf einen Ort, und die Navigation öffnet sich auf deinem Handy.',
+   cta='Guide öffnen',
+   note='Kostenlos. Ohne E-Mail, ohne Anmeldung.',
+   msg='Hallo! Website guide. Ich möchte ein Auto auf Rhodos mieten. Meine Reisedaten:',
+   inside='Das steht drin',
+   items=[('Inselkarte', '21 Orte auf einer Karte. Tippe auf einen Ort für die Route.'), ('Strände', 'Sand oder Kies, ruhig oder windig, und wo man gut schnorchelt.'), ('Zwei Tagestouren', 'Die Ostküste und die Westküste, jeweils mit kompletter Route.'), ('Dörfer und Burgen', 'Wo sich ein Stopp lohnt, was es zu sehen gibt und wo du parkst.'), ('Fahren und Parken', 'Was weiße, blaue und gelbe Linien bedeuten, und die wichtigsten Verkehrsregeln.'), ('Essen und Regentage', 'Was du probieren solltest, wo du einkaufst und was Kindern Spaß macht.')],
+   how='Brauchst du auch ein Auto?',
+   who='Erstellt von Rhodes Travellers und unserer Autovermietung MY WAY Rent a Car.',
+   cars='Autos ansehen',
+   alt=('Titelseite des kostenlosen Rhodos-Guides', 'Seite mit den besten Stränden', 'Seite mit der Karte von Rhodos'),
+   pdf='PDF herunterladen',
+   car='Schreib uns deine Reisedaten und wie viele ihr seid. Wir antworten per WhatsApp mit Auto und Preis.',
+   wa='Per WhatsApp fragen'),
+ "it": dict(title='Guida gratuita di Rodi per il telefono',
+   h1='La tua guida gratuita di Rodi',
+   desc='Guida gratuita di Rodi per il telefono, con la mappa dell’isola: spiagge, villaggi, parcheggi, regole stradali e due gite. Aprila online o scarica il PDF.',
+   lede='Mappa dell’isola, spiagge, villaggi, parcheggi e due gite complete di un giorno. Tocca un posto e le indicazioni si aprono sul telefono.',
+   cta='Apri la guida',
+   note='Gratis. Senza email e senza registrazione.',
+   msg='Ciao! Website guide. Vorrei noleggiare un’auto a Rodi. Le mie date:',
+   inside='Cosa contiene',
+   items=[('Mappa dell’isola', '21 posti su una sola mappa. Tocca un posto per le indicazioni.'), ('Spiagge', 'Sabbia o ciottoli, mare calmo o vento, e dove fare snorkeling.'), ('Due gite di un giorno', 'La costa est e la costa ovest, ognuna con il percorso completo.'), ('Villaggi e castelli', 'Dove fermarsi, cosa vedere e dove parcheggiare.'), ('Guida e parcheggio', 'Cosa significano le strisce bianche, blu e gialle, e le principali regole stradali.'), ('Cibo e giorni di pioggia', 'Cosa assaggiare, dove fare shopping e cosa fare con i bambini.')],
+   how='Ti serve anche un’auto?',
+   who='Creata da Rhodes Travellers e dal nostro autonoleggio, MY WAY Rent a Car.',
+   cars='Vedi le auto',
+   alt=('Copertina della guida gratuita di Rodi', 'Pagina con le spiagge più belle', 'Pagina con la mappa di Rodi'),
+   pdf='Scarica il PDF',
+   car='Scrivici le tue date e quanti siete. Ti rispondiamo su WhatsApp con un’auto e un prezzo.',
+   wa='Chiedi su WhatsApp'),
+ "sv": dict(title='Gratis Rhodosguide till mobilen',
+   h1='Din gratis Rhodosguide',
+   desc='Gratis Rhodosguide till mobilen, med karta över ön: stränder, byar, parkering, trafikregler och två dagsutflykter. Öppna den online eller ladda ner PDF.',
+   lede='Karta över ön, stränder, byar, parkering och två kompletta dagsutflykter. Tryck på en plats så öppnas vägbeskrivningen i mobilen.',
+   cta='Öppna guiden',
+   note='Gratis. Ingen e-post, ingen registrering.',
+   msg='Hej! Website guide. Jag vill hyra en bil på Rhodos. Mina datum:',
+   inside='Det här finns i guiden',
+   items=[('Karta över ön', '21 platser på en karta. Tryck på en plats för vägbeskrivning.'), ('Stränder', 'Sand eller sten, lugnt eller blåsigt, och var du kan snorkla.'), ('Två dagsutflykter', 'Östkusten och västkusten, båda med komplett rutt.'), ('Byar och borgar', 'Var du ska stanna, vad du kan se och var du parkerar.'), ('Köra och parkera', 'Vad vita, blå och gula linjer betyder, och de viktigaste trafikreglerna.'), ('Mat och regndagar', 'Vad du ska smaka på, var du kan shoppa och vad barnen gillar.')],
+   how='Behöver du bil också?',
+   who='Gjord av Rhodes Travellers och vår biluthyrning, MY WAY Rent a Car.',
+   cars='Se bilarna',
+   alt=('Omslaget till den gratis Rhodosguiden', 'Sida med de bästa stränderna', 'Sida med karta över Rhodos'),
+   pdf='Ladda ner PDF',
+   car='Skriv dina datum och hur många ni är. Vi svarar på WhatsApp med en bil och ett pris.',
+   wa='Fråga på WhatsApp'),
 }
 
 # banner: title, text, button
@@ -90,7 +134,9 @@ CSS = """
   .fg-top p { font-size: 19px; color: #DCE9F4; margin: 0 0 22px; max-width: 46ch; }
   .fg-top .fg-note { font-size: 15px; margin: 14px 0 0; }
   .fg-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #12803C; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 15px 28px; border-radius: 999px; margin-top: 12px; }
-  .fg-top .fg-cta { background: #25D366; color: #06251A; }
+  .fg-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fg-top .fg-open { background: #fff; color: #0B2A4A; }
+  .fg-top .fg-pdf { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
   .fg-cta:hover { filter: brightness(1.07); }
   .fg-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px var(--aegean); }
   .fg-pics { display: flex; justify-content: center; align-items: center; direction: ltr; }
@@ -101,7 +147,7 @@ CSS = """
   .fg h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); margin: 48px 0 16px; }
   .fg-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px 32px; margin: 0; }
   .fg-in dt { font-weight: 700; font-size: 18px; } .fg-in dd { margin: 2px 0 0; color: var(--muted); }
-  .fg-steps { margin: 0 0 24px; padding-inline-start: 22px; font-size: 17px; } .fg-steps li { margin-bottom: 8px; }
+  .fg-car { font-size: 17px; margin: 0 0 6px; max-width: 60ch; }
   .fg-who { color: var(--muted); margin: 26px 0 0; } .fg-who bdi { white-space: nowrap; }
   @media (max-width: 760px) { .fg-top > div { grid-template-columns: minmax(0, 1fr); padding: 32px 20px; gap: 28px; } .fg-top .fg-cta { width: 100%; } }
 """
@@ -129,21 +175,45 @@ def banner(lang, cls=""):
             % (BANNER_CSS, cls, esc(t), img, esc(t), esc(s), path_for(lang), esc(b)))
 
 
+def copy_guide(site_dir):
+    """templates/guide/ -> site/rhodes-guide/ (digital guide, pictures, fonts, PDFs) and the landing page pictures."""
+    out = os.path.join(site_dir, "rhodes-guide")
+    for sub in ["img", "fonts"] + list(T):
+        os.makedirs(os.path.join(out, sub), exist_ok=True)
+    for f in os.listdir(SRC):
+        src = os.path.join(SRC, f)
+        if f.startswith("landing-"):
+            shutil.copyfile(src, os.path.join(site_dir, "img", "guide", f[len("landing-"):]))
+        elif f.endswith(".webp"):
+            shutil.copyfile(src, os.path.join(out, "img", f))
+        elif f.endswith(".woff2"):
+            shutil.copyfile(src, os.path.join(out, "fonts", f))
+    for lang in T:
+        shutil.copyfile(os.path.join(SRC, lang + ".html"), os.path.join(out, lang, "index.html"))
+        with open(os.path.join(out, PDF % lang.upper()), "wb") as fh:
+            for part in ("1", "2"):
+                with open(os.path.join(SRC, "%s.pdf.%s" % (lang.upper(), part)), "rb") as p:
+                    fh.write(p.read())
+
+
 def build_guide(css, site, site_dir):
     """Writes the landing pages, puts the banner on home pages and guides, returns the page URLs for the sitemap."""
-    urls = []
+    copy_guide(site_dir)
+    urls = ["%s/rhodes-guide/%s/" % (site, l) for l in T]
     for lang, x in T.items():
         root = "../../" if lang == "en" else "../../../"
         wa = "https://wa.me/%s?text=%s" % (PHONE, quote(x["msg"]))
-        cta = '<a class="fg-cta" href="%s" target="_blank" rel="noopener">%s%s</a>' % (esc(wa), WA, esc(x["cta"]))
+        pdf = "/rhodes-guide/" + PDF % lang.upper()
+        cta = ('<div class="fg-btns"><a class="fg-cta fg-open" href="/rhodes-guide/%s/">%s</a><a class="fg-cta fg-pdf" href="%s" download>%s (%.1f MB)</a></div>'
+               % (lang, esc(x["cta"]), pdf, esc(x["pdf"]), os.path.getsize(site_dir + pdf) / 1e6))
         pics = "".join('<img src="%simg/guide/%s-%d.webp" width="540" height="960" alt="%s">' % (root, lang, p, esc(a))
-                       for p, a in sorted(zip(PAGES, x["alt"]), key=lambda z: (7, 1, 12).index(z[0])))
+                       for p, a in sorted(zip(PAGES, x["alt"]), key=lambda z: (7, 1, 3).index(z[0])))
         body = ('<main id="main"><div class="fg-top"><div><div><h1>%s</h1><p>%s</p>%s<p class="fg-note">%s</p></div><div class="fg-pics">%s</div></div></div>\n'
-                '<div class="fg"><h2>%s</h2><dl class="fg-in">%s</dl>\n<h2>%s</h2><ol class="fg-steps">%s</ol>%s\n'
+                '<div class="fg"><h2>%s</h2><dl class="fg-in">%s</dl>\n<h2>%s</h2><p class="fg-car">%s</p><a class="fg-cta" href="%s" target="_blank" rel="noopener">%s%s</a>\n'
                 '<p class="fg-who">%s <bdi dir="ltr">%s</bdi> · <a href="../../car-rental/">%s</a></p></div></main>'
                 % (esc(x["h1"]), esc(x["lede"]), cta, esc(x["note"]), pics, esc(x["inside"]),
                    "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(a), esc(b)) for a, b in x["items"]),
-                   esc(x["how"]), "".join("<li>%s</li>" % esc(s) for s in x["steps"]), cta, esc(x["who"]), PHONE_TXT, esc(x["cars"])))
+                   esc(x["how"]), esc(x["car"]), esc(wa), WA, esc(x["wa"]), esc(x["who"]), PHONE_TXT, esc(x["cars"])))
         url = site + path_for(lang)
         alts = "".join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (l, site, path_for(l)) for l in T)
         alts += '<link rel="alternate" hreflang="x-default" href="%s%s">\n<meta property="og:image" content="%s/img/guide/%s-1.webp">' % (site, path_for("en"), site, lang)
@@ -177,5 +247,5 @@ def build_guide(css, site, site_dir):
                 with open(f, "w", encoding="utf-8") as fh:
                     fh.write(new)
                 done += 1
-    print("Free guide: %d landing pages, banner on %d pages" % (len(urls), done))
+    print("Free guide: %d pages, banner on %d pages" % (len(urls), done))
     return urls
